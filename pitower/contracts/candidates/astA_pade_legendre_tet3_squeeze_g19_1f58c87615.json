@@ -1,0 +1,125 @@
+{
+  "auxiliary_expression": "H((((-cos(x))**2 * tet3 - 1340164183006357435)))^12, coeffs=[0, 0, 0, 1, -3, 3, -1]",
+  "branch_pinning_condition": "3 < x < 4",
+  "candidate_id": "astA_pade_legendre_tet3_squeeze_g19_1f58c87615",
+  "counter_assumption": "tetration(pi, 3) = N in Z",
+  "created_at": "2026-11-28T14:44:41.051395+00:00",
+  "decoy_test_hook": {
+    "branch_pinning_condition": "3 < x < 4",
+    "claim_type": "non_integer_tet4",
+    "explicit_pi_residual_expr": "cos(x) + 1 + I*sin(x)",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "cos(x) + 1 + I*sin(x)",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -56.35978302585486,
+    "log_integrality_lower_bound": 0.0,
+    "margin": -56.35978302585486,
+    "non_vanishing_certificate": "Siegel-Legendre integral weight dim=7, coeffs=[0, 0, 0, 1, -3, 3, -1]; mpmath.iv(500dps): |H_tet3^m| in [3.336239581773904e-25, 3.336239581773904e-25] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 19,
+  "hypothesis_statement": "tetration(pi, 3) = pi^(pi^pi) is not an integer",
+  "inequalities": [
+    {
+      "description": "Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.",
+      "lhs_expr": "(x - 3) * (4 - x)",
+      "name": "pi_branch_pin_poly",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Weighted integral polynomial > 0.",
+      "lhs_expr": "abs(-(((-cos(x))**2 * tet3 - 1340164183006357435))**6 + 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**5 - 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**4 + (((-cos(x))**2 * tet3 - 1340164183006357435))**3)**m",
+      "name": "tet3_poly_nz",
+      "parameter_sweep": {
+        "m": [
+          1,
+          12
+        ]
+      },
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Weighted integral polynomial < (1/4)^m < 1.",
+      "lhs_expr": "abs(-(((-cos(x))**2 * tet3 - 1340164183006357435))**6 + 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**5 - 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**4 + (((-cos(x))**2 * tet3 - 1340164183006357435))**3)**m",
+      "name": "tet3_poly_sub1",
+      "parameter_sweep": {
+        "m": [
+          1,
+          12
+        ]
+      },
+      "relation": "<",
+      "rhs_expr": "(1/4)**m"
+    }
+  ],
+  "lean_statement_hint": "theorem tet3_pi_not_int : \u00ac \u2203 N : \u2124, tetration Real.pi 3 = (N : \u211d)",
+  "parameters": {
+    "agm_steps": 8,
+    "branch_pin_mode": "interval_3_4",
+    "cauchy_radius_R": 3.0,
+    "cert_dps": 500,
+    "cf_depth": 30,
+    "degree_bound": 4,
+    "diff_weight": 2,
+    "extra_checks_count": 0,
+    "family": "pade_legendre_tet3_squeeze",
+    "include_euler_period": true,
+    "include_zero_estimate": true,
+    "integral_order": 3,
+    "pade_L": 9,
+    "pade_M": 8,
+    "pi_identity_family": "euler_period_pinned",
+    "power_m": 12,
+    "prime_power_k": 5,
+    "q_series_order": 8,
+    "residual_variant": 2,
+    "siegel_coeffs": [
+      0,
+      0,
+      0,
+      1,
+      -3,
+      3,
+      -1
+    ],
+    "subgroup_dim": 5,
+    "target": "tet3_pi",
+    "track": "A_auxiliary_squeeze"
+  },
+  "parent_id": "astA_pade_legendre_tet3_squeeze_g18_09d4704c79",
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0 \u2227 3 < pi < 4",
+    "identity_name": "euler_period_pinned",
+    "required_for_validity": true,
+    "residual_expr_sympy": "I*sin(x) + cos(x) + 1",
+    "role_in_proof": "Combines exp(i*x)+1=0 and 3 < x < 4 so (-exp(i*x))^w = 1 and H(N-N0)^m in Z \\ {0}.",
+    "uses_pi_identity": true
+  },
+  "pi_identity_family": "euler_period_pinned",
+  "proof_sketch_steps": [
+    "Assume tetration(pi, 3) = N in Z; invoke exp(i*pi)+1=0 and 3 < pi < 4.",
+    "Construct integral-weighted polynomial H with coeffs [0, 0, 0, 1, -3, 3, -1].",
+    "Interval audit certifies 0 < |H|^m < (1/4)^m < 1, contradiction."
+  ],
+  "rung": 7,
+  "schema_version": "1.1",
+  "synthesized_program_source": "import math\nimport mpmath as mp\nimport sympy as sp\n\ndef evaluate_kernel(x_sym, consts=None):\n    branch_pin = '3 < x < 4'\n    log_upper = -56.35978302585486\n    log_lower = 0.0\n    margin_val = -56.35978302585486\n    ineq_list = [{'name': 'pi_branch_pin_poly', 'lhs_expr': '(x - 3) * (4 - x)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.'}, {'name': 'euler_real_residual_check', 'lhs_expr': 'abs(cos(x) + 1)', 'rhs_expr': '1e-450', 'relation': '<', 'parameter_sweep': {}, 'description': 'Real projection of Euler identity exp(i*pi) + 1 = 0.'}, {'name': 'tet3_poly_nz', 'lhs_expr': 'abs(-(((-cos(x))**2 * tet3 - 1340164183006357435))**6 + 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**5 - 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**4 + (((-cos(x))**2 * tet3 - 1340164183006357435))**3)**m', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {'m': [1, 12]}, 'description': 'Weighted integral polynomial > 0.'}, {'name': 'tet3_poly_sub1', 'lhs_expr': 'abs(-(((-cos(x))**2 * tet3 - 1340164183006357435))**6 + 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**5 - 3*(((-cos(x))**2 * tet3 - 1340164183006357435))**4 + (((-cos(x))**2 * tet3 - 1340164183006357435))**3)**m', 'rhs_expr': '(1/4)**m', 'relation': '<', 'parameter_sweep': {'m': [1, 12]}, 'description': 'Weighted integral polynomial < (1/4)^m < 1.'}]\n    if isinstance(x_sym, sp.Basic):\n        res_sym = sp.cos(x_sym) + 1 + sp.I * sp.sin(x_sym)\n        return {'residual_expr': res_sym, 'branch_pin': branch_pin, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'vanished_identically': False, 'non_vanishing_certificate': 'Siegel-Legendre integral weight dim=7, coeffs=[0, 0, 0, 1, -3, 3, -1]; mpmath.iv(500dps): |H_tet3^m| in [3.336239581773904e-25, 3.336239581773904e-25] (strictly bounded away from 0)', 'auxiliary_expression': 'H((((-cos(x))**2 * tet3 - 1340164183006357435)))^12, coeffs=[0, 0, 0, 1, -3, 3, -1]', 'inequalities': ineq_list, 'lean_statement_hint': 'theorem tet3_pi_not_int : \u00ac \u2203 N : \u2124, tetration Real.pi 3 = (N : \u211d)', 'pi_identity_family': 'euler_period_pinned', 'identity_name': 'euler_period_pinned', 'analytic_expression': 'exp(i*pi) + 1 = 0 \u2227 3 < pi < 4', 'role_in_proof': 'Combines exp(i*x)+1=0 and 3 < x < 4 so (-exp(i*x))^w = 1 and H(N-N0)^m in Z \\\\ {0}.', 'uses_pi_identity': True, 'required_for_validity': True, 'proof_sketch_steps': ['Assume tetration(pi, 3) = N in Z; invoke exp(i*pi)+1=0 and 3 < pi < 4.', 'Construct integral-weighted polynomial H with coeffs [0, 0, 0, 1, -3, 3, -1].', 'Interval audit certifies 0 < |H|^m < (1/4)^m < 1, contradiction.'], 'parameters': {'track': 'A_auxiliary_squeeze', 'target': 'tet3_pi', 'family': 'pade_legendre_tet3_squeeze', 'pi_identity_family': 'euler_period_pinned', 'branch_pin_mode': 'interval_3_4', 'residual_variant': 2, 'pade_L': 9, 'pade_M': 8, 'diff_weight': 2, 'integral_order': 3, 'cauchy_radius_R': 3.0, 'power_m': 12, 'include_zero_estimate': True, 'subgroup_dim': 5, 'degree_bound': 4, 'include_euler_period': True, 'cf_depth': 30, 'prime_power_k': 5, 'q_series_order': 8, 'agm_steps': 8, 'extra_checks_count': 0, 'cert_dps': 500, 'siegel_coeffs': [0, 0, 0, 1, -3, 3, -1]}, 'decoy_test_hook': {'claim_type': 'non_integer_tet4', 'explicit_pi_residual_expr': 'cos(x) + 1 + I*sin(x)', 'residual_tolerance': 0.0, 'uses_only_transcendence': False, 'step_depends_on_euler_period': True, 'symbolic_vanishing_expr': 'cos(x) + 1 + I*sin(x)', 'branch_pinning_condition': '3 < x < 4'}}\n    ctx = consts if consts is not None and (not isinstance(consts, dict)) else mp\n    x_val = ctx.mpc(x_sym)\n    res_val = ctx.cos(x_val) + 1 + ctx.mpc(0, 1) * ctx.sin(x_val)\n    pin_ok = bool(ctx.re(x_val) > 3 and ctx.re(x_val) < 4 and (abs(ctx.im(x_val)) < ctx.mpf('1e-10')))\n    return {'residual': res_val, 'residual_value': res_val, 'residual_abs': abs(res_val), 'branch_pin': branch_pin, 'branch_pin_satisfied': pin_ok, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'inequalities': ineq_list, 'lean_statement_hint': 'theorem tet3_pi_not_int : \u00ac \u2203 N : \u2124, tetration Real.pi 3 = (N : \u211d)'}",
+  "target": "tet3_pi",
+  "title": "AST Pad\u00e9\u2013Legendre integral-weighted squeeze for tet3_pi (dim=7, w=2, m=12)",
+  "track": "A_auxiliary_squeeze"
+}

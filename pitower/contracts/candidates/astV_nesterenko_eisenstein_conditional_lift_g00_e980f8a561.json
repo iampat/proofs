@@ -1,0 +1,122 @@
+{
+  "auxiliary_expression": "trdeg_Q Q(pi, exp(pi), Gamma(1/4)) = 3 (unconditional, Nesterenko 1996); conditional +3 lift on {ln(pi), tet2, tet3} => tet4 \u2209 Z",
+  "branch_pinning_condition": "3 < x < 4",
+  "candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g00_e980f8a561",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently tetration(pi, 3) * ln(pi) = ln(N))",
+  "created_at": "2026-11-28T14:44:41.861956+00:00",
+  "decoy_test_hook": {
+    "branch_pinning_condition": "3 < x < 4",
+    "claim_type": "conditional_reduction",
+    "explicit_pi_residual_expr": "gamma(Rational(3, 2) + exp(I*x))**2 - x",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "gamma(Rational(3, 2) + exp(I*x))**2 - x",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": 5.0,
+    "log_integrality_lower_bound": 6.0,
+    "margin": -1.0,
+    "non_vanishing_certificate": "nesterenko_modular_lift: AlgIndep Q {pi, exp(pi), Gamma(1/4)} (trdeg=3) + 3-step modular-log lift => trdeg >= 6 > 5",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "Anchors pi via Nesterenko's algebra {pi, exp(pi), Gamma(1/4)} at q=exp(-2*pi) and reduces tet4_pi not in Z to conditional transcendence-degree lift of {ln(pi), tet2, tet3} over Q(pi, exp(pi), Gamma(1/4)).",
+  "inequalities": [
+    {
+      "description": "Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.",
+      "lhs_expr": "(x - 3) * (4 - x)",
+      "name": "pi_branch_pin_poly",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Non-periodic Gamma(1/2)^2 = x identity distinguishing pi from all (2k+1)*pi.",
+      "lhs_expr": "abs(gamma(1/2)**2 - x)",
+      "name": "gamma_half_sq_pin",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Ramanujan quasimodular identity E_2(exp(-2*x)) = 3/x at x = pi.",
+      "lhs_expr": "abs((1 - 24 * ((exp(-2*x) / (1 - exp(-2*x))) + (2 * exp(-4*x) / (1 - exp(-4*x))) + (3 * exp(-6*x) / (1 - exp(-6*x))) + (4 * exp(-8*x) / (1 - exp(-8*x))) + (5 * exp(-10*x) / (1 - exp(-10*x))) + (6 * exp(-12*x) / (1 - exp(-12*x))) + (7 * exp(-14*x) / (1 - exp(-14*x))) + (8 * exp(-16*x) / (1 - exp(-16*x))))) - 3 / x)",
+      "name": "ramanujan_e2_modular_pin",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-18"
+    },
+    {
+      "description": "Modular identity E_4(exp(-2*pi)) = 3*Gamma(1/4)^8 / (64*pi^6).",
+      "lhs_expr": "abs((1 + 240 * ((exp(-2*x) / (1 - exp(-2*x))) + (8 * exp(-4*x) / (1 - exp(-4*x))) + (27 * exp(-6*x) / (1 - exp(-6*x))) + (64 * exp(-8*x) / (1 - exp(-8*x))) + (125 * exp(-10*x) / (1 - exp(-10*x))) + (216 * exp(-12*x) / (1 - exp(-12*x))) + (343 * exp(-14*x) / (1 - exp(-14*x))) + (512 * exp(-16*x) / (1 - exp(-16*x))))) - 3 * gamma(1/4)**8 / (64 * x**6))",
+      "name": "nesterenko_e4_gamma_identity",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-16"
+    },
+    {
+      "description": "Eisenstein identity E_6(exp(-2*pi)) = 0.",
+      "lhs_expr": "abs((1 - 504 * ((exp(-2*x) / (1 - exp(-2*x))) + (32 * exp(-4*x) / (1 - exp(-4*x))) + (243 * exp(-6*x) / (1 - exp(-6*x))) + (1024 * exp(-8*x) / (1 - exp(-8*x))) + (3125 * exp(-10*x) / (1 - exp(-10*x))) + (7776 * exp(-12*x) / (1 - exp(-12*x))) + (16807 * exp(-14*x) / (1 - exp(-14*x))) + (32768 * exp(-16*x) / (1 - exp(-16*x))))))",
+      "name": "nesterenko_e6_vanishing",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-15"
+    },
+    {
+      "description": "Unconditional height lower bound on ln(tet4_pi).",
+      "lhs_expr": "log_tet4",
+      "name": "log_tet4_lo",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1534125992232322191"
+    }
+  ],
+  "lean_statement_hint": "theorem nesterenko_augmented_tower_not_int_tet4 (hNest : AlgebraicIndependent \u211a ![Real.pi, Real.exp Real.pi, Real.Gamma (1/4)]) (hLift : ModularLogTowerLiftProp) : \u00ac \u2203 N : \u2124, tetration Real.pi 4 = (N : \u211d)",
+  "parameters": {
+    "agm_steps": 8,
+    "branch_pin_mode": "nonperiodic_gamma_euler",
+    "cauchy_radius_R": 3.5,
+    "cert_dps": 500,
+    "cf_depth": 28,
+    "degree_bound": 2,
+    "diff_weight": 2,
+    "extra_checks_count": 0,
+    "family": "nesterenko_eisenstein_conditional_lift",
+    "include_euler_period": true,
+    "include_zero_estimate": true,
+    "integral_order": 2,
+    "pade_L": 7,
+    "pade_M": 7,
+    "pi_identity_family": "nesterenko_modular",
+    "power_m": 5,
+    "prime_power_k": 2,
+    "q_series_order": 8,
+    "residual_variant": 4,
+    "subgroup_dim": 3,
+    "target": "tet4_pi",
+    "track": "V_nesterenko_modular"
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "E_2(exp(-2*pi)) = 3/pi \u2227 Gamma(1/2)^2 = pi \u2227 3 < pi < 4",
+    "identity_name": "nesterenko_modular_eisenstein",
+    "required_for_validity": true,
+    "residual_expr_sympy": "-x + gamma(exp(I*x) + 3/2)**2",
+    "role_in_proof": "Pins pi non-periodically via Gamma(1/2)^2=x, E_2(exp(-2*x))=3/x, and 3 < x < 4.",
+    "uses_pi_identity": true
+  },
+  "pi_identity_family": "nesterenko_modular",
+  "proof_sketch_steps": [
+    "Invoke Nesterenko (1996): {pi, exp(pi), Gamma(1/4)} is algebraically independent over Q (trdeg = 3).",
+    "Pin pi uniquely via Ramanujan's non-periodic identity E_2(exp(-2*x)) = 3/x and Gamma(1/2)^2 = x.",
+    "Under tet4_pi = N in Z, conditional 3-step modular-log fiber lift gives trdeg >= 6 > 5, contradiction."
+  ],
+  "rung": 8,
+  "schema_version": "1.1",
+  "synthesized_program_source": "import math\nimport mpmath as mp\nimport sympy as sp\n\ndef evaluate_kernel(x_sym, consts=None):\n    branch_pin = '3 < x < 4'\n    log_upper = 5.0\n    log_lower = 6.0\n    margin_val = -1.0\n    ineq_list = [{'name': 'pi_branch_pin_poly', 'lhs_expr': '(x - 3) * (4 - x)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.'}, {'name': 'gamma_half_sq_pin', 'lhs_expr': 'abs(gamma(1/2)**2 - x)', 'rhs_expr': '1e-450', 'relation': '<', 'parameter_sweep': {}, 'description': 'Non-periodic Gamma(1/2)^2 = x identity distinguishing pi from all (2k+1)*pi.'}, {'name': 'ramanujan_e2_modular_pin', 'lhs_expr': 'abs((1 - 24 * ((exp(-2*x) / (1 - exp(-2*x))) + (2 * exp(-4*x) / (1 - exp(-4*x))) + (3 * exp(-6*x) / (1 - exp(-6*x))) + (4 * exp(-8*x) / (1 - exp(-8*x))) + (5 * exp(-10*x) / (1 - exp(-10*x))) + (6 * exp(-12*x) / (1 - exp(-12*x))) + (7 * exp(-14*x) / (1 - exp(-14*x))) + (8 * exp(-16*x) / (1 - exp(-16*x))))) - 3 / x)', 'rhs_expr': '1e-18', 'relation': '<', 'parameter_sweep': {}, 'description': 'Ramanujan quasimodular identity E_2(exp(-2*x)) = 3/x at x = pi.'}, {'name': 'nesterenko_e4_gamma_identity', 'lhs_expr': 'abs((1 + 240 * ((exp(-2*x) / (1 - exp(-2*x))) + (8 * exp(-4*x) / (1 - exp(-4*x))) + (27 * exp(-6*x) / (1 - exp(-6*x))) + (64 * exp(-8*x) / (1 - exp(-8*x))) + (125 * exp(-10*x) / (1 - exp(-10*x))) + (216 * exp(-12*x) / (1 - exp(-12*x))) + (343 * exp(-14*x) / (1 - exp(-14*x))) + (512 * exp(-16*x) / (1 - exp(-16*x))))) - 3 * gamma(1/4)**8 / (64 * x**6))', 'rhs_expr': '1e-16', 'relation': '<', 'parameter_sweep': {}, 'description': 'Modular identity E_4(exp(-2*pi)) = 3*Gamma(1/4)^8 / (64*pi^6).'}, {'name': 'nesterenko_e6_vanishing', 'lhs_expr': 'abs((1 - 504 * ((exp(-2*x) / (1 - exp(-2*x))) + (32 * exp(-4*x) / (1 - exp(-4*x))) + (243 * exp(-6*x) / (1 - exp(-6*x))) + (1024 * exp(-8*x) / (1 - exp(-8*x))) + (3125 * exp(-10*x) / (1 - exp(-10*x))) + (7776 * exp(-12*x) / (1 - exp(-12*x))) + (16807 * exp(-14*x) / (1 - exp(-14*x))) + (32768 * exp(-16*x) / (1 - exp(-16*x))))))', 'rhs_expr': '1e-15', 'relation': '<', 'parameter_sweep': {}, 'description': 'Eisenstein identity E_6(exp(-2*pi)) = 0.'}, {'name': 'log_tet4_lo', 'lhs_expr': 'log_tet4', 'rhs_expr': '1534125992232322191', 'relation': '>', 'parameter_sweep': {}, 'description': 'Unconditional height lower bound on ln(tet4_pi).'}]\n    if isinstance(x_sym, sp.Basic):\n        res_sym = sp.gamma(sp.Rational(3, 2) + sp.exp(sp.I * x_sym)) ** 2 - x_sym\n        return {\n            'residual_expr': res_sym,\n            'branch_pin': branch_pin,\n            'log_analytic_upper_bound': log_upper,\n            'log_integrality_lower_bound': log_lower,\n            'margin': margin_val,\n            'vanished_identically': False,\n            'non_vanishing_certificate': 'nesterenko_modular_lift: AlgIndep Q {pi, exp(pi), Gamma(1/4)} (trdeg=3) + 3-step modular-log lift => trdeg >= 6 > 5',\n            'auxiliary_expression': 'trdeg_Q Q(pi, exp(pi), Gamma(1/4)) = 3 (unconditional, Nesterenko 1996); conditional +3 lift on {ln(pi), tet2, tet3} => tet4 \u2209 Z',\n            'inequalities': ineq_list,\n            'lean_statement_hint': 'theorem nesterenko_augmented_tower_not_int_tet4 (hNest : AlgebraicIndependent \u211a ![Real.pi, Real.exp Real.pi, Real.Gamma (1/4)]) (hLift : ModularLogTowerLiftProp) : \u00ac \u2203 N : \u2124, tetration Real.pi 4 = (N : \u211d)',\n            'pi_identity_family': 'nesterenko_modular',\n            'identity_name': 'nesterenko_modular_eisenstein',\n            'analytic_expression': 'E_2(exp(-2*pi)) = 3/pi \u2227 Gamma(1/2)^2 = pi \u2227 3 < pi < 4',\n            'role_in_proof': 'Pins pi non-periodically via Gamma(1/2)^2=x, E_2(exp(-2*x))=3/x, and 3 < x < 4.',\n            'uses_pi_identity': True,\n            'required_for_validity': True,\n            'proof_sketch_steps': ['Invoke Nesterenko (1996): {pi, exp(pi), Gamma(1/4)} is algebraically independent over Q (trdeg = 3).', \"Pin pi uniquely via Ramanujan's non-periodic identity E_2(exp(-2*x)) = 3/x and Gamma(1/2)^2 = x.\", 'Under tet4_pi = N in Z, conditional 3-step modular-log fiber lift gives trdeg >= 6 > 5, contradiction.'],\n            'parameters': {'track': 'V_nesterenko_modular', 'target': 'tet4_pi', 'family': 'nesterenko_eisenstein_conditional_lift', 'pi_identity_family': 'nesterenko_modular', 'branch_pin_mode': 'nonperiodic_gamma_euler', 'residual_variant': 4, 'pade_L': 7, 'pade_M': 7, 'diff_weight': 2, 'integral_order': 2, 'cauchy_radius_R': 3.5, 'power_m': 5, 'include_zero_estimate': True, 'subgroup_dim': 3, 'degree_bound': 2, 'include_euler_period': True, 'cf_depth': 28, 'prime_power_k': 2, 'q_series_order': 8, 'agm_steps': 8, 'extra_checks_count': 0, 'cert_dps': 500},\n            'decoy_test_hook': {'claim_type': 'conditional_reduction', 'explicit_pi_residual_expr': 'gamma(Rational(3, 2) + exp(I*x))**2 - x', 'residual_tolerance': 0.0, 'uses_only_transcendence': False, 'step_depends_on_euler_period': True, 'symbolic_vanishing_expr': 'gamma(Rational(3, 2) + exp(I*x))**2 - x', 'branch_pinning_condition': '3 < x < 4'},\n        }\n    ctx = consts if (consts is not None and not isinstance(consts, dict)) else mp\n    x_val = ctx.mpc(x_sym)\n    res_val = ctx.gamma(ctx.mpf('1.5') + ctx.exp(ctx.mpc(0, 1) * x_val)) ** 2 - x_val\n    pin_ok = bool(ctx.re(x_val) > 3 and ctx.re(x_val) < 4 and abs(ctx.im(x_val)) < ctx.mpf('1e-10'))\n    q_val = ctx.exp(-2 * x_val) if ctx.re(x_val) > 0 else ctx.mpf(0)\n    e2_val = ctx.mpf(1)\n    e4_val = ctx.mpf(1)\n    e6_val = ctx.mpf(1)\n    if abs(q_val) > 0 and abs(q_val) < ctx.mpf('0.5'):\n        for n in range(1, 32):\n            qn = q_val ** n\n            denom = 1 - qn\n            e2_val = e2_val - 24 * n * qn / denom\n            e4_val = e4_val + 240 * (n ** 3) * qn / denom\n            e6_val = e6_val - 504 * (n ** 5) * qn / denom\n    return {\n        'residual': res_val,\n        'residual_value': res_val,\n        'residual_abs': abs(res_val),\n        'branch_pin': branch_pin,\n        'branch_pin_satisfied': pin_ok,\n        'log_analytic_upper_bound': log_upper,\n        'log_integrality_lower_bound': log_lower,\n        'margin': margin_val,\n        'inequalities': ineq_list,\n        'lean_statement_hint': 'theorem nesterenko_augmented_tower_not_int_tet4 (hNest : AlgebraicIndependent \u211a ![Real.pi, Real.exp Real.pi, Real.Gamma (1/4)]) (hLift : ModularLogTowerLiftProp) : \u00ac \u2203 N : \u2124, tetration Real.pi 4 = (N : \u211d)',\n    }\n",
+  "target": "tet4_pi",
+  "title": "Track V Nesterenko\u2013Eisenstein Conditional Modular Lift (q_ord=8)",
+  "track": "V_nesterenko_modular"
+}

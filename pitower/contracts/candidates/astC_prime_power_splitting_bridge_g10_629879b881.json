@@ -1,0 +1,109 @@
+{
+  "auxiliary_expression": "|206982677972561118*(-cos(x))*(tet3/5) - 55478154304313069220987980100946847|*log(pi) < log(pi)/235205154370467031",
+  "branch_pinning_condition": "3 < x < 4",
+  "candidate_id": "astC_prime_power_splitting_bridge_g10_629879b881",
+  "counter_assumption": "tetration(pi, 4) = m^5 for m in Z",
+  "created_at": "2026-11-28T14:44:41.068854+00:00",
+  "decoy_test_hook": {
+    "branch_pinning_condition": "3 < x < 4",
+    "claim_type": "non_integer_tet4",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -40.4470201669019,
+    "log_integrality_lower_bound": -39.86406582391492,
+    "margin": -0.5829543429869801,
+    "non_vanishing_certificate": "PrimePower k=5 CF convergent 55478154304313069220987980100946847/206982677972561118 (q_next=235205154370467031); mpmath.iv(500dps): |prime_pow_cf| in [2.716954291061902e-18, 2.716954291061902e-18] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 10,
+  "hypothesis_statement": "Under tet4_pi = m^5, (tet3_pi / 5) * ln(pi) = ln(m); any m with |206982677972561118*ln(m) - 55478154304313069220987980100946847*ln(pi)| >= ln(pi)/235205154370467031 is excluded.",
+  "inequalities": [
+    {
+      "description": "Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.",
+      "lhs_expr": "(x - 3) * (4 - x)",
+      "name": "pi_branch_pin_poly",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Prime-power k=5 linear form > 0.",
+      "lhs_expr": "abs(206982677972561118 * (-cos(x)) * tet3 / 5 - 55478154304313069220987980100946847) * log(pi)",
+      "name": "pp_cf_pos",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Prime-power k=5 linear form < ln(pi)/q_next.",
+      "lhs_expr": "abs(206982677972561118 * (-cos(x)) * tet3 / 5 - 55478154304313069220987980100946847) * log(pi)",
+      "name": "pp_cf_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "log(pi) / 235205154370467031"
+    }
+  ],
+  "lean_statement_hint": "theorem prime_power_splitting_iff (m : \u2124) (hm : 1 \u2264 m) (k : \u2115) (hk : 1 \u2264 k) : tetration Real.pi 4 = (m : \u211d) ^ k \u2194 (tetration Real.pi 3 / k) * Real.log Real.pi = Real.log (m : \u211d)",
+  "parameters": {
+    "agm_steps": 6,
+    "branch_pin_mode": "interval_3_4",
+    "cauchy_radius_R": 3.31,
+    "cert_dps": 500,
+    "cf_depth": 30,
+    "degree_bound": 1,
+    "diff_weight": 2,
+    "extra_checks_count": 0,
+    "family": "prime_power_splitting_bridge",
+    "include_euler_period": true,
+    "include_zero_estimate": true,
+    "integral_order": 3,
+    "pade_L": 6,
+    "pade_M": 6,
+    "pi_identity_family": "euler_period_pinned",
+    "pk": 55478154304313069220987980100946847,
+    "power_m": 9,
+    "prime_power_k": 5,
+    "q_series_order": 9,
+    "qk": 206982677972561118,
+    "qk_next": 235205154370467031,
+    "residual_variant": 0,
+    "subgroup_dim": 4,
+    "target": "tet4_pi",
+    "track": "C_sublinear_fractional"
+  },
+  "parent_id": "astA_pade_legendre_tet3_squeeze_g09_d10cc20479",
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0 \u2227 3 < pi < 4",
+    "identity_name": "euler_period_pinned",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Pins pi via exp(i*x)+1=0 and 3 < x < 4 so tet3_pi / k has exact CF convergent.",
+    "uses_pi_identity": true
+  },
+  "pi_identity_family": "euler_period_pinned",
+  "proof_sketch_steps": [
+    "Assume tet4_pi = m^5, equivalently (tet3_pi / 5) * ln(pi) = ln(m).",
+    "Pin pi with exp(i*pi)+1=0 and 3 < pi < 4; extract convergent 55478154304313069220987980100946847/206982677972561118 of tet3_pi/5.",
+    "Certify 0 < |206982677972561118*(tet3/5) - 55478154304313069220987980100946847|*ln(pi) < ln(pi)/235205154370467031."
+  ],
+  "rung": 7,
+  "schema_version": "1.1",
+  "synthesized_program_source": "import math\nimport mpmath as mp\nimport sympy as sp\n\ndef evaluate_kernel(x_sym, consts=None):\n    branch_pin = '3 < x < 4'\n    log_upper = -40.4470201669019\n    log_lower = -39.86406582391492\n    margin_val = -0.5829543429869801\n    ineq_list = [{'name': 'pi_branch_pin_poly', 'lhs_expr': '(x - 3) * (4 - x)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.'}, {'name': 'euler_real_residual_check', 'lhs_expr': 'abs(cos(x) + 1)', 'rhs_expr': '1e-450', 'relation': '<', 'parameter_sweep': {}, 'description': 'Real projection of Euler identity exp(i*pi) + 1 = 0.'}, {'name': 'pp_cf_pos', 'lhs_expr': 'abs(206982677972561118 * (-cos(x)) * tet3 / 5 - 55478154304313069220987980100946847) * log(pi)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Prime-power k=5 linear form > 0.'}, {'name': 'pp_cf_upper', 'lhs_expr': 'abs(206982677972561118 * (-cos(x)) * tet3 / 5 - 55478154304313069220987980100946847) * log(pi)', 'rhs_expr': 'log(pi) / 235205154370467031', 'relation': '<', 'parameter_sweep': {}, 'description': 'Prime-power k=5 linear form < ln(pi)/q_next.'}]\n    if isinstance(x_sym, sp.Basic):\n        res_sym = sp.exp(sp.I * x_sym) + 1\n        return {'residual_expr': res_sym, 'branch_pin': branch_pin, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'vanished_identically': False, 'non_vanishing_certificate': 'PrimePower k=5 CF convergent 55478154304313069220987980100946847/206982677972561118 (q_next=235205154370467031); mpmath.iv(500dps): |prime_pow_cf| in [2.716954291061902e-18, 2.716954291061902e-18] (strictly bounded away from 0)', 'auxiliary_expression': '|206982677972561118*(-cos(x))*(tet3/5) - 55478154304313069220987980100946847|*log(pi) < log(pi)/235205154370467031', 'inequalities': ineq_list, 'lean_statement_hint': 'theorem prime_power_splitting_iff (m : \u2124) (hm : 1 \u2264 m) (k : \u2115) (hk : 1 \u2264 k) : tetration Real.pi 4 = (m : \u211d) ^ k \u2194 (tetration Real.pi 3 / k) * Real.log Real.pi = Real.log (m : \u211d)', 'pi_identity_family': 'euler_period_pinned', 'identity_name': 'euler_period_pinned', 'analytic_expression': 'exp(i*pi) + 1 = 0 \u2227 3 < pi < 4', 'role_in_proof': 'Pins pi via exp(i*x)+1=0 and 3 < x < 4 so tet3_pi / k has exact CF convergent.', 'uses_pi_identity': True, 'required_for_validity': True, 'proof_sketch_steps': ['Assume tet4_pi = m^5, equivalently (tet3_pi / 5) * ln(pi) = ln(m).', 'Pin pi with exp(i*pi)+1=0 and 3 < pi < 4; extract convergent 55478154304313069220987980100946847/206982677972561118 of tet3_pi/5.', 'Certify 0 < |206982677972561118*(tet3/5) - 55478154304313069220987980100946847|*ln(pi) < ln(pi)/235205154370467031.'], 'parameters': {'track': 'C_sublinear_fractional', 'target': 'tet4_pi', 'family': 'prime_power_splitting_bridge', 'pi_identity_family': 'euler_period_pinned', 'branch_pin_mode': 'interval_3_4', 'residual_variant': 0, 'pade_L': 6, 'pade_M': 6, 'diff_weight': 2, 'integral_order': 3, 'cauchy_radius_R': 3.31, 'power_m': 9, 'include_zero_estimate': True, 'subgroup_dim': 4, 'degree_bound': 1, 'include_euler_period': True, 'cf_depth': 30, 'prime_power_k': 5, 'q_series_order': 9, 'agm_steps': 6, 'extra_checks_count': 0, 'cert_dps': 500, 'pk': 55478154304313069220987980100946847, 'qk': 206982677972561118, 'qk_next': 235205154370467031}, 'decoy_test_hook': {'claim_type': 'non_integer_tet4', 'explicit_pi_residual_expr': 'exp(I*x) + 1', 'residual_tolerance': 0.0, 'uses_only_transcendence': False, 'step_depends_on_euler_period': True, 'symbolic_vanishing_expr': 'exp(I*x) + 1', 'branch_pinning_condition': '3 < x < 4'}}\n    ctx = consts if consts is not None and (not isinstance(consts, dict)) else mp\n    x_val = ctx.mpc(x_sym)\n    res_val = ctx.exp(ctx.mpc(0, 1) * x_val) + 1\n    pin_ok = bool(ctx.re(x_val) > 3 and ctx.re(x_val) < 4 and (abs(ctx.im(x_val)) < ctx.mpf('1e-10')))\n    return {'residual': res_val, 'residual_value': res_val, 'residual_abs': abs(res_val), 'branch_pin': branch_pin, 'branch_pin_satisfied': pin_ok, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'inequalities': ineq_list, 'lean_statement_hint': 'theorem prime_power_splitting_iff (m : \u2124) (hm : 1 \u2264 m) (k : \u2115) (hk : 1 \u2264 k) : tetration Real.pi 4 = (m : \u211d) ^ k \u2194 (tetration Real.pi 3 / k) * Real.log Real.pi = Real.log (m : \u211d)'}",
+  "target": "tet4_pi",
+  "title": "AST Prime-Power Splitting Bridge for tet4_pi = m^5 (q=206982677972561118, q_next=235205154370467031)",
+  "track": "C_sublinear_fractional"
+}

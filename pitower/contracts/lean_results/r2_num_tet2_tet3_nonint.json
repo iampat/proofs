@@ -1,0 +1,25 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T14:37:34.877691+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/Tet2Tet3NonInt.lean",
+  "notes": "Unconditional Lean 4 + Mathlib v4.36.0 Rung 5 Milestone I.1 + Silver Stretch Milestone I.2 numerical closure: 25-digit tetration Real.pi 2 enclosure proving 36 < tet2_pi < 37 and tet2_pi_not_int; 6-decimal-place tetration Real.pi 3 enclosure (1340164183006357435.297439 < tet3_pi < 1340164183006357435.297453) proving 1340164183006357435 < tet3_pi < 1340164183006357436 and tet3_pi_not_int; exact logarithmic height enclosure tet4_pi_exact_digit_bounds; and exact base-10 / integer decimal-digit bounds 10^666262452970848503 < N < 10^666262452970848504 (666,262,452,970,848,504 decimal digits). Kernel axioms for all 10 public theorems: [propext, Classical.choice, Quot.sound].",
+  "result_id": "r2_num_tet2_tet3_nonint",
+  "rung": 5,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.not_exists_int_of_strict_bracket",
+    "PiTower.tet2_pi_bounds_d25",
+    "PiTower.tet2_pi_bounds",
+    "PiTower.tet2_pi_not_int",
+    "PiTower.tet3_pi_bounds_d6",
+    "PiTower.tet3_pi_bounds",
+    "PiTower.tet3_pi_not_int",
+    "PiTower.tet4_pi_exact_digit_bounds",
+    "PiTower.tet4_pi_log10_bounds",
+    "PiTower.tet4_pi_decimal_digit_bounds"
+  ],
+  "zero_sorry_verified": true
+}

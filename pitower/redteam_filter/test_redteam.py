@@ -1,4 +1,4 @@
-"""Comprehensive pytest suite for redteam_filter (decoy gate, 500-dps interval audit, gatekeeper)."""
+"""Comprehensive pytest suite for redteam_filter (Round 1 + Round 2 decoy gate, sandbox gate, 500-2000 dps audit)."""
 
 from __future__ import annotations
 
@@ -8,15 +8,19 @@ import mpmath as mp
 import pytest
 
 from contracts.schemas import (
+    CANDIDATES_DIR,
+    VERDICTS_DIR,
     CandidateRecord,
     FitnessMetrics,
     InequalityCheckSpec,
     PiIdentitySpec,
+    load_candidate,
     load_verdict,
     save_candidate,
 )
 from redteam_filter.decoy_bases import (
     FOURTH_SUPER_ROOT_TARGETS,
+    ODD_MULTIPLE_PI_FACTORS,
     THIRD_SUPER_ROOT_TARGETS,
     evaluate_decoy_gate,
     get_decoy_suite,
@@ -28,9 +32,12 @@ from redteam_filter.gatekeeper import (
 )
 from redteam_filter.interval_audit import audit_intervals, evaluate_iv_expression
 from redteam_filter.prove_tet3_nonint import prove_tet2_and_tet3_nonint
+from redteam_filter.sandbox_gate import audit_program_ast
 from redteam_filter.self_test import (
     build_planted_broken_candidate,
+    build_planted_unpinned_period_candidate,
     build_valid_euler_anchored_candidate,
+    build_valid_round2_pinned_sandbox_candidate,
     run_self_test,
 )
 
@@ -38,12 +45,15 @@ from redteam_filter.self_test import (
 def _make_candidate(
     *,
     candidate_id: str = "test_cand",
+    rung: int = 4,
     target: str = "tet4_pi",
     uses_pi_identity: bool = True,
     identity_name: str = "euler_identity",
     residual_expr_sympy: str = "exp(I*x) + 1",
     required_for_validity: bool = True,
     role_in_proof: str = "Anchors imaginary period 2*pi*i of exp(z).",
+    branch_pinning_condition: str | None = None,
+    synthesized_program_source: str | None = None,
     hook: dict | None = None,
     inequalities: list[InequalityCheckSpec] | None = None,
     fitness: FitnessMetrics | None = None,
@@ -51,7 +61,7 @@ def _make_candidate(
 ) -> CandidateRecord:
     return CandidateRecord(
         candidate_id=candidate_id,
-        rung=4,
+        rung=rung,
         track="A_auxiliary_squeeze",
         target=target,  # type: ignore[arg-type]
         title=f"Test candidate {candidate_id}",
@@ -65,6 +75,8 @@ def _make_candidate(
             role_in_proof=role_in_proof,
             required_for_validity=required_for_validity,
         ),
+        branch_pinning_condition=branch_pinning_condition,
+        synthesized_program_source=synthesized_program_source,
         parameters=parameters or {},
         fitness=fitness
         or FitnessMetrics(
@@ -80,17 +92,21 @@ def _make_candidate(
 
 def test_decoy_suite_high_precision_accuracy() -> None:
     decoys = get_decoy_suite()
-    expected_count = 1 + len(THIRD_SUPER_ROOT_TARGETS) + len(FOURTH_SUPER_ROOT_TARGETS) + 1
-    assert len(decoys) == expected_count
+    assert len(decoys) >= 18
 
     by_family = {}
     for d in decoys:
         by_family.setdefault(d.family, []).append(d)
 
+    assert len(by_family) == 8
     assert len(by_family["T_power_T_eq_2"]) == 1
     assert len(by_family["third_super_root"]) == len(THIRD_SUPER_ROOT_TARGETS)
     assert len(by_family["fourth_super_root"]) == len(FOURTH_SUPER_ROOT_TARGETS)
     assert len(by_family["near_pi_fourth_super_root"]) == 1
+    assert len(by_family["odd_multiple_pi"]) == len(ODD_MULTIPLE_PI_FACTORS)
+    assert len(by_family["ultra_near_pi_fourth_super_root"]) >= 1
+    assert len(by_family["algebraic_base"]) >= 1
+    assert len(by_family["liouville_base"]) >= 1
 
     with mp.workdps(520):
         # Verify T^T = 2 to 500 digits
@@ -122,6 +138,23 @@ def test_decoy_suite_high_precision_accuracy() -> None:
         assert mp.mpf("0") < dist < mp.mpf("1e-19")
         euler_res = abs(mp.exp(1j * t_near) + 1)
         assert euler_res > mp.mpf("1e-22")
+
+        # Verify odd-multiple period decoys satisfy exp(i*alpha) + 1 == 0 identically
+        for d in by_family["odd_multiple_pi"]:
+            alpha = d.value_mpf(520)
+            assert abs(mp.exp(1j * alpha) + 1) < mp.mpf("1e-500")
+
+        # Verify ultra-near-pi decoys satisfy 0 < |t_ultra - pi| < 1e-100 and |exp(i*t_ultra)+1| > 0
+        for d in by_family["ultra_near_pi_fourth_super_root"]:
+            t_u = d.value_mpf(520)
+            dist_u = abs(t_u - mp.pi)
+            assert mp.mpf("0") < dist_u < mp.mpf("1e-100")
+            assert abs(mp.exp(1j * t_u) + 1) > mp.mpf("1e-200")
+
+        # Verify algebraic & Liouville decoys violate Euler's identity
+        for d in by_family["algebraic_base"] + by_family["liouville_base"]:
+            alpha = d.value_mpf(520)
+            assert abs(mp.exp(1j * alpha) + 1) > mp.mpf("1e-3")
 
 
 @pytest.mark.parametrize(
@@ -345,3 +378,148 @@ def test_prove_tet3_nonint_certificate() -> None:
 
 def test_self_test_runner() -> None:
     run_self_test()
+
+
+def test_round2_odd_multiple_period_branch_pinning() -> None:
+    # Unpinned rung=7 periodic candidate MUST fail with REJECTED_AMBIGUOUS_PERIOD_BRANCH
+    unpinned = build_planted_unpinned_period_candidate()
+    v_unpinned = evaluate_candidate(unpinned, save=False)
+    assert v_unpinned.status == "REJECTED_AMBIGUOUS_PERIOD_BRANCH"
+    assert v_unpinned.decoy_gate_passed is False
+
+    # Weak branch pin "x > 0" fails to rule out 3*pi and 5*pi
+    weak = _make_candidate(
+        candidate_id="weak_pin_r2",
+        rung=7,
+        branch_pinning_condition="x > 0",
+    )
+    assert evaluate_candidate(weak, save=False).status == "REJECTED_AMBIGUOUS_PERIOD_BRANCH"
+
+    # Circular branch pin referencing literal pi is rejected
+    circular = _make_candidate(
+        candidate_id="circular_pin_r2",
+        rung=7,
+        branch_pinning_condition="abs(x - pi) < 0.5",
+    )
+    assert evaluate_candidate(circular, save=False).status == "REJECTED_AMBIGUOUS_PERIOD_BRANCH"
+
+    # Valid Euler-pinned candidates pass
+    for pin in ("3 < x < 4", "(x - 3)*(4 - x) > 0"):
+        pinned = _make_candidate(
+            candidate_id="valid_pin_r2",
+            rung=7,
+            branch_pinning_condition=pin,
+        )
+        v_ok = evaluate_candidate(pinned, save=False)
+        assert v_ok.status == "REDTEAM_PASSED", f"Pin '{pin}' failed: {v_ok.failure_mode}"
+        assert all(o.proof_broke_on_decoy for o in v_ok.decoy_outcomes)
+
+    # Unique non-periodic identities pass WITHOUT branch_pinning_condition
+    for uniq_expr in ("gamma(1/2)**2 - x", "4*atan(1) - x"):
+        uniq = _make_candidate(
+            candidate_id="uniq_id_r2",
+            rung=7,
+            residual_expr_sympy=uniq_expr,
+            branch_pinning_condition=None,
+        )
+        v_uniq = evaluate_candidate(uniq, save=False)
+        assert v_uniq.status == "REDTEAM_PASSED", f"{uniq_expr} failed: {v_uniq.failure_mode}"
+
+
+def test_round2_sandbox_gate_security_timeout_and_kernels() -> None:
+    # AST check blocks dangerous imports and dunder escapes
+    for bad_src in (
+        "import os\ndef evaluate_kernel(x_val, mp_ctx): return os.getcwd()",
+        "import subprocess\ndef evaluate_kernel(x_val, mp_ctx): return 0",
+        "def evaluate_kernel(x_val, mp_ctx): return open('/etc/passwd').read()",
+        "def evaluate_kernel(x_val, mp_ctx): return ().__class__.__bases__",
+        "def build(x): return x",
+    ):
+        ok, err = audit_program_ast(bad_src)
+        assert ok is False, f"Expected AST rejection for: {bad_src}"
+        assert err is not None
+
+        cand_bad = _make_candidate(
+            candidate_id="bad_ast",
+            rung=7,
+            branch_pinning_condition="3 < x < 4",
+            synthesized_program_source=bad_src,
+        )
+        v_bad = evaluate_candidate(cand_bad, save=False)
+        assert v_bad.status == "REJECTED_MALFORMED"
+
+    # Infinite loop triggers REJECTED_SANDBOX_TIMEOUT
+    loop_src = "def evaluate_kernel(x_val, mp_ctx):\n    while True:\n        pass\n"
+    cand_loop = _make_candidate(
+        candidate_id="loop_timeout",
+        rung=7,
+        branch_pinning_condition="3 < x < 4",
+        synthesized_program_source=loop_src,
+    )
+    v_loop = evaluate_candidate(cand_loop, save=False, sandbox_timeout=0.3)
+    assert v_loop.status == "REJECTED_SANDBOX_TIMEOUT"
+
+    # Constant 0 kernel cheat is caught
+    zero_src = "def evaluate_kernel(x_val, mp_ctx):\n    return x_val - x_val\n"
+    cand_zero = _make_candidate(
+        candidate_id="zero_kernel",
+        rung=7,
+        branch_pinning_condition="3 < x < 4",
+        synthesized_program_source=zero_src,
+    )
+    v_zero = evaluate_candidate(cand_zero, save=False)
+    assert v_zero.status == "REJECTED_MISSING_PI_IDENTITY"
+
+    # Valid Round 2 sandboxed kernel (both numeric and symbolic signatures) passes < 5s
+    valid_r2 = build_valid_round2_pinned_sandbox_candidate()
+    v_r2 = evaluate_candidate(valid_r2, save=False)
+    assert v_r2.status == "REDTEAM_PASSED"
+    assert v_r2.elapsed_seconds < 5.0
+
+    sym_src = (
+        "import sympy as sp\n"
+        "def evaluate_kernel(x_sym, consts):\n"
+        "    return {'residual': sp.exp(sp.I * x_sym) + 1, 'branch_pin': '3 < x < 4'}\n"
+    )
+    cand_sym = _make_candidate(
+        candidate_id="valid_sym_kernel",
+        rung=7,
+        branch_pinning_condition="3 < x < 4",
+        synthesized_program_source=sym_src,
+    )
+    v_sym = evaluate_candidate(cand_sym, save=False)
+    assert v_sym.status == "REDTEAM_PASSED"
+    assert v_sym.elapsed_seconds < 5.0
+
+
+def test_round2_2000_dps_auto_precision_and_round1_backward_compat() -> None:
+    # Auto-selects 2000 dps when cert_dps > 500 and catches a 1200-digit false inequality
+    cand_2000 = _make_candidate(
+        candidate_id="high_dps_2000",
+        rung=7,
+        branch_pinning_condition="3 < x < 4",
+        parameters={"cert_dps": 2000},
+        inequalities=[
+            InequalityCheckSpec(
+                name="gamma_half_sq_exact_2000",
+                lhs_expr="abs(gamma(0.5)**2 - x)",
+                rhs_expr="1e-1900",
+                relation="<",
+            )
+        ],
+    )
+    v_2000 = evaluate_candidate(cand_2000, save=False)
+    assert v_2000.status == "REDTEAM_PASSED"
+    assert v_2000.interval_audit.precision_dps == 2000
+    assert v_2000.elapsed_seconds < 5.0
+
+    # Verify all 22 Round 1 candidates re-verify identically without regression
+    cand_files = sorted(CANDIDATES_DIR.glob("*.json"))
+    round1_files = [p for p in cand_files if load_candidate(p).rung <= 4]
+    assert len(round1_files) == 22
+    for cpath in round1_files:
+        orig_verdict = load_verdict(VERDICTS_DIR / cpath.name)
+        re_verdict = evaluate_candidate_file(cpath, save=False)
+        assert re_verdict.status == orig_verdict.status, (
+            f"Round 1 regression on {cpath.name}: expected {orig_verdict.status}, got {re_verdict.status}"
+        )

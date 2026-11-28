@@ -620,6 +620,8 @@ def _eval_iv_expr(expr_str: str, env: dict[str, Any]) -> Any:
         "ln": mp.iv.log,
         "sin": mp.iv.sin,
         "cos": mp.iv.cos,
+        "tan": mp.iv.tan,
+        "gamma": mp.iv.gamma,
         "sqrt": mp.iv.sqrt,
         "abs": abs,
         "Abs": abs,

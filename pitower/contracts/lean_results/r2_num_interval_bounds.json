@@ -1,0 +1,29 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T14:37:34.877337+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/IntervalBounds.lean",
+  "notes": "Unconditional Lean 4 + Mathlib v4.36.0 kernel-checked interval enclosure library: 28-digit Real.pi via Machin's identity (4*arctan(1/5) - arctan(1/239) = pi/4) + alternating arctan Maclaurin monotonicity; 27-digit Real.log Real.pi and Real.log 10 via Real.sum_range_le_log_div / Real.log_div_le_sum_range_add; and Real.exp Taylor + binary-squaring enclosure helpers. Kernel axioms for all 14 public theorems: [propext, Classical.choice, Quot.sound].",
+  "result_id": "r2_num_interval_bounds",
+  "rung": 5,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.sum_range_even_le_arctan",
+    "PiTower.arctan_le_sum_range_odd",
+    "PiTower.pi_eq_machin",
+    "PiTower.pi_bounds_d28",
+    "PiTower.log_one_add_div_one_sub_bounds",
+    "PiTower.log_ratio_bounds",
+    "PiTower.log_four_div_three_bounds",
+    "PiTower.log_nine_div_eight_bounds",
+    "PiTower.log_five_div_four_bounds",
+    "PiTower.log_ten_bounds_d27",
+    "PiTower.log_pi_bounds_d27",
+    "PiTower.exp_taylor_bounds",
+    "PiTower.exp_sq_step",
+    "PiTower.exp_add_mul_bounds"
+  ],
+  "zero_sorry_verified": true
+}

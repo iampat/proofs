@@ -1,0 +1,375 @@
+{
+  "certified_norm_lower_bound": "Q_max = 2.057376497784208e+18008 (10^18008.31)",
+  "created_at": "2026-11-28T14:34:29.277096+00:00",
+  "experiment_type": "continued_fraction_scan",
+  "metrics": {
+    "a0": 1,
+    "companion_pi_scan": {
+      "a0": 3,
+      "first_20_quotients": [
+        3,
+        7,
+        15,
+        1,
+        292,
+        1,
+        1,
+        1,
+        2,
+        1,
+        3,
+        1,
+        14,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "khinchin_geometric_mean": 2.69082599,
+      "levy_growth_rate": 1.18775485,
+      "log10_q_max": 18008.8447,
+      "max_partial_quotient": 78629,
+      "max_partial_quotient_index": 28421,
+      "num_certified_partial_quotients": 34912
+    },
+    "elapsed_seconds": 0.1408,
+    "first_30_quotients": [
+      1,
+      6,
+      1,
+      10,
+      24,
+      1,
+      3,
+      1,
+      10,
+      22,
+      1,
+      2,
+      2,
+      1,
+      1,
+      11,
+      1,
+      1,
+      2,
+      2,
+      2,
+      8,
+      8,
+      2,
+      2,
+      1,
+      4,
+      12,
+      31,
+      1
+    ],
+    "fractional_bits": 119654,
+    "gauss_kuzmin_diagnostics": {
+      "freq_a_eq_1": {
+        "abs_deviation": 0.000285,
+        "count": 14569,
+        "empirical_prob": 0.414752,
+        "gauss_kuzmin_prob": 0.415037
+      },
+      "freq_a_eq_2": {
+        "abs_deviation": 0.000798,
+        "count": 5997,
+        "empirical_prob": 0.170723,
+        "gauss_kuzmin_prob": 0.169925
+      },
+      "freq_a_eq_3": {
+        "abs_deviation": 0.003284,
+        "count": 3386,
+        "empirical_prob": 0.096393,
+        "gauss_kuzmin_prob": 0.093109
+      },
+      "freq_a_eq_4": {
+        "abs_deviation": 0.001217,
+        "count": 2026,
+        "empirical_prob": 0.057676,
+        "gauss_kuzmin_prob": 0.058894
+      },
+      "freq_a_eq_5": {
+        "abs_deviation": 0.001292,
+        "count": 1473,
+        "empirical_prob": 0.041934,
+        "gauss_kuzmin_prob": 0.040642
+      },
+      "max_abs_deviation_m1_to_5": 0.003284
+    },
+    "initial_convergents": [
+      {
+        "a_k": 1,
+        "index": 0,
+        "log10_q_k": 0.0,
+        "p_k": "1",
+        "q_k": "1"
+      },
+      {
+        "a_k": 6,
+        "index": 1,
+        "log10_q_k": 0.778151,
+        "p_k": "7",
+        "q_k": "6"
+      },
+      {
+        "a_k": 1,
+        "index": 2,
+        "log10_q_k": 0.845098,
+        "p_k": "8",
+        "q_k": "7"
+      },
+      {
+        "a_k": 10,
+        "index": 3,
+        "log10_q_k": 1.880814,
+        "p_k": "87",
+        "q_k": "76"
+      },
+      {
+        "a_k": 24,
+        "index": 4,
+        "log10_q_k": 3.262688,
+        "p_k": "2096",
+        "q_k": "1831"
+      },
+      {
+        "a_k": 1,
+        "index": 5,
+        "log10_q_k": 3.280351,
+        "p_k": "2183",
+        "q_k": "1907"
+      },
+      {
+        "a_k": 3,
+        "index": 6,
+        "log10_q_k": 3.878062,
+        "p_k": "8645",
+        "q_k": "7552"
+      },
+      {
+        "a_k": 1,
+        "index": 7,
+        "log10_q_k": 3.975845,
+        "p_k": "10828",
+        "q_k": "9459"
+      },
+      {
+        "a_k": 10,
+        "index": 8,
+        "log10_q_k": 5.009204,
+        "p_k": "116925",
+        "q_k": "102142"
+      },
+      {
+        "a_k": 22,
+        "index": 9,
+        "log10_q_k": 6.353451,
+        "p_k": "2583178",
+        "q_k": "2256583"
+      },
+      {
+        "a_k": 1,
+        "index": 10,
+        "log10_q_k": 6.372677,
+        "p_k": "2700103",
+        "q_k": "2358725"
+      },
+      {
+        "a_k": 2,
+        "index": 11,
+        "log10_q_k": 6.843484,
+        "p_k": "7983384",
+        "q_k": "6974033"
+      },
+      {
+        "a_k": 2,
+        "index": 12,
+        "log10_q_k": 7.212369,
+        "p_k": "18666871",
+        "q_k": "16306791"
+      }
+    ],
+    "khinchin_constant_reference": 2.685452,
+    "khinchin_geometric_mean": 2.66717238,
+    "khinchin_relative_error": 0.00680691,
+    "lehmer_interval_certified": true,
+    "levy_constant_reference": 1.18656911,
+    "levy_growth_rate": 1.18045019,
+    "levy_relative_error": 0.00515682,
+    "ln_q_max": 41465.6738,
+    "log10_q_max": 18008.3133,
+    "max_partial_quotient": 20384,
+    "max_partial_quotient_index": 20553,
+    "num_certified_partial_quotients": 35127,
+    "precision_dps": 36000,
+    "q_max_decimal_digits": 18009,
+    "q_max_leading_digits": "2057376497784208592940433",
+    "q_max_scientific": "2.057376497784208e+18008",
+    "q_max_trailing_digits": "8579085762322942204006821",
+    "total_quotients_including_a0": 35128
+  },
+  "precision_dps": 36000,
+  "report_id": "cf_lnpi_deep_scan",
+  "rung": 7,
+  "schema_version": "1.0",
+  "summary": "Lehmer interval-certified 36000-digit continued-fraction scan of ln(pi): extracted 35127 exact partial quotients (a_0 = 1, max spike a_20553 = 20384). Empirical Khinchin mean = 2.667172 (rel err 0.6807%), Levy growth rate ln(q_N)/N = 1.180450 (rel err 0.5157%). Unconditional rational denominator exclusion: ln(pi) != p/q for all 1 <= q <= Q_max with Q_max = 2.057376497784208e+18008 (18009 decimal digits, log10(Q_max) = 18008.31).",
+  "target_quantity": "ln(pi)",
+  "top_convergents": [
+    {
+      "a_k": 20384,
+      "effective_irrationality_exponent_at_k": 2.00041,
+      "index": 20553,
+      "ln_linear_form_upper_bound": -24230.2954,
+      "log10_linear_form_upper_bound": -10523.0836,
+      "log10_q_k": 10523.0836,
+      "log10_q_prev": 10518.7743,
+      "rank": 1
+    },
+    {
+      "a_k": 19199,
+      "effective_irrationality_exponent_at_k": 2.000322,
+      "index": 25898,
+      "ln_linear_form_upper_bound": -30632.5748,
+      "log10_linear_form_upper_bound": -13303.5582,
+      "log10_q_k": 13303.5582,
+      "log10_q_prev": 13299.2749,
+      "rank": 2
+    },
+    {
+      "a_k": 14801,
+      "effective_irrationality_exponent_at_k": 2.000522,
+      "index": 15670,
+      "ln_linear_form_upper_bound": -18410.1807,
+      "log10_linear_form_upper_bound": -7995.4399,
+      "log10_q_k": 7995.4399,
+      "log10_q_prev": 7991.2696,
+      "rank": 3
+    },
+    {
+      "a_k": 12851,
+      "effective_irrationality_exponent_at_k": 2.000346,
+      "index": 23187,
+      "ln_linear_form_upper_bound": -27365.4067,
+      "log10_linear_form_upper_bound": -11884.6451,
+      "log10_q_k": 11884.6452,
+      "log10_q_prev": 11880.5362,
+      "rank": 4
+    },
+    {
+      "a_k": 12760,
+      "effective_irrationality_exponent_at_k": 2.002141,
+      "index": 3803,
+      "ln_linear_form_upper_bound": -4425.643,
+      "log10_linear_form_upper_bound": -1922.0323,
+      "log10_q_k": 1922.0324,
+      "log10_q_prev": 1917.9265,
+      "rank": 5
+    },
+    {
+      "a_k": 12486,
+      "effective_irrationality_exponent_at_k": 2.00033,
+      "index": 24226,
+      "ln_linear_form_upper_bound": -28628.3805,
+      "log10_linear_form_upper_bound": -12433.1477,
+      "log10_q_k": 12433.1477,
+      "log10_q_prev": 12429.0512,
+      "rank": 6
+    },
+    {
+      "a_k": 12207,
+      "effective_irrationality_exponent_at_k": 2.00061,
+      "index": 13159,
+      "ln_linear_form_upper_bound": -15442.8826,
+      "log10_linear_form_upper_bound": -6706.7587,
+      "log10_q_k": 6706.7587,
+      "log10_q_prev": 6702.6721,
+      "rank": 7
+    },
+    {
+      "a_k": 9482,
+      "effective_irrationality_exponent_at_k": 2.000568,
+      "index": 13761,
+      "ln_linear_form_upper_bound": -16132.804,
+      "log10_linear_form_upper_bound": -7006.3878,
+      "log10_q_k": 7006.3878,
+      "log10_q_prev": 7002.4109,
+      "rank": 8
+    },
+    {
+      "a_k": 7774,
+      "effective_irrationality_exponent_at_k": 2.000268,
+      "index": 28303,
+      "ln_linear_form_upper_bound": -33439.175,
+      "log10_linear_form_upper_bound": -14522.4492,
+      "log10_q_k": 14522.4492,
+      "log10_q_prev": 14518.5586,
+      "rank": 9
+    },
+    {
+      "a_k": 6770,
+      "effective_irrationality_exponent_at_k": 2.000658,
+      "index": 11454,
+      "ln_linear_form_upper_bound": -13411.4452,
+      "log10_linear_form_upper_bound": -5824.5166,
+      "log10_q_k": 5824.5166,
+      "log10_q_prev": 5820.686,
+      "rank": 10
+    },
+    {
+      "a_k": 6401,
+      "effective_irrationality_exponent_at_k": 2.000355,
+      "index": 20947,
+      "ln_linear_form_upper_bound": -24729.1102,
+      "log10_linear_form_upper_bound": -10739.7161,
+      "log10_q_k": 10739.7161,
+      "log10_q_prev": 10735.9098,
+      "rank": 11
+    },
+    {
+      "a_k": 6350,
+      "effective_irrationality_exponent_at_k": 2.000508,
+      "index": 14669,
+      "ln_linear_form_upper_bound": -17232.0587,
+      "log10_linear_form_upper_bound": -7483.788,
+      "log10_q_k": 7483.788,
+      "log10_q_prev": 7479.9852,
+      "rank": 12
+    },
+    {
+      "a_k": 6057,
+      "effective_irrationality_exponent_at_k": 2.001268,
+      "index": 5890,
+      "ln_linear_form_upper_bound": -6874.6715,
+      "log10_linear_form_upper_bound": -2985.6319,
+      "log10_q_k": 2985.632,
+      "log10_q_prev": 2981.8497,
+      "rank": 13
+    },
+    {
+      "a_k": 5222,
+      "effective_irrationality_exponent_at_k": 2.000662,
+      "index": 11081,
+      "ln_linear_form_upper_bound": -12948.8811,
+      "log10_linear_form_upper_bound": -5623.6276,
+      "log10_q_k": 5623.6277,
+      "log10_q_prev": 5619.9098,
+      "rank": 14
+    },
+    {
+      "a_k": 4643,
+      "effective_irrationality_exponent_at_k": 2.000259,
+      "index": 27548,
+      "ln_linear_form_upper_bound": -32569.391,
+      "log10_linear_form_upper_bound": -14144.7068,
+      "log10_q_k": 14144.7068,
+      "log10_q_prev": 14141.04,
+      "rank": 15
+    }
+  ]
+}

@@ -1,0 +1,1078 @@
+{
+  "certified_norm_lower_bound": "tet3_pi/k != p/q for q <= 10^5008.8; PSLQ modular 7-tuple ||m||_2 >= 10^12.01",
+  "created_at": "2026-11-28T14:34:54.900760+00:00",
+  "experiment_type": "prime_power_modular_probe",
+  "metrics": {
+    "nesterenko_eisenstein_diagnostics": {
+      "Delta_at_q_approx": "0.00178536985064215190434305496034",
+      "E2_at_q_approx": "0.954929658551372014613302580235",
+      "E2_cm_3_over_pi_residual_log10": -1000.0,
+      "E4_at_q_approx": "1.4557628922687093224624220036",
+      "E4_cm_gamma14_residual_log10": -1030.25,
+      "E6_at_q_residual_log10": -1030.12,
+      "elapsed_seconds": 0.554,
+      "gauss_agm_1_sqrt2_residual_log10": -1000.0,
+      "j_invariant_at_i_approx": "1728.0",
+      "j_invariant_minus_1728_residual_log10": -1027.72,
+      "lambert_terms_summed": 395,
+      "modular_decoupling_diagnosis": "At tau = i (q = e^{-2*pi}), the Ramanujan-Eisenstein differential algebra Q[q, E_2(q), E_4(q), E_6(q)] is transcended by tr.deg_Q Q(pi, e^pi, Gamma(1/4)) = 3 (Nesterenko 1996). However, tet2_pi = exp(pi * ln(pi)) and tet3_pi = exp(tet2_pi * ln(pi)) require the multiplicative logarithm ln(pi), whereas q = exp(-2*pi) is additive in pi. Because the Ramanujan derivation D = q d/dq closes inside Q[E_2, E_4, E_6] with algebraic weights in pi and Gamma(1/4) (E_2 = 3/pi, E_4 = 3*Gamma(1/4)^8/(64*pi^6), E_6 = 0), ln(pi) does not enter the modular differential field without an extra logarithmic extension.",
+      "modular_pi_tower_pslq_certificate": {
+        "basis_labels": [
+          "1",
+          "pi",
+          "ln(pi)",
+          "E_4(e^-2pi)",
+          "q=e^-2pi",
+          "tet2_pi",
+          "tet3_pi"
+        ],
+        "basis_name": "eisenstein_modular_pi_tower_7tuple",
+        "best_quasi_relation": [
+          -562378943198,
+          -1920731756787,
+          -3969339829330,
+          -3118795328245,
+          -4920936866248,
+          430302919350,
+          0
+        ],
+        "best_quasi_relation_linf": 4920936866248,
+        "best_residual_log10": -62.846,
+        "certified_l2_norm_lower_bound": "1.016214e+12",
+        "certified_linf_norm_lower_bound": "3.840929e+11",
+        "dimension": 7,
+        "elapsed_seconds": 0.2503,
+        "log10_norm_lower_bound": 12.007,
+        "maxcoeff_target": "1000000000000000000000000000000000000000000000",
+        "maxsteps": 500,
+        "mpmath_pslq_returned_none": true,
+        "notes": "Ferguson-Bailey-Arno hyperplane matrix H certified ||m||_2 >= 10^12.01 with zero integer relations found by mpmath.pslq at 1000 dps.",
+        "precision_dps": 1000,
+        "relation_found": null,
+        "steps_executed": 500
+      },
+      "precision_dps": 1000,
+      "q_exp_minus_2pi_approx": "0.00186744273170798881443021293483"
+    },
+    "prime_power_cf_probes": {
+      "elapsed_seconds": 0.0963,
+      "exponents_probed": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        16,
+        32,
+        64
+      ],
+      "global_max_spike": 126375,
+      "global_max_spike_exponent_k": 2,
+      "global_max_spike_index": 9427,
+      "per_exponent_results": [
+        {
+          "a0": 670082091503178717,
+          "counter_assumption": "tet4_pi = m^2 <=> (tet3_pi / 2) * ln(pi) = ln(m)",
+          "exponent_k": 2,
+          "khinchin_geometric_mean": 2.741261,
+          "levy_growth_rate": 1.204253,
+          "log10_q_max": 5008.78,
+          "max_partial_quotient": 126375,
+          "max_partial_quotient_index": 9427,
+          "num_certified_quotients": 9577,
+          "q_max_scientific": "5.963915470178740e+5008",
+          "sharpest_linear_form_bound_log10": -4928.2781,
+          "top_3_spikes": [
+            {
+              "a_k": 126375,
+              "effective_irrationality_exponent_at_k": 2.001036,
+              "index": 9427,
+              "ln_linear_form_upper_bound": -11347.7797,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4923.2351,
+              "rank": 1
+            },
+            {
+              "a_k": 8200,
+              "effective_irrationality_exponent_at_k": 2.013749,
+              "index": 533,
+              "ln_linear_form_upper_bound": -664.3314,
+              "log10_linear_form_upper_bound": -288.5155,
+              "log10_q_k": 288.5742,
+              "log10_q_prev": 284.6604,
+              "rank": 2
+            },
+            {
+              "a_k": 6357,
+              "effective_irrationality_exponent_at_k": 2.015663,
+              "index": 464,
+              "ln_linear_form_upper_bound": -567.724,
+              "log10_linear_form_upper_bound": -246.5594,
+              "log10_q_k": 246.6181,
+              "log10_q_prev": 242.8148,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 446721394335452478,
+          "counter_assumption": "tet4_pi = m^3 <=> (tet3_pi / 3) * ln(pi) = ln(m)",
+          "exponent_k": 3,
+          "khinchin_geometric_mean": 2.705711,
+          "levy_growth_rate": 1.193464,
+          "log10_q_max": 5008.47,
+          "max_partial_quotient": 84250,
+          "max_partial_quotient_index": 9501,
+          "num_certified_quotients": 9663,
+          "q_max_scientific": "2.981957735089370e+5008",
+          "sharpest_linear_form_bound_log10": -4928.2781,
+          "top_3_spikes": [
+            {
+              "a_k": 84250,
+              "effective_irrationality_exponent_at_k": 2.001,
+              "index": 9501,
+              "ln_linear_form_upper_bound": -11347.7797,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4923.4112,
+              "rank": 1
+            },
+            {
+              "a_k": 4238,
+              "effective_irrationality_exponent_at_k": 2.014927,
+              "index": 460,
+              "ln_linear_form_upper_bound": -567.724,
+              "log10_linear_form_upper_bound": -246.5594,
+              "log10_q_k": 246.6181,
+              "log10_q_prev": 242.9909,
+              "rank": 2
+            },
+            {
+              "a_k": 3961,
+              "effective_irrationality_exponent_at_k": 2.004189,
+              "index": 1593,
+              "ln_linear_form_upper_bound": -1985.84,
+              "log10_linear_form_upper_bound": -862.4394,
+              "log10_q_k": 862.4981,
+              "log10_q_prev": 858.9003,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 335041045751589358,
+          "counter_assumption": "tet4_pi = m^4 <=> (tet3_pi / 4) * ln(pi) = ln(m)",
+          "exponent_k": 4,
+          "khinchin_geometric_mean": 2.681588,
+          "levy_growth_rate": 1.18673,
+          "log10_q_max": 5009.08,
+          "max_partial_quotient": 63187,
+          "max_partial_quotient_index": 9551,
+          "num_certified_quotients": 9719,
+          "q_max_scientific": "1.192783094035748e+5009",
+          "sharpest_linear_form_bound_log10": -4928.2781,
+          "top_3_spikes": [
+            {
+              "a_k": 63187,
+              "effective_irrationality_exponent_at_k": 2.000975,
+              "index": 9551,
+              "ln_linear_form_upper_bound": -11347.7797,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4923.5362,
+              "rank": 1
+            },
+            {
+              "a_k": 16400,
+              "effective_irrationality_exponent_at_k": 2.014807,
+              "index": 539,
+              "ln_linear_form_upper_bound": -665.0246,
+              "log10_linear_form_upper_bound": -288.8165,
+              "log10_q_k": 288.8752,
+              "log10_q_prev": 284.6604,
+              "rank": 2
+            },
+            {
+              "a_k": 9093,
+              "effective_irrationality_exponent_at_k": 2.002333,
+              "index": 3240,
+              "ln_linear_form_upper_bound": -3915.8301,
+              "log10_linear_form_upper_bound": -1700.6234,
+              "log10_q_k": 1700.6821,
+              "log10_q_prev": 1696.7234,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 268032836601271487,
+          "counter_assumption": "tet4_pi = m^5 <=> (tet3_pi / 5) * ln(pi) = ln(m)",
+          "exponent_k": 5,
+          "khinchin_geometric_mean": 2.71472,
+          "levy_growth_rate": 1.19561,
+          "log10_q_max": 5009.17,
+          "max_partial_quotient": 50550,
+          "max_partial_quotient_index": 9501,
+          "num_certified_quotients": 9647,
+          "q_max_scientific": "1.490978867544685e+5009",
+          "sharpest_linear_form_bound_log10": -4928.2781,
+          "top_3_spikes": [
+            {
+              "a_k": 50550,
+              "effective_irrationality_exponent_at_k": 2.000955,
+              "index": 9501,
+              "ln_linear_form_upper_bound": -11347.7797,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4923.6331,
+              "rank": 1
+            },
+            {
+              "a_k": 11367,
+              "effective_irrationality_exponent_at_k": 2.00239,
+              "index": 3236,
+              "ln_linear_form_upper_bound": -3916.0533,
+              "log10_linear_form_upper_bound": -1700.7203,
+              "log10_q_k": 1700.7791,
+              "log10_q_prev": 1696.7234,
+              "rank": 2
+            },
+            {
+              "a_k": 3927,
+              "effective_irrationality_exponent_at_k": 2.354634,
+              "index": 19,
+              "ln_linear_form_upper_bound": -31.4762,
+              "log10_linear_form_upper_bound": -13.67,
+              "log10_q_k": 13.7287,
+              "log10_q_prev": 10.1346,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 223360697167726239,
+          "counter_assumption": "tet4_pi = m^6 <=> (tet3_pi / 6) * ln(pi) = ln(m)",
+          "exponent_k": 6,
+          "khinchin_geometric_mean": 2.711756,
+          "levy_growth_rate": 1.195515,
+          "log10_q_max": 5008.78,
+          "max_partial_quotient": 42124,
+          "max_partial_quotient_index": 9489,
+          "num_certified_quotients": 9647,
+          "q_max_scientific": "5.963915470178740e+5008",
+          "sharpest_linear_form_bound_log10": -4928.2781,
+          "top_3_spikes": [
+            {
+              "a_k": 42124,
+              "effective_irrationality_exponent_at_k": 2.000939,
+              "index": 9489,
+              "ln_linear_form_upper_bound": -11347.7796,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4923.7123,
+              "rank": 1
+            },
+            {
+              "a_k": 5939,
+              "effective_irrationality_exponent_at_k": 2.001418,
+              "index": 5107,
+              "ln_linear_form_upper_bound": -6135.6259,
+              "log10_linear_form_upper_bound": -2664.6685,
+              "log10_q_k": 2664.7273,
+              "log10_q_prev": 2660.9535,
+              "rank": 2
+            },
+            {
+              "a_k": 4882,
+              "effective_irrationality_exponent_at_k": 2.001291,
+              "index": 5496,
+              "ln_linear_form_upper_bound": -6584.9858,
+              "log10_linear_form_upper_bound": -2859.823,
+              "log10_q_k": 2859.8818,
+              "log10_q_prev": 2856.1931,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 167520522875794679,
+          "counter_assumption": "tet4_pi = m^8 <=> (tet3_pi / 8) * ln(pi) = ln(m)",
+          "exponent_k": 8,
+          "khinchin_geometric_mean": 2.666235,
+          "levy_growth_rate": 1.18121,
+          "log10_q_max": 5009.38,
+          "max_partial_quotient": 32801,
+          "max_partial_quotient_index": 549,
+          "num_certified_quotients": 9765,
+          "q_max_scientific": "2.385566188071496e+5009",
+          "sharpest_linear_form_bound_log10": -289.1175,
+          "top_3_spikes": [
+            {
+              "a_k": 32801,
+              "effective_irrationality_exponent_at_k": 2.015864,
+              "index": 549,
+              "ln_linear_form_upper_bound": -665.7177,
+              "log10_linear_form_upper_bound": -289.1175,
+              "log10_q_k": 289.1763,
+              "log10_q_prev": 284.6604,
+              "rank": 1
+            },
+            {
+              "a_k": 31593,
+              "effective_irrationality_exponent_at_k": 2.000914,
+              "index": 9601,
+              "ln_linear_form_upper_bound": -11347.7796,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4923.8372,
+              "rank": 2
+            },
+            {
+              "a_k": 18186,
+              "effective_irrationality_exponent_at_k": 2.002511,
+              "index": 3218,
+              "ln_linear_form_upper_bound": -3916.5233,
+              "log10_linear_form_upper_bound": -1700.9244,
+              "log10_q_k": 1700.9832,
+              "log10_q_prev": 1696.7234,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 134016418300635743,
+          "counter_assumption": "tet4_pi = m^10 <=> (tet3_pi / 10) * ln(pi) = ln(m)",
+          "exponent_k": 10,
+          "khinchin_geometric_mean": 2.700375,
+          "levy_growth_rate": 1.192482,
+          "log10_q_max": 5009.02,
+          "max_partial_quotient": 25274,
+          "max_partial_quotient_index": 9523,
+          "num_certified_quotients": 9672,
+          "q_max_scientific": "1.042477358827844e+5009",
+          "sharpest_linear_form_bound_log10": -4928.2781,
+          "top_3_spikes": [
+            {
+              "a_k": 25274,
+              "effective_irrationality_exponent_at_k": 2.000894,
+              "index": 9523,
+              "ln_linear_form_upper_bound": -11347.7796,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4923.9341,
+              "rank": 1
+            },
+            {
+              "a_k": 22734,
+              "effective_irrationality_exponent_at_k": 2.002568,
+              "index": 3212,
+              "ln_linear_form_upper_bound": -3916.7465,
+              "log10_linear_form_upper_bound": -1701.0214,
+              "log10_q_k": 1701.0801,
+              "log10_q_prev": 1696.7234,
+              "rank": 2
+            },
+            {
+              "a_k": 7756,
+              "effective_irrationality_exponent_at_k": 2.000969,
+              "index": 7762,
+              "ln_linear_form_upper_bound": -9251.0297,
+              "log10_linear_form_upper_bound": -4017.6712,
+              "log10_q_k": 4017.7299,
+              "log10_q_prev": 4013.8402,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 111680348583863119,
+          "counter_assumption": "tet4_pi = m^12 <=> (tet3_pi / 12) * ln(pi) = ln(m)",
+          "exponent_k": 12,
+          "khinchin_geometric_mean": 2.691082,
+          "levy_growth_rate": 1.189913,
+          "log10_q_max": 5009.08,
+          "max_partial_quotient": 21062,
+          "max_partial_quotient_index": 9523,
+          "num_certified_quotients": 9693,
+          "q_max_scientific": "1.192783094035748e+5009",
+          "sharpest_linear_form_bound_log10": -4928.2781,
+          "top_3_spikes": [
+            {
+              "a_k": 21062,
+              "effective_irrationality_exponent_at_k": 2.000878,
+              "index": 9523,
+              "ln_linear_form_upper_bound": -11347.7796,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4924.0133,
+              "rank": 1
+            },
+            {
+              "a_k": 9765,
+              "effective_irrationality_exponent_at_k": 2.001397,
+              "index": 5480,
+              "ln_linear_form_upper_bound": -6585.6791,
+              "log10_linear_form_upper_bound": -2860.1241,
+              "log10_q_k": 2860.1828,
+              "log10_q_prev": 2856.1931,
+              "rank": 2
+            },
+            {
+              "a_k": 7610,
+              "effective_irrationality_exponent_at_k": 2.000827,
+              "index": 9049,
+              "ln_linear_form_upper_bound": -10814.3972,
+              "log10_linear_form_upper_bound": -4696.633,
+              "log10_q_k": 4696.6918,
+              "log10_q_prev": 4692.8103,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 83760261437897339,
+          "counter_assumption": "tet4_pi = m^16 <=> (tet3_pi / 16) * ln(pi) = ln(m)",
+          "exponent_k": 16,
+          "khinchin_geometric_mean": 2.695639,
+          "levy_growth_rate": 1.189143,
+          "log10_q_max": 5009.45,
+          "max_partial_quotient": 20154,
+          "max_partial_quotient_index": 8519,
+          "num_certified_quotients": 9700,
+          "q_max_scientific": "2.831651999881466e+5009",
+          "sharpest_linear_form_bound_log10": -4402.4004,
+          "top_3_spikes": [
+            {
+              "a_k": 20154,
+              "effective_irrationality_exponent_at_k": 2.000979,
+              "index": 8519,
+              "ln_linear_form_upper_bound": -10136.9015,
+              "log10_linear_form_upper_bound": -4402.4004,
+              "log10_q_k": 4402.4591,
+              "log10_q_prev": 4398.1547,
+              "rank": 1
+            },
+            {
+              "a_k": 16400,
+              "effective_irrationality_exponent_at_k": 2.014791,
+              "index": 543,
+              "ln_linear_form_upper_bound": -665.7177,
+              "log10_linear_form_upper_bound": -289.1175,
+              "log10_q_k": 289.1762,
+              "log10_q_prev": 284.9614,
+              "rank": 2
+            },
+            {
+              "a_k": 15796,
+              "effective_irrationality_exponent_at_k": 2.000853,
+              "index": 9545,
+              "ln_linear_form_upper_bound": -11347.7796,
+              "log10_linear_form_upper_bound": -4928.2781,
+              "log10_q_k": 4928.3368,
+              "log10_q_prev": 4924.1382,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 41880130718948669,
+          "counter_assumption": "tet4_pi = m^32 <=> (tet3_pi / 32) * ln(pi) = ln(m)",
+          "exponent_k": 32,
+          "khinchin_geometric_mean": 2.664407,
+          "levy_growth_rate": 1.181833,
+          "log10_q_max": 5009.45,
+          "max_partial_quotient": 40310,
+          "max_partial_quotient_index": 8577,
+          "num_certified_quotients": 9760,
+          "q_max_scientific": "2.831651999881466e+5009",
+          "sharpest_linear_form_bound_log10": -4402.7014,
+          "top_3_spikes": [
+            {
+              "a_k": 40310,
+              "effective_irrationality_exponent_at_k": 2.001047,
+              "index": 8577,
+              "ln_linear_form_upper_bound": -10137.5947,
+              "log10_linear_form_upper_bound": -4402.7014,
+              "log10_q_k": 4402.7601,
+              "log10_q_prev": 4398.1547,
+              "rank": 1
+            },
+            {
+              "a_k": 26041,
+              "effective_irrationality_exponent_at_k": 2.001546,
+              "index": 5584,
+              "ln_linear_form_upper_bound": -6586.66,
+              "log10_linear_form_upper_bound": -2860.5501,
+              "log10_q_k": 2860.6088,
+              "log10_q_prev": 2856.1931,
+              "rank": 2
+            },
+            {
+              "a_k": 8200,
+              "effective_irrationality_exponent_at_k": 2.01372,
+              "index": 549,
+              "ln_linear_form_upper_bound": -665.7177,
+              "log10_linear_form_upper_bound": -289.1175,
+              "log10_q_k": 289.1762,
+              "log10_q_prev": 285.2624,
+              "rank": 3
+            }
+          ]
+        },
+        {
+          "a0": 20940065359474334,
+          "counter_assumption": "tet4_pi = m^64 <=> (tet3_pi / 64) * ln(pi) = ln(m)",
+          "exponent_k": 64,
+          "khinchin_geometric_mean": 2.66149,
+          "levy_growth_rate": 1.181178,
+          "log10_q_max": 5009.75,
+          "max_partial_quotient": 80621,
+          "max_partial_quotient_index": 8573,
+          "num_certified_quotients": 9766,
+          "q_max_scientific": "5.663303999762933e+5009",
+          "sharpest_linear_form_bound_log10": -4403.0025,
+          "top_3_spikes": [
+            {
+              "a_k": 80621,
+              "effective_irrationality_exponent_at_k": 2.001116,
+              "index": 8573,
+              "ln_linear_form_upper_bound": -10138.2878,
+              "log10_linear_form_upper_bound": -4403.0025,
+              "log10_q_k": 4403.0612,
+              "log10_q_prev": 4398.1547,
+              "rank": 1
+            },
+            {
+              "a_k": 52083,
+              "effective_irrationality_exponent_at_k": 2.001651,
+              "index": 5522,
+              "ln_linear_form_upper_bound": -6587.3531,
+              "log10_linear_form_upper_bound": -2860.8511,
+              "log10_q_k": 2860.9098,
+              "log10_q_prev": 2856.1931,
+              "rank": 2
+            },
+            {
+              "a_k": 12875,
+              "effective_irrationality_exponent_at_k": 2.001905,
+              "index": 4162,
+              "ln_linear_form_upper_bound": -4976.1241,
+              "log10_linear_form_upper_bound": -2161.1032,
+              "log10_q_k": 2161.162,
+              "log10_q_prev": 2157.0522,
+              "rank": 3
+            }
+          ]
+        }
+      ],
+      "precision_dps": 10000
+    }
+  },
+  "precision_dps": 10000,
+  "report_id": "prime_power_and_nesterenko_probes",
+  "rung": 7,
+  "schema_version": "1.0",
+  "summary": "Prime-power counter-assumption CF scan across 11 exponents k in [2, 3, 4, 5, 6, 8, 10, 12, 16, 32, 64] at 10000 dps (~9577 certified quotients per k; largest spike a_9427(tet3_pi/2) = 126375) plus 1000-dps Ramanujan-Eisenstein modular evaluation at q = exp(-2*pi): verified E_2(q) = 3/pi (residual 10^-1000.0), E_4(q) = 3*Gamma(1/4)^8/(64*pi^6) (residual 10^-1030.25), E_6(q) = 0 (residual 10^-1030.12), and PSLQ norm lower bound ||m||_2 >= 10^12.01 on {1, pi, ln(pi), E_4(e^-2pi), e^-2pi, tet2_pi, tet3_pi}.",
+  "target_quantity": "tet3_pi / k (k in {2..64}) & Eisenstein E_2, E_4, E_6 at q = exp(-2*pi)",
+  "top_convergents": [
+    {
+      "a0": 670082091503178717,
+      "counter_assumption": "tet4_pi = m^2 <=> (tet3_pi / 2) * ln(pi) = ln(m)",
+      "exponent_k": 2,
+      "khinchin_geometric_mean": 2.741261,
+      "levy_growth_rate": 1.204253,
+      "log10_q_max": 5008.78,
+      "max_partial_quotient": 126375,
+      "max_partial_quotient_index": 9427,
+      "num_certified_quotients": 9577,
+      "q_max_scientific": "5.963915470178740e+5008",
+      "sharpest_linear_form_bound_log10": -4928.2781,
+      "top_3_spikes": [
+        {
+          "a_k": 126375,
+          "effective_irrationality_exponent_at_k": 2.001036,
+          "index": 9427,
+          "ln_linear_form_upper_bound": -11347.7797,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4923.2351,
+          "rank": 1
+        },
+        {
+          "a_k": 8200,
+          "effective_irrationality_exponent_at_k": 2.013749,
+          "index": 533,
+          "ln_linear_form_upper_bound": -664.3314,
+          "log10_linear_form_upper_bound": -288.5155,
+          "log10_q_k": 288.5742,
+          "log10_q_prev": 284.6604,
+          "rank": 2
+        },
+        {
+          "a_k": 6357,
+          "effective_irrationality_exponent_at_k": 2.015663,
+          "index": 464,
+          "ln_linear_form_upper_bound": -567.724,
+          "log10_linear_form_upper_bound": -246.5594,
+          "log10_q_k": 246.6181,
+          "log10_q_prev": 242.8148,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 446721394335452478,
+      "counter_assumption": "tet4_pi = m^3 <=> (tet3_pi / 3) * ln(pi) = ln(m)",
+      "exponent_k": 3,
+      "khinchin_geometric_mean": 2.705711,
+      "levy_growth_rate": 1.193464,
+      "log10_q_max": 5008.47,
+      "max_partial_quotient": 84250,
+      "max_partial_quotient_index": 9501,
+      "num_certified_quotients": 9663,
+      "q_max_scientific": "2.981957735089370e+5008",
+      "sharpest_linear_form_bound_log10": -4928.2781,
+      "top_3_spikes": [
+        {
+          "a_k": 84250,
+          "effective_irrationality_exponent_at_k": 2.001,
+          "index": 9501,
+          "ln_linear_form_upper_bound": -11347.7797,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4923.4112,
+          "rank": 1
+        },
+        {
+          "a_k": 4238,
+          "effective_irrationality_exponent_at_k": 2.014927,
+          "index": 460,
+          "ln_linear_form_upper_bound": -567.724,
+          "log10_linear_form_upper_bound": -246.5594,
+          "log10_q_k": 246.6181,
+          "log10_q_prev": 242.9909,
+          "rank": 2
+        },
+        {
+          "a_k": 3961,
+          "effective_irrationality_exponent_at_k": 2.004189,
+          "index": 1593,
+          "ln_linear_form_upper_bound": -1985.84,
+          "log10_linear_form_upper_bound": -862.4394,
+          "log10_q_k": 862.4981,
+          "log10_q_prev": 858.9003,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 335041045751589358,
+      "counter_assumption": "tet4_pi = m^4 <=> (tet3_pi / 4) * ln(pi) = ln(m)",
+      "exponent_k": 4,
+      "khinchin_geometric_mean": 2.681588,
+      "levy_growth_rate": 1.18673,
+      "log10_q_max": 5009.08,
+      "max_partial_quotient": 63187,
+      "max_partial_quotient_index": 9551,
+      "num_certified_quotients": 9719,
+      "q_max_scientific": "1.192783094035748e+5009",
+      "sharpest_linear_form_bound_log10": -4928.2781,
+      "top_3_spikes": [
+        {
+          "a_k": 63187,
+          "effective_irrationality_exponent_at_k": 2.000975,
+          "index": 9551,
+          "ln_linear_form_upper_bound": -11347.7797,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4923.5362,
+          "rank": 1
+        },
+        {
+          "a_k": 16400,
+          "effective_irrationality_exponent_at_k": 2.014807,
+          "index": 539,
+          "ln_linear_form_upper_bound": -665.0246,
+          "log10_linear_form_upper_bound": -288.8165,
+          "log10_q_k": 288.8752,
+          "log10_q_prev": 284.6604,
+          "rank": 2
+        },
+        {
+          "a_k": 9093,
+          "effective_irrationality_exponent_at_k": 2.002333,
+          "index": 3240,
+          "ln_linear_form_upper_bound": -3915.8301,
+          "log10_linear_form_upper_bound": -1700.6234,
+          "log10_q_k": 1700.6821,
+          "log10_q_prev": 1696.7234,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 268032836601271487,
+      "counter_assumption": "tet4_pi = m^5 <=> (tet3_pi / 5) * ln(pi) = ln(m)",
+      "exponent_k": 5,
+      "khinchin_geometric_mean": 2.71472,
+      "levy_growth_rate": 1.19561,
+      "log10_q_max": 5009.17,
+      "max_partial_quotient": 50550,
+      "max_partial_quotient_index": 9501,
+      "num_certified_quotients": 9647,
+      "q_max_scientific": "1.490978867544685e+5009",
+      "sharpest_linear_form_bound_log10": -4928.2781,
+      "top_3_spikes": [
+        {
+          "a_k": 50550,
+          "effective_irrationality_exponent_at_k": 2.000955,
+          "index": 9501,
+          "ln_linear_form_upper_bound": -11347.7797,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4923.6331,
+          "rank": 1
+        },
+        {
+          "a_k": 11367,
+          "effective_irrationality_exponent_at_k": 2.00239,
+          "index": 3236,
+          "ln_linear_form_upper_bound": -3916.0533,
+          "log10_linear_form_upper_bound": -1700.7203,
+          "log10_q_k": 1700.7791,
+          "log10_q_prev": 1696.7234,
+          "rank": 2
+        },
+        {
+          "a_k": 3927,
+          "effective_irrationality_exponent_at_k": 2.354634,
+          "index": 19,
+          "ln_linear_form_upper_bound": -31.4762,
+          "log10_linear_form_upper_bound": -13.67,
+          "log10_q_k": 13.7287,
+          "log10_q_prev": 10.1346,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 223360697167726239,
+      "counter_assumption": "tet4_pi = m^6 <=> (tet3_pi / 6) * ln(pi) = ln(m)",
+      "exponent_k": 6,
+      "khinchin_geometric_mean": 2.711756,
+      "levy_growth_rate": 1.195515,
+      "log10_q_max": 5008.78,
+      "max_partial_quotient": 42124,
+      "max_partial_quotient_index": 9489,
+      "num_certified_quotients": 9647,
+      "q_max_scientific": "5.963915470178740e+5008",
+      "sharpest_linear_form_bound_log10": -4928.2781,
+      "top_3_spikes": [
+        {
+          "a_k": 42124,
+          "effective_irrationality_exponent_at_k": 2.000939,
+          "index": 9489,
+          "ln_linear_form_upper_bound": -11347.7796,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4923.7123,
+          "rank": 1
+        },
+        {
+          "a_k": 5939,
+          "effective_irrationality_exponent_at_k": 2.001418,
+          "index": 5107,
+          "ln_linear_form_upper_bound": -6135.6259,
+          "log10_linear_form_upper_bound": -2664.6685,
+          "log10_q_k": 2664.7273,
+          "log10_q_prev": 2660.9535,
+          "rank": 2
+        },
+        {
+          "a_k": 4882,
+          "effective_irrationality_exponent_at_k": 2.001291,
+          "index": 5496,
+          "ln_linear_form_upper_bound": -6584.9858,
+          "log10_linear_form_upper_bound": -2859.823,
+          "log10_q_k": 2859.8818,
+          "log10_q_prev": 2856.1931,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 167520522875794679,
+      "counter_assumption": "tet4_pi = m^8 <=> (tet3_pi / 8) * ln(pi) = ln(m)",
+      "exponent_k": 8,
+      "khinchin_geometric_mean": 2.666235,
+      "levy_growth_rate": 1.18121,
+      "log10_q_max": 5009.38,
+      "max_partial_quotient": 32801,
+      "max_partial_quotient_index": 549,
+      "num_certified_quotients": 9765,
+      "q_max_scientific": "2.385566188071496e+5009",
+      "sharpest_linear_form_bound_log10": -289.1175,
+      "top_3_spikes": [
+        {
+          "a_k": 32801,
+          "effective_irrationality_exponent_at_k": 2.015864,
+          "index": 549,
+          "ln_linear_form_upper_bound": -665.7177,
+          "log10_linear_form_upper_bound": -289.1175,
+          "log10_q_k": 289.1763,
+          "log10_q_prev": 284.6604,
+          "rank": 1
+        },
+        {
+          "a_k": 31593,
+          "effective_irrationality_exponent_at_k": 2.000914,
+          "index": 9601,
+          "ln_linear_form_upper_bound": -11347.7796,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4923.8372,
+          "rank": 2
+        },
+        {
+          "a_k": 18186,
+          "effective_irrationality_exponent_at_k": 2.002511,
+          "index": 3218,
+          "ln_linear_form_upper_bound": -3916.5233,
+          "log10_linear_form_upper_bound": -1700.9244,
+          "log10_q_k": 1700.9832,
+          "log10_q_prev": 1696.7234,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 134016418300635743,
+      "counter_assumption": "tet4_pi = m^10 <=> (tet3_pi / 10) * ln(pi) = ln(m)",
+      "exponent_k": 10,
+      "khinchin_geometric_mean": 2.700375,
+      "levy_growth_rate": 1.192482,
+      "log10_q_max": 5009.02,
+      "max_partial_quotient": 25274,
+      "max_partial_quotient_index": 9523,
+      "num_certified_quotients": 9672,
+      "q_max_scientific": "1.042477358827844e+5009",
+      "sharpest_linear_form_bound_log10": -4928.2781,
+      "top_3_spikes": [
+        {
+          "a_k": 25274,
+          "effective_irrationality_exponent_at_k": 2.000894,
+          "index": 9523,
+          "ln_linear_form_upper_bound": -11347.7796,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4923.9341,
+          "rank": 1
+        },
+        {
+          "a_k": 22734,
+          "effective_irrationality_exponent_at_k": 2.002568,
+          "index": 3212,
+          "ln_linear_form_upper_bound": -3916.7465,
+          "log10_linear_form_upper_bound": -1701.0214,
+          "log10_q_k": 1701.0801,
+          "log10_q_prev": 1696.7234,
+          "rank": 2
+        },
+        {
+          "a_k": 7756,
+          "effective_irrationality_exponent_at_k": 2.000969,
+          "index": 7762,
+          "ln_linear_form_upper_bound": -9251.0297,
+          "log10_linear_form_upper_bound": -4017.6712,
+          "log10_q_k": 4017.7299,
+          "log10_q_prev": 4013.8402,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 111680348583863119,
+      "counter_assumption": "tet4_pi = m^12 <=> (tet3_pi / 12) * ln(pi) = ln(m)",
+      "exponent_k": 12,
+      "khinchin_geometric_mean": 2.691082,
+      "levy_growth_rate": 1.189913,
+      "log10_q_max": 5009.08,
+      "max_partial_quotient": 21062,
+      "max_partial_quotient_index": 9523,
+      "num_certified_quotients": 9693,
+      "q_max_scientific": "1.192783094035748e+5009",
+      "sharpest_linear_form_bound_log10": -4928.2781,
+      "top_3_spikes": [
+        {
+          "a_k": 21062,
+          "effective_irrationality_exponent_at_k": 2.000878,
+          "index": 9523,
+          "ln_linear_form_upper_bound": -11347.7796,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4924.0133,
+          "rank": 1
+        },
+        {
+          "a_k": 9765,
+          "effective_irrationality_exponent_at_k": 2.001397,
+          "index": 5480,
+          "ln_linear_form_upper_bound": -6585.6791,
+          "log10_linear_form_upper_bound": -2860.1241,
+          "log10_q_k": 2860.1828,
+          "log10_q_prev": 2856.1931,
+          "rank": 2
+        },
+        {
+          "a_k": 7610,
+          "effective_irrationality_exponent_at_k": 2.000827,
+          "index": 9049,
+          "ln_linear_form_upper_bound": -10814.3972,
+          "log10_linear_form_upper_bound": -4696.633,
+          "log10_q_k": 4696.6918,
+          "log10_q_prev": 4692.8103,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 83760261437897339,
+      "counter_assumption": "tet4_pi = m^16 <=> (tet3_pi / 16) * ln(pi) = ln(m)",
+      "exponent_k": 16,
+      "khinchin_geometric_mean": 2.695639,
+      "levy_growth_rate": 1.189143,
+      "log10_q_max": 5009.45,
+      "max_partial_quotient": 20154,
+      "max_partial_quotient_index": 8519,
+      "num_certified_quotients": 9700,
+      "q_max_scientific": "2.831651999881466e+5009",
+      "sharpest_linear_form_bound_log10": -4402.4004,
+      "top_3_spikes": [
+        {
+          "a_k": 20154,
+          "effective_irrationality_exponent_at_k": 2.000979,
+          "index": 8519,
+          "ln_linear_form_upper_bound": -10136.9015,
+          "log10_linear_form_upper_bound": -4402.4004,
+          "log10_q_k": 4402.4591,
+          "log10_q_prev": 4398.1547,
+          "rank": 1
+        },
+        {
+          "a_k": 16400,
+          "effective_irrationality_exponent_at_k": 2.014791,
+          "index": 543,
+          "ln_linear_form_upper_bound": -665.7177,
+          "log10_linear_form_upper_bound": -289.1175,
+          "log10_q_k": 289.1762,
+          "log10_q_prev": 284.9614,
+          "rank": 2
+        },
+        {
+          "a_k": 15796,
+          "effective_irrationality_exponent_at_k": 2.000853,
+          "index": 9545,
+          "ln_linear_form_upper_bound": -11347.7796,
+          "log10_linear_form_upper_bound": -4928.2781,
+          "log10_q_k": 4928.3368,
+          "log10_q_prev": 4924.1382,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 41880130718948669,
+      "counter_assumption": "tet4_pi = m^32 <=> (tet3_pi / 32) * ln(pi) = ln(m)",
+      "exponent_k": 32,
+      "khinchin_geometric_mean": 2.664407,
+      "levy_growth_rate": 1.181833,
+      "log10_q_max": 5009.45,
+      "max_partial_quotient": 40310,
+      "max_partial_quotient_index": 8577,
+      "num_certified_quotients": 9760,
+      "q_max_scientific": "2.831651999881466e+5009",
+      "sharpest_linear_form_bound_log10": -4402.7014,
+      "top_3_spikes": [
+        {
+          "a_k": 40310,
+          "effective_irrationality_exponent_at_k": 2.001047,
+          "index": 8577,
+          "ln_linear_form_upper_bound": -10137.5947,
+          "log10_linear_form_upper_bound": -4402.7014,
+          "log10_q_k": 4402.7601,
+          "log10_q_prev": 4398.1547,
+          "rank": 1
+        },
+        {
+          "a_k": 26041,
+          "effective_irrationality_exponent_at_k": 2.001546,
+          "index": 5584,
+          "ln_linear_form_upper_bound": -6586.66,
+          "log10_linear_form_upper_bound": -2860.5501,
+          "log10_q_k": 2860.6088,
+          "log10_q_prev": 2856.1931,
+          "rank": 2
+        },
+        {
+          "a_k": 8200,
+          "effective_irrationality_exponent_at_k": 2.01372,
+          "index": 549,
+          "ln_linear_form_upper_bound": -665.7177,
+          "log10_linear_form_upper_bound": -289.1175,
+          "log10_q_k": 289.1762,
+          "log10_q_prev": 285.2624,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "a0": 20940065359474334,
+      "counter_assumption": "tet4_pi = m^64 <=> (tet3_pi / 64) * ln(pi) = ln(m)",
+      "exponent_k": 64,
+      "khinchin_geometric_mean": 2.66149,
+      "levy_growth_rate": 1.181178,
+      "log10_q_max": 5009.75,
+      "max_partial_quotient": 80621,
+      "max_partial_quotient_index": 8573,
+      "num_certified_quotients": 9766,
+      "q_max_scientific": "5.663303999762933e+5009",
+      "sharpest_linear_form_bound_log10": -4403.0025,
+      "top_3_spikes": [
+        {
+          "a_k": 80621,
+          "effective_irrationality_exponent_at_k": 2.001116,
+          "index": 8573,
+          "ln_linear_form_upper_bound": -10138.2878,
+          "log10_linear_form_upper_bound": -4403.0025,
+          "log10_q_k": 4403.0612,
+          "log10_q_prev": 4398.1547,
+          "rank": 1
+        },
+        {
+          "a_k": 52083,
+          "effective_irrationality_exponent_at_k": 2.001651,
+          "index": 5522,
+          "ln_linear_form_upper_bound": -6587.3531,
+          "log10_linear_form_upper_bound": -2860.8511,
+          "log10_q_k": 2860.9098,
+          "log10_q_prev": 2856.1931,
+          "rank": 2
+        },
+        {
+          "a_k": 12875,
+          "effective_irrationality_exponent_at_k": 2.001905,
+          "index": 4162,
+          "ln_linear_form_upper_bound": -4976.1241,
+          "log10_linear_form_upper_bound": -2161.1032,
+          "log10_q_k": 2161.162,
+          "log10_q_prev": 2157.0522,
+          "rank": 3
+        }
+      ]
+    }
+  ]
+}

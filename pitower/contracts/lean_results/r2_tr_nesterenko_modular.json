@@ -1,0 +1,34 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T15:16:50.600562+00:00",
+  "explicit_hypotheses": [
+    "PiTower.NesterenkoTheoremProp",
+    "PiTower.NesterenkoModularTowerLift",
+    "Transcendental (IntermediateField.adjoin \u211a ({Real.pi, Real.exp Real.pi, Real.Gamma (1 / 4)} : Set \u211d)) (tetration Real.pi 4)"
+  ],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/NesterenkoModular.lean",
+  "notes": "Rung 8 Track V Nesterenko-Modular Formalization & Obstruction: proves unconditionally that the CM modular nome q = exp(-2*pi) (and exp(2*pi)) is transcendental over Q via Gelfond-Schneider, shows q lies in Q(pi, exp(pi), Gamma(1/4)), formalizes orthogonal Nesterenko-modular reductions (NesterenkoTheoremProp, NesterenkoModularTowerLift, and relative transcendence over the Nesterenko field), and proves unconditionally the Modular Decoupling Obstruction Theorem (nesterenko_field_unchanged_of_tet4_int and nesterenko_modular_decoupling_obstruction: under tet4_pi = N, the adjoined field is unchanged with trdeg <= 3 < 4, zero rank excess). Kernel axioms audited: [propext, Classical.choice, Quot.sound] only.",
+  "result_id": "r2_tr_nesterenko_modular",
+  "rung": 8,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.transcendental_exp_two_pi",
+    "PiTower.transcendental_modular_nome_q",
+    "PiTower.modular_nome_mem_nesterenkoField",
+    "PiTower.nesterenko_modular_lift_implies_nesterenko",
+    "PiTower.nesterenko_modular_lift_implies_transcendental_tet4",
+    "PiTower.nesterenko_modular_lift_implies_not_int_tet4",
+    "PiTower.relative_transcendental_nesterenko_implies_transcendental_tet4",
+    "PiTower.relative_transcendental_nesterenko_implies_not_int_tet4",
+    "PiTower.nesterenko_modular_lift_implies_relative_transcendental",
+    "PiTower.trdeg_adjoin_range_real_le",
+    "PiTower.trdeg_nesterenkoField_le_three",
+    "PiTower.trdeg_nesterenkoField_eq_three_of_nesterenko",
+    "PiTower.nesterenko_field_unchanged_of_tet4_rat",
+    "PiTower.nesterenko_field_unchanged_of_tet4_int",
+    "PiTower.nesterenko_modular_decoupling_obstruction"
+  ],
+  "zero_sorry_verified": true
+}
