@@ -328,7 +328,30 @@ def validate_manifest_dict(
                 raise IntegrityFailure(f"{label} duplicate o3_witness `{wname}`")
             if w.get("status") not in {"open", "proved"}:
                 raise IntegrityFailure(f"{label} invalid status on o3_witness `{wname}`")
+            if w.get("status") == "proved":
+                wpsym = w.get("proof_symbol")
+                if wpsym is not None and (not isinstance(wpsym, str) or not wpsym.strip()):
+                    raise IntegrityFailure(
+                        f"{label} proved o3_witness `{wname}` has invalid `proof_symbol`"
+                    )
             wit_by_name[wname] = w
+
+    # S7: Every `"witness"` necessity reference MUST resolve in `o3_witnesses`,
+    # and if the target has `status == "proved"`, every referenced witness MUST also be `"proved"`.
+    for tid, entry in by_id.items():
+        nec = entry.get("necessity")
+        if isinstance(nec, list):
+            for item in nec:
+                if item.get("necessity") == "witness":
+                    wname = item["witness"]
+                    if wname not in wit_by_name:
+                        raise IntegrityFailure(
+                            f"{label} target `{tid}` references missing o3_witness `{wname}`"
+                        )
+                    if entry["status"] == "proved" and wit_by_name[wname].get("status") != "proved":
+                        raise IntegrityFailure(
+                            f"{label} O3 VIOLATION: target `{tid}` is `proved`, but required witness `{wname}` has status `{wit_by_name[wname].get('status')}`"
+                        )
 
     return norm_hashes, by_id, wit_by_name
 
@@ -362,6 +385,56 @@ def _enforce_target_evolution(
             raise IntegrityFailure(
                 f"O1 VIOLATION ({ctx_label}): Frozen target `{old_id}` demoted from `{old_st}` to `staged_freeze`"
             )
+        if old_st == "proved" and new_st != "proved":
+            raise IntegrityFailure(
+                f"O1 VIOLATION ({ctx_label}): Proved target `{old_id}` regressed to `{new_st}`"
+            )
+        # S9: Once a target leaves `staged_freeze`, its `lean_def`, `frozen_check_name`, and frozen
+        # `necessity` items are immutable (new items may only be appended, never deleted or weakened).
+        if old_st != "staged_freeze":
+            for imm_lean_key in ("lean_def", "frozen_check_name"):
+                if old_entry.get(imm_lean_key) != new_entry.get(imm_lean_key):
+                    raise IntegrityFailure(
+                        f"O1 VIOLATION ({ctx_label}): Target `{old_id}` mutated `{imm_lean_key}`"
+                    )
+            old_nec = old_entry.get("necessity")
+            new_nec = new_entry.get("necessity")
+            if isinstance(old_nec, list):
+                if (
+                    not isinstance(new_nec, list)
+                    or len(new_nec) < len(old_nec)
+                    or new_nec[: len(old_nec)] != old_nec
+                ):
+                    raise IntegrityFailure(
+                        f"O1/O3 VIOLATION ({ctx_label}): Target `{old_id}` deleted or weakened frozen `necessity` obligations"
+                    )
+            elif old_nec != new_nec:
+                raise IntegrityFailure(
+                    f"O1/O3 VIOLATION ({ctx_label}): Target `{old_id}` mutated frozen `necessity` field"
+                )
+
+
+def _enforce_witness_evolution(
+    old_wits: dict[str, dict[str, Any]],
+    new_wits: dict[str, dict[str, Any]],
+    ctx_label: str,
+) -> None:
+    """S8: Frozen `o3_witnesses` entries are append-only and cannot be deleted or weakened."""
+    for wname, old_w in old_wits.items():
+        if wname not in new_wits:
+            raise IntegrityFailure(
+                f"O3 VIOLATION ({ctx_label}): Frozen witness `{wname}` was deleted"
+            )
+        new_w = new_wits[wname]
+        for imm_wkey in ("lean_def", "target", "hypothesis", "level"):
+            if old_w.get(imm_wkey) != new_w.get(imm_wkey):
+                raise IntegrityFailure(
+                    f"O3 VIOLATION ({ctx_label}): Witness `{wname}` mutated immutable field `{imm_wkey}`"
+                )
+        if old_w.get("status") == "proved" and new_w.get("status") != "proved":
+            raise IntegrityFailure(
+                f"O3 VIOLATION ({ctx_label}): Proved witness `{wname}` regressed to `{new_w.get('status')}`"
+            )
 
 
 def verify_tag_chain_and_working_tree(
@@ -372,6 +445,7 @@ def verify_tag_chain_and_working_tree(
     base_immut_hashes: dict[str, str] | None = None
     prev_frozen_bytes: bytes | None = None
     prev_targets: dict[str, dict[str, Any]] | None = None
+    prev_wits: dict[str, dict[str, Any]] | None = None
 
     for tag in ordered_tags:
         frozen_b = git_cat_file_at_ref(tag, FROZEN_LEAN_REL, cwd=git_root)
@@ -381,7 +455,7 @@ def verify_tag_chain_and_working_tree(
         manifest_b = git_cat_file_at_ref(tag, MANIFEST_REL, cwd=git_root)
 
         manifest = load_strict_json_bytes(manifest_b, f"{tag}:{MANIFEST_REL}")
-        hashes, curr_targets, _ = validate_manifest_dict(manifest, f"{tag}:{MANIFEST_REL}")
+        hashes, curr_targets, curr_wits = validate_manifest_dict(manifest, f"{tag}:{MANIFEST_REL}")
 
         if hashes["frozen_lean_sha256"] != sha256_bytes(frozen_b):
             raise IntegrityFailure(f"FrozenRound3.lean SHA-256 mismatch at tag `{tag}`")
@@ -412,12 +486,16 @@ def verify_tag_chain_and_working_tree(
                 )
         if prev_targets is not None:
             _enforce_target_evolution(prev_targets, curr_targets, f"tag {tag}")
+        if prev_wits is not None:
+            _enforce_witness_evolution(prev_wits, curr_wits, f"tag {tag}")
 
         prev_frozen_bytes = frozen_b
         prev_targets = curr_targets
+        prev_wits = curr_wits
 
     assert prev_frozen_bytes is not None
     assert prev_targets is not None
+    assert prev_wits is not None
     assert base_immut_hashes is not None
 
     # Verify working tree against latest freeze tag AND base immutable hashes
@@ -452,6 +530,7 @@ def verify_tag_chain_and_working_tree(
         raise IntegrityFailure("Working-tree purposes_round3.md Part I drifted after Phase 0 O1 freeze")
 
     _enforce_target_evolution(prev_targets, wt_targets, "working tree")
+    _enforce_witness_evolution(prev_wits, wt_witnesses, "working tree")
 
     pitower_resolved = (git_root / "pitower").resolve()
     has_amend_tag = any(AMEND_TAG_RE.match(t) for t in ordered_tags)
@@ -837,7 +916,23 @@ def run_self_test() -> None:
                         "external_human_gate": "yes",
                         "status": "open",
                         "proof_symbol": None,
-                        "necessity": [{"hypothesis": "none", "necessity": "not_applicable"}],
+                        "lean_def": "PiTower.FrozenRound3.T_T2_3d",
+                        "frozen_check_name": "frozen_T2_3d",
+                        "necessity": [
+                            {"hypothesis": "none", "necessity": "not_applicable"},
+                            {"hypothesis": "decoy", "necessity": "witness", "witness": "W_T2_3d_decoy"},
+                        ],
+                    }
+                ],
+                "o3_witnesses": [
+                    {
+                        "name": "W_T2_3d_decoy",
+                        "lean_def": "PiTower.FrozenRound3.W_T2_3d_decoy",
+                        "target": "T2_3d",
+                        "hypothesis": "decoy",
+                        "level": "true-negative",
+                        "status": "open",
+                        "proof_symbol": None,
                     }
                 ],
             }
@@ -869,6 +964,36 @@ def run_self_test() -> None:
             pass
         else:
             raise AssertionError("Expected duplicate JSON key failure")
+
+        # S7: Marking target `proved` while its witness is `open` MUST fail
+        s7_doc = json.loads(_make_manifest(frozen_v2).decode("utf-8"))
+        s7_doc["targets"][0]["status"] = "proved"
+        s7_doc["targets"][0]["proof_symbol"] = "fake"
+        try:
+            validate_manifest_dict(s7_doc, "s7_test")
+        except IntegrityFailure as exc:
+            assert "O3 VIOLATION" in str(exc)
+        else:
+            raise AssertionError("Expected S7 unproved-witness failure")
+
+        # S8 & S9: Deleting a frozen witness or frozen necessity item MUST fail
+        _, base_t, base_w = validate_manifest_dict(
+            json.loads(_make_manifest(frozen_v2).decode("utf-8")), "base"
+        )
+        try:
+            _enforce_witness_evolution(base_w, {}, "s8_test")
+        except IntegrityFailure as exc:
+            assert "O3 VIOLATION" in str(exc)
+        else:
+            raise AssertionError("Expected S8 deleted-witness failure")
+        weakened_t = json.loads(json.dumps(base_t))
+        weakened_t["T2_3d"]["necessity"] = [{"hypothesis": "none", "necessity": "not_applicable"}]
+        try:
+            _enforce_target_evolution(base_t, weakened_t, "s9_test")
+        except IntegrityFailure as exc:
+            assert "O1/O3 VIOLATION" in str(exc)
+        else:
+            raise AssertionError("Expected S9 weakened-necessity failure")
 
         # Separate-commit Two-Keys pass
         audited_sha = git_commit_of_ref("HEAD", cwd=repo)

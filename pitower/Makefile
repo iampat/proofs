@@ -25,7 +25,7 @@ build-lean:
 
 # Gate 4: Hardened forbidden-token grep across Verified/ (fails on BOTH match=0 AND error=2)
 audit-lean:
-	set +e; grep -rnE "\b(sorry|sorryAx|axiom|admit|admitGoal|unsafe|native_decide|implemented_by|ofReduceBool|skipKernelTC)\b|decide\s*\+\s*native" formal_lean/PiTower/Verified/; rc=$$?; set -e; test "$$rc" -eq 1
+	set +e; grep -rnE "\b(sorry|sorryAx|axiom|admit|admitGoal|unsafe|native_decide|implemented_by|ofReduceBool|skipKernelTC|extern|opaque|run_cmd|run_tac|by_elab|addDecl|addDeclCore|addDeclWithoutChecking|setEnv|modifyEnv)\b|^\s*(local\s+|scoped\s+)?(elab|elab_rules|macro|macro_rules|syntax|notation|infix|infixl|infixr|prefix|postfix|#eval|#eval!)\b|decide\s*\+\s*native" formal_lean/PiTower/Verified/; rc=$$?; set -e; test "$$rc" -eq 1
 
 # Gate 5: Lean environment audit (`collectAxioms`, imports, root coverage & manifest proof types)
 audit-axioms:

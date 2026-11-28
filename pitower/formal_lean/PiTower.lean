@@ -11,3 +11,5 @@ import PiTower.Verified.GelfondSchneider
 import PiTower.Verified.MinimalHypotheses
 import PiTower.Verified.ObstructionTheory
 import PiTower.Verified.NesterenkoModular
+import PiTower.Verified.FrozenRound3
+import PiTower.Verified.FrozenRound3Check

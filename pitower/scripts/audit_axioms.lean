@@ -1,7 +1,8 @@
 import Lean
+import Lean.Replay
 
 /-!
-# Gate 5: Hardened Lean Environment, Import, Axiom & Frozen Manifest Audit (`scripts/audit_axioms.lean`)
+# Gate 5: Hardened Lean Environment, Kernel Replay, Axiom & Frozen Manifest Audit (`scripts/audit_axioms.lean`)
 
 Executed from `pitower/formal_lean/` via:
   `lake env lean ../scripts/audit_axioms.lean`
@@ -10,28 +11,32 @@ Hardened invariants checked inside the compiled Lean `Environment`:
 1. **Exact Disk-to-Environment Module Whitelist:**
    - Every `.lean` file on disk in `PiTower/Verified/` is transitively imported by `PiTower.lean`.
    - Every loaded module in `env.header.moduleNames` MUST belong either to a whitelisted external
-     dependency root (`Init`, `Std`, `Batteries`, `Mathlib`, `Aesop`, `Qq`, `ProofWidgets`,
-     `ImportGraph`, `LeanSearchClient`, `Plausible`, `Cli`) OR be exact `` `PiTower `` OR be in the
-     exact case-sensitive set of `PiTower.Verified.<Stem>` modules on disk (blocking `PiTower.Staging`,
-     `PiTower.staging` APFS case-folding, `PiTower.Helper`, and guillemet imports).
-2. **Zero Metaprogramming Imports in `Verified/`:**
-   - No `PiTower.Verified.*` module may directly import `Lean`, `Lean.*`, `Lake`, or `Lake.*`,
-     closing `addDeclWithoutChecking` / `addDeclCore` / custom-elaborator kernel bypasses.
-3. **Module-Indexed `collectAxioms`:**
+     dependency root (`Init`, `Std`, `Lean`, `Lake`, `Batteries`, `Mathlib`, `Aesop`, `Qq`,
+     `ProofWidgets`, `ImportGraph`, `LeanSearchClient`, `Plausible`, `Cli`) OR be exact `` `PiTower ``
+     OR be in the exact case-sensitive set of `PiTower.Verified.<Stem>` modules on disk (blocking
+     `PiTower.Staging`, `PiTower.staging` APFS case-folding, `PiTower.Helper`, and guillemet imports).
+2. **Zero Metaprogramming Imports & Safe-Declaration-Only Kind Check in `Verified/`:**
+   - No `PiTower.Verified.*` module may directly import `Lean`, `Lean.*`, `Lake`, or `Lake.*`.
+   - No `PiTower.Verified.*` constant may be `.axiomInfo`, `.opaqueInfo`, `.quotInfo`, or non-`.safe`.
+3. **Module-Indexed `collectAxioms` + Full In-Process C++ Kernel Replay (`Lean.Kernel.Environment.replay`):**
    - Enumerating declarations **by module** (`env.const2ModIdx`) across all `PiTower.Verified.*`
      modules (`auditedCount > 0`), every declaration uses ONLY standard axioms
      `[propext, Classical.choice, Quot.sound]`.
+   - Every constant in `PiTower` and `PiTower.Verified.*` is extracted and **replayed from scratch**
+     through Lean's C++ kernel (`Lean.Kernel.Environment.replay`) onto a clean `baseEnv` containing
+     ONLY external Mathlib/Std imports, catching any `run_cmd` / `addDeclCore ... (doCheck := false)`
+     or circular self-reference bypass locally in seconds.
 4. **Canonical O1 & O3 Manifest Verification (when `../contracts/frozen_round3.json` exists):**
    - `PiTower.Verified.FrozenRound3` imports ONLY `Init`/`Std`/`Batteries`/`Mathlib` (zero `PiTower.*`).
    - Every non-`staged_freeze` Lean target `<tid>` has exact `PiTower.FrozenRound3.T_<tid> : Prop`
      (`defnInfo`) defined in `PiTower.Verified.FrozenRound3`.
    - Every `status == "proved"` Lean target `<tid>` has exact `PiTower.FrozenRound3.frozen_<tid>`
      (`thmInfo`) defined in `PiTower.Verified.FrozenRound3Check` whose type is `Kernel.isDefEq`
-     to `PiTower.FrozenRound3.T_<tid>`, and `FrozenRound3Check` defines no public `thmInfo`/`defnInfo`
-     outside that exact `proved` set.
+     to `PiTower.FrozenRound3.T_<tid>`, and `FrozenRound3Check` defines no constants outside that
+     exact `proved` set (+ compiler auxiliary children).
    - Every `o3_witnesses` entry `<wname>` has exact `PiTower.FrozenRound3.<wname> : Prop`
      (`defnInfo`) in `PiTower.Verified.FrozenRound3`, and if `status == "proved"`, exact
-     `PiTower.O3Witnesses.<wname>` (`thmInfo`) in `PiTower.Verified.O3Witnesses` whose type is
+     `PiTower.O3Witnesses.o3_<wname>` (`thmInfo`) in `PiTower.Verified.O3Witnesses` whose type is
      `Kernel.isDefEq` to `PiTower.FrozenRound3.<wname>`.
 -/
 
@@ -104,36 +109,64 @@ def runAudit : IO Unit := do
     failAudit "Zero .lean files found in PiTower/Verified/"
 
   -- Strict module whitelist + zero metaprogramming imports in `PiTower.Verified.*`
-  let mut verifiedModIndices : Std.HashSet ModuleIdx := {}
+  let mut verifiedModIndices : Array ModuleIdx := #[]
+  let mut allPiTowerModIndices : Array ModuleIdx := #[]
+  let mut extImports : Array Import := #[]
+  let mut extImportSeen : Std.HashSet Name := {}
   let mut modNameToIdx : Std.HashMap Name ModuleIdx := {}
   let mut idx : Nat := 0
   for mName in modNames do
     let mIdx : ModuleIdx := idx
     modNameToIdx := modNameToIdx.insert mName mIdx
     if mName == `PiTower then
+      allPiTowerModIndices := allPiTowerModIndices.push mIdx
       for imp in env.header.moduleData[idx]!.imports do
         if isForbiddenMetaImport imp.module then
           failAudit s!"Root module PiTower.lean has forbidden metaprogramming import `{imp.module}`"
+        if isAllowedExternalMod imp.module && !extImportSeen.contains imp.module then
+          extImportSeen := extImportSeen.insert imp.module
+          extImports := extImports.push imp
     else if diskVerifiedSet.contains mName then
-      verifiedModIndices := verifiedModIndices.insert mIdx
+      verifiedModIndices := verifiedModIndices.push mIdx
+      allPiTowerModIndices := allPiTowerModIndices.push mIdx
       for imp in env.header.moduleData[idx]!.imports do
         if isForbiddenMetaImport imp.module then
           failAudit s!"Verified module `{mName}` has forbidden metaprogramming import `{imp.module}`"
+        if isAllowedExternalMod imp.module && !extImportSeen.contains imp.module then
+          extImportSeen := extImportSeen.insert imp.module
+          extImports := extImports.push imp
     else if !isAllowedExternalMod mName then
       failAudit s!"Unauthorized module `{mName}` loaded in PiTower environment (only exact PiTower.Verified/*.lean files on disk and external Mathlib deps are permitted)"
     idx := idx + 1
 
-  -- Module-indexed `collectAxioms` across all declarations in `PiTower.Verified.*`
+  -- Module-indexed `collectAxioms` + declaration kind/safety audit + gather constants for C++ kernel replay
+  let verifiedIdxSet : Std.HashSet ModuleIdx := Std.HashSet.ofArray verifiedModIndices
   let mut auditedCount : Nat := 0
   let mut badDecls : Array String := #[]
-  for (declName, modIdx) in env.const2ModIdx do
-    if verifiedModIndices.contains modIdx then
-      auditedCount := auditedCount + 1
-      let axs := collectDeclAxioms env declName
-      for ax in axs do
-        if !allowedAxioms.contains ax then
-          let mName := modNames[modIdx.toNat]!
-          badDecls := badDecls.push s!"{declName} (in {mName}) uses forbidden axiom `{ax}`"
+  let mut toReplay : Std.HashMap Name ConstantInfo := {}
+  for modIdx in allPiTowerModIndices do
+    let mName := modNames[modIdx.toNat]!
+    for cInfo in env.header.moduleData[modIdx.toNat]!.constants do
+      let declName := cInfo.name
+      match cInfo with
+      | .axiomInfo _ =>
+        badDecls := badDecls.push s!"{declName} (in {mName}) is a forbidden `axiom` declaration"
+      | .opaqueInfo _ =>
+        badDecls := badDecls.push s!"{declName} (in {mName}) is a forbidden `opaque` declaration"
+      | .quotInfo _ =>
+        badDecls := badDecls.push s!"{declName} (in {mName}) is a forbidden `quot` primitive"
+      | .defnInfo dVal =>
+        if dVal.safety != .safe then
+          badDecls := badDecls.push s!"{declName} (in {mName}) has non-safe DefinitionSafety"
+      | .thmInfo _ | .inductInfo _ | .ctorInfo _ | .recInfo _ => pure ()
+      toReplay := toReplay.insert declName cInfo
+
+      if verifiedIdxSet.contains modIdx then
+        auditedCount := auditedCount + 1
+        let axs := collectDeclAxioms env declName
+        for ax in axs do
+          if !allowedAxioms.contains ax then
+            badDecls := badDecls.push s!"{declName} (in {mName}) uses forbidden axiom `{ax}`"
 
   if auditedCount == 0 then
     failAudit "Audited declaration count across PiTower.Verified.* is 0"
@@ -141,7 +174,18 @@ def runAudit : IO Unit := do
   if !badDecls.isEmpty then
     for msg in badDecls do
       IO.eprintln s!"  - {msg}"
-    failAudit s!"Found {badDecls.size} forbidden axiom usage(s) in PiTower.Verified.*"
+    failAudit s!"Found {badDecls.size} forbidden axiom or unsafe/opaque declaration(s) in PiTower.Verified.*"
+
+  -- Full in-process C++ Kernel Replay (`Lean.Kernel.Environment.replay`) onto clean external-only `baseEnv`
+  -- Blocks `run_cmd` / `addDeclCore ... (doCheck := false)` and circular self-references in seconds!
+  let baseEnv ← Lean.importModules extImports {} 0
+  for (declName, _) in toReplay do
+    if baseEnv.contains declName then
+      failAudit s!"PiTower declaration `{declName}` collides with an external base-environment declaration"
+  try
+    let _ ← Lean.Kernel.Environment.replay toReplay baseEnv.toKernelEnv
+  catch ex =>
+    failAudit s!"C++ Kernel Replay (`Lean.Kernel.Environment.replay`) REJECTED Verified declarations: {ex.toString}"
 
   -- Canonical O1 & O3 manifest check when `../contracts/frozen_round3.json` exists
   let manifestPath : System.FilePath := "../contracts/frozen_round3.json"
@@ -215,10 +259,10 @@ def runAudit : IO Unit := do
           | _ => failAudit s!"{fFullName} in FrozenRound3Check.lean must be a `theorem`"
 
     -- Ensure `FrozenRound3Check.lean` defines NO extra constants outside `allowedCheckDecls` (+ their compiler aux helpers)
-    for (declName, mIdx) in env.const2ModIdx do
-      if mIdx == checkModIdx then
-        if !allowedCheckDecls.contains declName && !isCompilerAuxChildOf allowedCheckDecls declName then
-          failAudit s!"FrozenRound3Check.lean defines unauthorized declaration `{declName}` (only `PiTower.FrozenRound3.frozen_<id>` for `proved` targets are allowed)"
+    for cInfo in env.header.moduleData[checkModIdx.toNat]!.constants do
+      let declName := cInfo.name
+      if !allowedCheckDecls.contains declName && !isCompilerAuxChildOf allowedCheckDecls declName then
+        failAudit s!"FrozenRound3Check.lean defines unauthorized declaration `{declName}` (only `PiTower.FrozenRound3.frozen_<id>` for `proved` targets are allowed)"
 
     -- Verify `o3_witnesses` array when present
     if let .ok witArr := json.getObjValAs? (Array Json) "o3_witnesses" then

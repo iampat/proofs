@@ -1,5 +1,6 @@
 import PiTower.Verified.Defs
 import PiTower.Verified.MinimalHypotheses
+import PiTower.Verified.FrozenRound3
 
 /-!
 # Lake Comparator Challenge Module (`PiTower.ComparatorChallenge`)
