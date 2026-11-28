@@ -1,28 +1,38 @@
 import Lean
 
 /-!
-# Gate 5: Lean Environment, Axiom, Import & Frozen Manifest Audit (`scripts/audit_axioms.lean`)
+# Gate 5: Hardened Lean Environment, Import, Axiom & Frozen Manifest Audit (`scripts/audit_axioms.lean`)
 
 Executed from `pitower/formal_lean/` via:
   `lake env lean ../scripts/audit_axioms.lean`
 
-Verifies inside the compiled Lean `Environment`:
-1. Every `.lean` file on disk in `PiTower/Verified/` is transitively imported by `PiTower.lean`.
-2. Zero `PiTower.Staging` / `PiTower.Staging.*` modules appear anywhere in `env.header.moduleNames`
-   (closing guillemet and transitive import bypasses).
-3. Enumerating declarations **by module** (`env.const2ModIdx`) across all `PiTower.Verified.*` modules,
-   `auditedCount > 0`, and every declaration uses ONLY standard axioms
-   `[propext, Classical.choice, Quot.sound]`.
-4. When `../contracts/frozen_round3.json` exists:
-   - `PiTower.Verified.FrozenRound3` and `PiTower.Verified.FrozenRound3Check` are loaded;
-   - `PiTower.Verified.FrozenRound3` directly imports ONLY `Init` / `Lean` / `Std` / `Batteries` / `Mathlib`
-     modules (zero `PiTower.*` imports);
-   - Every non-`staged_freeze` Lean target `<id>` has a `def T_<id> : Prop` defined in
-     `PiTower.Verified.FrozenRound3`;
-   - Every `status == "proved"` Lean target `<id>` has a `theorem frozen_<id>` defined in
-     `PiTower.Verified.FrozenRound3Check` whose type is kernel-definitionally equal
-     (`Lean.Kernel.isDefEq`) to `T_<id>`, and `FrozenRound3Check` defines no `frozen_*` theorems
-     outside the manifest's `proved` set.
+Hardened invariants checked inside the compiled Lean `Environment`:
+1. **Exact Disk-to-Environment Module Whitelist:**
+   - Every `.lean` file on disk in `PiTower/Verified/` is transitively imported by `PiTower.lean`.
+   - Every loaded module in `env.header.moduleNames` MUST belong either to a whitelisted external
+     dependency root (`Init`, `Std`, `Batteries`, `Mathlib`, `Aesop`, `Qq`, `ProofWidgets`,
+     `ImportGraph`, `LeanSearchClient`, `Plausible`, `Cli`) OR be exact `` `PiTower `` OR be in the
+     exact case-sensitive set of `PiTower.Verified.<Stem>` modules on disk (blocking `PiTower.Staging`,
+     `PiTower.staging` APFS case-folding, `PiTower.Helper`, and guillemet imports).
+2. **Zero Metaprogramming Imports in `Verified/`:**
+   - No `PiTower.Verified.*` module may directly import `Lean`, `Lean.*`, `Lake`, or `Lake.*`,
+     closing `addDeclWithoutChecking` / `addDeclCore` / custom-elaborator kernel bypasses.
+3. **Module-Indexed `collectAxioms`:**
+   - Enumerating declarations **by module** (`env.const2ModIdx`) across all `PiTower.Verified.*`
+     modules (`auditedCount > 0`), every declaration uses ONLY standard axioms
+     `[propext, Classical.choice, Quot.sound]`.
+4. **Canonical O1 & O3 Manifest Verification (when `../contracts/frozen_round3.json` exists):**
+   - `PiTower.Verified.FrozenRound3` imports ONLY `Init`/`Std`/`Batteries`/`Mathlib` (zero `PiTower.*`).
+   - Every non-`staged_freeze` Lean target `<tid>` has exact `PiTower.FrozenRound3.T_<tid> : Prop`
+     (`defnInfo`) defined in `PiTower.Verified.FrozenRound3`.
+   - Every `status == "proved"` Lean target `<tid>` has exact `PiTower.FrozenRound3.frozen_<tid>`
+     (`thmInfo`) defined in `PiTower.Verified.FrozenRound3Check` whose type is `Kernel.isDefEq`
+     to `PiTower.FrozenRound3.T_<tid>`, and `FrozenRound3Check` defines no public `thmInfo`/`defnInfo`
+     outside that exact `proved` set.
+   - Every `o3_witnesses` entry `<wname>` has exact `PiTower.FrozenRound3.<wname> : Prop`
+     (`defnInfo`) in `PiTower.Verified.FrozenRound3`, and if `status == "proved"`, exact
+     `PiTower.O3Witnesses.<wname>` (`thmInfo`) in `PiTower.Verified.O3Witnesses` whose type is
+     `Kernel.isDefEq` to `PiTower.FrozenRound3.<wname>`.
 -/
 
 open Lean
@@ -37,62 +47,83 @@ private def collectDeclAxioms (env : Environment) (declName : Name) : Array Name
 private def allowedAxioms : List Name :=
   [``propext, ``Classical.choice, ``Quot.sound]
 
-private def isAllowedDirectImportForFrozen (modName : Name) : Bool :=
-  modName == `Init ||
-  (`Init).isPrefixOf modName ||
-  modName == `Std ||
-  (`Std).isPrefixOf modName ||
-  modName == `Batteries ||
-  (`Batteries).isPrefixOf modName ||
-  modName == `Mathlib ||
-  (`Mathlib).isPrefixOf modName
+private def externalDepRoots : List Name :=
+  [`Init, `Std, `Lean, `Lake, `Batteries, `Mathlib, `Aesop, `Qq, `ProofWidgets,
+   `ImportGraph, `LeanSearchClient, `Plausible, `Cli]
 
-private def failAudit (msg : String) : IO α := do
-  IO.eprintln s!"[GATE 5 FAIL] {msg}"
-  IO.Process.exit 1
+private def hasPrefixOrEq (root modName : Name) : Bool :=
+  modName == root || root.isPrefixOf modName
+
+private def isAllowedExternalMod (modName : Name) : Bool :=
+  externalDepRoots.any (fun r => hasPrefixOrEq r modName)
+
+private def isAllowedDirectImportForFrozen (modName : Name) : Bool :=
+  [`Init, `Std, `Batteries, `Mathlib].any (fun r => hasPrefixOrEq r modName)
+
+private def isForbiddenMetaImport (modName : Name) : Bool :=
+  hasPrefixOrEq `Lean modName || hasPrefixOrEq `Lake modName
+
+/-- True when `declName` is a compiler-generated child helper of an allowed parent declaration `parent`. -/
+private def isCompilerAuxChildOf (allowedParents : Std.HashSet Name) (declName : Name) : Bool :=
+  let rec go : Name → Nat → Bool
+    | .anonymous, _ => false
+    | _, 0 => false
+    | .str p s, fuel + 1 =>
+      if (s.startsWith "_" || s.startsWith "match_" || s.startsWith "proof_") && allowedParents.contains p then
+        true
+      else
+        go p fuel
+    | .num p _, fuel + 1 => go p fuel
+  go declName 16
+
+private def failAudit (msg : String) : IO α :=
+  throw (IO.userError s!"[GATE 5 FAIL] {msg}")
 
 def runAudit : IO Unit := do
   Lean.initSearchPath (← Lean.findSysroot)
   let env ← Lean.importModules #[{ module := `PiTower }] {} 0
-
   let modNames := env.header.moduleNames
 
-  -- (c) Zero `PiTower.Staging.*` modules in `env.header.moduleNames`
-  for modName in modNames do
-    if modName == `PiTower.Staging || (`PiTower.Staging).isPrefixOf modName then
-      failAudit s!"Forbidden Staging module imported into environment: {modName}"
-
-  -- (b) Every `PiTower/Verified/*.lean` file on disk is transitively imported by `PiTower.lean`
+  -- Discover exact case-sensitive `PiTower/Verified/*.lean` modules on disk
   let verifiedDir : System.FilePath := "PiTower/Verified"
   if !(← verifiedDir.pathExists) then
     failAudit "Directory PiTower/Verified does not exist (run from pitower/formal_lean/)"
   let entries ← verifiedDir.readDir
-  let mut diskVerifiedMods : Array Name := #[]
+  let mut diskVerifiedSet : Std.HashSet Name := {}
+  let mut diskVerifiedList : Array Name := #[]
   for entry in entries do
     if entry.fileName.endsWith ".lean" then
       let stem := (System.FilePath.mk entry.fileName).fileStem.getD ""
       let expectedMod := (`PiTower.Verified).str stem
-      diskVerifiedMods := diskVerifiedMods.push expectedMod
+      diskVerifiedSet := diskVerifiedSet.insert expectedMod
+      diskVerifiedList := diskVerifiedList.push expectedMod
       if !modNames.contains expectedMod then
         failAudit s!"Verified file on disk PiTower/Verified/{entry.fileName} ({expectedMod}) is NOT imported by PiTower.lean"
 
-  if diskVerifiedMods.isEmpty then
+  if diskVerifiedList.isEmpty then
     failAudit "Zero .lean files found in PiTower/Verified/"
 
-  -- Build map/set of `PiTower.Verified.*` module indices
+  -- Strict module whitelist + zero metaprogramming imports in `PiTower.Verified.*`
   let mut verifiedModIndices : Std.HashSet ModuleIdx := {}
   let mut modNameToIdx : Std.HashMap Name ModuleIdx := {}
-  for h : idx in [0 : modNames.size] do
-    let mName := modNames[idx]
+  let mut idx : Nat := 0
+  for mName in modNames do
     let mIdx : ModuleIdx := idx
     modNameToIdx := modNameToIdx.insert mName mIdx
-    if (`PiTower.Verified).isPrefixOf mName && mName != `PiTower.Verified then
+    if mName == `PiTower then
+      for imp in env.header.moduleData[idx]!.imports do
+        if isForbiddenMetaImport imp.module then
+          failAudit s!"Root module PiTower.lean has forbidden metaprogramming import `{imp.module}`"
+    else if diskVerifiedSet.contains mName then
       verifiedModIndices := verifiedModIndices.insert mIdx
+      for imp in env.header.moduleData[idx]!.imports do
+        if isForbiddenMetaImport imp.module then
+          failAudit s!"Verified module `{mName}` has forbidden metaprogramming import `{imp.module}`"
+    else if !isAllowedExternalMod mName then
+      failAudit s!"Unauthorized module `{mName}` loaded in PiTower environment (only exact PiTower.Verified/*.lean files on disk and external Mathlib deps are permitted)"
+    idx := idx + 1
 
-  if verifiedModIndices.isEmpty then
-    failAudit "Zero PiTower.Verified.* modules found in env.header.moduleNames"
-
-  -- (a) Module-indexed `collectAxioms` across all declarations in `PiTower.Verified.*`
+  -- Module-indexed `collectAxioms` across all declarations in `PiTower.Verified.*`
   let mut auditedCount : Nat := 0
   let mut badDecls : Array String := #[]
   for (declName, modIdx) in env.const2ModIdx do
@@ -112,9 +143,10 @@ def runAudit : IO Unit := do
       IO.eprintln s!"  - {msg}"
     failAudit s!"Found {badDecls.size} forbidden axiom usage(s) in PiTower.Verified.*"
 
-  -- (d) Frozen manifest verification when `../contracts/frozen_round3.json` is present
+  -- Canonical O1 & O3 manifest check when `../contracts/frozen_round3.json` exists
   let manifestPath : System.FilePath := "../contracts/frozen_round3.json"
   let mut verifiedProvedIds : Array String := #[]
+  let mut verifiedProvedWitnesses : Array String := #[]
   if ← manifestPath.pathExists then
     let raw ← IO.FS.readFile manifestPath
     let json ← match Json.parse raw with
@@ -134,24 +166,11 @@ def runAudit : IO Unit := do
       if !isAllowedDirectImportForFrozen imp.module then
         failAudit s!"FrozenRound3.lean has non-Mathlib direct import `{imp.module}` (O1 requires Mathlib-only imports)"
 
-    -- Index declarations defined in `FrozenRound3` and `FrozenRound3Check` by short tail name
-    let mut frozenDefsByShort : Std.HashMap String Name := {}
-    let mut checkThmsByShort : Std.HashMap String Name := {}
-    for (declName, mIdx) in env.const2ModIdx do
-      if mIdx == frozenModIdx then
-        if let .str _ tail := declName then
-          if tail.startsWith "T_" then
-            frozenDefsByShort := frozenDefsByShort.insert tail declName
-      if mIdx == checkModIdx then
-        if let .str _ tail := declName then
-          if tail.startsWith "frozen_" then
-            checkThmsByShort := checkThmsByShort.insert tail declName
-
     let targetsJson ← match json.getObjValAs? (Array Json) "targets" with
       | .ok arr => pure arr
       | .error err => failAudit s!"frozen_round3.json missing `targets` array: {err}"
 
-    let mut expectedCheckShorts : Std.HashSet String := {}
+    let mut allowedCheckDecls : Std.HashSet Name := {}
     for item in targetsJson do
       let tid ← match item.getObjValAs? String "id" with
         | .ok s => pure s
@@ -163,47 +182,85 @@ def runAudit : IO Unit := do
         | .ok s => pure s
         | .error err => failAudit s!"Target {tid} missing `status`: {err}"
 
-      if evClass == "Lean kernel" then
-        if status != "staged_freeze" then
-          let expectedTShort := s!"T_{tid}"
-          let some tFullName := frozenDefsByShort[expectedTShort]?
-            | failAudit s!"Lean target {tid} (status={status}) missing `def {expectedTShort} : Prop` in FrozenRound3.lean"
-          let some tInfo := env.find? tFullName
-            | failAudit s!"Declaration {tFullName} missing from environment"
-          match tInfo with
-          | .defnInfo dVal =>
-            match Kernel.isDefEq env {} dVal.type (.sort .zero) with
-            | .ok true => pure ()
-            | _ => failAudit s!"{tFullName} in FrozenRound3.lean does not have type `Prop`"
-          | _ => failAudit s!"{tFullName} in FrozenRound3.lean must be a `def`, not a theorem or axiom"
+      if evClass == "Lean kernel" && status != "staged_freeze" then
+        let tFullName := (`PiTower.FrozenRound3).str s!"T_{tid}"
+        if env.const2ModIdx[tFullName]? != some frozenModIdx then
+          failAudit s!"Lean target {tid} (status={status}) missing exact `def {tFullName} : Prop` in FrozenRound3.lean"
+        let some tInfo := env.find? tFullName
+          | failAudit s!"Declaration {tFullName} missing from environment"
+        match tInfo with
+        | .defnInfo dVal =>
+          match Kernel.isDefEq env {} dVal.type (.sort .zero) with
+          | .ok true => pure ()
+          | _ => failAudit s!"{tFullName} in FrozenRound3.lean does not have type `Prop`"
+        | _ => failAudit s!"{tFullName} in FrozenRound3.lean must be a `def`"
 
-          if status == "proved" then
-            let expectedFShort := s!"frozen_{tid}"
-            expectedCheckShorts := expectedCheckShorts.insert expectedFShort
-            let some fFullName := checkThmsByShort[expectedFShort]?
-              | failAudit s!"Proved Lean target {tid} missing `theorem {expectedFShort}` in FrozenRound3Check.lean"
-            let some fInfo := env.find? fFullName
-              | failAudit s!"Declaration {fFullName} missing from environment"
-            match fInfo with
-            | .thmInfo thmVal =>
-              let expectedType := mkConst tFullName []
-              match Kernel.isDefEq env {} thmVal.type expectedType with
-              | .ok true =>
-                verifiedProvedIds := verifiedProvedIds.push tid
-              | .ok false =>
-                failAudit s!"Type mismatch: {fFullName} has type `{thmVal.type}`, which is not kernel-defeq to `{tFullName}`"
-              | .error _ =>
-                failAudit s!"Kernel exception while checking {fFullName} : {tFullName}"
-            | _ => failAudit s!"{fFullName} in FrozenRound3Check.lean must be a `theorem`"
+        if status == "proved" then
+          let fFullName := (`PiTower.FrozenRound3).str s!"frozen_{tid}"
+          allowedCheckDecls := allowedCheckDecls.insert fFullName
+          if env.const2ModIdx[fFullName]? != some checkModIdx then
+            failAudit s!"Proved Lean target {tid} missing exact `theorem {fFullName}` in FrozenRound3Check.lean"
+          let some fInfo := env.find? fFullName
+            | failAudit s!"Declaration {fFullName} missing from environment"
+          match fInfo with
+          | .thmInfo thmVal =>
+            let expectedType := mkConst tFullName []
+            match Kernel.isDefEq env {} thmVal.type expectedType with
+            | .ok true =>
+              verifiedProvedIds := verifiedProvedIds.push tid
+            | .ok false =>
+              failAudit s!"Type mismatch: {fFullName} is not kernel-defeq to `{tFullName}`"
+            | .error _ =>
+              failAudit s!"Kernel exception while checking {fFullName} : {tFullName}"
+          | _ => failAudit s!"{fFullName} in FrozenRound3Check.lean must be a `theorem`"
 
-    -- Ensure `FrozenRound3Check.lean` has NO extra `frozen_*` theorems for unproved targets
-    for (shortName, fullName) in checkThmsByShort do
-      if !expectedCheckShorts.contains shortName then
-        failAudit s!"FrozenRound3Check.lean defines `{fullName}`, which is NOT marked status == \"proved\" in frozen_round3.json"
+    -- Ensure `FrozenRound3Check.lean` defines NO extra constants outside `allowedCheckDecls` (+ their compiler aux helpers)
+    for (declName, mIdx) in env.const2ModIdx do
+      if mIdx == checkModIdx then
+        if !allowedCheckDecls.contains declName && !isCompilerAuxChildOf allowedCheckDecls declName then
+          failAudit s!"FrozenRound3Check.lean defines unauthorized declaration `{declName}` (only `PiTower.FrozenRound3.frozen_<id>` for `proved` targets are allowed)"
+
+    -- Verify `o3_witnesses` array when present
+    if let .ok witArr := json.getObjValAs? (Array Json) "o3_witnesses" then
+      let o3ModIdx? := modNameToIdx[`PiTower.Verified.O3Witnesses]?
+      for witem in witArr do
+        let wname ← match witem.getObjValAs? String "name" with
+          | .ok s => pure s
+          | .error err => failAudit s!"O3 witness missing `name`: {err}"
+        let wstatus ← match witem.getObjValAs? String "status" with
+          | .ok s => pure s
+          | .error err => failAudit s!"O3 witness {wname} missing `status`: {err}"
+        let wDefName := (`PiTower.FrozenRound3).str wname
+        if env.const2ModIdx[wDefName]? != some frozenModIdx then
+          failAudit s!"O3 witness `{wname}` missing exact `def {wDefName} : Prop` in FrozenRound3.lean"
+        let some wDefInfo := env.find? wDefName
+          | failAudit s!"{wDefName} missing from environment"
+        match wDefInfo with
+        | .defnInfo dVal =>
+          match Kernel.isDefEq env {} dVal.type (.sort .zero) with
+          | .ok true => pure ()
+          | _ => failAudit s!"{wDefName} does not have type `Prop`"
+        | _ => failAudit s!"{wDefName} in FrozenRound3.lean must be a `def`"
+
+        if wstatus == "proved" then
+          let some o3ModIdx := o3ModIdx?
+            | failAudit s!"O3 witness `{wname}` is `proved`, so PiTower.Verified.O3Witnesses MUST be imported"
+          let wThmName := (`PiTower.O3Witnesses).str s!"o3_{wname}"
+          if env.const2ModIdx[wThmName]? != some o3ModIdx then
+            failAudit s!"Proved O3 witness `{wname}` missing exact `theorem {wThmName}` in O3Witnesses.lean"
+          let some wThmInfo := env.find? wThmName
+            | failAudit s!"{wThmName} missing from environment"
+          match wThmInfo with
+          | .thmInfo thmVal =>
+            match Kernel.isDefEq env {} thmVal.type (mkConst wDefName []) with
+            | .ok true => verifiedProvedWitnesses := verifiedProvedWitnesses.push wname
+            | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
+          | _ => failAudit s!"{wThmName} in O3Witnesses.lean must be a `theorem`"
 
   let sortedProved := verifiedProvedIds.qsort (· < ·)
-  let jsonList := Json.arr (sortedProved.map Json.str)
-  IO.println s!"[GATE 5 PASS] Audited {auditedCount} declarations across {diskVerifiedMods.size} Verified modules; zero forbidden axioms; zero Staging imports."
-  IO.println s!"GATE5_VERIFIED_PROVED_IDS_JSON={jsonList.compress}"
+  let sortedWits := verifiedProvedWitnesses.qsort (· < ·)
+  IO.println s!"[GATE 5 PASS] Audited {auditedCount} declarations across {diskVerifiedList.size} Verified modules; strict module/meta whitelist passed; zero forbidden axioms."
+  IO.println s!"GATE5_VERIFIED_PROVED_IDS_JSON={(Json.arr (sortedProved.map Json.str)).compress}"
+  IO.println s!"GATE5_VERIFIED_WITNESSES_JSON={(Json.arr (sortedWits.map Json.str)).compress}"
 
 #eval runAudit

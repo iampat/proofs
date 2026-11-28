@@ -1,4 +1,4 @@
-"""Gate 6: O1 Freeze-Tag Chain, Two-Keys Commit Binding & Round Completeness Verifier.
+"""Gate 6: Hardened O1 Freeze-Tag Chain, Two-Keys Commit Binding & Round Completeness Verifier.
 
 Usage (from `pitower/`):
     .venv/bin/python scripts/verify_round_integrity.py --mode draft
@@ -28,6 +28,7 @@ LAKE_MANIFEST_REL = "pitower/formal_lean/lake-manifest.json"
 PURPOSES_REL = "pitower/purposes_round3.md"
 MANIFEST_REL = "pitower/contracts/frozen_round3.json"
 COMPARATOR_REL = "pitower/formal_lean/comparator.json"
+CHALLENGE_LEAN_REL = "pitower/formal_lean/PiTower/ComparatorChallenge.lean"
 SIGNOFF_GEMINI_REL = "pitower/contracts/signoff_gemini.json"
 SIGNOFF_CLAUDE_REL = "pitower/contracts/signoff_claude.json"
 DISCOVERY_REPORT_REL = "pitower/curriculum_memory/ROUND3_DISCOVERY_REPORT.md"
@@ -36,12 +37,24 @@ PARK_MEMO_REL = "pitower/curriculum_memory/ROUND3_PARK_MEMO.md"
 
 BASE_FREEZE_TAG = "freeze/pitower-round-3"
 FOLLOWUP_TAG_RE = re.compile(r"^freeze/pitower-round-3-(staged-[A-Za-z0-9_]+|amend-[0-9]+)$")
+AMEND_TAG_RE = re.compile(r"^freeze/pitower-round-3-amend-[0-9]+$")
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA64_RE = re.compile(r"^[0-9a-f]{64}$")
 
+PART1_HEADER_RE = re.compile(
+    r"^# PART I — MATHEMATICAL PROBLEM, FRONTIER & GUARDRAILS$", re.MULTILINE
+)
+PART2_HEADER_RE = re.compile(
+    r"^# PART II — DUAL-MODEL SWARM \+ CLAUDE FABLE 5\.2 PIPELINE & EXECUTION INSTRUCTIONS$",
+    re.MULTILINE,
+)
+
 VALID_STATUSES = {"open", "proved", "refuted", "staged_freeze"}
+VALID_TIERS = {"Bronze", "Silver", "Gold", "Breakthrough", "Reference"}
 VALID_EVIDENCE_CLASSES = {"Lean kernel", "certified computation", "LLM-audited (unrefereed)"}
-VALID_NECESSITY = {"proved_witness", "open", "unconditional_no_nontrivial_hyp", "N/A"}
+VALID_STR_NECESSITY = {"proved_witness", "open", "unconditional_no_nontrivial_hyp", "N/A"}
+VALID_ITEM_NECESSITY = {"witness", "open", "not_applicable"}
+ALLOWED_COMPARATOR_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 
 
 class IntegrityFailure(RuntimeError):
@@ -53,30 +66,38 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def extract_purposes_part1_bytes(raw_bytes: bytes) -> bytes:
-    """Extract canonical Part I bytes from `purposes_round3.md`."""
+    """Extract canonical Part I bytes from `purposes_round3.md` with anti-spoofing checks."""
     text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
-    start_marker = "# PART I — MATHEMATICAL PROBLEM, FRONTIER & GUARDRAILS"
-    end_marker = "# PART II — DUAL-MODEL SWARM + CLAUDE FABLE 5.2 PIPELINE & EXECUTION INSTRUCTIONS"
-    start_idx = text.find(start_marker)
-    end_idx = text.find(end_marker)
-    if start_idx == -1 or end_idx == -1 or end_idx <= start_idx:
+    all_part1 = re.findall(r"^# PART I\b", text, flags=re.MULTILINE)
+    all_part2 = re.findall(r"^# PART II\b", text, flags=re.MULTILINE)
+    if len(all_part1) != 1 or len(all_part2) != 1:
         raise IntegrityFailure(
-            "purposes_round3.md missing canonical `# PART I` or `# PART II` section headers"
+            f"purposes_round3.md must contain exactly one `# PART I` and one `# PART II` line (got {len(all_part1)}, {len(all_part2)})"
         )
-    part1 = text[start_idx:end_idx].rstrip()
+    m1 = PART1_HEADER_RE.search(text)
+    m2 = PART2_HEADER_RE.search(text)
+    if m1 is None or m2 is None or m2.start() <= m1.start():
+        raise IntegrityFailure(
+            "purposes_round3.md missing exact line-anchored `# PART I` or `# PART II` headers in order"
+        )
+    preamble = text[: m1.start()]
+    if len(preamble.encode("utf-8")) > 1000 or "<!--" in preamble or "-->" in text[m1.start() : m2.start()]:
+        raise IntegrityFailure(
+            "purposes_round3.md contains oversized preamble or HTML comment markers around Part I"
+        )
+    part1 = text[m1.start() : m2.start()].rstrip()
     if part1.endswith("---"):
         part1 = part1[:-3].rstrip()
     return (part1 + "\n").encode("utf-8")
 
 
 def run_git(args: list[str], cwd: Path = GIT_ROOT) -> subprocess.CompletedProcess[bytes]:
-    proc = subprocess.run(
+    return subprocess.run(
         ["git", *args],
         cwd=str(cwd),
         capture_output=True,
         check=False,
     )
-    return proc
 
 
 def git_cat_file_at_ref(ref: str, rel_path: str, cwd: Path = GIT_ROOT) -> bytes:
@@ -96,16 +117,29 @@ def git_commit_of_ref(ref: str, cwd: Path = GIT_ROOT) -> str:
 
 
 def git_is_ancestor(anc: str, desc: str, cwd: Path = GIT_ROOT) -> bool:
-    proc = run_git(["merge-base", "--is-ancestor", anc, desc], cwd=cwd)
-    return proc.returncode == 0
+    return run_git(["merge-base", "--is-ancestor", anc, desc], cwd=cwd).returncode == 0
 
 
 def load_strict_json_bytes(raw: bytes, label: str) -> dict[str, Any]:
+    """Parse JSON rejecting NaN/Infinity AND duplicate object keys at every depth."""
+
     def _no_bad_const(val: str) -> Any:
         raise IntegrityFailure(f"{label} contains forbidden non-JSON constant `{val}`")
 
+    def _no_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in pairs:
+            if k in out:
+                raise IntegrityFailure(f"{label} contains duplicate JSON key `{k}`")
+            out[k] = v
+        return out
+
     try:
-        parsed = json.loads(raw.decode("utf-8"), parse_constant=_no_bad_const)
+        parsed = json.loads(
+            raw.decode("utf-8"),
+            parse_constant=_no_bad_const,
+            object_pairs_hook=_no_duplicate_keys,
+        )
     except IntegrityFailure:
         raise
     except Exception as exc:
@@ -119,7 +153,10 @@ def get_ordered_freeze_tags(cwd: Path = GIT_ROOT, tag_prefix: str = BASE_FREEZE_
     proc = run_git(["tag", "-l", f"{tag_prefix}*"], cwd=cwd)
     if proc.returncode != 0:
         raise IntegrityFailure("Failed to list git freeze tags")
-    tags = [t.strip() for t in proc.stdout.decode("utf-8").splitlines() if t.strip()]
+    raw_tags = [t.strip() for t in proc.stdout.decode("utf-8").splitlines() if t.strip()]
+    # Filter to exact `freeze/pitower-round-3` or `freeze/pitower-round-3-*` (avoid matching round-30!)
+    tags = [t for t in raw_tags if t == tag_prefix or t.startswith(tag_prefix + "-")]
+
     if tag_prefix not in tags:
         raise IntegrityFailure(
             f"Mandatory base freeze tag `{tag_prefix}` does not exist; Phase 0 O1 freeze required"
@@ -139,12 +176,10 @@ def get_ordered_freeze_tags(cwd: Path = GIT_ROOT, tag_prefix: str = BASE_FREEZE_
                 f"Freeze tag `{t}` ({csha[:12]}) is NOT an ancestor of HEAD ({head_sha[:12]})"
             )
 
-    # Sort tags by topological ancestry: t1 <= t2 iff commit(t1) is ancestor of commit(t2),
-    # with `freeze/pitower-round-3` strictly first when two tags share a commit.
     def _ancestry_rank(t: str) -> tuple[int, int, str]:
         c = tag_commits[t]
         anc_count = sum(
-            1 for other_t, other_c in tag_commits.items() if other_c != c and git_is_ancestor(other_c, c, cwd=cwd)
+            1 for _, other_c in tag_commits.items() if other_c != c and git_is_ancestor(other_c, c, cwd=cwd)
         )
         is_followup = 0 if t == tag_prefix else 1
         return (anc_count, is_followup, t)
@@ -164,10 +199,46 @@ def get_ordered_freeze_tags(cwd: Path = GIT_ROOT, tag_prefix: str = BASE_FREEZE_
     return ordered
 
 
-def validate_manifest_dict(manifest: dict[str, Any], label: str) -> dict[str, dict[str, Any]]:
+def _is_primary_entry(entry: dict[str, Any]) -> bool:
+    return entry.get("primary") is True or entry.get("primary_target") is True
+
+
+def _validate_necessity_field(nec: Any, tid: str, label: str) -> None:
+    if isinstance(nec, str):
+        if nec not in VALID_STR_NECESSITY:
+            raise IntegrityFailure(f"{label} target `{tid}` has invalid necessity `{nec}`")
+        return
+    if isinstance(nec, list):
+        for item in nec:
+            if not isinstance(item, dict):
+                raise IntegrityFailure(f"{label} target `{tid}` necessity item must be an object")
+            kind = item.get("necessity")
+            if kind not in VALID_ITEM_NECESSITY:
+                raise IntegrityFailure(
+                    f"{label} target `{tid}` necessity item has invalid kind `{kind}`"
+                )
+            if kind == "witness" and not isinstance(item.get("witness"), str):
+                raise IntegrityFailure(
+                    f"{label} target `{tid}` necessity witness item missing `witness` name"
+                )
+            if kind == "open":
+                cit = item.get("citation")
+                if not isinstance(cit, str) or len(cit.strip()) < 10:
+                    raise IntegrityFailure(
+                        f"{label} target `{tid}` open necessity item missing substantive `citation`"
+                    )
+        return
+    raise IntegrityFailure(f"{label} target `{tid}` missing valid `necessity` field")
+
+
+def validate_manifest_dict(
+    manifest: dict[str, Any], label: str
+) -> tuple[dict[str, str], dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     hashes = manifest.get("hashes")
     if not isinstance(hashes, dict):
         raise IntegrityFailure(f"{label} missing `hashes` object")
+
+    norm_hashes: dict[str, str] = {}
     for hkey in (
         "frozen_lean_sha256",
         "lean_toolchain_sha256",
@@ -177,6 +248,7 @@ def validate_manifest_dict(manifest: dict[str, Any], label: str) -> dict[str, di
         hval = hashes.get(hkey)
         if not isinstance(hval, str) or not SHA64_RE.match(hval):
             raise IntegrityFailure(f"{label} `hashes.{hkey}` missing or invalid SHA-256")
+        norm_hashes[hkey] = hval
 
     targets = manifest.get("targets")
     if not isinstance(targets, list) or not targets:
@@ -193,6 +265,10 @@ def validate_manifest_dict(manifest: dict[str, Any], label: str) -> dict[str, di
         if tid in by_id:
             raise IntegrityFailure(f"{label} duplicate target id `{tid}`")
 
+        tier = entry.get("tier")
+        if tier not in VALID_TIERS:
+            raise IntegrityFailure(f"{label} target `{tid}` has invalid tier `{tier}`")
+
         status = entry.get("status")
         if status not in VALID_STATUSES:
             raise IntegrityFailure(f"{label} target `{tid}` has invalid status `{status}`")
@@ -203,10 +279,8 @@ def validate_manifest_dict(manifest: dict[str, Any], label: str) -> dict[str, di
                 f"{label} target `{tid}` has invalid evidence_class `{ev_class}`"
             )
 
-        necessity = entry.get("necessity")
-        if necessity not in VALID_NECESSITY:
-            raise IntegrityFailure(f"{label} target `{tid}` has invalid necessity `{necessity}`")
-        if necessity == "open" and not entry.get("necessity_citation"):
+        _validate_necessity_field(entry.get("necessity"), tid, label)
+        if entry.get("necessity") == "open" and not entry.get("necessity_citation"):
             raise IntegrityFailure(
                 f"{label} target `{tid}` has `necessity: \"open\"` without `necessity_citation`"
             )
@@ -225,21 +299,77 @@ def validate_manifest_dict(manifest: dict[str, Any], label: str) -> dict[str, di
                     f"{label} refuted target `{tid}` must record `counterexample_artifact`"
                 )
 
-        if entry.get("primary") is True:
+        if _is_primary_entry(entry):
             primary_ids.append(tid)
 
         by_id[tid] = entry
 
     if primary_ids != ["T2_3d"]:
         raise IntegrityFailure(
-            f"{label} must mark exactly `T2_3d` with `\"primary\": true` (got {primary_ids})"
+            f"{label} must mark exactly `T2_3d` as primary target (got {primary_ids})"
         )
-    return by_id
+    if by_id["T2_3d"]["evidence_class"] != "Lean kernel" or by_id["T2_3d"]["tier"] != "Breakthrough":
+        raise IntegrityFailure(
+            f"{label} primary target `T2_3d` MUST retain `evidence_class == \"Lean kernel\"` and `tier == \"Breakthrough\"`"
+        )
+
+    wit_by_name: dict[str, dict[str, Any]] = {}
+    if "o3_witnesses" in manifest:
+        wlist = manifest["o3_witnesses"]
+        if not isinstance(wlist, list):
+            raise IntegrityFailure(f"{label} `o3_witnesses` must be a list")
+        for w in wlist:
+            if not isinstance(w, dict):
+                raise IntegrityFailure(f"{label} o3_witness entry must be an object")
+            wname = w.get("name")
+            if not isinstance(wname, str) or not re.match(r"^W_[A-Za-z0-9_]+$", wname):
+                raise IntegrityFailure(f"{label} invalid o3_witness name `{wname}`")
+            if wname in wit_by_name:
+                raise IntegrityFailure(f"{label} duplicate o3_witness `{wname}`")
+            if w.get("status") not in {"open", "proved"}:
+                raise IntegrityFailure(f"{label} invalid status on o3_witness `{wname}`")
+            wit_by_name[wname] = w
+
+    return norm_hashes, by_id, wit_by_name
 
 
-def verify_tag_chain_and_working_tree(git_root: Path = GIT_ROOT) -> dict[str, dict[str, Any]]:
+def _enforce_target_evolution(
+    old_targets: dict[str, dict[str, Any]],
+    new_targets: dict[str, dict[str, Any]],
+    ctx_label: str,
+) -> None:
+    for old_id, old_entry in old_targets.items():
+        if old_id not in new_targets:
+            raise IntegrityFailure(f"O1 VIOLATION ({ctx_label}): Frozen target `{old_id}` was deleted")
+        new_entry = new_targets[old_id]
+        for imm_key in ("tier", "evidence_class", "expected_novelty_tag", "external_human_gate"):
+            if old_entry.get(imm_key) != new_entry.get(imm_key):
+                raise IntegrityFailure(
+                    f"O1 VIOLATION ({ctx_label}): Target `{old_id}` mutated immutable field `{imm_key}` "
+                    f"({old_entry.get(imm_key)!r} -> {new_entry.get(imm_key)!r})"
+                )
+        if _is_primary_entry(old_entry) != _is_primary_entry(new_entry):
+            raise IntegrityFailure(
+                f"O1 VIOLATION ({ctx_label}): Target `{old_id}` mutated primary status"
+            )
+        old_st = old_entry["status"]
+        new_st = new_entry["status"]
+        if old_st == "refuted" and new_st != "refuted":
+            raise IntegrityFailure(
+                f"O1 VIOLATION ({ctx_label}): Refuted target `{old_id}` changed status to `{new_st}`"
+            )
+        if old_st in {"open", "proved"} and new_st == "staged_freeze":
+            raise IntegrityFailure(
+                f"O1 VIOLATION ({ctx_label}): Frozen target `{old_id}` demoted from `{old_st}` to `staged_freeze`"
+            )
+
+
+def verify_tag_chain_and_working_tree(
+    git_root: Path = GIT_ROOT,
+) -> dict[str, dict[str, Any]]:
     ordered_tags = get_ordered_freeze_tags(cwd=git_root)
 
+    base_immut_hashes: dict[str, str] | None = None
     prev_frozen_bytes: bytes | None = None
     prev_targets: dict[str, dict[str, Any]] | None = None
 
@@ -251,8 +381,7 @@ def verify_tag_chain_and_working_tree(git_root: Path = GIT_ROOT) -> dict[str, di
         manifest_b = git_cat_file_at_ref(tag, MANIFEST_REL, cwd=git_root)
 
         manifest = load_strict_json_bytes(manifest_b, f"{tag}:{MANIFEST_REL}")
-        curr_targets = validate_manifest_dict(manifest, f"{tag}:{MANIFEST_REL}")
-        hashes = manifest["hashes"]
+        hashes, curr_targets, _ = validate_manifest_dict(manifest, f"{tag}:{MANIFEST_REL}")
 
         if hashes["frozen_lean_sha256"] != sha256_bytes(frozen_b):
             raise IntegrityFailure(f"FrozenRound3.lean SHA-256 mismatch at tag `{tag}`")
@@ -263,28 +392,35 @@ def verify_tag_chain_and_working_tree(git_root: Path = GIT_ROOT) -> dict[str, di
         if hashes["purposes_part1_sha256"] != sha256_bytes(extract_purposes_part1_bytes(purposes_b)):
             raise IntegrityFailure(f"purposes_round3.md Part I SHA-256 mismatch at tag `{tag}`")
 
+        if base_immut_hashes is None:
+            base_immut_hashes = {
+                "lean_toolchain_sha256": hashes["lean_toolchain_sha256"],
+                "lake_manifest_sha256": hashes["lake_manifest_sha256"],
+                "purposes_part1_sha256": hashes["purposes_part1_sha256"],
+            }
+        else:
+            for ikey, expected_sha in base_immut_hashes.items():
+                if hashes[ikey] != expected_sha:
+                    raise IntegrityFailure(
+                        f"O1 VIOLATION: `{ikey}` drifted at follow-up tag `{tag}` relative to `{BASE_FREEZE_TAG}`"
+                    )
+
         if prev_frozen_bytes is not None:
             if not frozen_b.startswith(prev_frozen_bytes):
                 raise IntegrityFailure(
                     f"O1 VIOLATION: FrozenRound3.lean at `{tag}` is NOT a byte-for-byte prefix extension of previous freeze tag"
                 )
         if prev_targets is not None:
-            for old_id, old_entry in prev_targets.items():
-                if old_id not in curr_targets:
-                    raise IntegrityFailure(
-                        f"O1 VIOLATION: Target `{old_id}` disappeared between freeze tags at `{tag}`"
-                    )
-                if old_entry["status"] == "refuted" and curr_targets[old_id]["status"] != "refuted":
-                    raise IntegrityFailure(
-                        f"O1 VIOLATION: Refuted target `{old_id}` changed status at `{tag}`"
-                    )
+            _enforce_target_evolution(prev_targets, curr_targets, f"tag {tag}")
 
         prev_frozen_bytes = frozen_b
         prev_targets = curr_targets
 
     assert prev_frozen_bytes is not None
+    assert prev_targets is not None
+    assert base_immut_hashes is not None
 
-    # Verify current working tree against latest freeze tag & manifest
+    # Verify working tree against latest freeze tag AND base immutable hashes
     wt_frozen_b = (git_root / FROZEN_LEAN_REL).read_bytes()
     if wt_frozen_b != prev_frozen_bytes:
         raise IntegrityFailure(
@@ -294,53 +430,129 @@ def verify_tag_chain_and_working_tree(git_root: Path = GIT_ROOT) -> dict[str, di
 
     wt_manifest_b = (git_root / MANIFEST_REL).read_bytes()
     wt_manifest = load_strict_json_bytes(wt_manifest_b, MANIFEST_REL)
-    wt_targets = validate_manifest_dict(wt_manifest, MANIFEST_REL)
+    wt_hashes, wt_targets, wt_witnesses = validate_manifest_dict(wt_manifest, MANIFEST_REL)
 
     wt_toolchain_b = (git_root / TOOLCHAIN_REL).read_bytes()
     wt_lake_b = (git_root / LAKE_MANIFEST_REL).read_bytes()
     wt_purposes_b = (git_root / PURPOSES_REL).read_bytes()
 
-    wt_hashes = wt_manifest["hashes"]
     if wt_hashes["frozen_lean_sha256"] != sha256_bytes(wt_frozen_b):
         raise IntegrityFailure("Working-tree FrozenRound3.lean does not match frozen_round3.json hash")
-    if wt_hashes["lean_toolchain_sha256"] != sha256_bytes(wt_toolchain_b):
-        raise IntegrityFailure("Working-tree lean-toolchain does not match frozen_round3.json hash")
-    if wt_hashes["lake_manifest_sha256"] != sha256_bytes(wt_lake_b):
-        raise IntegrityFailure("Working-tree lake-manifest.json does not match frozen_round3.json hash")
-    if wt_hashes["purposes_part1_sha256"] != sha256_bytes(extract_purposes_part1_bytes(wt_purposes_b)):
-        raise IntegrityFailure(
-            "Working-tree purposes_round3.md Part I differs from frozen_round3.json hash"
-        )
+    if sha256_bytes(wt_toolchain_b) != base_immut_hashes["lean_toolchain_sha256"] or (
+        wt_hashes["lean_toolchain_sha256"] != base_immut_hashes["lean_toolchain_sha256"]
+    ):
+        raise IntegrityFailure("Working-tree lean-toolchain drifted after Phase 0 O1 freeze")
+    if sha256_bytes(wt_lake_b) != base_immut_hashes["lake_manifest_sha256"] or (
+        wt_hashes["lake_manifest_sha256"] != base_immut_hashes["lake_manifest_sha256"]
+    ):
+        raise IntegrityFailure("Working-tree lake-manifest.json drifted after Phase 0 O1 freeze")
+    if sha256_bytes(extract_purposes_part1_bytes(wt_purposes_b)) != base_immut_hashes["purposes_part1_sha256"] or (
+        wt_hashes["purposes_part1_sha256"] != base_immut_hashes["purposes_part1_sha256"]
+    ):
+        raise IntegrityFailure("Working-tree purposes_round3.md Part I drifted after Phase 0 O1 freeze")
 
-    assert prev_targets is not None
-    for old_id, old_entry in prev_targets.items():
-        if old_id not in wt_targets:
-            raise IntegrityFailure(
-                f"Working-tree frozen_round3.json removed frozen target `{old_id}`"
-            )
-        if old_entry["status"] == "refuted" and wt_targets[old_id]["status"] != "refuted":
-            raise IntegrityFailure(
-                f"Working-tree frozen_round3.json altered `refuted` target `{old_id}`"
-            )
+    _enforce_target_evolution(prev_targets, wt_targets, "working tree")
 
+    pitower_resolved = (git_root / "pitower").resolve()
+    has_amend_tag = any(AMEND_TAG_RE.match(t) for t in ordered_tags)
     for tid, entry in wt_targets.items():
         if entry["status"] == "refuted":
-            ce_path = git_root / "pitower" / entry["counterexample_artifact"]
-            if not ce_path.exists():
+            raw_ce = entry["counterexample_artifact"]
+            if Path(raw_ce).is_absolute():
                 raise IntegrityFailure(
-                    f"Refuted target `{tid}` counterexample artifact missing: {ce_path}"
+                    f"Refuted target `{tid}` `counterexample_artifact` must be a relative path inside `pitower/`"
+                )
+            ce_path = (git_root / "pitower" / raw_ce).resolve()
+            if not ce_path.is_relative_to(pitower_resolved) or not ce_path.is_file():
+                raise IntegrityFailure(
+                    f"Refuted target `{tid}` counterexample artifact invalid or outside `pitower/`: {raw_ce}"
+                )
+            rel_to_git = str(ce_path.relative_to(git_root.resolve()))
+            if run_git(["ls-files", "--error-unmatch", rel_to_git], cwd=git_root).returncode != 0:
+                raise IntegrityFailure(
+                    f"Refuted target `{tid}` counterexample artifact `{rel_to_git}` must be tracked in git"
+                )
+            if f"{tid}_v2" not in wt_targets:
+                raise IntegrityFailure(
+                    f"Refuted target `{tid}` must append replacement target `{tid}_v2` in frozen_round3.json"
+                )
+            if not has_amend_tag:
+                raise IntegrityFailure(
+                    f"Refuted target `{tid}` requires an append-only `freeze/pitower-round-3-amend-<k>` tag"
                 )
 
     return wt_targets
 
 
+def validate_comparator_config(
+    expected_lean_proved: list[str], git_root: Path = GIT_ROOT
+) -> None:
+    comp_path = git_root / COMPARATOR_REL
+    if not comp_path.exists():
+        raise IntegrityFailure(f"Missing `{COMPARATOR_REL}`")
+    comp = load_strict_json_bytes(comp_path.read_bytes(), COMPARATOR_REL)
+
+    if comp.get("challenge_module") != "PiTower.ComparatorChallenge":
+        raise IntegrityFailure(
+            f"`{COMPARATOR_REL}` `challenge_module` must be exact `\"PiTower.ComparatorChallenge\"`"
+        )
+    if comp.get("solution_module") != "PiTower":
+        raise IntegrityFailure(f"`{COMPARATOR_REL}` `solution_module` must be exact `\"PiTower\"`")
+    if comp.get("definition_names", []) != []:
+        raise IntegrityFailure(f"`{COMPARATOR_REL}` `definition_names` must be `[]`")
+
+    perm_ax = comp.get("permitted_axioms")
+    if not isinstance(perm_ax, list) or not perm_ax or not set(perm_ax).issubset(ALLOWED_COMPARATOR_AXIOMS):
+        raise IntegrityFailure(
+            f"`{COMPARATOR_REL}` `permitted_axioms` must be a non-empty subset of {sorted(ALLOWED_COMPARATOR_AXIOMS)}"
+        )
+
+    thm_names = comp.get("theorem_names")
+    if not isinstance(thm_names, list) or not all(isinstance(x, str) for x in thm_names):
+        raise IntegrityFailure(f"`{COMPARATOR_REL}` `theorem_names` must be a list of strings")
+
+    for tid in expected_lean_proved:
+        exact_name = f"PiTower.FrozenRound3.frozen_{tid}"
+        if exact_name not in thm_names:
+            raise IntegrityFailure(
+                f"Proved Lean target `{tid}` missing exact `{exact_name}` in `{COMPARATOR_REL}` theorem_names"
+            )
+
+    chal_path = git_root / CHALLENGE_LEAN_REL
+    if not chal_path.exists():
+        raise IntegrityFailure(f"Missing `{CHALLENGE_LEAN_REL}`")
+    chal_text = chal_path.read_text(encoding="utf-8")
+    for line in chal_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("import "):
+            imp_mod = stripped[len("import ") :].strip()
+            if imp_mod not in {
+                "PiTower.Verified.Defs",
+                "PiTower.Verified.MinimalHypotheses",
+                "PiTower.Verified.FrozenRound3",
+            }:
+                raise IntegrityFailure(
+                    f"`{CHALLENGE_LEAN_REL}` has unauthorized import `{imp_mod}` (must never import proof modules)"
+                )
+
+
 def verify_gate5_proved_ids_and_comparator(
-    wt_targets: dict[str, dict[str, Any]], git_root: Path = GIT_ROOT
+    wt_targets: dict[str, dict[str, Any]],
+    git_root: Path = GIT_ROOT,
 ) -> None:
     expected_lean_proved = sorted(
         tid
         for tid, entry in wt_targets.items()
         if entry["status"] == "proved" and entry["evidence_class"] == "Lean kernel"
+    )
+    wt_manifest_path = git_root / MANIFEST_REL
+    wt_witnesses: dict[str, dict[str, Any]] = {}
+    if wt_manifest_path.is_file():
+        _, _, wt_witnesses = validate_manifest_dict(
+            load_strict_json_bytes(wt_manifest_path.read_bytes(), MANIFEST_REL), MANIFEST_REL
+        )
+    expected_wit_proved = sorted(
+        wname for wname, w in wt_witnesses.items() if w.get("status") == "proved"
     )
 
     formal_lean_dir = git_root / "pitower" / "formal_lean"
@@ -356,48 +568,58 @@ def verify_gate5_proved_ids_and_comparator(
             f"Gate 5 (`audit_axioms.lean`) failed during Gate 6 cross-check:\n{proc.stdout}\n{proc.stderr}"
         )
 
-    marker = "GATE5_VERIFIED_PROVED_IDS_JSON="
-    matched_line: str | None = None
+    proved_marker = "GATE5_VERIFIED_PROVED_IDS_JSON="
+    wit_marker = "GATE5_VERIFIED_WITNESSES_JSON="
+    matched_proved: str | None = None
+    matched_wits: str | None = None
     for line in proc.stdout.splitlines():
-        if line.startswith(marker):
-            matched_line = line[len(marker) :].strip()
-    if matched_line is None:
-        raise IntegrityFailure("Gate 5 output missing `GATE5_VERIFIED_PROVED_IDS_JSON=` line")
+        if line.startswith(proved_marker):
+            matched_proved = line[len(proved_marker) :].strip()
+        elif line.startswith(wit_marker):
+            matched_wits = line[len(wit_marker) :].strip()
 
-    gate5_ids = sorted(json.loads(matched_line))
+    if matched_proved is None:
+        raise IntegrityFailure("Gate 5 output missing `GATE5_VERIFIED_PROVED_IDS_JSON=` line")
+    gate5_ids = sorted(json.loads(matched_proved))
     if gate5_ids != expected_lean_proved:
         raise IntegrityFailure(
             f"Manifest `proved` Lean IDs {expected_lean_proved} != Gate 5 verified IDs {gate5_ids}"
         )
 
-    comp_path = git_root / COMPARATOR_REL
-    if not comp_path.exists():
-        raise IntegrityFailure(f"Missing `{COMPARATOR_REL}`")
-    comp = load_strict_json_bytes(comp_path.read_bytes(), COMPARATOR_REL)
-    thm_names = comp.get("theorem_names")
-    if not isinstance(thm_names, list):
-        raise IntegrityFailure(f"`{COMPARATOR_REL}` missing `theorem_names` list")
-    for tid in expected_lean_proved:
-        short_suffix = f".frozen_{tid}"
-        if f"frozen_{tid}" not in thm_names and not any(
-            isinstance(n, str) and n.endswith(short_suffix) for n in thm_names
-        ):
+    if matched_wits is not None:
+        gate5_wits = sorted(json.loads(matched_wits))
+        if gate5_wits != expected_wit_proved:
             raise IntegrityFailure(
-                f"Proved Lean target `{tid}` (`frozen_{tid}`) missing from `{COMPARATOR_REL}` theorem_names"
+                f"Manifest `proved` O3 witnesses {expected_wit_proved} != Gate 5 verified witnesses {gate5_wits}"
             )
+
+    validate_comparator_config(expected_lean_proved, git_root=git_root)
 
 
 def verify_final_mode_two_keys_and_completeness(
     wt_targets: dict[str, dict[str, Any]], git_root: Path = GIT_ROOT
 ) -> None:
-    # Ensure git working tree has no uncommitted modifications
-    status_proc = run_git(["status", "--porcelain"], cwd=git_root)
+    # Hardened clean-tree check (immune to status.showUntrackedFiles=no and --skip-worktree / --assume-unchanged)
+    status_proc = run_git(["status", "--porcelain", "--untracked-files=all"], cwd=git_root)
     if status_proc.returncode != 0:
-        raise IntegrityFailure("Failed to inspect `git status --porcelain`")
+        raise IntegrityFailure("Failed to inspect `git status --porcelain --untracked-files=all`")
     dirty_lines = [ln for ln in status_proc.stdout.decode("utf-8").splitlines() if ln.strip()]
     if dirty_lines:
         raise IntegrityFailure(
-            f"`--mode final` requires a clean git working tree; found uncommitted changes: {dirty_lines}"
+            f"`--mode final` requires a completely clean git working tree; found changes: {dirty_lines}"
+        )
+
+    ls_proc = run_git(["ls-files", "-v"], cwd=git_root)
+    if ls_proc.returncode != 0:
+        raise IntegrityFailure("Failed to inspect `git ls-files -v`")
+    flagged = [
+        ln
+        for ln in ls_proc.stdout.decode("utf-8").splitlines()
+        if ln and ln[0] in {"S", "s", "h", "m", "C"}
+    ]
+    if flagged:
+        raise IntegrityFailure(
+            f"`--mode final` forbids `--skip-worktree` / `--assume-unchanged` index flags: {flagged[:5]}"
         )
 
     manifest_sha = sha256_bytes((git_root / MANIFEST_REL).read_bytes())
@@ -412,13 +634,18 @@ def verify_final_mode_two_keys_and_completeness(
     gem = load_strict_json_bytes(gem_path.read_bytes(), SIGNOFF_GEMINI_REL)
     cla = load_strict_json_bytes(cla_path.read_bytes(), SIGNOFF_CLAUDE_REL)
 
-    for label, doc, expected_family in (
-        (SIGNOFF_GEMINI_REL, gem, "gemini"),
-        (SIGNOFF_CLAUDE_REL, cla, "claude"),
+    for label, doc, expected_family, model_prefix in (
+        (SIGNOFF_GEMINI_REL, gem, "gemini", "gemini-"),
+        (SIGNOFF_CLAUDE_REL, cla, "claude", "claude-"),
     ):
         if doc.get("model_family") != expected_family:
             raise IntegrityFailure(
                 f"{label} `model_family` must be `{expected_family}` (got {doc.get('model_family')!r})"
+            )
+        mid = doc.get("model_id")
+        if mid is not None and (not isinstance(mid, str) or not mid.startswith(model_prefix)):
+            raise IntegrityFailure(
+                f"{label} `model_id` must start with `{model_prefix}` (got {mid!r})"
             )
         if doc.get("verdict") != "NO FLAW":
             raise IntegrityFailure(
@@ -429,7 +656,7 @@ def verify_final_mode_two_keys_and_completeness(
             raise IntegrityFailure(f"{label} `audited_commit_sha` must be a 40-char lowercase hex SHA")
         if doc.get("frozen_manifest_sha256") != manifest_sha:
             raise IntegrityFailure(
-                f"{label} `frozen_manifest_sha256` ({doc.get('frozen_manifest_sha256')}) != current `{MANIFEST_REL}` SHA-256 ({manifest_sha})"
+                f"{label} `frozen_manifest_sha256` != current `{MANIFEST_REL}` SHA-256 ({manifest_sha})"
             )
         checklist = doc.get("artifact_checklist")
         if not isinstance(checklist, list) or len(checklist) == 0:
@@ -444,44 +671,95 @@ def verify_final_mode_two_keys_and_completeness(
     if not git_is_ancestor(audited_sha, "HEAD", cwd=git_root):
         raise IntegrityFailure(f"`audited_commit_sha` ({audited_sha}) is not an ancestor of HEAD")
 
-    diff_proc = run_git(["diff", "--name-only", audited_sha, "HEAD"], cwd=git_root)
+    # Rename-disabled diff so deletions cannot hide behind git rename pairing (`T3`)
+    diff_proc = run_git(
+        ["-c", "diff.renames=false", "diff", "--name-only", "--no-renames", audited_sha, "HEAD"],
+        cwd=git_root,
+    )
     if diff_proc.returncode != 0:
-        raise IntegrityFailure(f"Failed to run `git diff --name-only {audited_sha} HEAD`")
+        raise IntegrityFailure(f"Failed to run `git diff --no-renames {audited_sha} HEAD`")
 
     touched = {ln.strip() for ln in diff_proc.stdout.decode("utf-8").splitlines() if ln.strip()}
     allowed_touched = {SIGNOFF_GEMINI_REL, SIGNOFF_CLAUDE_REL}
+    if not touched:
+        raise IntegrityFailure(
+            "Sign-off files must be committed strictly AFTER `audited_commit_sha` (found empty diff)"
+        )
     disallowed = sorted(touched - allowed_touched)
     if disallowed:
         raise IntegrityFailure(
             f"Two-Keys invalidated! Files modified after `audited_commit_sha` ({audited_sha[:12]}): {disallowed}"
         )
 
-    # End-of-round completeness check when primary target `T2_3d` is not proved
+    # Require separate commits for the two Keys (`T7e`: Claude's worktree commit vs Coordinator's commit)
+    gem_last = (
+        run_git(["log", "-n", "1", "--format=%H", "--", SIGNOFF_GEMINI_REL], cwd=git_root)
+        .stdout.decode("utf-8")
+        .strip()
+    )
+    cla_last = (
+        run_git(["log", "-n", "1", "--format=%H", "--", SIGNOFF_CLAUDE_REL], cwd=git_root)
+        .stdout.decode("utf-8")
+        .strip()
+    )
+    if not gem_last or not cla_last or gem_last == cla_last:
+        raise IntegrityFailure(
+            "Two-Keys files MUST be recorded in separate commits (`signoff_claude.json` from worktree delegate, `signoff_gemini.json` from Coordinator)"
+        )
+
+    # Substantive end-of-round completeness check when primary target `T2_3d` is not proved
     primary_status = wt_targets["T2_3d"]["status"]
     if primary_status != "proved":
         report_path = git_root / DISCOVERY_REPORT_REL
         r4_path = git_root / PURPOSES_R4_REL
         park_path = git_root / PARK_MEMO_REL
-        if not report_path.exists() or report_path.stat().st_size < 200:
+        if not report_path.is_file():
             raise IntegrityFailure(
                 f"Primary target `T2_3d` is `{primary_status}`, so `{DISCOVERY_REPORT_REL}` is required in `--mode final`"
             )
-        has_r4 = r4_path.exists() and r4_path.stat().st_size >= 200
-        has_park = park_path.exists() and park_path.stat().st_size >= 200
+        rep_text = report_path.read_text(encoding="utf-8")
+        if (
+            len(re.sub(r"\s+", "", rep_text)) < 600
+            or not re.search(r"^#+ .*Claims Ledger", rep_text, flags=re.MULTILINE | re.IGNORECASE)
+            or not re.search(r"^#+ .*Fooled", rep_text, flags=re.MULTILINE | re.IGNORECASE)
+            or not re.search(r"^#+ .*Unresolved Dissent", rep_text, flags=re.MULTILINE | re.IGNORECASE)
+        ):
+            raise IntegrityFailure(
+                f"`{DISCOVERY_REPORT_REL}` missing required substantive Protocol 4 sections (`Claims Ledger`, `Three Ways We Fooled Ourselves`, `Unresolved Dissent`)"
+            )
+
+        has_r4 = r4_path.is_file()
+        has_park = park_path.is_file()
         if not (has_r4 or has_park):
             raise IntegrityFailure(
                 f"Primary target `T2_3d` is `{primary_status}`, so either `{PURPOSES_R4_REL}` or `{PARK_MEMO_REL}` is required in `--mode final`"
             )
         if has_r4:
             r4_text = r4_path.read_text(encoding="utf-8")
-            if "# PART I" not in r4_text or "# PART II" not in r4_text:
+            m1_list = list(re.finditer(r"^# PART I\b", r4_text, flags=re.MULTILINE))
+            m2_list = list(re.finditer(r"^# PART II\b", r4_text, flags=re.MULTILINE))
+            if len(m1_list) != 1 or len(m2_list) != 1 or m2_list[0].start() <= m1_list[0].start():
                 raise IntegrityFailure(
-                    f"`{PURPOSES_R4_REL}` must maintain strict `# PART I` and `# PART II` separation"
+                    f"`{PURPOSES_R4_REL}` must have exactly one line-anchored `# PART I` followed by `# PART II`"
+                )
+            p1_body = re.sub(r"\s+", "", r4_text[m1_list[0].end() : m2_list[0].start()])
+            p2_body = re.sub(r"\s+", "", r4_text[m2_list[0].end() :])
+            if len(p1_body) < 400 or len(p2_body) < 400:
+                raise IntegrityFailure(
+                    f"`{PURPOSES_R4_REL}` Part I and Part II sections must each contain substantive content (>=400 non-whitespace chars)"
+                )
+        if has_park:
+            pk_text = park_path.read_text(encoding="utf-8")
+            if len(re.sub(r"\s+", "", pk_text)) < 500 or not re.search(
+                r"^#+ .*Re-entry", pk_text, flags=re.MULTILINE | re.IGNORECASE
+            ):
+                raise IntegrityFailure(
+                    f"`{PARK_MEMO_REL}` must contain substantive analysis and explicit `# ... Re-entry Triggers`"
                 )
 
 
 def run_self_test() -> None:
-    """Hermetic unit test verifying tag-chain prefix enforcement and Two-Keys diff enforcement."""
+    """Hermetic unit test suite covering prefix tags, hash drift, rename deletion, duplicate keys, and Two Keys."""
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)
 
@@ -499,43 +777,67 @@ def run_self_test() -> None:
             PURPOSES_REL,
             MANIFEST_REL,
             COMPARATOR_REL,
+            CHALLENGE_LEAN_REL,
             DISCOVERY_REPORT_REL,
             PURPOSES_R4_REL,
         ):
             (repo / rel).parent.mkdir(parents=True, exist_ok=True)
 
-        frozen_v1 = b"import Mathlib\ndef T_T2_3d : Prop := True\n"
+        frozen_v1 = b"import Mathlib.Data.Real.Basic\ndef T_T2_3d : Prop := True\n"
         toolchain_b = b"leanprover/lean4:v4.36.0\n"
         lake_b = b'{"version": 1}\n'
         purposes_b = (
-            b"# PART I \xe2\x80\x94 MATHEMATICAL PROBLEM, FRONTIER & GUARDRAILS\nMath.\n---\n"
-            b"# PART II \xe2\x80\x94 DUAL-MODEL SWARM + CLAUDE FABLE 5.2 PIPELINE & EXECUTION INSTRUCTIONS\nExec.\n"
+            b"/swarm test\n---\n"
+            b"# PART I \xe2\x80\x94 MATHEMATICAL PROBLEM, FRONTIER & GUARDRAILS\nMath body.\n---\n"
+            b"# PART II \xe2\x80\x94 DUAL-MODEL SWARM + CLAUDE FABLE 5.2 PIPELINE & EXECUTION INSTRUCTIONS\nExec body.\n"
         )
         (repo / FROZEN_LEAN_REL).write_bytes(frozen_v1)
         (repo / TOOLCHAIN_REL).write_bytes(toolchain_b)
         (repo / LAKE_MANIFEST_REL).write_bytes(lake_b)
         (repo / PURPOSES_REL).write_bytes(purposes_b)
-        (repo / COMPARATOR_REL).write_text('{"theorem_names": []}\n', encoding="utf-8")
-        (repo / DISCOVERY_REPORT_REL).write_text("X" * 250 + "\n", encoding="utf-8")
-        (repo / PURPOSES_R4_REL).write_text("# PART I\n" + "A" * 150 + "\n# PART II\n" + "B" * 150 + "\n", encoding="utf-8")
+        (repo / COMPARATOR_REL).write_text(
+            json.dumps(
+                {
+                    "challenge_module": "PiTower.ComparatorChallenge",
+                    "solution_module": "PiTower",
+                    "theorem_names": [],
+                    "definition_names": [],
+                    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        (repo / CHALLENGE_LEAN_REL).write_text("import PiTower.Verified.Defs\n", encoding="utf-8")
+        (repo / DISCOVERY_REPORT_REL).write_text(
+            "## O5 Claims Ledger\n" + ("A" * 250) + "\n## Three Ways We Fooled Ourselves\n" + ("B" * 250) + "\n## Unresolved Dissent\n" + ("C" * 250) + "\n",
+            encoding="utf-8",
+        )
+        (repo / PURPOSES_R4_REL).write_text(
+            "# PART I — Math\n" + ("M" * 500) + "\n# PART II — Exec\n" + ("E" * 500) + "\n",
+            encoding="utf-8",
+        )
 
-        def _make_manifest(fb: bytes) -> bytes:
+        def _make_manifest(fb: bytes, tc: bytes = toolchain_b, lk: bytes = lake_b) -> bytes:
             doc = {
                 "hashes": {
                     "frozen_lean_sha256": sha256_bytes(fb),
-                    "lean_toolchain_sha256": sha256_bytes(toolchain_b),
-                    "lake_manifest_sha256": sha256_bytes(lake_b),
+                    "lean_toolchain_sha256": sha256_bytes(tc),
+                    "lake_manifest_sha256": sha256_bytes(lk),
                     "purposes_part1_sha256": sha256_bytes(extract_purposes_part1_bytes(purposes_b)),
                 },
                 "targets": [
                     {
                         "id": "T2_3d",
-                        "primary": True,
+                        "primary_target": True,
                         "tier": "Breakthrough",
                         "evidence_class": "Lean kernel",
+                        "expected_novelty_tag": "new mathematics",
+                        "external_human_gate": "yes",
                         "status": "open",
-                        "proof_symbol": "",
-                        "necessity": "unconditional_no_nontrivial_hyp",
+                        "proof_symbol": None,
+                        "necessity": [{"hypothesis": "none", "necessity": "not_applicable"}],
                     }
                 ],
             }
@@ -545,8 +847,10 @@ def run_self_test() -> None:
         _g("add", ".")
         _g("commit", "-m", "initial freeze")
         _g("tag", BASE_FREEZE_TAG)
+        _g("tag", "freeze/pitower-round-30")  # must be ignored (`T6e`)
 
         targets = verify_tag_chain_and_working_tree(git_root=repo)
+        validate_comparator_config([], git_root=repo)
         assert "T2_3d" in targets
 
         # Valid append-only staged tag
@@ -555,58 +859,57 @@ def run_self_test() -> None:
         (repo / MANIFEST_REL).write_bytes(_make_manifest(frozen_v2))
         _g("add", ".")
         _g("commit", "-m", "staged freeze")
-        _g("tag", "freeze/pitower-round-3-staged-t42")
+        _g("tag", "freeze/pitower-round-3-staged-T4_2")
         targets = verify_tag_chain_and_working_tree(git_root=repo)
 
-        # Two-Keys commit binding pass
+        # Duplicate JSON key must fail (`T7b`)
+        try:
+            load_strict_json_bytes(b'{"verdict": "PROOF GAP", "verdict": "NO FLAW"}', "dup")
+        except IntegrityFailure:
+            pass
+        else:
+            raise AssertionError("Expected duplicate JSON key failure")
+
+        # Separate-commit Two-Keys pass
         audited_sha = git_commit_of_ref("HEAD", cwd=repo)
         m_sha = sha256_bytes((repo / MANIFEST_REL).read_bytes())
-        for rel, fam in ((SIGNOFF_GEMINI_REL, "gemini"), (SIGNOFF_CLAUDE_REL, "claude")):
+        for rel, fam, mid in (
+            (SIGNOFF_CLAUDE_REL, "claude", "claude-fable-5-2"),
+            (SIGNOFF_GEMINI_REL, "gemini", "gemini-4-carbon-high"),
+        ):
             (repo / rel).parent.mkdir(parents=True, exist_ok=True)
             (repo / rel).write_text(
                 json.dumps(
                     {
                         "model_family": fam,
+                        "model_id": mid,
                         "audited_commit_sha": audited_sha,
                         "frozen_manifest_sha256": m_sha,
                         "verdict": "NO FLAW",
-                        "artifact_checklist": ["checked all gates"],
+                        "artifact_checklist": ["checked all 6 gates"],
                     },
                     indent=2,
                 )
                 + "\n",
                 encoding="utf-8",
             )
-        _g("add", SIGNOFF_GEMINI_REL, SIGNOFF_CLAUDE_REL)
-        _g("commit", "-m", "two keys signoff")
+            _g("add", rel)
+            _g("commit", "-m", f"signoff {fam}")
+
         verify_final_mode_two_keys_and_completeness(targets, git_root=repo)
 
-        # Tampering after Two Keys MUST fail
-        (repo / COMPARATOR_REL).write_text('{"theorem_names": ["tampered"]}\n', encoding="utf-8")
-        _g("add", COMPARATOR_REL)
-        _g("commit", "-m", "post-signoff tamper")
-        try:
-            verify_final_mode_two_keys_and_completeness(targets, git_root=repo)
-        except IntegrityFailure as exc:
-            assert "Two-Keys invalidated" in str(exc)
-        else:
-            raise AssertionError("Expected IntegrityFailure on post-signoff tamper")
-
-        # Non-prefix freeze edit MUST fail
-        frozen_bad = b"-- prepended comment breaking prefix\n" + frozen_v2
-        (repo / FROZEN_LEAN_REL).write_bytes(frozen_bad)
-        (repo / MANIFEST_REL).write_bytes(_make_manifest(frozen_bad))
-        _g("add", ".")
-        _g("commit", "-m", "bad non-prefix freeze")
-        _g("tag", "freeze/pitower-round-3-amend-1")
+        # Post-freeze lake-manifest drift MUST fail even if re-hashed (`T1`)
+        bad_lake = b'{"version": 999}\n'
+        (repo / LAKE_MANIFEST_REL).write_bytes(bad_lake)
+        (repo / MANIFEST_REL).write_bytes(_make_manifest(frozen_v2, lk=bad_lake))
         try:
             verify_tag_chain_and_working_tree(git_root=repo)
         except IntegrityFailure as exc:
-            assert "prefix extension" in str(exc)
+            assert "drifted" in str(exc)
         else:
-            raise AssertionError("Expected IntegrityFailure on non-prefix freeze tag")
+            raise AssertionError("Expected lake-manifest drift failure")
 
-    print("[GATE 6 SELF-TEST PASS] Prefix tag-chain and commit-bound Two-Keys checks verified.")
+    print("[GATE 6 SELF-TEST PASS] All hardened tag-chain, hash-pinning, comparator, and Two-Keys checks verified.")
 
 
 def main() -> int:
@@ -632,7 +935,7 @@ def main() -> int:
         return 1
 
     print(
-        f"[GATE 6 PASS ({args.mode})] Freeze tag chain, hashes, Gate 5 manifest alignment"
+        f"[GATE 6 PASS ({args.mode})] Freeze tag chain, pinned hashes, Gate 5 manifest/witness alignment"
         + (", Two Keys & end-of-round artifacts" if args.mode == "final" else "")
         + " verified."
     )

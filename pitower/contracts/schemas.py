@@ -25,6 +25,7 @@ CANDIDATES_DIR = CONTRACTS_DIR / "candidates"
 VERDICTS_DIR = CONTRACTS_DIR / "verdicts"
 LEAN_RESULTS_DIR = CONTRACTS_DIR / "lean_results"
 DIOPHANTINE_DIR = CONTRACTS_DIR / "diophantine"
+IRRATIONALITY_DIR = CONTRACTS_DIR / "irrationality"
 SCHEMAS_DIR = CONTRACTS_DIR / "schemas"
 
 TrackType = Literal[
@@ -299,9 +300,76 @@ class DiophantineReport(BaseModel):
     target_quantity: str
     summary: str
     metrics: dict[str, Any] = Field(default_factory=dict)
-    top_convergents: list[dict[str, Any]] = Field(default_factory=list)
+    top_convergents: list[dict[str, Any]] = Field(default_factory=dict if False else list)
     certified_norm_lower_bound: str | None = None
     created_at: str = Field(default_factory=utc_now_iso)
+
+
+class IrrationalityBenchmarkReport(BaseModel):
+    """Round 3 Track III certified irrationality-measure benchmark/replication report."""
+
+    schema_version: str = "3.0"
+    report_id: str
+    deliverable_id: Literal["T3.1", "T3.2a", "T3.3"]
+    benchmark_name: str
+    target_constant: str = "pi"
+    parameters: dict[str, Any] = Field(default_factory=dict)
+    exact_forms_verified_up_to_n: int = Field(ge=1)
+    padic_denominator_check_passed: bool
+    three_term_degeneracy_rejected: bool = True
+    saddle_point_exponent_interval: list[str] = Field(min_length=2, max_length=2)
+    recurrence_root_exponent_interval: list[str] = Field(min_length=2, max_length=2)
+    certified_upper_bound: str
+    published_reference_bound: str
+    reproduced_within_tolerance: bool
+    precision_dps: int = Field(ge=100)
+    notes: str = ""
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class ComputeLadderRungResult(BaseModel):
+    """Two-precision fractional-part verification record for one Track V ladder base."""
+
+    base_label: str
+    total_decimal_digits: int = Field(ge=1)
+    guard_precision_low_bits: int = Field(ge=32)
+    guard_precision_high_bits: int = Field(ge=32)
+    frac_prefix_low: str
+    frac_prefix_high: str
+    prefixes_agree: bool
+    non_integer_certified: bool
+
+
+class ComputeLadderReport(BaseModel):
+    """Round 3 Track V (`T5.1`) brute-force precision & two-precision ladder certificate."""
+
+    schema_version: str = "3.0"
+    report_id: str
+    deliverable_id: Literal["T5.1"] = "T5.1"
+    p_star_bits_pi: str
+    gap_to_round2_superroot_bits: str
+    operand_bytes_pb: str
+    scale_ratio_vs_314t_record: str
+    rungs: list[ComputeLadderRungResult]
+    all_rungs_verified: bool
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class DeadlockLogEntry(BaseModel):
+    """Protocol 3 Lean Deadlock Breaker tracking entry (`contracts/deadlock_log.jsonl`)."""
+
+    schema_version: str = "3.0"
+    entry_id: str
+    track: Literal["I", "II", "IV"]
+    theorem_name: str
+    module_path: str
+    started_at: str
+    stopped_at: str
+    strategies_attempted: list[str] = Field(min_length=1)
+    handoff_number_in_track: int = Field(ge=1, le=3)
+    delegate_thread_link: str | None = None
+    resolution: Literal["compiling_proof", "sublemma_decomposition", "refutation_amendment", "pending"]
+    recorded_at: str = Field(default_factory=utc_now_iso)
 
 
 def _write_json_strict(path: Path, data: dict[str, Any]) -> Path:
