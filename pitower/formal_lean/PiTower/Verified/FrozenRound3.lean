@@ -43,6 +43,9 @@ import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import Mathlib.FieldTheory.AlgebraicClosure
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 namespace PiTower.FrozenRound3
 

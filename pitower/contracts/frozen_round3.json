@@ -122,7 +122,10 @@
    "Mathlib.RingTheory.Algebraic.Basic",
    "Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis",
    "Mathlib.FieldTheory.IntermediateField.Adjoin.Basic",
-   "Mathlib.LinearAlgebra.LinearIndependent.Defs"
+   "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+   "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+   "Mathlib.FieldTheory.AlgebraicClosure",
+   "Mathlib.Analysis.Complex.Polynomial.Basic"
   ],
   "toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
@@ -146,8 +149,8 @@
   "import_header": {
    "permanent": true,
    "why": "Lean accepts imports only at the top of a file, Gate 6 accepts only byte-for-byte prefix extensions of this file, and Gate 5 requires every T_<id> and W_<name> to be defined in this module. So the import list cannot grow after the freeze tag. The staged T4_2 statement and every amendment T_<id>_v2 may use only declarations reachable from these imports.",
-   "transitive_modules": 4358,
-   "transitive_mathlib_modules": 2348,
+   "transitive_modules": 4784,
+   "transitive_mathlib_modules": 2774,
    "reachable_examples": [
     "Algebra.trdeg",
     "AlgebraicIndependent",
@@ -168,16 +171,18 @@
     "TensorProduct",
     "Cardinal",
     "Complex.exp",
-    "Complex.log"
-   ],
-   "not_reachable_examples": [
+    "Complex.log",
     "IsAlgClosed",
     "AlgebraicClosure",
     "IsAlgClosure",
+    "algebraicClosure",
+    "Complex.isAlgClosed"
+   ],
+   "not_reachable_examples": [
     "RatFunc",
     "FirstOrder.Language"
    ],
-   "alternative_offered": "Three further Mathlib imports (FieldTheory.IsAlgClosed.AlgebraicClosure, FieldTheory.AlgebraicClosure, Analysis.Complex.Polynomial.Basic) make IsAlgClosed, AlgebraicClosure, IsAlgClosure, the relative algebraicClosure and the instance Complex.isAlgClosed reachable (4784 modules, 2774 from Mathlib). The library root already loads all three (4933 modules, 2909 from Mathlib), so they add nothing to a whole-library replay. All 39 definitions elaborate to identical terms with or without them. Adding them is possible only before the freeze tag and needs both families."
+   "difference_from_the_reconciled_list": "The first eleven imports are the reconciled list. The last three were added by the Oracle so that the staged T4_2 statement can use Mathlib's algebraic-closure vocabulary (with the eleven alone IsAlgClosed, AlgebraicClosure and IsAlgClosure are not reachable: 4358 modules, 2348 from Mathlib). The library root already loads all three (4933 modules, 2909 from Mathlib), so they add nothing to a whole-library replay. All 39 definitions elaborate to identical terms with or without them. This variant counts only if the Coordinator integrates it; the eleven-import variant is its parent commit."
   },
   "verification": [
    "Run by the Oracle on 2026-11-28 on the committed bytes, with Lean 4.36.0 and the pinned Mathlib build.",
@@ -196,7 +201,7 @@
   ]
  },
  "hashes": {
-  "frozen_lean_sha256": "3f7a03758d34186280936f85f2891d95d99e176acb4a119c30cdbbb89808f63f",
+  "frozen_lean_sha256": "e6f66f8a7f0d42be50c1a0d944b4347bfa1ccd3bcc45414338d1e9c026780a9a",
   "lean_toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
   "lake_manifest_sha256": "68a4f04e19af040f6b774cf0bbba49bdfcad289b007c22313ffffa7c3737fcf4",
   "purposes_part1_sha256": "12f5bc49fcf4d690efd3ef93d3b18cd6d26671ab52715815c93133646b756b91"
@@ -206,7 +211,7 @@
   "computed_on": "the tree of commit a8a57e24a012c159ba2ddd91ac9b9bdcaad23dca plus the Oracle files",
   "frozen_lean": {
    "path": "pitower/formal_lean/PiTower/Verified/FrozenRound3.lean",
-   "bytes": 15172,
+   "bytes": 15321,
    "rule": "SHA-256 of the exact file bytes"
   },
   "lean_toolchain": {
