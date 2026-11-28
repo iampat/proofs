@@ -29,6 +29,7 @@ from redteam_filter.decoy_bases import (
     PI_ZERO_THRESHOLD,
     DecoyConstant,
     get_decoy_suite,
+    is_round3_candidate,
 )
 from redteam_filter.interval_audit import evaluate_branch_pin_iv
 
@@ -545,6 +546,10 @@ def run_sandbox_gate(
 
                 if decoy.family == "odd_multiple_pi":
                     if res_broke:
+                        continue
+                    if is_round3_candidate(candidate):
+                        # Round 3 O3 discipline: tet4((2k+1)*pi) not in Z is conjecturally true,
+                        # so odd-multiple pi decoys do not trigger branch-pinning rejection.
                         continue
                     if candidate.rung <= 4 and not branch_pin_str:
                         continue

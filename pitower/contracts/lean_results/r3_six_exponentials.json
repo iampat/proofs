@@ -1,0 +1,17 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T23:23:00+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/SixExponentials.lean",
+  "notes": "Round 3 Phase B Track I Silver (clean-room re-formalization): Proves Lang-Ramachandra's Six Exponentials Theorem (t1_4a : PiTower.FrozenRound3.T_T1_4a) using a 1-variable derivative-free auxiliary exponential sum, HasDerivAt frequency-shift non-vanishing, PiTower.SchneiderEngine (Siegel over O_K, Schwarz interpolation on M^3 grid zeros, Liouville norm bound) with parameters M0 = t^2, L = 2*t^3, R = (4t+1)*B_y*M, and deduces the uniform pi-power-tower disjunction (t1_4b : PiTower.FrozenRound3.T_T1_4b): for every nonzero real a, at least one of pi^(a*pi^k) (k in {1,2,3,4}) is transcendental over Q.",
+  "result_id": "r3_six_exponentials",
+  "rung": 6,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.SixExponentials.t1_4a",
+    "PiTower.SixExponentials.t1_4b"
+  ],
+  "zero_sorry_verified": true
+}

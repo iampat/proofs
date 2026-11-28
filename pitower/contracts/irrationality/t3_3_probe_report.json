@@ -1,0 +1,60 @@
+{
+  "benchmark_name": "Honest Time-Boxed Period Probe: Classical Beukers / Rhin-Viola Baseline & Barrier",
+  "certified_upper_bound": "5.513890626853008",
+  "created_at": "2026-11-28T23:29:29.834177+00:00",
+  "deliverable_id": "T3.3",
+  "exact_forms_verified_up_to_n": 50,
+  "notes": "Honest O5 negative frontier report: reproduced Beukers (1979) & Rhin-Viola (1996/2001) bounds for zeta(2) and zeta(3) from parameters alone in mpmath.iv, verified Ap\u00e9ry exact forms up to n=50, and confirmed classical 2D/3D Beukers-RV families plateau strictly above late-2026 baselines (zeta(2) < 4.62675, zeta(3) < 5.4197). No T3.3 breakthrough claimed.",
+  "padic_denominator_check_passed": true,
+  "parameters": {
+    "barrier_analysis": {
+      "zeta2_classical_floor_explanation": "2D Euler/Beukers integrals under the S_5 group plateau near 5.44 (RV96), and even dual Barnes/Whipple coincidences (Zudilin 2014 near 5.10; Giraudin 2026 near 5.02) plateau well above Leibtag et al. (arXiv:2610.27799: < 4.62675), which uses non-classical higher-dimensional / generalized hypergeometric families.",
+      "zeta3_classical_floor_explanation": "3D Euler/Beukers integrals under Phi_1920 plateau near 5.51 (RV01 and Giraudin 2026 perturbation), strictly above Leibtag et al. (arXiv:2610.27799: < 5.4197) because the arithmetic denominator growth c_2 = M + N + Q - (int_{Omega} + int_{Omega'}) leaves (c_0 + c_1)/(c_0 - c_2) > 5.51."
+    },
+    "breakthrough_claimed": false,
+    "dated_2026_baselines": {
+      "L(2, chi_-3)": {
+        "bound": "13.6839",
+        "source": "Litsey (slitsey/catalan-irrationality-measure, 2026-10)"
+      },
+      "catalan_G": {
+        "bound": "270",
+        "source": "Litsey (slitsey/catalan-irrationality-measure, 2026-10)"
+      },
+      "zeta(2)": {
+        "bound": "4.62675",
+        "source": "Leibtag et al. (arXiv:2610.27799, 2026-10-20)"
+      },
+      "zeta(3)": {
+        "bound": "5.4197",
+        "source": "Leibtag et al. (arXiv:2610.27799, 2026-10-20)"
+      }
+    },
+    "probe_best": {
+      "zeta2_best": "5.44124250745141",
+      "zeta3_best": "5.513890626853008"
+    },
+    "reproduced_classical_bounds": {
+      "beukers_1979_zeta2": "11.8507821910523",
+      "beukers_1979_zeta3": "13.4178202333538",
+      "rv01_2001_zeta3": "5.51389062685301",
+      "rv96_1996_zeta2": "5.44124250745141",
+      "zudilin_2014_first_zeta2": "5.57728968280464"
+    }
+  },
+  "precision_dps": 100,
+  "published_reference_bound": "5.4197",
+  "recurrence_root_exponent_interval": [
+    "3.52549434807817210093044",
+    "3.52549434807817210093044"
+  ],
+  "report_id": "t3_3_probe_report",
+  "reproduced_within_tolerance": false,
+  "saddle_point_exponent_interval": [
+    "3.52549434807817210093044",
+    "3.52549434807817210093044"
+  ],
+  "schema_version": "3.0",
+  "target_constant": "zeta(3)",
+  "three_term_degeneracy_rejected": true
+}

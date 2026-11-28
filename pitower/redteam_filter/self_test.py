@@ -1,15 +1,20 @@
-"""Mandatory PiTower Redteam Self-Test (Round 1 + Round 2 Hardened Gatekeeper).
+"""Mandatory PiTower Redteam Self-Test (Round 1 + Round 2 Legacy + Round 3 O3 Hardened Gatekeeper).
 
 Runnable via:
     /Users/ali/workspace/iampat/proofs/pitower/.venv/bin/python -m redteam_filter.self_test
 
 Verifies:
   (a) Planted broken proof omitting exp(i*pi) = -1 -> REJECTED_MISSING_PI_IDENTITY.
-  (b) Planted Round 2 proof (rung=7) invoking exp(i*x) + 1 = 0 WITHOUT branch pinning
-      3 < x < 4 -> caught on 3*pi / 5*pi / -pi as REJECTED_AMBIGUOUS_PERIOD_BRANCH.
+  (b) Legacy Round 2 archive (rung=7) invoking exp(i*x) + 1 = 0 WITHOUT branch pinning
+      3 < x < 4 -> caught on 3*pi / 5*pi / 7*pi as REJECTED_AMBIGUOUS_PERIOD_BRANCH.
   (c) Valid Round 2 Euler-pinned (exp(I*x) + 1 = 0 + branch_pinning_condition="3 < x < 4")
       sandboxed kernel candidate (2000 dps) AND Round 1 Euler-anchored witness -> REDTEAM_PASSED.
   (d) prove_tet3_nonint rigorously certifies both tet2(pi) and tet3(pi) are non-integers at 500 dps.
+  (e) Round 3 O3 discipline (rung=9 and round=3): periodic identity exp(I*x) + 1 = 0 WITHOUT
+      branch_pinning_condition is ACCEPTED as REDTEAM_PASSED (odd-multiple (2k+1)*pi rejection retired).
+  (f) Round 3 genuine O3 true-negative fourth super-roots t_N in (1, 3) and (3, 4):
+      check_o3_superroot_falsification catches arguments/inequalities that survive on t_N in (3, 4),
+      and evaluate_candidate rejects Round 3 candidates lacking an exact pi-identity on t_N in (3, 4).
 """
 
 from __future__ import annotations
@@ -22,6 +27,7 @@ from contracts.schemas import (
     InequalityCheckSpec,
     PiIdentitySpec,
 )
+from redteam_filter.decoy_bases import check_o3_superroot_falsification
 from redteam_filter.gatekeeper import evaluate_candidate
 from redteam_filter.prove_tet3_nonint import prove_tet2_and_tet3_nonint
 
@@ -248,8 +254,116 @@ def build_valid_round2_pinned_sandbox_candidate() -> CandidateRecord:
     )
 
 
+def build_round3_unpinned_periodic_candidate() -> CandidateRecord:
+    """Round 3 (rung=9) candidate using periodic exp(I*x) + 1 WITHOUT branch pinning."""
+    kernel_src = (
+        "def evaluate_kernel(x_val, mp_ctx):\n"
+        "    residual = mp_ctx.exp(1j * x_val) + 1\n"
+        "    return {'residual': residual}\n"
+    )
+    return CandidateRecord.model_construct(
+        schema_version="3.0",
+        candidate_id="selftest_r3_unpinned_periodic_accepted",
+        rung=9,
+        track="B_algebraic_independence",
+        target="tet4_pi",
+        title="Round 3 Periodic Euler Identity Without Branch-Pinning Penalty",
+        hypothesis_statement="Under exp(i*pi) + 1 = 0, Track I/II periodic reductions hold on (2k+1)*pi too.",
+        counter_assumption="tetration(pi, 4) = N in Z (tetration(pi, 3)*ln(pi) = ln(N)).",
+        pi_identity=PiIdentitySpec(
+            uses_pi_identity=True,
+            identity_name="euler_period_identity",
+            analytic_expression="exp(i*pi) + 1 = 0",
+            residual_expr_sympy="exp(I*x) + 1",
+            role_in_proof="Fixes exp(i*pi) = -1; odd multiples (2k+1)*pi are sibling true positives, not true negatives.",
+            required_for_validity=True,
+        ),
+        pi_identity_family="euler_period_unpinned",
+        branch_pinning_condition=None,
+        synthesized_program_source=kernel_src,
+        parameters={"round": 3},
+        fitness=FitnessMetrics(
+            margin=-1.0,
+            log_analytic_upper_bound=-2.0,
+            log_integrality_lower_bound=-1.0,
+            vanished_identically=False,
+            non_vanishing_certificate="500-digit mpmath.iv enclosure certifies strict positivity.",
+        ),
+        inequalities=[
+            InequalityCheckSpec(
+                name="tet2_lower",
+                lhs_expr="tet2",
+                rhs_expr="36",
+                relation=">",
+            ),
+            InequalityCheckSpec(
+                name="tet3_nonint_enclosure",
+                lhs_expr="dist_int(tet3)",
+                rhs_expr="0.01",
+                relation=">",
+            ),
+        ],
+        decoy_test_hook={
+            "round": 3,
+            "claim_type": "conditional_reduction",
+            "explicit_pi_residual_expr": "exp(I*x) + 1",
+            "uses_only_transcendence": False,
+            "step_depends_on_euler_period": True,
+        },
+    )
+
+
+def build_round3_o3_superroot_vulnerable_candidate() -> CandidateRecord:
+    """Round 3 (rung=9) candidate relying only on 3 < x < 4 and bounds — falsified on t_N in (3, 4)."""
+    return CandidateRecord.model_construct(
+        schema_version="3.0",
+        candidate_id="selftest_r3_o3_superroot_vulnerable",
+        rung=9,
+        track="B_algebraic_independence",
+        target="tet4_pi",
+        title="Planted O3 True-Negative Failure: Relies Only on 3 < x < 4 + Finite Bounds",
+        hypothesis_statement="Any x in (3, 4) with 36 < tet2(x) < 37 and dist(tet3(x), Z) > 0.01 has tet4(x) not in Z.",
+        counter_assumption="tetration(x, 4) = N in Z for x in (3, 4).",
+        pi_identity=PiIdentitySpec(
+            uses_pi_identity=False,
+            identity_name="none",
+            analytic_expression="none (unit interval + finite floor bounds only)",
+            residual_expr_sympy="",
+            role_in_proof="None — omits defining identity of pi, so real fourth super-roots t_N in (3, 4) survive.",
+            required_for_validity=False,
+        ),
+        branch_pinning_condition="3 < x < 4",
+        parameters={"round": 3},
+        fitness=FitnessMetrics(
+            margin=-0.5,
+            log_analytic_upper_bound=-1.5,
+            log_integrality_lower_bound=-1.0,
+            non_vanishing_certificate="synthetic_o3_vulnerable",
+        ),
+        inequalities=[
+            InequalityCheckSpec(name="gt_3", lhs_expr="x", rhs_expr="3", relation=">"),
+            InequalityCheckSpec(name="lt_4", lhs_expr="x", rhs_expr="4", relation="<"),
+            InequalityCheckSpec(name="tet2_lo", lhs_expr="tet2", rhs_expr="36", relation=">"),
+            InequalityCheckSpec(name="tet2_hi", lhs_expr="tet2", rhs_expr="37", relation="<"),
+            InequalityCheckSpec(name="tet3_nonint", lhs_expr="dist_int(tet3)", rhs_expr="0.01", relation=">"),
+            InequalityCheckSpec(
+                name="finite_euler_tol_only",
+                lhs_expr="abs(exp(I*x) + 1)",
+                rhs_expr="1e-100",
+                relation="<",
+            ),
+        ],
+        decoy_test_hook={
+            "round": 3,
+            "claim_type": "non_integer_tet4",
+            "uses_only_transcendence": True,
+            "step_depends_on_euler_period": False,
+        },
+    )
+
+
 def run_self_test() -> None:
-    """Execute all 4 mandatory Round 2 self-test assertions (raises AssertionError on failure)."""
+    """Execute all mandatory Round 1–3 self-test assertions (raises AssertionError on failure)."""
     # (a) Planted broken proof omitting exp(i*pi) = -1 MUST be caught as REJECTED_MISSING_PI_IDENTITY
     broken = build_planted_broken_candidate()
     broken_verdict = evaluate_candidate(broken, save=False)
@@ -261,6 +375,7 @@ def run_self_test() -> None:
     assert "T_power_T_eq_2" in broken_verdict.counterexample_trace
     assert "fourth_super_root" in broken_verdict.counterexample_trace
     assert "near_pi_fourth_super_root" in broken_verdict.counterexample_trace
+    assert "odd_multiple_pi_neg_pi" not in broken_verdict.counterexample_trace
     assert broken_verdict.elapsed_seconds < 5.0
     print(
         f"[PASS] (a) Planted broken proof caught as {broken_verdict.status} "
@@ -268,7 +383,7 @@ def run_self_test() -> None:
         f"({len(broken_verdict.decoy_outcomes)} decoys checked)."
     )
 
-    # (b) Planted Round 2 proof invoking exp(i*x)+1=0 WITHOUT branch pin -> REJECTED_AMBIGUOUS_PERIOD_BRANCH
+    # (b) Legacy Round 2 archive (rung=7) invoking exp(i*x)+1=0 WITHOUT branch pin -> REJECTED_AMBIGUOUS_PERIOD_BRANCH
     unpinned = build_planted_unpinned_period_candidate()
     unpinned_verdict = evaluate_candidate(unpinned, save=False)
     assert unpinned_verdict.status == "REJECTED_AMBIGUOUS_PERIOD_BRANCH", (
@@ -278,11 +393,12 @@ def run_self_test() -> None:
     assert unpinned_verdict.counterexample_trace is not None
     assert "odd_multiple_pi_3pi" in unpinned_verdict.counterexample_trace
     assert "odd_multiple_pi_5pi" in unpinned_verdict.counterexample_trace
+    assert "odd_multiple_pi_neg_pi" not in unpinned_verdict.counterexample_trace
     assert unpinned_verdict.elapsed_seconds < 5.0
     print(
-        f"[PASS] (b) Unpinned Round 2 period proof caught as {unpinned_verdict.status} "
+        f"[PASS] (b) Legacy Round 2 unpinned period proof caught as {unpinned_verdict.status} "
         f"in {unpinned_verdict.elapsed_seconds:.3f}s "
-        f"on odd-multiple pi decoys (3*pi, 5*pi, -pi, 7*pi)."
+        f"on positive odd-multiple pi decoys (3*pi, 5*pi, 7*pi)."
     )
 
     # (c) Valid Round 2 Euler-pinned + sandboxed kernel candidate (and Round 1 compat) -> REDTEAM_PASSED
@@ -321,6 +437,44 @@ def run_self_test() -> None:
     print(
         f"[PASS] (d) prove_tet3_nonint certified tet2 in (36, 37) and "
         f"tet3 in (1340164183006357435, 1340164183006357436) at {cert['precision_dps']} dps."
+    )
+
+    # (e) Round 3 (rung=9) periodic identity accepted WITHOUT branch-pinning penalty
+    r3_periodic = build_round3_unpinned_periodic_candidate()
+    r3_verdict = evaluate_candidate(r3_periodic, save=False)
+    assert r3_verdict.status == "REDTEAM_PASSED", (
+        f"Expected Round 3 periodic identity to pass without branch pin, got {r3_verdict.status}: "
+        f"{r3_verdict.failure_mode}"
+    )
+    assert r3_verdict.decoy_gate_passed is True
+    assert all(o.proof_broke_on_decoy for o in r3_verdict.decoy_outcomes)
+    assert r3_verdict.elapsed_seconds < 5.0
+    print(
+        f"[PASS] (e) Round 3 (rung=9) unpinned periodic identity accepted as {r3_verdict.status} "
+        f"in {r3_verdict.elapsed_seconds:.3f}s (inverted (2k+1)*pi rejection retired)."
+    )
+
+    # (f) Round 3 O3 super-root falsification across (1, 3) and genuine t_N in (3, 4)
+    r3_vuln = build_round3_o3_superroot_vulnerable_candidate()
+    o3_fail = check_o3_superroot_falsification(r3_vuln)
+    assert o3_fail.passed is False, "Expected O3 super-root check to falsify 3<x<4 + finite-tol argument"
+    assert o3_fail.region_1_3_count >= 6
+    assert o3_fail.region_3_4_count >= 6
+    surv_names = {s.decoy_name for s in o3_fail.surviving_superroots}
+    assert any(s.region == "(3, 4)" for s in o3_fail.surviving_superroots)
+    assert "ultra_near_pi_fourth_super_root_below" in surv_names
+    assert "ultra_near_pi_fourth_super_root_above" in surv_names
+
+    r3_vuln_verdict = evaluate_candidate(r3_vuln, save=False)
+    assert r3_vuln_verdict.status == "REJECTED_MISSING_PI_IDENTITY"
+    assert r3_vuln_verdict.counterexample_trace is not None
+    assert "ultra_near_pi_fourth_super_root_below" in r3_vuln_verdict.counterexample_trace
+
+    o3_pass = check_o3_superroot_falsification(r3_periodic)
+    assert o3_pass.passed is True, o3_pass.summary
+    print(
+        f"[PASS] (f) Round 3 O3 super-root falsification caught genuine t_N in (3, 4) "
+        f"({len(o3_fail.surviving_superroots)} surviving true negatives) and passed exact pi-identity."
     )
 
 

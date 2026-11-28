@@ -20,8 +20,10 @@ from contracts.schemas import (
 )
 from redteam_filter.decoy_bases import (
     FOURTH_SUPER_ROOT_TARGETS,
+    FOURTH_SUPER_ROOT_UNIT_EXPONENTS_10,
     ODD_MULTIPLE_PI_FACTORS,
     THIRD_SUPER_ROOT_TARGETS,
+    check_o3_superroot_falsification,
     evaluate_decoy_gate,
     get_decoy_suite,
 )
@@ -36,6 +38,8 @@ from redteam_filter.sandbox_gate import audit_program_ast
 from redteam_filter.self_test import (
     build_planted_broken_candidate,
     build_planted_unpinned_period_candidate,
+    build_round3_o3_superroot_vulnerable_candidate,
+    build_round3_unpinned_periodic_candidate,
     build_valid_euler_anchored_candidate,
     build_valid_round2_pinned_sandbox_candidate,
     run_self_test,
@@ -92,7 +96,12 @@ def _make_candidate(
 
 def test_decoy_suite_high_precision_accuracy() -> None:
     decoys = get_decoy_suite()
-    assert len(decoys) >= 18
+    assert len(decoys) >= 21
+
+    # Negative real bases (like -pi) must NOT appear in the decoy suite
+    assert -1 not in ODD_MULTIPLE_PI_FACTORS
+    assert ODD_MULTIPLE_PI_FACTORS == (3, 5, 7)
+    assert all("neg_pi" not in d.name for d in decoys)
 
     by_family = {}
     for d in decoys:
@@ -101,14 +110,20 @@ def test_decoy_suite_high_precision_accuracy() -> None:
     assert len(by_family) == 8
     assert len(by_family["T_power_T_eq_2"]) == 1
     assert len(by_family["third_super_root"]) == len(THIRD_SUPER_ROOT_TARGETS)
-    assert len(by_family["fourth_super_root"]) == len(FOURTH_SUPER_ROOT_TARGETS)
-    assert len(by_family["near_pi_fourth_super_root"]) == 1
+    assert len(by_family["fourth_super_root"]) == (
+        len(FOURTH_SUPER_ROOT_TARGETS) + len(FOURTH_SUPER_ROOT_UNIT_EXPONENTS_10)
+    )
+    assert len(by_family["near_pi_fourth_super_root"]) == 2
     assert len(by_family["odd_multiple_pi"]) == len(ODD_MULTIPLE_PI_FACTORS)
-    assert len(by_family["ultra_near_pi_fourth_super_root"]) >= 1
+    assert len(by_family["ultra_near_pi_fourth_super_root"]) == 2
     assert len(by_family["algebraic_base"]) >= 1
     assert len(by_family["liouville_base"]) >= 1
 
     with mp.workdps(520):
+        # All decoys are strictly positive real bases (valid for positive real tetration)
+        for d in decoys:
+            assert d.value_mpf(520) > 0, f"Invalid non-positive decoy {d.name}"
+
         # Verify T^T = 2 to 500 digits
         t_decoy = by_family["T_power_T_eq_2"][0]
         T = t_decoy.value_mpf(520)
@@ -123,30 +138,51 @@ def test_decoy_suite_high_precision_accuracy() -> None:
             assert abs((s ** (s ** s)) - d.target_integer_N) < mp.mpf("1e-485")
             assert abs(mp.exp(1j * s) + 1) > mp.mpf("1e-2")
 
-        # Verify fourth super-roots tet3(t_N)*ln(t_N) = ln(N) to 490+ digits
+        # Verify fourth super-roots in both (1, 3) and (3, 4) solve tet3(t)*ln(t) = ln(N)
+        unit_3_4_count = 0
         for d in by_family["fourth_super_root"]:
             t = d.value_mpf(520)
-            assert d.target_integer_N is not None
+            log_target = d.log_target_mpf(520)
+            assert log_target is not None
             t3 = mp.exp((t ** t) * mp.log(t))
-            assert abs(t3 * mp.log(t) - mp.log(d.target_integer_N)) < mp.mpf("1e-485")
+            rel_err = abs(t3 * mp.log(t) - log_target) / abs(log_target)
+            assert rel_err < mp.mpf("1e-485")
             assert abs(mp.exp(1j * t) + 1) > mp.mpf("1e-3")
+            if 3 < t < 4:
+                unit_3_4_count += 1
+        assert unit_3_4_count == len(FOURTH_SUPER_ROOT_UNIT_EXPONENTS_10)
 
-        # Verify near-pi fourth super-root is within 1e-19 of pi yet violates Euler's identity
-        near = by_family["near_pi_fourth_super_root"][0]
-        t_near = near.value_mpf(520)
-        dist = abs(t_near - mp.pi)
-        assert mp.mpf("0") < dist < mp.mpf("1e-19")
-        euler_res = abs(mp.exp(1j * t_near) + 1)
-        assert euler_res > mp.mpf("1e-22")
+        # Verify near-pi fourth super-roots bracket pi in (3, 4) and violate Euler's identity
+        near_vals = [d.value_mpf(520) for d in by_family["near_pi_fourth_super_root"]]
+        assert any(3 < t < mp.pi for t in near_vals)
+        assert any(mp.pi < t < 4 for t in near_vals)
+        for d in by_family["near_pi_fourth_super_root"]:
+            t_near = d.value_mpf(520)
+            log_target = d.log_target_mpf(520)
+            assert log_target is not None
+            t3_near = mp.exp((t_near ** t_near) * mp.log(t_near))
+            assert abs(t3_near * mp.log(t_near) - log_target) < mp.mpf("1e-485")
+            dist = abs(t_near - mp.pi)
+            assert mp.mpf("0") < dist < mp.mpf("1e-19")
+            euler_res = abs(mp.exp(1j * t_near) + 1)
+            assert euler_res > mp.mpf("1e-22")
 
         # Verify odd-multiple period decoys satisfy exp(i*alpha) + 1 == 0 identically
         for d in by_family["odd_multiple_pi"]:
             alpha = d.value_mpf(520)
+            assert alpha > 0
             assert abs(mp.exp(1j * alpha) + 1) < mp.mpf("1e-500")
 
-        # Verify ultra-near-pi decoys satisfy 0 < |t_ultra - pi| < 1e-100 and |exp(i*t_ultra)+1| > 0
+        # Verify genuine ultra-near-pi fourth super-roots in (3, 4) bracket pi with 0 < |t - pi| < 1e-100
+        ultra_vals = [d.value_mpf(520) for d in by_family["ultra_near_pi_fourth_super_root"]]
+        assert any(3 < t < mp.pi for t in ultra_vals)
+        assert any(mp.pi < t < 4 for t in ultra_vals)
         for d in by_family["ultra_near_pi_fourth_super_root"]:
             t_u = d.value_mpf(520)
+            log_target = d.log_target_mpf(520)
+            assert log_target is not None
+            t3_u = mp.exp((t_u ** t_u) * mp.log(t_u))
+            assert abs(t3_u * mp.log(t_u) - log_target) < mp.mpf("1e-485")
             dist_u = abs(t_u - mp.pi)
             assert mp.mpf("0") < dist_u < mp.mpf("1e-100")
             assert abs(mp.exp(1j * t_u) + 1) > mp.mpf("1e-200")
@@ -155,6 +191,15 @@ def test_decoy_suite_high_precision_accuracy() -> None:
         for d in by_family["algebraic_base"] + by_family["liouville_base"]:
             alpha = d.value_mpf(520)
             assert abs(mp.exp(1j * alpha) + 1) > mp.mpf("1e-3")
+
+    # Also verify 2000+ dps equation residuals for (3, 4) fourth super-roots
+    with mp.workdps(2040):
+        for d in by_family["near_pi_fourth_super_root"] + by_family["ultra_near_pi_fourth_super_root"]:
+            t_hi = d.value_mpf(2040)
+            log_hi = d.log_target_mpf(2040)
+            assert log_hi is not None
+            t3_hi = mp.exp((t_hi ** t_hi) * mp.log(t_hi))
+            assert abs(t3_hi * mp.log(t_hi) - log_hi) / abs(log_hi) < mp.mpf("1e-2015")
 
 
 @pytest.mark.parametrize(
@@ -523,3 +568,61 @@ def test_round2_2000_dps_auto_precision_and_round1_backward_compat() -> None:
         assert re_verdict.status == orig_verdict.status, (
             f"Round 1 regression on {cpath.name}: expected {orig_verdict.status}, got {re_verdict.status}"
         )
+
+
+def test_round3_retires_odd_multiple_pi_rejection() -> None:
+    # rung=9 periodic candidate WITHOUT branch pinning MUST pass (no REJECTED_AMBIGUOUS_PERIOD_BRANCH)
+    r3_unpinned = build_round3_unpinned_periodic_candidate()
+    v_r3 = evaluate_candidate(r3_unpinned, save=False)
+    assert v_r3.status == "REDTEAM_PASSED", f"Round 3 periodic failed: {v_r3.failure_mode}"
+    assert v_r3.decoy_gate_passed is True
+    assert all(o.proof_broke_on_decoy for o in v_r3.decoy_outcomes)
+
+    # Also test schema-validated Round 3 candidate via parameters={"round": 3} and sin(x)
+    r3_meta = _make_candidate(
+        candidate_id="r3_round_meta_sin",
+        rung=8,
+        residual_expr_sympy="sin(x)",
+        branch_pinning_condition=None,
+        parameters={"round": 3},
+    )
+    v_meta = evaluate_candidate(r3_meta, save=False)
+    assert v_meta.status == "REDTEAM_PASSED", f"Round 3 metadata failed: {v_meta.failure_mode}"
+
+    # Legacy Round 2 (rung=7) unpinned periodic candidate STILL fails for archive compatibility
+    v_r2_legacy = evaluate_candidate(build_planted_unpinned_period_candidate(), save=False)
+    assert v_r2_legacy.status == "REJECTED_AMBIGUOUS_PERIOD_BRANCH"
+
+
+def test_round3_o3_superroot_falsification_in_1_3_and_3_4() -> None:
+    # 1. Generic Track II inequality claiming tet4(x) not in Z for x > 1 fails in BOTH (1, 3) and (3, 4)
+    res_generic = check_o3_superroot_falsification(
+        [
+            InequalityCheckSpec(name="x_gt_1", lhs_expr="x", rhs_expr="1", relation=">"),
+            InequalityCheckSpec(name="tet2_gt_1", lhs_expr="tet2", rhs_expr="1", relation=">"),
+        ]
+    )
+    assert res_generic.passed is False
+    assert res_generic.region_1_3_count >= 6
+    assert res_generic.region_3_4_count >= 6
+    assert any(s.region == "(1, 3)" for s in res_generic.surviving_superroots)
+    assert any(s.region == "(3, 4)" for s in res_generic.surviving_superroots)
+
+    # 2. Localized 3 < x < 4 + tet2/tet3 bounds + finite Euler tolerance fails on genuine t_N in (3, 4)
+    vuln = build_round3_o3_superroot_vulnerable_candidate()
+    res_vuln = check_o3_superroot_falsification(vuln)
+    assert res_vuln.passed is False
+    assert all(s.region == "(3, 4)" for s in res_vuln.surviving_superroots)
+    surv_names = {s.decoy_name for s in res_vuln.surviving_superroots}
+    assert "ultra_near_pi_fourth_super_root_below" in surv_names
+    assert "ultra_near_pi_fourth_super_root_above" in surv_names
+
+    v_vuln = evaluate_candidate(vuln, save=False)
+    assert v_vuln.status == "REJECTED_MISSING_PI_IDENTITY"
+    assert v_vuln.counterexample_trace is not None
+    assert "ultra_near_pi_fourth_super_root_below" in v_vuln.counterexample_trace
+
+    # 3. Valid exact pi-identity breaks on all super-roots in both (1, 3) and (3, 4)
+    res_valid = check_o3_superroot_falsification(build_round3_unpinned_periodic_candidate())
+    assert res_valid.passed is True, res_valid.summary
+    assert res_valid.surviving_superroots == ()
