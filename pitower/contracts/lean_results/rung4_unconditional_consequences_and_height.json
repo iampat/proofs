@@ -1,0 +1,20 @@
+{
+  "candidate_id": "trackB_unconditional_height_enclosure_g00_9039df1cbd",
+  "checked_at": "2026-11-28T07:02:14.778210+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/ConditionalReductions.lean",
+  "notes": "Unconditional consequences of tetration Real.pi 4 = N (N : \u2124): Irrational (tetration Real.pi 3), Transcendental \u211a (tetration Real.pi 3 * Real.log Real.pi), and height lower bounds 3^27 < tetration Real.pi 3, 3^(3^27) < tetration Real.pi 4, and 3^(3^27) < N (covers trackB_rational_consecutive_exclusion_g00_3edfc98675 and trackB_unconditional_log_transcendence_tet4_int_g00_76f25b0ed7). Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung4_unconditional_consequences_and_height",
+  "rung": 4,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.tet4_int_implies_irrational_tet3",
+    "PiTower.tet4_int_implies_transcendental_tet3_mul_log_pi",
+    "PiTower.three_pow_27_lt_tet3_pi",
+    "PiTower.three_pow_three_pow_27_lt_tet4_pi",
+    "PiTower.tet4_pi_eq_int_gt_three_pow_three_pow_27"
+  ],
+  "zero_sorry_verified": true
+}

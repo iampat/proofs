@@ -1,0 +1,16 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T06:48:50.190641+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/PiTranscendental.lean",
+  "notes": "Unconditional Lean 4 + Mathlib v4.36.0 proof of `Transcendental \u211a Real.pi` combining `LindemannWeierstrass.exp_polynomial_approx`, symmetric-polynomial integrality (`aevalMultiset_map_aroots_mem_range_algebraMap` / `pow_smul_sum_map_aroots_aeval_mem_range_algebraMap`), and Euler's identity `Complex.exp (Real.pi * Complex.I) = -1`. Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung2_pi_transcendental",
+  "rung": 2,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.transcendental_pi"
+  ],
+  "zero_sorry_verified": true
+}

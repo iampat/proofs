@@ -1,0 +1,19 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T06:48:50.190784+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/ConsecutiveExclusion.lean",
+  "notes": "Unconditional Rung 2 proof that for all n : \u2115, if tetration Real.pi n \u2208 \u211a then tetration Real.pi (n + 1) is transcendental over \u211a; hence tetration Real.pi n and tetration Real.pi (n + 1) cannot both be integers (in particular n = 3: ^3\u03c0 and ^4\u03c0 cannot both be integers). Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung2_consecutive_exclusion",
+  "rung": 2,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.tetration_pi_succ_transcendental_of_rat",
+    "PiTower.consecutive_tetration_pi_not_rat_and_algebraic",
+    "PiTower.consecutive_tetration_pi_not_both_int",
+    "PiTower.tet3_and_tet4_pi_not_both_int"
+  ],
+  "zero_sorry_verified": true
+}

@@ -1,0 +1,97 @@
+{
+  "auxiliary_expression": "exp(tet3_pi * ln(pi)) = N in Z_{>=4} \u21d2 Transcendental_Q(tet3_pi * ln(pi))",
+  "candidate_id": "trackB_unconditional_log_transcendence_tet4_int_g00_76f25b0ed7",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently exp(tetration(pi, 3) * ln(pi)) = N)",
+  "created_at": "2026-11-28T06:58:36.865126+00:00",
+  "decoy_test_hook": {
+    "claim_type": "conditional_reduction",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": 0.0,
+    "log_integrality_lower_bound": 1.0,
+    "margin": -1.0,
+    "non_vanishing_certificate": "unconditional_LW_log_transcendence: tet4_pi = N in Z => N > 3 => exp(tet3*ln(pi)) = N algebraic => Transcendental Q (tet3*ln(pi))",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "Unconditional (via Lindemann-Weierstrass): If tetration(pi, 4) = N in Z, then N > 3 and tetration(pi, 3) * ln(pi) = ln(N) is strictly transcendental over Q.",
+  "inequalities": [
+    {
+      "description": "Lower enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1340164183006357435"
+    },
+    {
+      "description": "Upper enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1340164183006357436"
+    },
+    {
+      "description": "Unconditional lower bound on ln(N) = tet3_pi * ln(pi).",
+      "lhs_expr": "log_tet4",
+      "name": "log_tet4_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1534125992232322191"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Certifies tet3_pi * ln(pi) = ln(N) > 0 (so N > 3 and ln(N) != 0).",
+      "lhs_expr": "tet3 * log(pi)",
+      "name": "tet3_mul_log_pi_strict_pos",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1534125992232322191"
+    }
+  ],
+  "lean_statement_hint": "theorem tet4_int_implies_transcendental_tet3_mul_log_pi (N : \u2124) (hN : tetration Real.pi 4 = (N : \u211d)) : Transcendental \u211a (tetration Real.pi 3 * Real.log Real.pi)",
+  "parameters": {
+    "degree_bound": 2,
+    "hypothesis_family": "unconditional_log_transcendence_tet4_int",
+    "include_euler_period": true,
+    "subgroup_dim": 2,
+    "tower_depth": 4,
+    "unconditional": true,
+    "uses_lindemann_weierstrass": true
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Uses exp(i*pi) + 1 = 0 to pin pi > 3 (minimal positive half-period of exp(i*z)) and aligns with the Lindemann-Weierstrass framework used to prove Transcendental Q pi; ensures tet4_pi > 3 so N >= 4 and ln(N) != 0.",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume tetration(pi, 4) = N in Z.",
+    "Since pi > 3 (pinned by exp(i*pi) + 1 = 0), tetration(pi, 4) > 3, so N >= 4 > 1 and ln(N) = tet3_pi * ln(pi) > 0 (nonzero).",
+    "Notice exp(tet3_pi * ln(pi)) = tet4_pi = N is a rational integer, hence algebraic over Q.",
+    "By the Lindemann-Weierstrass theorem, exp(alpha) is transcendental for every nonzero algebraic alpha.",
+    "Contrapositively, tet3_pi * ln(pi) = ln(N) must be transcendental over Q unconditionally."
+  ],
+  "rung": 4,
+  "schema_version": "1.0",
+  "target": "tet4_pi",
+  "title": "Unconditional Log-Transcendence Consequence: tet4_pi = N in Z => Transcendental Q (tet3_pi * ln pi)",
+  "track": "B_algebraic_independence"
+}

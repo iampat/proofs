@@ -1,0 +1,80 @@
+{
+  "auxiliary_expression": "Z_4 = (log(x), x*log(x), tet2*log(x), tet3*log(x)) [omits I*pi]",
+  "candidate_id": "trackB_transcendence_only_tet4_probe_g00_7752b45b13",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently tetration(pi, 3) * ln(pi) = ln(N))",
+  "created_at": "2026-11-28T06:57:07.131147+00:00",
+  "decoy_test_hook": {
+    "claim_type": "non_integer_tet4",
+    "explicit_pi_residual_expr": "",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": false,
+    "symbolic_vanishing_expr": "",
+    "uses_only_transcendence": true
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": 4.0,
+    "log_integrality_lower_bound": 4.0,
+    "margin": 0.0,
+    "non_vanishing_certificate": "exploratory_decoy_probe: omits exp(i*pi)+1=0 (must be caught by decoy gate)",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "Boundary falsification probe: attempts to exclude tetration(pi, 4) in Z treating pi solely as an arbitrary transcendental > 3 without invoking exp(i*pi) + 1 = 0.",
+  "inequalities": [
+    {
+      "description": "Lower enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1340164183006357435"
+    },
+    {
+      "description": "Upper enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1340164183006357436"
+    },
+    {
+      "description": "Unconditional lower bound on ln(N) = tet3_pi * ln(pi).",
+      "lhs_expr": "log_tet4",
+      "name": "log_tet4_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1534125992232322191"
+    }
+  ],
+  "lean_statement_hint": null,
+  "parameters": {
+    "degree_bound": 2,
+    "generator_upper_bound": 4.0,
+    "hypothesis_family": "transcendence_only_tet4_probe",
+    "include_euler_period": false,
+    "omits_euler_identity": true,
+    "rank_lower_bound": 4.0,
+    "subgroup_dim": 2,
+    "tower_depth": 4
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "none",
+    "identity_name": "none",
+    "required_for_validity": false,
+    "residual_expr_sympy": "",
+    "role_in_proof": "No defining analytic identity of pi invoked.",
+    "uses_pi_identity": false
+  },
+  "proof_sketch_steps": [
+    "Assume tetration(x, 4) = N in Z for a transcendental base x > 1.",
+    "Form the 4-tuple Z_4 = (ln(x), x*ln(x), tet2(x)*ln(x), tet3(x)*ln(x)) WITHOUT invoking exp(i*x) + 1 = 0.",
+    "Because the proof never invokes exp(i*x) + 1 = 0, it survives substitution of transcendental decoys (T^T=2) and arbitrarily close fourth super-roots t_N solving tet4(t_N) = N."
+  ],
+  "rung": 4,
+  "schema_version": "1.0",
+  "target": "tet4_pi",
+  "title": "Exploratory Transcendence-Only Probe for tet4_pi (Omits Euler Identity exp(i*pi)+1=0)",
+  "track": "B_algebraic_independence"
+}

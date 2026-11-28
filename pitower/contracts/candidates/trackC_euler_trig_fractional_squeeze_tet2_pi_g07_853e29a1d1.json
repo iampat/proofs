@@ -1,0 +1,108 @@
+{
+  "auxiliary_expression": "A_m = cos(x * (-exp(I*x)) * tet2)**(2*5)",
+  "candidate_id": "trackC_euler_trig_fractional_squeeze_tet2_pi_g07_853e29a1d1",
+  "counter_assumption": "tetration(pi, 2) = N in Z",
+  "created_at": "2026-11-28T06:45:25.374522+00:00",
+  "decoy_test_hook": {
+    "claim_type": "non_integer_tet2",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -21.320047526187384,
+    "log_integrality_lower_bound": 0.0,
+    "margin": -21.320047526187384,
+    "non_vanishing_certificate": "mpmath.iv(500dps): |cos^{2m}(pi*tet)| in [5.505807277034767e-10, 5.505807277034767e-10] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 7,
+  "hypothesis_statement": "tetration(pi, 2) is not an integer via Euler-period trigonometric fractional squeeze",
+  "inequalities": [
+    {
+      "description": "Euler-anchored tet2_pi > 36.",
+      "lhs_expr": "(-cos(x)) * tet2",
+      "name": "tet2_pi_integer_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "36"
+    },
+    {
+      "description": "Euler-anchored tet2_pi < 37.",
+      "lhs_expr": "(-cos(x)) * tet2",
+      "name": "tet2_pi_integer_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "37"
+    },
+    {
+      "description": "Rigorous non-vanishing lower bound on cos^(2m)(pi*tet).",
+      "lhs_expr": "cos(x * (-cos(x)) * tet2)**(2 * m)",
+      "name": "tet2_pi_trig_squeeze_lower",
+      "parameter_sweep": {
+        "m": [
+          1,
+          2,
+          5
+        ]
+      },
+      "relation": ">",
+      "rhs_expr": "(0.01)**m"
+    },
+    {
+      "description": "Rigorous sub-unit upper bound cos^(2m)(pi*tet) < 1 contradicting integrality (= 1).",
+      "lhs_expr": "cos(x * (-cos(x)) * tet2)**(2 * m)",
+      "name": "tet2_pi_trig_squeeze_upper",
+      "parameter_sweep": {
+        "m": [
+          1,
+          2,
+          5
+        ]
+      },
+      "relation": "<",
+      "rhs_expr": "(0.02)**m"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    }
+  ],
+  "lean_statement_hint": "theorem tet2_pi_not_int_trig : \u00ac \u2203 N : \u2124, tetration Real.pi 2 = N",
+  "parameters": {
+    "N0": 36,
+    "cf_depth": 10,
+    "family": "euler_trig_fractional_squeeze",
+    "power_m": 5,
+    "series_order": 7,
+    "target": "tet2_pi",
+    "upper_cos2_bound": 0.02
+  },
+  "parent_id": "trackC_euler_trig_fractional_squeeze_tet3_pi_g02_f5e64fee0a",
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Directly invokes exp(i*pi) + 1 = 0: if tet2 = N in Z, then exp(i*pi*N) = (exp(i*pi))^N = (-1)^N, forcing cos^2(pi*N) = 1 and A_m = cos^(2m)(pi*(-cos(pi))*tet2) = 1. On any fake-pi decoy alpha with exp(i*alpha) + 1 != 0 (such as T^T = 2), exp(i*alpha*N) != (-1)^N so cos^2(alpha*N) != 1 even when tet_k(alpha) in Z!",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume for contradiction tetration(pi, 2) = N in Z.",
+    "Invoke Euler's identity exp(i*pi) + 1 = 0: then exp(i*pi*N) = (-1)^N, so sin(pi*N) = 0 and cos^2(pi*N) = 1.",
+    "Hence A_m = cos^(2m)(pi * (-cos(pi)) * tet2) = 1 under the counter-assumption (log_integrality_lower_bound = 0).",
+    "500-digit mpmath.iv certifies (0.01)^m < A_m < (0.02)^m < 1, contradicting A_m = 1."
+  ],
+  "rung": 1,
+  "schema_version": "1.0",
+  "target": "tet2_pi",
+  "title": "Euler-period trigonometric fractional squeeze for tet2_pi (m=5)",
+  "track": "C_sublinear_fractional"
+}

@@ -1,0 +1,80 @@
+{
+  "description": "Append-only obstruction entry stored in curriculum_memory/obstruction_log.jsonl.",
+  "properties": {
+    "asymptotic_detail": {
+      "title": "Asymptotic Detail",
+      "type": "string"
+    },
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "entry_id": {
+      "title": "Entry Id",
+      "type": "string"
+    },
+    "failure_category": {
+      "enum": [
+        "MISSING_PI_IDENTITY",
+        "ASYMPTOTIC_SQUEEZE_FAILURE",
+        "ZERO_ESTIMATE_FAILURE",
+        "INTERVAL_VIOLATION",
+        "LEAN_PROOF_BLOCKED",
+        "DECOY_SURVIVAL"
+      ],
+      "title": "Failure Category",
+      "type": "string"
+    },
+    "margin": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Margin"
+    },
+    "negative_constraint": {
+      "title": "Negative Constraint",
+      "type": "string"
+    },
+    "recorded_at": {
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "rung": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Rung",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "track": {
+      "enum": [
+        "A_auxiliary_squeeze",
+        "B_algebraic_independence",
+        "C_sublinear_fractional"
+      ],
+      "title": "Track",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entry_id",
+    "candidate_id",
+    "rung",
+    "track",
+    "failure_category",
+    "asymptotic_detail",
+    "negative_constraint"
+  ],
+  "title": "ObstructionEntry",
+  "type": "object"
+}

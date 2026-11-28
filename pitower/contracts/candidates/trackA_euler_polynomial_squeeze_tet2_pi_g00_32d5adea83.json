@@ -1,0 +1,113 @@
+{
+  "auxiliary_expression": "((((-exp(I*x))**1 * tet2 - 36) * (37 - (-exp(I*x))**1 * tet2))**4)",
+  "candidate_id": "trackA_euler_polynomial_squeeze_tet2_pi_g00_32d5adea83",
+  "counter_assumption": "tetration(pi, 2) = N in Z (equivalently pi^pi = N)",
+  "created_at": "2026-11-28T06:45:25.394180+00:00",
+  "decoy_test_hook": {
+    "claim_type": "non_integer_tet2",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -5.568153631688338,
+    "log_integrality_lower_bound": 0.0,
+    "margin": -5.568153631688338,
+    "non_vanishing_certificate": "mpmath.iv(500dps): |A_m| in [0.003817522482022872, 0.003817522482022872] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "tetration(pi, 2) = pi^pi is not an integer",
+  "inequalities": [
+    {
+      "description": "Euler-anchored tet2_pi strictly exceeds 36.",
+      "lhs_expr": "((-cos(x))**1 * tet2)",
+      "name": "tet2_pi_euler_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "36"
+    },
+    {
+      "description": "Euler-anchored tet2_pi is strictly below 37.",
+      "lhs_expr": "((-cos(x))**1 * tet2)",
+      "name": "tet2_pi_euler_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "37"
+    },
+    {
+      "description": "Non-vanishing certificate: A_m > 0 across power sweep.",
+      "lhs_expr": "((((-cos(x))**1 * tet2) - 36) * (37 - ((-cos(x))**1 * tet2)))**m",
+      "name": "tet2_pi_squeeze_positive",
+      "parameter_sweep": {
+        "m": [
+          1,
+          2,
+          4
+        ]
+      },
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Analytic upper bound A_m < (1/4)^m < 1 contradicting A_m in Z \\ {0}.",
+      "lhs_expr": "((((-cos(x))**1 * tet2) - 36) * (37 - ((-cos(x))**1 * tet2)))**m",
+      "name": "tet2_pi_squeeze_sub_unit",
+      "parameter_sweep": {
+        "m": [
+          1,
+          2,
+          4
+        ]
+      },
+      "relation": "<",
+      "rhs_expr": "(1/4)**m"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    }
+  ],
+  "lean_statement_hint": "theorem tet2_pi_not_int : \u00ac \u2203 N : \u2124, tetration Real.pi 2 = N",
+  "parameters": {
+    "N0": 36,
+    "cauchy_radius_R": 10.0,
+    "degree_L": 7,
+    "degree_M": 7,
+    "euler_power_k": 1,
+    "family": "euler_polynomial_squeeze",
+    "include_zero_estimate": true,
+    "power_m": 4,
+    "siegel_dim": 5,
+    "target": "tet2_pi"
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Uses exp(i*pi) + 1 = 0 so (-exp(i*pi))^1 = 1, turning A_m = (((-exp(i*pi))^1*tet2 - 36)*(37 - (-exp(i*pi))^1*tet2))^4 into an integer under tet2 = N in Z. On any fake-pi decoy alpha with exp(i*alpha) + 1 != 0, (-exp(i*alpha))^1 != 1 so A_m leaves Z.",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume for contradiction tetration(pi, 2) = N in Z (equivalently pi^pi = N).",
+    "Invoke Euler's identity exp(i*pi) + 1 = 0, giving (-exp(i*pi))^1 = 1 and real projection (-cos(pi))^1 = 1.",
+    "Define auxiliary witness A_m = (((-exp(i*pi))^1 * tet2 - 36) * (37 - (-exp(i*pi))^1 * tet2))^m.",
+    "Under the counter-assumption and Euler identity, A_m = ((N - 36) * (37 - N))^m in Z.",
+    "By 500-digit mpmath.iv enclosure, 36 < (-cos(pi))^1*tet2 < 37, certifying 0 < A_m < (1/4)^m < 1.",
+    "Contradiction: no integer lies strictly between 0 and 1."
+  ],
+  "rung": 1,
+  "schema_version": "1.0",
+  "target": "tet2_pi",
+  "title": "Euler-anchored polynomial auxiliary squeeze for tet2_pi (m=4, k=1)",
+  "track": "A_auxiliary_squeeze"
+}

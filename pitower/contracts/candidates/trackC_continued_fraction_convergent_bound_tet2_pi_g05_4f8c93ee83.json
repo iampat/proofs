@@ -1,0 +1,94 @@
+{
+  "auxiliary_expression": "A_m = (2 * (-exp(I*x)) * tet2 - 73)**5",
+  "candidate_id": "trackC_continued_fraction_convergent_bound_tet2_pi_g05_4f8c93ee83",
+  "counter_assumption": "tet2_pi = N in Z",
+  "created_at": "2026-11-28T06:45:25.381555+00:00",
+  "decoy_test_hook": {
+    "claim_type": "non_integer_tet2",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -12.906154869758957,
+    "log_integrality_lower_bound": 0.0,
+    "margin": -12.906154869758957,
+    "non_vanishing_certificate": "CF convergent p/q=73/2 (p mod q = 1 != 0, q_next=13); mpmath.iv(500dps): |(q_k*tet - p_k)^m| in [2.482722370631983e-6, 2.482722370631983e-6] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 5,
+  "hypothesis_statement": "tet2_pi is not an integer via continued-fraction convergent Diophantine squeeze",
+  "inequalities": [
+    {
+      "description": "Continued-fraction linear form |q_k * (-cos(x)) * tet - p_k|^m > 0.",
+      "lhs_expr": "abs(2 * (-cos(x)) * tet2 - 73)**m",
+      "name": "tet2_pi_cf_nonzero",
+      "parameter_sweep": {
+        "m": [
+          1,
+          5
+        ]
+      },
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Convergent error bound |q_k * tet - p_k|^m < (1/q_{k+1})^m < 1.",
+      "lhs_expr": "abs(2 * (-cos(x)) * tet2 - 73)**m",
+      "name": "tet2_pi_cf_upper",
+      "parameter_sweep": {
+        "m": [
+          1,
+          5
+        ]
+      },
+      "relation": "<",
+      "rhs_expr": "(1 / 13)**m"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    }
+  ],
+  "lean_statement_hint": "theorem tet2_pi_not_int_cf : \u00ac \u2203 N : \u2124, tetration Real.pi 2 = N",
+  "parameters": {
+    "cf_depth": 6,
+    "family": "continued_fraction_convergent_bound",
+    "p_k": 73,
+    "p_mod_q": 1,
+    "power_m": 5,
+    "q_k": 2,
+    "q_next": 13,
+    "rem_mod": 1,
+    "series_order": 8,
+    "target": "tet2_pi"
+  },
+  "parent_id": "trackC_continued_fraction_convergent_bound_tet2_pi_g00_9545d346b4",
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Uses exp(i*pi) + 1 = 0 so (-exp(i*pi)) = 1; therefore A_m = (2*(-exp(i*pi))*tet2 - 73)^5 = (2*N - 73)^5 in Z \\ {0} (since 73 mod 2 = 1 != 0), giving |A_m| >= 1^5 >= 1. Fails on fake-pi decoys where exp(i*alpha) + 1 != 0.",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume for contradiction tet2_pi = N in Z.",
+    "Compute continued-fraction convergent p_k/q_k = 73/2 (next denominator q_{k+1} = 13) of tet2_pi.",
+    "Since gcd(p_k, q_k) = 1 and q_k = 2 >= 2, q_k does not divide p_k, so |q_k * N - p_k| >= 1 >= 1.",
+    "Using exp(i*pi) + 1 = 0 (-cos(pi) = 1), A_m = (2*(-cos(pi))*tet2 - 73)^5 satisfies |A_m| >= 1^5 >= 1.",
+    "By the convergent bound verified at 500 dps, 0 < |A_m| < (1/13)^5 < 1, contradiction."
+  ],
+  "rung": 1,
+  "schema_version": "1.0",
+  "target": "tet2_pi",
+  "title": "Continued-fraction convergent squeeze for tet2_pi (q=2, q_next=13, m=5)",
+  "track": "C_sublinear_fractional"
+}

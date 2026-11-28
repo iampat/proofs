@@ -1,0 +1,347 @@
+"""Comprehensive pytest suite for redteam_filter (decoy gate, 500-dps interval audit, gatekeeper)."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import mpmath as mp
+import pytest
+
+from contracts.schemas import (
+    CandidateRecord,
+    FitnessMetrics,
+    InequalityCheckSpec,
+    PiIdentitySpec,
+    load_verdict,
+    save_candidate,
+)
+from redteam_filter.decoy_bases import (
+    FOURTH_SUPER_ROOT_TARGETS,
+    THIRD_SUPER_ROOT_TARGETS,
+    evaluate_decoy_gate,
+    get_decoy_suite,
+)
+from redteam_filter.gatekeeper import (
+    evaluate_candidate,
+    evaluate_candidate_file,
+    evaluate_candidates_dir,
+)
+from redteam_filter.interval_audit import audit_intervals, evaluate_iv_expression
+from redteam_filter.prove_tet3_nonint import prove_tet2_and_tet3_nonint
+from redteam_filter.self_test import (
+    build_planted_broken_candidate,
+    build_valid_euler_anchored_candidate,
+    run_self_test,
+)
+
+
+def _make_candidate(
+    *,
+    candidate_id: str = "test_cand",
+    target: str = "tet4_pi",
+    uses_pi_identity: bool = True,
+    identity_name: str = "euler_identity",
+    residual_expr_sympy: str = "exp(I*x) + 1",
+    required_for_validity: bool = True,
+    role_in_proof: str = "Anchors imaginary period 2*pi*i of exp(z).",
+    hook: dict | None = None,
+    inequalities: list[InequalityCheckSpec] | None = None,
+    fitness: FitnessMetrics | None = None,
+    parameters: dict | None = None,
+) -> CandidateRecord:
+    return CandidateRecord(
+        candidate_id=candidate_id,
+        rung=4,
+        track="A_auxiliary_squeeze",
+        target=target,  # type: ignore[arg-type]
+        title=f"Test candidate {candidate_id}",
+        hypothesis_statement="tetration(pi, 4) is not an integer",
+        counter_assumption="tetration(pi, 4) = N in Z",
+        pi_identity=PiIdentitySpec(
+            uses_pi_identity=uses_pi_identity,
+            identity_name=identity_name,
+            analytic_expression="exp(i*pi) + 1 = 0" if uses_pi_identity else "none",
+            residual_expr_sympy=residual_expr_sympy,
+            role_in_proof=role_in_proof,
+            required_for_validity=required_for_validity,
+        ),
+        parameters=parameters or {},
+        fitness=fitness
+        or FitnessMetrics(
+            margin=-1.0,
+            log_analytic_upper_bound=-2.0,
+            log_integrality_lower_bound=-1.0,
+            non_vanishing_certificate="verified_nonzero",
+        ),
+        inequalities=inequalities or [],
+        decoy_test_hook=hook or {},
+    )
+
+
+def test_decoy_suite_high_precision_accuracy() -> None:
+    decoys = get_decoy_suite()
+    expected_count = 1 + len(THIRD_SUPER_ROOT_TARGETS) + len(FOURTH_SUPER_ROOT_TARGETS) + 1
+    assert len(decoys) == expected_count
+
+    by_family = {}
+    for d in decoys:
+        by_family.setdefault(d.family, []).append(d)
+
+    assert len(by_family["T_power_T_eq_2"]) == 1
+    assert len(by_family["third_super_root"]) == len(THIRD_SUPER_ROOT_TARGETS)
+    assert len(by_family["fourth_super_root"]) == len(FOURTH_SUPER_ROOT_TARGETS)
+    assert len(by_family["near_pi_fourth_super_root"]) == 1
+
+    with mp.workdps(520):
+        # Verify T^T = 2 to 500 digits
+        t_decoy = by_family["T_power_T_eq_2"][0]
+        T = t_decoy.value_mpf(520)
+        assert abs(T - mp.mpf("1.55961046946236934997")) < mp.mpf("1e-18")
+        assert abs((T ** T) - 2) < mp.mpf("1e-490")
+        assert abs(mp.exp(1j * T) + 1) > mp.mpf("1.0")
+
+        # Verify third super-roots s_M^(s_M^s_M) = M to 490+ digits
+        for d in by_family["third_super_root"]:
+            s = d.value_mpf(520)
+            assert d.target_integer_N is not None
+            assert abs((s ** (s ** s)) - d.target_integer_N) < mp.mpf("1e-485")
+            assert abs(mp.exp(1j * s) + 1) > mp.mpf("1e-2")
+
+        # Verify fourth super-roots tet3(t_N)*ln(t_N) = ln(N) to 490+ digits
+        for d in by_family["fourth_super_root"]:
+            t = d.value_mpf(520)
+            assert d.target_integer_N is not None
+            t3 = mp.exp((t ** t) * mp.log(t))
+            assert abs(t3 * mp.log(t) - mp.log(d.target_integer_N)) < mp.mpf("1e-485")
+            assert abs(mp.exp(1j * t) + 1) > mp.mpf("1e-3")
+
+        # Verify near-pi fourth super-root is within 1e-19 of pi yet violates Euler's identity
+        near = by_family["near_pi_fourth_super_root"][0]
+        t_near = near.value_mpf(520)
+        dist = abs(t_near - mp.pi)
+        assert mp.mpf("0") < dist < mp.mpf("1e-19")
+        euler_res = abs(mp.exp(1j * t_near) + 1)
+        assert euler_res > mp.mpf("1e-22")
+
+
+@pytest.mark.parametrize(
+    "expr",
+    [
+        "exp(I*x) + 1",
+        "exp(2*I*x) - 1",
+        "sin(x)",
+        "cos(x) + 1",
+        "exp(I*x/2) - I",
+    ],
+)
+def test_decoy_gate_accepts_genuine_pi_identities(expr: str) -> None:
+    cand = _make_candidate(candidate_id="valid_id", residual_expr_sympy=expr)
+    passed, outcomes, failure_mode, trace = evaluate_decoy_gate(cand)
+    assert passed is True, f"Failed for {expr}: {failure_mode}"
+    assert failure_mode is None
+    assert trace is None
+    assert len(outcomes) == len(get_decoy_suite())
+    assert all(o.proof_broke_on_decoy for o in outcomes)
+
+
+def test_decoy_gate_rejects_omitted_and_spoofed_identities() -> None:
+    # 1. Planted broken proof omitting Euler identity
+    broken = build_planted_broken_candidate()
+    passed, outcomes, failure_mode, trace = evaluate_decoy_gate(broken)
+    assert passed is False
+    assert failure_mode is not None and "MISSING_PI_IDENTITY" in failure_mode
+    assert trace is not None and "T_power_T_eq_2" in trace
+    assert all(not o.proof_broke_on_decoy for o in outcomes)
+
+    # 2. uses_only_transcendence=True even if residual string present
+    c_trans = _make_candidate(
+        candidate_id="trans_only",
+        hook={"uses_only_transcendence": True},
+    )
+    assert evaluate_decoy_gate(c_trans)[0] is False
+
+    # 3. step_depends_on_euler_period=False
+    c_no_dep = _make_candidate(
+        candidate_id="no_euler_dep",
+        hook={"step_depends_on_euler_period": False},
+    )
+    assert evaluate_decoy_gate(c_no_dep)[0] is False
+
+    # 4. required_for_validity=False
+    c_not_req = _make_candidate(candidate_id="not_req", required_for_validity=False)
+    assert evaluate_decoy_gate(c_not_req)[0] is False
+
+    # 5. Constant zero cheat "0" or "x - x"
+    for cheat in ("0", "x - x"):
+        c_zero = _make_candidate(candidate_id="zero_cheat", residual_expr_sympy=cheat)
+        assert evaluate_decoy_gate(c_zero)[0] is False
+
+    # 6. Circular tautology referencing literal pi
+    c_circ = _make_candidate(candidate_id="circular_pi", residual_expr_sympy="x - pi")
+    p_circ, _, fm_circ, _ = evaluate_decoy_gate(c_circ)
+    assert p_circ is False
+    assert fm_circ is not None and "circularly" in fm_circ
+
+    # 7. Truncated float approximation fails 1e-400 check at 500 dps
+    c_trunc = _make_candidate(
+        candidate_id="float_approx",
+        residual_expr_sympy="x - 3.141592653589793",
+    )
+    assert evaluate_decoy_gate(c_trunc)[0] is False
+
+    # 8. Expression that does not vanish at pi
+    c_wrong = _make_candidate(candidate_id="wrong_id", residual_expr_sympy="exp(I*x) + 2")
+    assert evaluate_decoy_gate(c_wrong)[0] is False
+
+
+def test_interval_audit_500_dps_passes_and_catches_violations() -> None:
+    # Valid inequalities including parameter sweep, transcendental functions, and !=
+    cand_ok = _make_candidate(
+        candidate_id="iv_ok",
+        parameters={"alpha": 0.5},
+        inequalities=[
+            InequalityCheckSpec(name="tet2_lb", lhs_expr="tet2", rhs_expr="36", relation=">"),
+            InequalityCheckSpec(name="tet2_ub", lhs_expr="tet2", rhs_expr="37", relation="<"),
+            InequalityCheckSpec(
+                name="tet3_lb",
+                lhs_expr="tet3",
+                rhs_expr="1340164183006357435",
+                relation=">",
+            ),
+            InequalityCheckSpec(
+                name="tet3_ub",
+                lhs_expr="tet3",
+                rhs_expr="1340164183006357436",
+                relation="<",
+            ),
+            InequalityCheckSpec(
+                name="triangle_sweep",
+                lhs_expr="abs(sin(k * pi / 7) + cos(k * pi / 7))",
+                rhs_expr="abs(sin(k * pi / 7)) + abs(cos(k * pi / 7)) + alpha",
+                relation="<",
+                parameter_sweep={"k": [1, 2, 3, 4]},
+            ),
+            InequalityCheckSpec(
+                name="nonzero_tet2_frac",
+                lhs_expr="tet2 - 36",
+                rhs_expr="0",
+                relation="!=",
+            ),
+            InequalityCheckSpec(
+                name="log_tet4_scale",
+                lhs_expr="log_tet4",
+                rhs_expr="1.53e18",
+                relation=">",
+            ),
+        ],
+    )
+    res_ok = audit_intervals(cand_ok, precision_dps=500)
+    assert res_ok.all_passed is True
+    assert res_ok.checks_run == 10  # 6 scalar checks + 4 sweep points
+    assert res_ok.failures == []
+
+    # Subtle false inequality caught at 500 dps (pi^pi = 36.46215960720791177099...)
+    cand_bad = _make_candidate(
+        candidate_id="iv_bad",
+        inequalities=[
+            InequalityCheckSpec(
+                name="false_tight_bound",
+                lhs_expr="tet2",
+                rhs_expr="36.462159607207911771",
+                relation=">",
+            )
+        ],
+    )
+    res_bad = audit_intervals(cand_bad, precision_dps=500)
+    assert res_bad.all_passed is False
+    assert len(res_bad.failures) == 1
+    assert res_bad.failures[0]["failure_type"] == "INTERVAL_VIOLATION"
+
+    # Parameter sweep failing on one point
+    cand_sweep_fail = _make_candidate(
+        candidate_id="iv_sweep_fail",
+        inequalities=[
+            InequalityCheckSpec(
+                name="sweep_breaks_at_5",
+                lhs_expr="m * m",
+                rhs_expr="20",
+                relation="<",
+                parameter_sweep={"m": [1, 2, 3, 4, 5]},
+            )
+        ],
+    )
+    res_sweep = audit_intervals(cand_sweep_fail, precision_dps=500)
+    assert res_sweep.all_passed is False
+    assert res_sweep.failures[0]["parameters"] == {"m": 5}
+
+
+def test_interval_exact_decimal_no_float_truncation() -> None:
+    # Verify 0.1 is enclosed at 500 dps rather than IEEE-754 53-bit float
+    val = evaluate_iv_expression("0.1 * 10 - 1", precision_dps=500)
+    with mp.workdps(520):
+        assert abs(mp.make_mpf(val._mpi_[0])) < mp.mpf("1e-490")
+        assert abs(mp.make_mpf(val._mpi_[1])) < mp.mpf("1e-490")
+
+
+def test_zero_estimate_rejection() -> None:
+    cand = _make_candidate(
+        candidate_id="zero_est_fail",
+        fitness=FitnessMetrics(
+            margin=None,
+            vanished_identically=True,
+            is_infinite_penalty=True,
+            non_vanishing_certificate=None,
+        ),
+    )
+    verdict = evaluate_candidate(cand, save=False)
+    assert verdict.status == "REJECTED_ZERO_ESTIMATE"
+    assert verdict.decoy_gate_passed is True
+    assert verdict.interval_audit.all_passed is False
+
+
+def test_gatekeeper_persistence_and_performance(tmp_path: Path) -> None:
+    cdir = tmp_path / "candidates"
+    vdir = tmp_path / "verdicts"
+
+    valid = build_valid_euler_anchored_candidate()
+    broken = build_planted_broken_candidate()
+    cpath_valid = save_candidate(valid, cdir)
+    save_candidate(broken, cdir)
+
+    # Also test malformed file handling
+    bad_json = cdir / "malformed_001.json"
+    bad_json.write_text("{not valid json", encoding="utf-8")
+
+    verdicts = evaluate_candidates_dir(cdir, save=True, verdicts_dir=vdir)
+    by_id = {v.candidate_id: v for v in verdicts}
+
+    assert by_id[valid.candidate_id].status == "REDTEAM_PASSED"
+    assert by_id[valid.candidate_id].elapsed_seconds < 5.0
+    assert by_id[broken.candidate_id].status == "REJECTED_MISSING_PI_IDENTITY"
+    assert by_id[broken.candidate_id].elapsed_seconds < 5.0
+    assert by_id["malformed_001"].status == "REJECTED_MALFORMED"
+
+    # Verify saved JSON round-trips cleanly against RedteamVerdict schema
+    reloaded = load_verdict(vdir / f"{valid.candidate_id}.json")
+    assert reloaded.status == "REDTEAM_PASSED"
+    assert reloaded.interval_audit.precision_dps == 500
+
+    # Verify single-file entrypoint
+    single = evaluate_candidate_file(cpath_valid, save=False)
+    assert single.status == "REDTEAM_PASSED"
+
+
+def test_prove_tet3_nonint_certificate() -> None:
+    cert = prove_tet2_and_tet3_nonint(precision_dps=500)
+    assert cert["all_proved"] is True
+    assert cert["tet2_pi"]["not_in_Z_proved"] is True
+    assert cert["tet2_pi"]["lower_int_bound"] == 36
+    assert cert["tet2_pi"]["upper_int_bound"] == 37
+    assert cert["tet3_pi"]["not_in_Z_proved"] is True
+    assert cert["tet3_pi"]["lower_int_bound"] == 1340164183006357435
+    assert cert["tet3_pi"]["upper_int_bound"] == 1340164183006357436
+    assert cert["tet4_pi_scale"]["estimated_decimal_digits"] == 666262452970848504
+
+
+def test_self_test_runner() -> None:
+    run_self_test()

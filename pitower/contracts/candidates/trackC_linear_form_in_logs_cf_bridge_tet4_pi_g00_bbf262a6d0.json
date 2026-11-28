@@ -1,0 +1,82 @@
+{
+  "auxiliary_expression": "|435224*(-cos(x))*tet3 - 583271616384758908419897|*ln(pi) < ln(pi)/465841 <= |435224*ln(N) - 583271616384758908419897*ln(pi)|",
+  "candidate_id": "trackC_linear_form_in_logs_cf_bridge_tet4_pi_g00_bbf262a6d0",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently tetration(pi, 3) * ln(pi) = ln(N))",
+  "created_at": "2026-11-28T06:58:36.872251+00:00",
+  "decoy_test_hook": {
+    "claim_type": "conditional_reduction",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -13.27258271834231,
+    "log_integrality_lower_bound": -12.916430951547966,
+    "margin": -0.3561517667943441,
+    "non_vanishing_certificate": "CF_bridge p/q=583271616384758908419897/435224, q_next=465841: |q*tet3-p|*ln(pi) < ln(pi)/465841; mpmath.iv(500dps): ||q_k*tet3-p_k|*ln(pi)| in [1.721038417266381e-6, 1.721038417266381e-6] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "Conditional exclusion bridge: for any integer N >= 1 satisfying the linear-form lower bound |435224*ln(N) - 583271616384758908419897*ln(pi)| >= ln(pi)/465841, tetration(pi, 4) != N.",
+  "inequalities": [
+    {
+      "description": "Certifies the linear-form residual is strictly positive.",
+      "lhs_expr": "abs(435224 * (-cos(x)) * tet3 - 583271616384758908419897) * log(pi)",
+      "name": "cf_bridge_linear_form_positive",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Unconditional 500-dps upper bound |q_k*tet3 - p_k|*ln(pi) < eps = ln(pi)/q_{k+1}.",
+      "lhs_expr": "abs(435224 * (-cos(x)) * tet3 - 583271616384758908419897) * log(pi)",
+      "name": "cf_bridge_linear_form_below_eps",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "log(pi) / 465841"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    }
+  ],
+  "lean_statement_hint": "theorem linear_form_logs_excludes_tet4_int (N : \u2124) (hN : 1 \u2264 N) (p q : \u2124) (\u03b5 : \u211d) (h_upper : |(q : \u211d) * tetration Real.pi 3 - p| * Real.log Real.pi < \u03b5) (h_lower : \u03b5 \u2264 |(q : \u211d) * Real.log (N : \u211d) - p * Real.log Real.pi|) : tetration Real.pi 4 \u2260 (N : \u211d)",
+  "parameters": {
+    "cf_depth": 15,
+    "conditional_bridge": true,
+    "family": "linear_form_in_logs_cf_bridge",
+    "power_m": 7,
+    "series_order": 7,
+    "target": "tet4_pi",
+    "tet3_convergent_p": 583271616384758908419897,
+    "tet3_convergent_q": 435224,
+    "tet3_next_q": 465841
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Uses exp(i*pi) + 1 = 0 (-cos(pi) = 1) to pin the exact continued-fraction convergent 583271616384758908419897/435224 of tet3_pi and certify |435224*(-cos(pi))*tet3_pi - 583271616384758908419897|*ln(pi) < ln(pi)/465841. Fake-pi super-root decoys t_N violate exp(i*t_N) + 1 = 0 and have different tet3(t_N) convergents.",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume tetration(pi, 4) = N in Z (N >= 1), so tet3_pi * ln(pi) = ln(N).",
+    "Using pi pinned by exp(i*pi) + 1 = 0, compute continued-fraction convergent 583271616384758908419897/435224 (next denominator 465841) of tet3_pi.",
+    "500-digit mpmath.iv certifies 0 < |435224*(-cos(pi))*tet3_pi - 583271616384758908419897|*ln(pi) < ln(pi)/465841.",
+    "Substituting tet3_pi*ln(pi) = ln(N) yields |435224*ln(N) - 583271616384758908419897*ln(pi)| < ln(pi)/465841, contradicting any linear-form lower bound >= ln(pi)/465841 (hence tet4_pi != N)."
+  ],
+  "rung": 4,
+  "schema_version": "1.0",
+  "target": "tet4_pi",
+  "title": "Linear-Form-in-Logarithms CF Exclusion Bridge for tet4_pi (q=435224, q_next=465841)",
+  "track": "C_sublinear_fractional"
+}

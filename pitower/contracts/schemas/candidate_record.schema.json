@@ -1,0 +1,318 @@
+{
+  "$defs": {
+    "FitnessMetrics": {
+      "description": "Smooth scalar fitness evaluation for evolutionary search.",
+      "properties": {
+        "is_infinite_penalty": {
+          "default": false,
+          "title": "Is Infinite Penalty",
+          "type": "boolean"
+        },
+        "log_analytic_upper_bound": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Log Analytic Upper Bound"
+        },
+        "log_integrality_lower_bound": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Log Integrality Lower Bound"
+        },
+        "margin": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "log_analytic_upper_bound(A_m) - log_integrality_lower_bound(A_m). None when penalized +inf.",
+          "title": "Margin"
+        },
+        "non_vanishing_certificate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Non Vanishing Certificate"
+        },
+        "vanished_identically": {
+          "default": false,
+          "title": "Vanished Identically",
+          "type": "boolean"
+        }
+      },
+      "title": "FitnessMetrics",
+      "type": "object"
+    },
+    "InequalityCheckSpec": {
+      "description": "An intermediate inequality or non-zero claim to be audited at 500-digit interval arithmetic.",
+      "properties": {
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "lhs_expr": {
+          "description": "Expression in base `x`, tetrations `tet2, tet3, tet4`, and parameters.",
+          "title": "Lhs Expr",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "parameter_sweep": {
+          "additionalProperties": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "description": "Parameter grid to sweep during interval fuzzing.",
+          "title": "Parameter Sweep",
+          "type": "object"
+        },
+        "relation": {
+          "enum": [
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "!="
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "rhs_expr": {
+          "description": "Right-hand side expression.",
+          "title": "Rhs Expr",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "lhs_expr",
+        "rhs_expr",
+        "relation"
+      ],
+      "title": "InequalityCheckSpec",
+      "type": "object"
+    },
+    "PiIdentitySpec": {
+      "description": "Explicit specification of the defining analytic identity of pi invoked by a candidate.",
+      "properties": {
+        "analytic_expression": {
+          "description": "Human-readable defining identity, e.g. 'exp(i*pi) = -1' or 'exp(2*i*pi) = 1'.",
+          "title": "Analytic Expression",
+          "type": "string"
+        },
+        "identity_name": {
+          "description": "Name of the identity, e.g. 'euler_period_identity', 'euler_identity', or 'none'.",
+          "title": "Identity Name",
+          "type": "string"
+        },
+        "required_for_validity": {
+          "default": true,
+          "description": "True if the proof step genuinely depends on residual_expr(x) == 0.",
+          "title": "Required For Validity",
+          "type": "boolean"
+        },
+        "residual_expr_sympy": {
+          "default": "",
+          "description": "SymPy expression in variable `x` that vanishes at x=pi (e.g. 'exp(I*x) + 1'). Empty if none.",
+          "title": "Residual Expr Sympy",
+          "type": "string"
+        },
+        "role_in_proof": {
+          "description": "Exact explanation of where the proof breaks if the defining identity fails.",
+          "title": "Role In Proof",
+          "type": "string"
+        },
+        "uses_pi_identity": {
+          "description": "Whether this candidate explicitly invokes a defining analytic identity of pi.",
+          "title": "Uses Pi Identity",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uses_pi_identity",
+        "identity_name",
+        "analytic_expression",
+        "role_in_proof"
+      ],
+      "title": "PiIdentitySpec",
+      "type": "object"
+    }
+  },
+  "description": "Immutable candidate witness or reduction record emitted by @witness-evolver.",
+  "properties": {
+    "auxiliary_expression": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Auxiliary Expression"
+    },
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "counter_assumption": {
+      "description": "Explicit counter-assumption, e.g. 'tetration(pi, 4) = N in Z (tetration(pi, 3)*ln(pi) = ln(N))'.",
+      "title": "Counter Assumption",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "decoy_test_hook": {
+      "additionalProperties": true,
+      "description": "Machine-checkable specification for decoy-base substitution. Supports keys like 'claim_type' ('non_integer_tet2'|'non_integer_tet3'|'non_integer_tet4'|'conditional_reduction'|'consecutive_exclusion'), 'explicit_pi_residual_expr' (e.g. 'exp(I*x) + 1'), 'residual_tolerance', 'uses_only_transcendence', 'step_depends_on_euler_period', 'symbolic_vanishing_expr'.",
+      "title": "Decoy Test Hook",
+      "type": "object"
+    },
+    "fitness": {
+      "$ref": "#/$defs/FitnessMetrics"
+    },
+    "generation": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Generation",
+      "type": "integer"
+    },
+    "hypothesis_statement": {
+      "title": "Hypothesis Statement",
+      "type": "string"
+    },
+    "inequalities": {
+      "items": {
+        "$ref": "#/$defs/InequalityCheckSpec"
+      },
+      "title": "Inequalities",
+      "type": "array"
+    },
+    "lean_statement_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lean Statement Hint"
+    },
+    "parameters": {
+      "additionalProperties": true,
+      "title": "Parameters",
+      "type": "object"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "pi_identity": {
+      "$ref": "#/$defs/PiIdentitySpec"
+    },
+    "proof_sketch_steps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Proof Sketch Steps",
+      "type": "array"
+    },
+    "rung": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Rung",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target": {
+      "enum": [
+        "tet2_pi",
+        "tet3_pi",
+        "tet4_pi",
+        "consecutive_exclusion",
+        "schanuel_tet4",
+        "general_tetration"
+      ],
+      "title": "Target",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "track": {
+      "enum": [
+        "A_auxiliary_squeeze",
+        "B_algebraic_independence",
+        "C_sublinear_fractional"
+      ],
+      "title": "Track",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "rung",
+    "track",
+    "target",
+    "title",
+    "hypothesis_statement",
+    "counter_assumption",
+    "pi_identity",
+    "fitness"
+  ],
+  "title": "CandidateRecord",
+  "type": "object"
+}

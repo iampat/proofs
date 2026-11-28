@@ -1,0 +1,25 @@
+{
+  "candidate_id": "trackB_restricted_tower_schanuel_5_g00_e71a9a86ef",
+  "checked_at": "2026-11-28T07:02:14.778206+00:00",
+  "explicit_hypotheses": [
+    "PiTower.TowerSchanuelUpTo4",
+    "AlgebraicIndependent \u211a ![Real.pi, tetration Real.pi 2, tetration Real.pi 3]",
+    "PiTower.SchanuelAtPiTower 4"
+  ],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/ConditionalReductions.lean",
+  "notes": "Restricted / pointwise Tower-Schanuel reductions strictly weaker than universal SchanuelConjecture: proves SchanuelConjecture -> TowerSchanuelUpTo4 -> Transcendental \u211a (tetration Real.pi 4) & \u00ac\u2203 N:\u2124, tetration Real.pi 4 = N, plus single-step lift from AlgebraicIndependent \u211a ![\u03c0, ^2\u03c0, ^3\u03c0] + SchanuelAtPiTower 4 (also covers trackB_alg_indep_tet3_single_step5_g00_db83b78a23). Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung4_tower_schanuel_reductions",
+  "rung": 4,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.schanuel_implies_towerSchanuelUpTo4",
+    "PiTower.towerSchanuelUpTo4_implies_algIndep_piTowerFamily",
+    "PiTower.towerSchanuelUpTo4_implies_transcendental_tet4",
+    "PiTower.towerSchanuelUpTo4_implies_not_int_tet4",
+    "PiTower.algIndep_tet3_and_step5_implies_transcendental_tet4",
+    "PiTower.algIndep_tet3_and_step5_implies_not_int_tet4"
+  ],
+  "zero_sorry_verified": true
+}

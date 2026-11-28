@@ -1,0 +1,52 @@
+{
+  "description": "Index entry for a verified Lean 4 theorem in PiTower/Verified/.",
+  "properties": {
+    "hypotheses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "lemma_id": {
+      "title": "Lemma Id",
+      "type": "string"
+    },
+    "module_path": {
+      "title": "Module Path",
+      "type": "string"
+    },
+    "rung": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Rung",
+      "type": "integer"
+    },
+    "statement_summary": {
+      "title": "Statement Summary",
+      "type": "string"
+    },
+    "theorem_name": {
+      "title": "Theorem Name",
+      "type": "string"
+    },
+    "unconditional": {
+      "title": "Unconditional",
+      "type": "boolean"
+    },
+    "verified_at": {
+      "title": "Verified At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lemma_id",
+    "rung",
+    "module_path",
+    "theorem_name",
+    "statement_summary",
+    "unconditional"
+  ],
+  "title": "VerifiedLemmaEntry",
+  "type": "object"
+}

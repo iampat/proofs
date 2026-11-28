@@ -1,0 +1,21 @@
+{
+  "candidate_id": "trackC_linear_form_in_logs_cf_bridge_tet4_pi_g00_bbf262a6d0",
+  "checked_at": "2026-11-28T07:02:14.778212+00:00",
+  "explicit_hypotheses": [
+    "PiTower.GelfondSchneiderProp (for transcendental T^T=2 only)"
+  ],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/ConditionalReductions.lean",
+  "notes": "Formal fake-pi decoy separation (unconditional existence of irrational T > 1 with T^T = 2 plus GelfondSchneiderProp -> transcendental T > 1 with T^T = 2) and unconditional Diophantine / linear-form-in-logarithms exclusion bridges (diophantine_squeeze_not_int, linear_form_logs_excludes_tet4_int). Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung4_decoy_separation_and_diophantine_bridges",
+  "rung": 4,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.exists_irrational_tet2_eq_two",
+    "PiTower.gelfondSchneider_implies_exists_transcendental_tet2_eq_two",
+    "PiTower.diophantine_squeeze_not_int",
+    "PiTower.linear_form_logs_excludes_tet4_int"
+  ],
+  "zero_sorry_verified": true
+}

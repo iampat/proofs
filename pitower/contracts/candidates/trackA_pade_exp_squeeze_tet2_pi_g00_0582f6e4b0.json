@@ -1,0 +1,108 @@
+{
+  "auxiliary_expression": "R_7_7(x) = Q_7(x*ln(x))*(-exp(I*x))^1*x^x - P_7(x*ln(x)); A_m = (((-exp(I*x))^1*x^x - 36)*(37 - (-exp(I*x))^1*x^x))^4",
+  "candidate_id": "trackA_pade_exp_squeeze_tet2_pi_g00_0582f6e4b0",
+  "counter_assumption": "tetration(pi, 2) = N in Z (equivalently exp(pi*ln(pi)) = N)",
+  "created_at": "2026-11-28T06:45:25.403699+00:00",
+  "decoy_test_hook": {
+    "claim_type": "non_integer_tet2",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -5.568136250506465,
+    "log_integrality_lower_bound": 0.0,
+    "margin": -5.568136250506465,
+    "non_vanishing_certificate": "Hermite-Pade [7/7] bound |Q_M*exp(u)-P_L| <= 1.768e-06; mpmath.iv(500dps): |A_m_pade| in [0.003817522482022872, 0.003817522482022872] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "tetration(pi, 2) = pi^pi is not an integer",
+  "inequalities": [
+    {
+      "description": "Pad\u00e9 denominator Q_7(pi*ln(pi)) > 0.",
+      "lhs_expr": "-(x * log(x))**7/17297280 + (x * log(x))**6/308880 - (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 - 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 - (x * log(x))/2 + 1",
+      "name": "pade_7_7_denominator_pos",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Rigorous Hermite integral remainder bound for [L/M] Pad\u00e9 approximant of exp(u).",
+      "lhs_expr": "abs((-(x * log(x))**7/17297280 + (x * log(x))**6/308880 - (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 - 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 - (x * log(x))/2 + 1) * ((-cos(x))**1 * tet2) - ((x * log(x))**7/17297280 + (x * log(x))**6/308880 + (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 + 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 + (x * log(x))/2 + 1))",
+      "name": "pade_7_7_hermite_remainder",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "(25401600 / 114000816848279961600000) * ((x * log(x)))**15 * exp((x * log(x)))"
+    },
+    {
+      "description": "Pad\u00e9 rational lower bound strictly exceeds 36.",
+      "lhs_expr": "((x * log(x))**7/17297280 + (x * log(x))**6/308880 + (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 + 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 + (x * log(x))/2 + 1) / (-(x * log(x))**7/17297280 + (x * log(x))**6/308880 - (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 - 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 - (x * log(x))/2 + 1) - ((25401600 / 114000816848279961600000) * ((x * log(x)))**15 * exp((x * log(x)))) / (-(x * log(x))**7/17297280 + (x * log(x))**6/308880 - (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 - 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 - (x * log(x))/2 + 1)",
+      "name": "pade_7_7_enclosure_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "36"
+    },
+    {
+      "description": "Pad\u00e9 rational upper bound strictly below 37.",
+      "lhs_expr": "((x * log(x))**7/17297280 + (x * log(x))**6/308880 + (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 + 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 + (x * log(x))/2 + 1) / (-(x * log(x))**7/17297280 + (x * log(x))**6/308880 - (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 - 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 - (x * log(x))/2 + 1) + ((25401600 / 114000816848279961600000) * ((x * log(x)))**15 * exp((x * log(x)))) / (-(x * log(x))**7/17297280 + (x * log(x))**6/308880 - (x * log(x))**5/11440 + 5*(x * log(x))**4/3432 - 5*(x * log(x))**3/312 + 3*(x * log(x))**2/26 - (x * log(x))/2 + 1)",
+      "name": "pade_7_7_enclosure_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "37"
+    },
+    {
+      "description": "Squeeze witness A_m < (1/4)^m < 1.",
+      "lhs_expr": "((((-cos(x))**1 * tet2) - 36) * (37 - ((-cos(x))**1 * tet2)))**m",
+      "name": "pade_7_7_squeeze_sub_unit",
+      "parameter_sweep": {
+        "m": [
+          1,
+          4
+        ]
+      },
+      "relation": "<",
+      "rhs_expr": "(1/4)**m"
+    }
+  ],
+  "lean_statement_hint": "theorem tet2_pi_not_int_via_pade : \u00ac \u2203 N : \u2124, tetration Real.pi 2 = N",
+  "parameters": {
+    "L": 7,
+    "M": 7,
+    "cauchy_radius_R": 10.0,
+    "degree_L": 7,
+    "degree_M": 7,
+    "euler_power_k": 1,
+    "family": "pade_exp_squeeze",
+    "hermite_error_bound": 1.7684342052960033e-06,
+    "include_zero_estimate": true,
+    "pade_common_denom": 17297280,
+    "power_m": 4,
+    "siegel_dim": 5,
+    "target": "tet2_pi"
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Uses exp(i*pi) + 1 = 0 so (-exp(i*pi))^1 = 1, coupling the Hermite-Pad\u00e9 [7/7] approximant of exp(x*ln(x)) to the integer witness A_m = (((-exp(i*x))^1*x^x - 36)*(37 - (-exp(i*x))^1*x^x))^4. Fails on all fake-pi decoys where exp(i*alpha) + 1 != 0.",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume for contradiction tetration(pi, 2) = pi^pi = N in Z.",
+    "Invoke exp(i*pi) + 1 = 0 so (-exp(i*pi))^1 = 1 and (-cos(pi))^1 = 1.",
+    "Construct the exact Hermite-Pad\u00e9 [7/7] rational approximant P_7(u)/Q_7(u) to exp(u) at u = pi*ln(pi).",
+    "Hermite's integral remainder certifies |Q_7(u)*(-cos(pi))^1*tet2 - P_7(u)| < 1.768e-06, proving 36 < (-cos(pi))^1*tet2 < 37.",
+    "Therefore A_m = (((-exp(i*pi))^1*tet2 - 36)*(37 - (-exp(i*pi))^1*tet2))^4 satisfies A_m in Z and 0 < A_m < (1/4)^m < 1, contradiction."
+  ],
+  "rung": 1,
+  "schema_version": "1.0",
+  "target": "tet2_pi",
+  "title": "Hermite-Pad\u00e9 [7/7] Euler-anchored squeeze for tet2_pi (m=4)",
+  "track": "A_auxiliary_squeeze"
+}

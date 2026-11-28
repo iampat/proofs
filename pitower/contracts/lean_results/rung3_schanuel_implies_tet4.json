@@ -1,0 +1,21 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T06:48:50.190787+00:00",
+  "explicit_hypotheses": [
+    "PiTower.SchanuelConjecture"
+  ],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/SchanuelImpliesTet4.lean",
+  "notes": "Conditional Rung 3 proof under explicit `SchanuelConjecture : Prop` hypothesis (using Mathlib's `LinearIndependent \u211a z` and `Algebra.trdeg \u211a (IntermediateField.adjoin ...)`). Proves inductively for all k \u2265 1 (Trojovsk\u00e1 & Trojovsk\u00fd 2021) that {log \u03c0, tetration \u03c0 1, ..., tetration \u03c0 k} is algebraically independent over \u211a, yielding Transcendental \u211a (tetration Real.pi 4) and \u00ac \u2203 N : \u2124, tetration Real.pi 4 = N. Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung3_schanuel_implies_tet4",
+  "rung": 3,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.schanuel_implies_algIndep_piTowerFamily",
+    "PiTower.schanuel_implies_transcendental_tetration_pi",
+    "PiTower.schanuel_implies_transcendental_tet4",
+    "PiTower.schanuel_implies_not_int_tet4"
+  ],
+  "zero_sorry_verified": true
+}

@@ -1,0 +1,92 @@
+{
+  "auxiliary_expression": "trdeg_Q Q(pi, ln(pi)) = 2 AND trdeg_Q Q(pi, ln(pi), tet2, tet3, tet4) = trdeg_Q Q(pi, ln(pi)) + 3",
+  "candidate_id": "trackB_period_augmented_alg_indep_g00_6468d12fda",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently tetration(pi, 3) * ln(pi) = ln(N))",
+  "created_at": "2026-11-28T06:58:36.867730+00:00",
+  "decoy_test_hook": {
+    "claim_type": "conditional_reduction",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": 4.0,
+    "log_integrality_lower_bound": 5.0,
+    "margin": -1.0,
+    "non_vanishing_certificate": "symbolic_tower_lift: trdeg(Q(pi,ln(pi))) = 2 + 3-step exponential lift => trdeg >= 5 > 4",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "If (H1) pi and ln(pi) are algebraically independent over Q (anchored by exp(i*pi) = -1) and (H2) each exponential tower step pi -> tet2 -> tet3 -> tet4 adds transcendence degree 1 over Q(pi, ln(pi)), then tetration(pi, 4) is transcendental and hence not an integer.",
+  "inequalities": [
+    {
+      "description": "Lower enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1340164183006357435"
+    },
+    {
+      "description": "Upper enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1340164183006357436"
+    },
+    {
+      "description": "Unconditional lower bound on ln(N) = tet3_pi * ln(pi).",
+      "lhs_expr": "log_tet4",
+      "name": "log_tet4_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1534125992232322191"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    }
+  ],
+  "lean_statement_hint": "theorem period_lift_implies_tet4_not_int (h_base : trdeg_Q {pi, ln pi} = 2) (h_lift : trdeg_Q {pi, ln pi, tet2, tet3, tet4} \u2265 trdeg_Q {pi, ln pi} + 3) : \u00ac \u2203 N : \u2124, tetration Real.pi 4 = N",
+  "parameters": {
+    "decomposed_subgoals": [
+      "AlgIndep(pi, ln(pi))",
+      "TowerLift(tet2, tet3, tet4)"
+    ],
+    "degree_bound": 2,
+    "generator_upper_bound": 4.0,
+    "hypothesis_family": "period_augmented_alg_indep",
+    "include_euler_period": true,
+    "rank_lower_bound": 5.0,
+    "subgroup_dim": 2,
+    "tower_depth": 4
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Uses exp(i*pi) + 1 = 0 to ensure pi is the period of exp, anchoring the base algebraic independence of {pi, ln(pi)} (via 2-tuple Schanuel on {i*pi, ln(pi)}) and distinguishing pi from super-root decoys t_N.",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume tetration(pi, 4) = N in Z.",
+    "Invoke exp(i*pi) + 1 = 0 to anchor base period independence (H1): trdeg_Q Q(pi, ln(pi)) = 2.",
+    "Apply 3-step tower lift (H2): trdeg_Q Q(pi, ln(pi), tet2, tet3, tet4) >= 2 + 3 = 5.",
+    "Under tet4 = N in Z, Q(pi, ln(pi), tet2, tet3, tet4) = Q(pi, ln(pi), tet2, tet3) has trdeg <= 4 < 5, contradiction."
+  ],
+  "rung": 4,
+  "schema_version": "1.0",
+  "target": "tet4_pi",
+  "title": "Period-Augmented Base Independence + 3-Step Tower Lift Reduction",
+  "track": "B_algebraic_independence"
+}

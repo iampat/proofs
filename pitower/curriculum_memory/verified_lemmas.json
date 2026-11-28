@@ -1,0 +1,613 @@
+{
+  "conditional_count": 11,
+  "lemmas": [
+    {
+      "hypotheses": [],
+      "lemma_id": "ConsecutiveExclusion.consecutive_tetration_pi_not_both_int",
+      "module_path": "PiTower/Verified/ConsecutiveExclusion.lean",
+      "rung": 2,
+      "statement_summary": "theorem consecutive_tetration_pi_not_both_int (n : \u2115) : \u00ac ((\u2203 a : \u2124, tetration Real.pi n = (a : \u211d)) \u2227 (\u2203 b : \u2124, tetration Real.pi (n + 1) = (b : \u211d)))",
+      "theorem_name": "consecutive_tetration_pi_not_both_int",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190784+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConsecutiveExclusion.consecutive_tetration_pi_not_rat_and_algebraic",
+      "module_path": "PiTower/Verified/ConsecutiveExclusion.lean",
+      "rung": 2,
+      "statement_summary": "theorem consecutive_tetration_pi_not_rat_and_algebraic (n : \u2115) : \u00ac ((\u2203 q : \u211a, tetration Real.pi n = (q : \u211d)) \u2227 IsAlgebraic \u211a (tetration Real.pi (n + 1)))",
+      "theorem_name": "consecutive_tetration_pi_not_rat_and_algebraic",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190784+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConsecutiveExclusion.tet3_and_tet4_pi_not_both_int",
+      "module_path": "PiTower/Verified/ConsecutiveExclusion.lean",
+      "rung": 2,
+      "statement_summary": "theorem tet3_and_tet4_pi_not_both_int : \u00ac ((\u2203 a : \u2124, tetration Real.pi 3 = (a : \u211d)) \u2227 (\u2203 b : \u2124, tetration Real.pi 4 = (b : \u211d)))",
+      "theorem_name": "tet3_and_tet4_pi_not_both_int",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190784+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConsecutiveExclusion.tetration_pi_succ_transcendental_of_rat",
+      "module_path": "PiTower/Verified/ConsecutiveExclusion.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_pi_succ_transcendental_of_rat {n : \u2115} {q : \u211a} (hq : tetration Real.pi n = (q : \u211d)) : Transcendental \u211a (tetration Real.pi (n + 1))",
+      "theorem_name": "tetration_pi_succ_transcendental_of_rat",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190784+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.one_lt_pi",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem one_lt_pi : (1 : \u211d) < Real.pi",
+      "theorem_name": "one_lt_pi",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251625+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.one_lt_tetration",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem one_lt_tetration {x : \u211d} (hx : 1 < x) : \u2200 {n : \u2115}, 1 \u2264 n \u2192 1 < tetration x n",
+      "theorem_name": "one_lt_tetration",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251614+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.one_lt_tetration_pi",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem one_lt_tetration_pi {n : \u2115} (hn : 1 \u2264 n) : 1 < tetration Real.pi n",
+      "theorem_name": "one_lt_tetration_pi",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251628+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_exp_log",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_exp_log {x : \u211d} (hx : 0 < x) (n : \u2115) : tetration x (n + 1) = Real.exp (tetration x n * Real.log x)",
+      "theorem_name": "tetration_exp_log",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251634+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_four",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_four (x : \u211d) : tetration x 4 = x ^ (x ^ (x ^ x))",
+      "theorem_name": "tetration_four",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251607+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_lt_succ",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_lt_succ {x : \u211d} (hx : 1 < x) : \u2200 n : \u2115, tetration x n < tetration x (n + 1)",
+      "theorem_name": "tetration_lt_succ",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251617+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_nonneg",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_nonneg {x : \u211d} (hx : 0 < x) (n : \u2115) : 0 \u2264 tetration x n",
+      "theorem_name": "tetration_nonneg",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251612+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_one",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_one (x : \u211d) : tetration x 1 = x",
+      "theorem_name": "tetration_one",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251601+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_pi_gt_one",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_pi_gt_one {n : \u2115} (hn : 1 \u2264 n) : 1 < tetration Real.pi n",
+      "theorem_name": "tetration_pi_gt_one",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251630+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_pi_gt_three",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_pi_gt_three {n : \u2115} (hn : 1 \u2264 n) : (3 : \u211d) < tetration Real.pi n",
+      "theorem_name": "tetration_pi_gt_three",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251632+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_pi_pos",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_pi_pos (n : \u2115) : 0 < tetration Real.pi n",
+      "theorem_name": "tetration_pi_pos",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251623+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_pos",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_pos {x : \u211d} (hx : 0 < x) : \u2200 n : \u2115, 0 < tetration x n",
+      "theorem_name": "tetration_pos",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251610+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_strictMono_nat",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_strictMono_nat {x : \u211d} (hx : 1 < x) : StrictMono (tetration x)",
+      "theorem_name": "tetration_strictMono_nat",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251620+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_succ",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_succ (x : \u211d) (n : \u2115) : tetration x (n + 1) = x ^ (tetration x n)",
+      "theorem_name": "tetration_succ",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251598+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_three",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_three (x : \u211d) : tetration x 3 = x ^ (x ^ x)",
+      "theorem_name": "tetration_three",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251605+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_two",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_two (x : \u211d) : tetration x 2 = x ^ x",
+      "theorem_name": "tetration_two",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251603+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "Defs.tetration_zero",
+      "module_path": "PiTower/Verified/Defs.lean",
+      "rung": 2,
+      "statement_summary": "theorem tetration_zero (x : \u211d) : tetration x 0 = 1",
+      "theorem_name": "tetration_zero",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.251594+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "PiTranscendental.exists_subset_sum_poly",
+      "module_path": "PiTower/Verified/PiTranscendental.lean",
+      "rung": 2,
+      "statement_summary": "theorem exists_subset_sum_poly (P : \u2124[X]) (hP : P \u2260 0) : \u2203 Q : \u2124[X], Q \u2260 0 \u2227 Q.aroots \u2102 = (Finset.univ : Finset (Finset (Fin (P.aroots \u2102).card))).val.map (fun s => \u2211 i \u2208 s, ((P.aroots \u2102).toList.get \u27e8i.1, by simp [i.2]\u27e9))",
+      "theorem_name": "exists_subset_sum_poly",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.256702+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "PiTranscendental.transcendental_pi",
+      "module_path": "PiTower/Verified/PiTranscendental.lean",
+      "rung": 2,
+      "statement_summary": "theorem transcendental_pi : Transcendental \u211a Real.pi",
+      "theorem_name": "transcendental_pi",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190641+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.algIndep_of_card_le_trdeg_adjoin",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem algIndep_of_card_le_trdeg_adjoin {m : \u2115} (f : Fin m \u2192 \u2102) (hle : (m : Cardinal) \u2264 Algebra.trdeg \u211a (IntermediateField.adjoin \u211a (Set.range f))) : AlgebraicIndependent \u211a f",
+      "theorem_name": "algIndep_of_card_le_trdeg_adjoin",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259104+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.exp_piSchanuelExponents_succ",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem exp_piSchanuelExponents_succ (k : \u2115) (j : \u2115) (hj : j + 1 < k + 1) : Complex.exp (piSchanuelExponents k \u27e8j + 1, hj\u27e9) = ((tetration Real.pi (j + 1) : \u211d) : \u2102)",
+      "theorem_name": "exp_piSchanuelExponents_succ",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259099+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.exp_piSchanuelExponents_zero",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem exp_piSchanuelExponents_zero (k : \u2115) : Complex.exp (piSchanuelExponents k \u27e80, Nat.succ_pos k\u27e9) = -1",
+      "theorem_name": "exp_piSchanuelExponents_zero",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259096+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.log_pi_ne_zero",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem log_pi_ne_zero : Real.log Real.pi \u2260 0",
+      "theorem_name": "log_pi_ne_zero",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259101+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.piSchanuelExponents_succ",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem piSchanuelExponents_succ (k : \u2115) (j : Fin k) : piSchanuelExponents k j.succ = ((tetration Real.pi j.1 : \u211d) : \u2102) * ((Real.log Real.pi : \u211d) : \u2102)",
+      "theorem_name": "piSchanuelExponents_succ",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259094+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.piSchanuelExponents_zero",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem piSchanuelExponents_zero (k : \u2115) : piSchanuelExponents k 0 = Complex.I * (Real.pi : \u2102)",
+      "theorem_name": "piSchanuelExponents_zero",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259090+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.schanuelField_le_adjoin_I_piTowerFamily",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem schanuelField_le_adjoin_I_piTowerFamily (k : \u2115) (hk : 1 \u2264 k) : IntermediateField.adjoin \u211a (Set.range (piSchanuelExponents k) \u222a Set.range (Complex.exp \u2218 piSchanuelExponents k)) \u2264 IntermediateField.adjoin \u211a (insert Complex.I (Set.range (piTowerFamily k)))",
+      "theorem_name": "schanuelField_le_adjoin_I_piTowerFamily",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259109+00:00"
+    },
+    {
+      "hypotheses": [
+        "SchanuelConjecture"
+      ],
+      "lemma_id": "SchanuelImpliesTet4.schanuel_implies_algIndep_piTowerFamily",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem schanuel_implies_algIndep_piTowerFamily (hS : SchanuelConjecture) : \u2200 k : \u2115, 1 \u2264 k \u2192 AlgebraicIndependent \u211a (piTowerFamily k)",
+      "theorem_name": "schanuel_implies_algIndep_piTowerFamily",
+      "unconditional": false,
+      "verified_at": "2026-11-28T06:48:50.190787+00:00"
+    },
+    {
+      "hypotheses": [
+        "SchanuelConjecture"
+      ],
+      "lemma_id": "SchanuelImpliesTet4.schanuel_implies_not_int_tet4",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem schanuel_implies_not_int_tet4 (hS : SchanuelConjecture) : \u00ac \u2203 N : \u2124, tetration Real.pi 4 = (N : \u211d)",
+      "theorem_name": "schanuel_implies_not_int_tet4",
+      "unconditional": false,
+      "verified_at": "2026-11-28T06:48:50.190787+00:00"
+    },
+    {
+      "hypotheses": [
+        "SchanuelConjecture"
+      ],
+      "lemma_id": "SchanuelImpliesTet4.schanuel_implies_transcendental_tet4",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem schanuel_implies_transcendental_tet4 (hS : SchanuelConjecture) : Transcendental \u211a (tetration Real.pi 4)",
+      "theorem_name": "schanuel_implies_transcendental_tet4",
+      "unconditional": false,
+      "verified_at": "2026-11-28T06:48:50.190787+00:00"
+    },
+    {
+      "hypotheses": [
+        "SchanuelConjecture"
+      ],
+      "lemma_id": "SchanuelImpliesTet4.schanuel_implies_transcendental_tetration_pi",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem schanuel_implies_transcendental_tetration_pi (hS : SchanuelConjecture) (k : \u2115) (hk : 1 \u2264 k) : Transcendental \u211a (tetration Real.pi k)",
+      "theorem_name": "schanuel_implies_transcendental_tetration_pi",
+      "unconditional": false,
+      "verified_at": "2026-11-28T06:48:50.190787+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SchanuelImpliesTet4.trdeg_adjoin_insert_I_le",
+      "module_path": "PiTower/Verified/SchanuelImpliesTet4.lean",
+      "rung": 3,
+      "statement_summary": "theorem trdeg_adjoin_insert_I_le (s : Set \u2102) : Algebra.trdeg \u211a (IntermediateField.adjoin \u211a (insert Complex.I s)) \u2264 Algebra.trdeg \u211a (IntermediateField.adjoin \u211a s)",
+      "theorem_name": "trdeg_adjoin_insert_I_le",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:03:11.259106+00:00"
+    },
+    {
+      "hypotheses": [
+        "hind3 : AlgebraicIndependent \u211a ![Real.pi, tetration Real.pi 2, tetration Real.pi 3]",
+        "hS4 : SchanuelAtPiTower 4"
+      ],
+      "lemma_id": "ConditionalReductions.algIndep_tet3_and_step5_implies_not_int_tet4",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem algIndep_tet3_and_step5_implies_not_int_tet4 (hind3 : AlgebraicIndependent \u211a ![Real.pi, tetration Real.pi 2, tetration Real.pi 3]) (hS4 : SchanuelAtPiTower 4) : \u00ac \u2203 N : \u2124, tetration Real.pi 4 = (N : \u211d)",
+      "theorem_name": "algIndep_tet3_and_step5_implies_not_int_tet4",
+      "unconditional": false,
+      "verified_at": "2026-11-28T07:02:14.778206+00:00"
+    },
+    {
+      "hypotheses": [
+        "hind3 : AlgebraicIndependent \u211a ![Real.pi, tetration Real.pi 2, tetration Real.pi 3]",
+        "hS4 : SchanuelAtPiTower 4"
+      ],
+      "lemma_id": "ConditionalReductions.algIndep_tet3_and_step5_implies_transcendental_tet4",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem algIndep_tet3_and_step5_implies_transcendental_tet4 (hind3 : AlgebraicIndependent \u211a ![Real.pi, tetration Real.pi 2, tetration Real.pi 3]) (hS4 : SchanuelAtPiTower 4) : Transcendental \u211a (tetration Real.pi 4)",
+      "theorem_name": "algIndep_tet3_and_step5_implies_transcendental_tet4",
+      "unconditional": false,
+      "verified_at": "2026-11-28T07:02:14.778206+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.continuousOn_tetration_Ici_one",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem continuousOn_tetration_Ici_one : \u2200 n : \u2115, ContinuousOn (fun x : \u211d => tetration x n) (Set.Ici 1)",
+      "theorem_name": "continuousOn_tetration_Ici_one",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190789+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.diophantine_squeeze_not_int",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem diophantine_squeeze_not_int {p q : \u2124} {x : \u211d} (hndvd : \u00ac (q \u2223 p)) (hlt : |(q : \u211d) * x - (p : \u211d)| < 1) : \u00ac \u2203 N : \u2124, x = (N : \u211d)",
+      "theorem_name": "diophantine_squeeze_not_int",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778212+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.exists_irrational_tet2_eq_two",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem exists_irrational_tet2_eq_two : \u2203 T : \u211d, 1 < T \u2227 Irrational T \u2227 tetration T 2 = 2",
+      "theorem_name": "exists_irrational_tet2_eq_two",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778212+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.exists_super_root_tetration",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem exists_super_root_tetration {n : \u2115} (hn : 1 \u2264 n) {y : \u211d} (hy : 1 \u2264 y) : \u2203 x : \u211d, 1 \u2264 x \u2227 tetration x n = y",
+      "theorem_name": "exists_super_root_tetration",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190789+00:00"
+    },
+    {
+      "hypotheses": [
+        "hGS : GelfondSchneiderProp"
+      ],
+      "lemma_id": "ConditionalReductions.gelfondSchneider_implies_exists_transcendental_tet2_eq_two",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem gelfondSchneider_implies_exists_transcendental_tet2_eq_two (hGS : GelfondSchneiderProp) : \u2203 T : \u211d, 1 < T \u2227 Transcendental \u211a T \u2227 tetration T 2 = 2",
+      "theorem_name": "gelfondSchneider_implies_exists_transcendental_tet2_eq_two",
+      "unconditional": false,
+      "verified_at": "2026-11-28T07:02:14.778212+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.linear_form_logs_excludes_tet4_int",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem linear_form_logs_excludes_tet4_int {N p q : \u2124} {\u03b5 : \u211d} (hN : 1 \u2264 N) (happrox : |(q : \u211d) * tetration Real.pi 3 - (p : \u211d)| * Real.log Real.pi < \u03b5) (hlower : \u03b5 \u2264 |(q : \u211d) * Real.log (N : \u211d) - (p : \u211d) * Real.log Real.pi|) : tetration Real.pi 4 \u2260 (N : \u211d)",
+      "theorem_name": "linear_form_logs_excludes_tet4_int",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778212+00:00"
+    },
+    {
+      "hypotheses": [
+        "SchanuelConjecture"
+      ],
+      "lemma_id": "ConditionalReductions.schanuel_implies_towerSchanuelUpTo4",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem schanuel_implies_towerSchanuelUpTo4 (hS : SchanuelConjecture) : TowerSchanuelUpTo4",
+      "theorem_name": "schanuel_implies_towerSchanuelUpTo4",
+      "unconditional": false,
+      "verified_at": "2026-11-28T07:02:14.778206+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.self_le_tetration",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem self_le_tetration {x : \u211d} (hx : 1 \u2264 x) : \u2200 {n : \u2115}, 1 \u2264 n \u2192 x \u2264 tetration x n",
+      "theorem_name": "self_le_tetration",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190789+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.tet4_int_implies_irrational_tet3",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem tet4_int_implies_irrational_tet3 : (\u2203 N : \u2124, tetration Real.pi 4 = (N : \u211d)) \u2192 Irrational (tetration Real.pi 3)",
+      "theorem_name": "tet4_int_implies_irrational_tet3",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778210+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.tet4_int_implies_transcendental_tet3_mul_log_pi",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem tet4_int_implies_transcendental_tet3_mul_log_pi : \u2200 N : \u2124, tetration Real.pi 4 = (N : \u211d) \u2192 Transcendental \u211a (tetration Real.pi 3 * Real.log Real.pi)",
+      "theorem_name": "tet4_int_implies_transcendental_tet3_mul_log_pi",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778210+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.tet4_pi_eq_int_gt_three",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem tet4_pi_eq_int_gt_three (N : \u2124) (h : tetration Real.pi 4 = (N : \u211d)) : (3 : \u2124) < N",
+      "theorem_name": "tet4_pi_eq_int_gt_three",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190789+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.tet4_pi_eq_int_gt_three_pow_three_pow_27",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem tet4_pi_eq_int_gt_three_pow_three_pow_27 (N : \u2124) (h : tetration Real.pi 4 = (N : \u211d)) : (3 : \u2124) ^ ((3 : \u2115) ^ 27) < N",
+      "theorem_name": "tet4_pi_eq_int_gt_three_pow_three_pow_27",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778210+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.tet4_pi_eq_int_iff_log",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem tet4_pi_eq_int_iff_log (N : \u2124) (hN : 1 \u2264 N) : tetration Real.pi 4 = (N : \u211d) \u2194 tetration Real.pi 3 * Real.log Real.pi = Real.log (N : \u211d)",
+      "theorem_name": "tet4_pi_eq_int_iff_log",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190789+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.tetration_succ_eq_iff_mul_log_eq",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem tetration_succ_eq_iff_mul_log_eq {x y : \u211d} (hx : 0 < x) (hy : 0 < y) (n : \u2115) : tetration x (n + 1) = y \u2194 tetration x n * Real.log x = Real.log y",
+      "theorem_name": "tetration_succ_eq_iff_mul_log_eq",
+      "unconditional": true,
+      "verified_at": "2026-11-28T06:48:50.190789+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.three_pow_27_lt_tet3_pi",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem three_pow_27_lt_tet3_pi : (((3 : \u2115) ^ 27 : \u2115) : \u211d) < tetration Real.pi 3",
+      "theorem_name": "three_pow_27_lt_tet3_pi",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778210+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "ConditionalReductions.three_pow_three_pow_27_lt_tet4_pi",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem three_pow_three_pow_27_lt_tet4_pi : (3 : \u211d) ^ ((3 : \u2115) ^ 27) < tetration Real.pi 4",
+      "theorem_name": "three_pow_three_pow_27_lt_tet4_pi",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778210+00:00"
+    },
+    {
+      "hypotheses": [
+        "hT : TowerSchanuelUpTo4"
+      ],
+      "lemma_id": "ConditionalReductions.towerSchanuelUpTo4_implies_algIndep_piTowerFamily",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem towerSchanuelUpTo4_implies_algIndep_piTowerFamily (hT : TowerSchanuelUpTo4) : \u2200 k : \u2115, 1 \u2264 k \u2192 k \u2264 4 \u2192 AlgebraicIndependent \u211a (piTowerFamily k)",
+      "theorem_name": "towerSchanuelUpTo4_implies_algIndep_piTowerFamily",
+      "unconditional": false,
+      "verified_at": "2026-11-28T07:02:14.778206+00:00"
+    },
+    {
+      "hypotheses": [
+        "hT : TowerSchanuelUpTo4"
+      ],
+      "lemma_id": "ConditionalReductions.towerSchanuelUpTo4_implies_not_int_tet4",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem towerSchanuelUpTo4_implies_not_int_tet4 (hT : TowerSchanuelUpTo4) : \u00ac \u2203 N : \u2124, tetration Real.pi 4 = (N : \u211d)",
+      "theorem_name": "towerSchanuelUpTo4_implies_not_int_tet4",
+      "unconditional": false,
+      "verified_at": "2026-11-28T07:02:14.778206+00:00"
+    },
+    {
+      "hypotheses": [
+        "hT : TowerSchanuelUpTo4"
+      ],
+      "lemma_id": "ConditionalReductions.towerSchanuelUpTo4_implies_transcendental_tet4",
+      "module_path": "PiTower/Verified/ConditionalReductions.lean",
+      "rung": 4,
+      "statement_summary": "theorem towerSchanuelUpTo4_implies_transcendental_tet4 (hT : TowerSchanuelUpTo4) : Transcendental \u211a (tetration Real.pi 4)",
+      "theorem_name": "towerSchanuelUpTo4_implies_transcendental_tet4",
+      "unconditional": false,
+      "verified_at": "2026-11-28T07:02:14.778206+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "LogTranscendence.transcendental_log_int",
+      "module_path": "PiTower/Verified/LogTranscendence.lean",
+      "rung": 4,
+      "statement_summary": "theorem transcendental_log_int {N : \u2124} (hN : 2 \u2264 N) : Transcendental \u211a (Real.log (N : \u211d))",
+      "theorem_name": "transcendental_log_int",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778066+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "LogTranscendence.transcendental_log_nat",
+      "module_path": "PiTower/Verified/LogTranscendence.lean",
+      "rung": 4,
+      "statement_summary": "theorem transcendental_log_nat {N : \u2115} (hN : 2 \u2264 N) : Transcendental \u211a (Real.log (N : \u211d))",
+      "theorem_name": "transcendental_log_nat",
+      "unconditional": true,
+      "verified_at": "2026-11-28T07:02:14.778066+00:00"
+    }
+  ],
+  "schema_version": "1.0",
+  "total_verified": 58,
+  "unconditional_count": 47,
+  "updated_at": "2026-11-28T07:03:11.259621+00:00"
+}

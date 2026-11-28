@@ -1,0 +1,793 @@
+{
+  "rung1": {
+    "candidates_evaluated": 6,
+    "candidates_passed": 6,
+    "candidates_rejected": 0,
+    "curve": [
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g00_8fc1a05451",
+        "best_margin": -8.91538320079147,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 0,
+        "infinite_penalty_count": 0,
+        "mean_margin": -6.601762716141704,
+        "total_evaluated": 8,
+        "track_counts": {
+          "A_auxiliary_squeeze": 4,
+          "C_sublinear_fractional": 4
+        }
+      },
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g01_a75cd161b3",
+        "best_margin": -11.144229000989338,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 1,
+        "infinite_penalty_count": 0,
+        "mean_margin": -7.189812455339218,
+        "total_evaluated": 8,
+        "track_counts": {
+          "A_auxiliary_squeeze": 2,
+          "C_sublinear_fractional": 6
+        }
+      },
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g02_233714b1f5",
+        "best_margin": -15.601920601385073,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 2,
+        "infinite_penalty_count": 0,
+        "mean_margin": -9.008065938286737,
+        "total_evaluated": 8,
+        "track_counts": {
+          "A_auxiliary_squeeze": 1,
+          "C_sublinear_fractional": 7
+        }
+      },
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g03_707c758cc7",
+        "best_margin": -20.05961220178081,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 3,
+        "infinite_penalty_count": 0,
+        "mean_margin": -12.328009943463943,
+        "total_evaluated": 8,
+        "track_counts": {
+          "A_auxiliary_squeeze": 1,
+          "C_sublinear_fractional": 7
+        }
+      },
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g04_01aed1e0a8",
+        "best_margin": -22.288458001978675,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 4,
+        "infinite_penalty_count": 0,
+        "mean_margin": -15.880526326409807,
+        "total_evaluated": 8,
+        "track_counts": {
+          "C_sublinear_fractional": 8
+        }
+      },
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g05_3b233b0bfc",
+        "best_margin": -22.288458001978675,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 5,
+        "infinite_penalty_count": 0,
+        "mean_margin": -15.055746993481076,
+        "total_evaluated": 8,
+        "track_counts": {
+          "A_auxiliary_squeeze": 1,
+          "C_sublinear_fractional": 7
+        }
+      },
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g06_03dc7c09ff",
+        "best_margin": -22.288458001978675,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 6,
+        "infinite_penalty_count": 0,
+        "mean_margin": -13.900665865416357,
+        "total_evaluated": 8,
+        "track_counts": {
+          "A_auxiliary_squeeze": 1,
+          "C_sublinear_fractional": 7
+        }
+      },
+      {
+        "best_candidate_id": "trackC_continued_fraction_convergent_bound_tet3_pi_g07_caf0f4f92e",
+        "best_margin": -22.288458001978675,
+        "best_track": "C_sublinear_fractional",
+        "finite_count": 8,
+        "generation": 7,
+        "infinite_penalty_count": 0,
+        "mean_margin": -17.006042357192552,
+        "total_evaluated": 8,
+        "track_counts": {
+          "C_sublinear_fractional": 8
+        }
+      }
+    ],
+    "passed_candidate_ids": [
+      "trackC_continued_fraction_convergent_bound_tet3_pi_g04_01aed1e0a8",
+      "trackC_euler_trig_fractional_squeeze_tet2_pi_g07_853e29a1d1",
+      "trackC_continued_fraction_convergent_bound_tet2_pi_g05_4f8c93ee83",
+      "trackA_siegel_linear_form_tet2_pi_g00_79d5769009",
+      "trackA_euler_polynomial_squeeze_tet2_pi_g00_32d5adea83",
+      "trackA_pade_exp_squeeze_tet2_pi_g00_0582f6e4b0"
+    ],
+    "recorded_at": "2026-11-28T06:46:22.716395+00:00",
+    "rejected_candidate_ids": [],
+    "tet3_baseline_ok": true
+  },
+  "rung4_batches": [
+    {
+      "batch_id": "rung4_batch1_exploratory",
+      "candidates_evaluated": 7,
+      "candidates_passed": 5,
+      "candidates_rejected": 2,
+      "curve": [
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g00_7752b45b13",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 9,
+          "generation": 0,
+          "infinite_penalty_count": 1,
+          "mean_margin": 5.451257203084348e+19,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g01_07bf558b87",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 1,
+          "infinite_penalty_count": 0,
+          "mean_margin": 6.136503968929289e+17,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 6,
+            "C_sublinear_fractional": 4
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g02_758d1a60fe",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 9,
+          "generation": 2,
+          "infinite_penalty_count": 1,
+          "mean_margin": 4.1175413421307484e+18,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 8
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g03_91f07f8a71",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 3,
+          "infinite_penalty_count": 0,
+          "mean_margin": 0.4,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 10
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g04_375428fac7",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 8,
+          "generation": 4,
+          "infinite_penalty_count": 2,
+          "mean_margin": 8.272927263462452e+18,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 7
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g05_6dd83d8ba1",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 5,
+          "infinite_penalty_count": 0,
+          "mean_margin": 0.2,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 10
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g06_368b2de05a",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 9,
+          "generation": 6,
+          "infinite_penalty_count": 1,
+          "mean_margin": 0.3333333333333333,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 9
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g07_c3be6c837c",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 7,
+          "infinite_penalty_count": 0,
+          "mean_margin": 0.2,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 10
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g08_0c22c9f707",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 8,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.5341259922323222e+17,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 9,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g09_9326f20484",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 9,
+          "infinite_penalty_count": 0,
+          "mean_margin": 0.4,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 10
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g10_220b4c4185",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 10,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.5808253375463496e+19,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 7,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g11_8b34c90977",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 11,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.1748922683583398e+19,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 8
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g12_5e3ece351c",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 12,
+          "infinite_penalty_count": 0,
+          "mean_margin": 0.2,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 10
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g13_870dcd486d",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 13,
+          "infinite_penalty_count": 0,
+          "mean_margin": 9.141711331582686e+18,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 9
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g14_04f7f2ba62",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 14,
+          "infinite_penalty_count": 0,
+          "mean_margin": 9.645373160138906e+18,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 7,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g15_e73c1eb33e",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 15,
+          "infinite_penalty_count": 0,
+          "mean_margin": 0.2,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 10
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g16_bf69d60f13",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 16,
+          "infinite_penalty_count": 0,
+          "mean_margin": 4.3584998668595584e+18,
+          "total_evaluated": 10,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 8,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_transcendence_only_tet4_probe_g17_4e58891fca",
+          "best_margin": 0.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 10,
+          "generation": 17,
+          "infinite_penalty_count": 0,
+          "mean_margin": 0.2,
+          "total_evaluated": 10,
+          "track_counts": {
+            "B_algebraic_independence": 10
+          }
+        }
+      ],
+      "generations_executed": 18,
+      "generations_requested": 18,
+      "negative_constraints": [],
+      "negative_constraints_count": 0,
+      "obstructions_logged": 7,
+      "passed_candidate_ids": [
+        "trackB_roy_strong_six_exp_matrix_g00_3fe1f01365",
+        "trackB_four_exponentials_alg_tet3_g00_e95b058e4f",
+        "trackC_continued_fraction_convergent_bound_tet4_pi_g00_9d7fbf5236",
+        "trackC_hypergeometric_modular_log_tet4_pi_g00_f76270f7ea",
+        "trackA_hermite_pade_tower_tet4_pi_g02_1e18583543"
+      ],
+      "recorded_at": "2026-11-28T06:58:07.945619+00:00",
+      "rejected_candidate_ids": [
+        "trackB_transcendence_only_tet4_probe_g00_7752b45b13",
+        "trackA_hermite_pade_tower_tet4_pi_g00_fd6bc81049"
+      ],
+      "total_population_evaluated": 180
+    },
+    {
+      "batch_id": "rung4_batch2_constrained",
+      "candidates_evaluated": 9,
+      "candidates_passed": 9,
+      "candidates_rejected": 0,
+      "curve": [
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g00_e71a9a86ef",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 0,
+          "infinite_penalty_count": 0,
+          "mean_margin": 3.8459226304778424e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 7,
+            "C_sublinear_fractional": 4
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g01_bfc094d029",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 1,
+          "infinite_penalty_count": 0,
+          "mean_margin": -1.0,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 12
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g02_5db5de36a8",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 2,
+          "infinite_penalty_count": 0,
+          "mean_margin": 2.5568766537205373e+17,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 10,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g03_776dd5af1f",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 3,
+          "infinite_penalty_count": 0,
+          "mean_margin": 2.5568766537205373e+17,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 9,
+            "C_sublinear_fractional": 3
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g04_1371e3a4ed",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 4,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.914791981389754e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 9,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g05_3e8cd40144",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 5,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.9217291989108668,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 11,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g06_c3d040d98e",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 6,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.914791981389754e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 10,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g07_804ae41575",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 7,
+          "infinite_penalty_count": 0,
+          "mean_margin": 5.1137533074410746e+17,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 7,
+            "C_sublinear_fractional": 5
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g08_3ecb4cf4d8",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 8,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.914791981389754e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 11
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g09_99e76de164",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 9,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.2784383268602686e+17,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 11,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g10_557be18291",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 10,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.2784383268602686e+17,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 11,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g11_fcfd8dffdf",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 11,
+          "infinite_penalty_count": 0,
+          "mean_margin": 2.170479646761808e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 9,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g12_fe4467adc8",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 12,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.2784383268602686e+17,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 11,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g13_796a72884e",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 13,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.8106119398369726,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 10,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g14_60d80deb5b",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 14,
+          "infinite_penalty_count": 0,
+          "mean_margin": 5.872219776855289e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 8,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g15_459fe808cc",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 15,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.9583333333333334,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 12
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g16_e12feecbb7",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 16,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.914791981389754e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 11
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g17_5fa0e9b3e2",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 17,
+          "infinite_penalty_count": 0,
+          "mean_margin": 2.170479646761808e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 9,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g18_4c1c456766",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 18,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.2784383268602686e+17,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 10,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g19_9c5d2890d7",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 19,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.914791981389754e+18,
+          "total_evaluated": 12,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 11
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g20_f2c0c8e4f4",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 20,
+          "infinite_penalty_count": 0,
+          "mean_margin": -1.0,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 12
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g21_6b67c1a787",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 21,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.8383958655775334,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 11,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g22_3959cc09c1",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 22,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.9583333333333334,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 12
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g23_380106fed4",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 23,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.9583333333333334,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 12
+          }
+        },
+        {
+          "best_candidate_id": "trackB_restricted_tower_schanuel_5_g24_e557b23326",
+          "best_margin": -1.0,
+          "best_track": "B_algebraic_independence",
+          "finite_count": 12,
+          "generation": 24,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.8225577378767411,
+          "total_evaluated": 12,
+          "track_counts": {
+            "B_algebraic_independence": 10,
+            "C_sublinear_fractional": 2
+          }
+        }
+      ],
+      "generations_executed": 25,
+      "generations_requested": 25,
+      "negative_constraints": [
+        "[A_auxiliary_squeeze | ASYMPTOTIC_SQUEEZE_FAILURE | count=1, best_margin=3.706e+19, worst_margin=3.706e+19] For A_auxiliary_squeeze targeting tet4_pi, asymptotic squeeze failed (margin=3.70579e+19, log_upper=3.70579e+19, log_lower=0); explore parameter regimes where analytic upper-bound decay outpaces Siegel/Liouville integrality lower bounds.",
+        "[A_auxiliary_squeeze | ZERO_ESTIMATE_FAILURE | count=1] For A_auxiliary_squeeze targeting tet4_pi, reject trivial/identically vanishing constructions (A_m == 0); attach an explicit non-vanishing certificate (Wronskian / multiplicity zero estimate or 500-dps interval lower bound > 0) before emitting.",
+        "[B_algebraic_independence | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=1, worst_margin=1] For B_algebraic_independence targeting tet4_pi, hypothesis rank/transcendence-degree deficit remains non-negative (margin=1); pivot from rank-deficient 4/6-exponentials templates toward restricted 5-tuple Tower-Schanuel, single-step lift from AlgebraicIndependent {pi, tet2, tet3}, or unconditional Lindemann-Weierstrass consequences (Irrational tet3_pi, Transcendental(tet3_pi*ln pi)).",
+        "[B_algebraic_independence | MISSING_PI_IDENTITY | count=1, best_margin=0, worst_margin=0] For B_algebraic_independence targeting tet4_pi, require an explicit defining analytic identity of pi (uses_pi_identity=True, non-empty residual_expr_sympy such as 'exp(I*x) + 1' vanishing at x=pi, step_depends_on_euler_period=True) and forbid transcendence-only arguments that ignore exp(i*pi) = -1.",
+        "[C_sublinear_fractional | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=1.534e+18, worst_margin=1.534e+18] For C_sublinear_fractional targeting tet4_pi, sublinear continued-fraction / fractional resolution barrier persists (margin=1.53413e+18 vs tet3*ln(pi) ~ 1.534e18); pair convergents of tet3_pi with conditional linear-forms-in-logarithms exclusion bridges |q*ln(N) - p*ln(pi)| or unconditional height/digit enclosures."
+      ],
+      "negative_constraints_count": 5,
+      "obstructions_logged": 2,
+      "passed_candidate_ids": [
+        "trackB_restricted_tower_schanuel_5_g00_e71a9a86ef",
+        "trackB_alg_indep_tet3_single_step5_g00_db83b78a23",
+        "trackB_unconditional_log_transcendence_tet4_int_g00_76f25b0ed7",
+        "trackB_rational_consecutive_exclusion_g00_3edfc98675",
+        "trackB_period_augmented_alg_indep_g00_6468d12fda",
+        "trackB_unconditional_height_enclosure_g00_9039df1cbd",
+        "trackC_linear_form_in_logs_cf_bridge_tet4_pi_g00_bbf262a6d0",
+        "trackC_continued_fraction_convergent_bound_tet4_pi_g00_b03dc9944f",
+        "trackC_hypergeometric_modular_log_tet4_pi_g03_b261452f78"
+      ],
+      "recorded_at": "2026-11-28T06:59:41.892804+00:00",
+      "rejected_candidate_ids": [],
+      "total_population_evaluated": 300
+    }
+  ],
+  "schema_version": "1.0",
+  "updated_at": "2026-11-28T06:59:41.892867+00:00"
+}

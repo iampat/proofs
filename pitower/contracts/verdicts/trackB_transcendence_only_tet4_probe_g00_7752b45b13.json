@@ -1,0 +1,127 @@
+{
+  "candidate_id": "trackB_transcendence_only_tet4_probe_g00_7752b45b13",
+  "checked_at": "2026-11-28T06:57:32.074396+00:00",
+  "counterexample_trace": "REJECTED_MISSING_PI_IDENTITY for candidate 'trackB_transcendence_only_tet4_probe_g00_7752b45b13' (target=tet4_pi, track=B_algebraic_independence).\nFailure mode: MISSING_PI_IDENTITY: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.; decoy_test_hook.step_depends_on_euler_period=False: proof steps do not break when Euler's period relation exp(i*alpha) = -1 fails.; pi_identity.uses_pi_identity=False: omits any defining analytic identity of pi.; pi_identity.required_for_validity=False: proof does not genuinely depend on the pi identity vanishing.; pi_identity.identity_name='none' does not specify a defining identity of pi.; Empty residual_expr_sympy.\nSurviving fake-pi decoys (12/12):\n  - T_power_T_eq_2 [T_power_T_eq_2] alpha=1.55961046946236934997 (N=2), |exp(i*alpha)+1|=1.42210099786564278: Proof survived on decoy T_power_T_eq_2 (T^T = 2 (transcendental by Gelfond-Schneider)) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - third_super_root_M2 [third_super_root] alpha=1.476684337357869947089 (N=2), |exp(i*alpha)+1|=1.47917079806371003: Proof survived on decoy third_super_root_M2 (s_2^(s_2^s_2) = 2) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - third_super_root_M3 [third_super_root] alpha=1.6350784746363752459 (N=3), |exp(i*alpha)+1|=1.36803663260105488: Proof survived on decoy third_super_root_M3 (s_3^(s_3^s_3) = 3) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - third_super_root_M10 [third_super_root] alpha=1.92358403644202733935 (N=10), |exp(i*alpha)+1|=1.14410211952149281: Proof survived on decoy third_super_root_M10 (s_10^(s_10^s_10) = 10) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - third_super_root_M100 [third_super_root] alpha=2.21279580632589966514 (N=100), |exp(i*alpha)+1|=0.895770036812308746: Proof survived on decoy third_super_root_M100 (s_100^(s_100^s_100) = 100) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - fourth_super_root_N2 [fourth_super_root] alpha=1.446601432429864174597 (N=2), |exp(i*alpha)+1|=1.49925039211725152: Proof survived on decoy fourth_super_root_N2 (tet4(t_2) = 2) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - fourth_super_root_N3 [fourth_super_root] alpha=1.563627903284840548836 (N=3), |exp(i*alpha)+1|=1.41927330850480818: Proof survived on decoy fourth_super_root_N3 (tet4(t_3) = 3) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - fourth_super_root_N10 [fourth_super_root] alpha=1.73431248697339863252 (N=10), |exp(i*alpha)+1|=1.29399500472952759: Proof survived on decoy fourth_super_root_N10 (tet4(t_10) = 10) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - fourth_super_root_N100 [fourth_super_root] alpha=1.866215167505448972654 (N=100), |exp(i*alpha)+1|=1.1906799970611874: Proof survived on decoy fourth_super_root_N100 (tet4(t_100) = 100) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - fourth_super_root_N1e6 [fourth_super_root] alpha=2.028811445046080240335 (N=1000000), |exp(i*alpha)+1|=1.05624933101817992: Proof survived on decoy fourth_super_root_N1e6 (tet4(t_1e6) = 1000000) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - fourth_super_root_N1e12 [fourth_super_root] alpha=2.110232337178818205865 (N=1000000000000), |exp(i*alpha)+1|=0.986253343599340561: Proof survived on decoy fourth_super_root_N1e12 (tet4(t_1e12) = 1000000000000) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.\n  - near_pi_fourth_super_root_2pow2213275961092431622 [near_pi_fourth_super_root] alpha=3.14159265358979323845871208 (N=2^K (near-pi)), |exp(i*alpha)+1|=3.931303075910868e-21: Proof survived on decoy near_pi_fourth_super_root_2pow2213275961092431622 (tet4(t) = 2^2213275961092431622 in Z (|t - pi| = 3.9313031e-21, Euler residual = 3.9313031e-21)) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+  "decoy_gate_passed": false,
+  "decoy_outcomes": [
+    {
+      "decoy_family": "T_power_T_eq_2",
+      "decoy_name": "T_power_T_eq_2",
+      "decoy_value_approx": "1.55961046946236934997",
+      "euler_residual_abs": "1.42210099786564278",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy T_power_T_eq_2 (T^T = 2 (transcendental by Gelfond-Schneider)) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 2
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M2",
+      "decoy_value_approx": "1.476684337357869947089",
+      "euler_residual_abs": "1.47917079806371003",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy third_super_root_M2 (s_2^(s_2^s_2) = 2) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 2
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M3",
+      "decoy_value_approx": "1.6350784746363752459",
+      "euler_residual_abs": "1.36803663260105488",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy third_super_root_M3 (s_3^(s_3^s_3) = 3) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 3
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M10",
+      "decoy_value_approx": "1.92358403644202733935",
+      "euler_residual_abs": "1.14410211952149281",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy third_super_root_M10 (s_10^(s_10^s_10) = 10) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 10
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M100",
+      "decoy_value_approx": "2.21279580632589966514",
+      "euler_residual_abs": "0.895770036812308746",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy third_super_root_M100 (s_100^(s_100^s_100) = 100) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 100
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N2",
+      "decoy_value_approx": "1.446601432429864174597",
+      "euler_residual_abs": "1.49925039211725152",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy fourth_super_root_N2 (tet4(t_2) = 2) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 2
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N3",
+      "decoy_value_approx": "1.563627903284840548836",
+      "euler_residual_abs": "1.41927330850480818",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy fourth_super_root_N3 (tet4(t_3) = 3) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 3
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N10",
+      "decoy_value_approx": "1.73431248697339863252",
+      "euler_residual_abs": "1.29399500472952759",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy fourth_super_root_N10 (tet4(t_10) = 10) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 10
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N100",
+      "decoy_value_approx": "1.866215167505448972654",
+      "euler_residual_abs": "1.1906799970611874",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy fourth_super_root_N100 (tet4(t_100) = 100) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 100
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N1e6",
+      "decoy_value_approx": "2.028811445046080240335",
+      "euler_residual_abs": "1.05624933101817992",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy fourth_super_root_N1e6 (tet4(t_1e6) = 1000000) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 1000000
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N1e12",
+      "decoy_value_approx": "2.110232337178818205865",
+      "euler_residual_abs": "0.986253343599340561",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy fourth_super_root_N1e12 (tet4(t_1e12) = 1000000000000) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": 1000000000000
+    },
+    {
+      "decoy_family": "near_pi_fourth_super_root",
+      "decoy_name": "near_pi_fourth_super_root_2pow2213275961092431622",
+      "decoy_value_approx": "3.14159265358979323845871208",
+      "euler_residual_abs": "3.931303075910868e-21",
+      "proof_broke_on_decoy": false,
+      "reason": "Proof survived on decoy near_pi_fourth_super_root_2pow2213275961092431622 (tet4(t) = 2^2213275961092431622 in Z (|t - pi| = 3.9313031e-21, Euler residual = 3.9313031e-21)) because guardrail failed: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.",
+      "target_integer_N": null
+    }
+  ],
+  "elapsed_seconds": 0.230262,
+  "failure_mode": "MISSING_PI_IDENTITY: decoy_test_hook.uses_only_transcendence=True: treats pi as an arbitrary transcendental without invoking Euler's defining identity exp(i*pi) + 1 = 0.; decoy_test_hook.step_depends_on_euler_period=False: proof steps do not break when Euler's period relation exp(i*alpha) = -1 fails.; pi_identity.uses_pi_identity=False: omits any defining analytic identity of pi.; pi_identity.required_for_validity=False: proof does not genuinely depend on the pi identity vanishing.; pi_identity.identity_name='none' does not specify a defining identity of pi.; Empty residual_expr_sympy.",
+  "interval_audit": {
+    "all_passed": true,
+    "checks_run": 3,
+    "failures": [],
+    "precision_dps": 500,
+    "summary": "All 3 interval & zero-estimate check(s) certified at 500 dps."
+  },
+  "schema_version": "1.0",
+  "status": "REJECTED_MISSING_PI_IDENTITY"
+}

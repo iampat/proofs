@@ -1,0 +1,87 @@
+{
+  "description": "Formal verification certificate emitted by @lean-formalizer.",
+  "properties": {
+    "candidate_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Id"
+    },
+    "checked_at": {
+      "title": "Checked At",
+      "type": "string"
+    },
+    "explicit_hypotheses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Explicit Hypotheses",
+      "type": "array"
+    },
+    "lake_build_ok": {
+      "title": "Lake Build Ok",
+      "type": "boolean"
+    },
+    "module_path": {
+      "title": "Module Path",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "result_id": {
+      "title": "Result Id",
+      "type": "string"
+    },
+    "rung": {
+      "maximum": 4,
+      "minimum": 1,
+      "title": "Rung",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "LEAN_PROVED",
+        "LEAN_STAGED",
+        "LEAN_BLOCKED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "theorem_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Theorem Names",
+      "type": "array"
+    },
+    "zero_sorry_verified": {
+      "title": "Zero Sorry Verified",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "result_id",
+    "rung",
+    "module_path",
+    "theorem_names",
+    "status",
+    "lake_build_ok",
+    "zero_sorry_verified"
+  ],
+  "title": "LeanResult",
+  "type": "object"
+}

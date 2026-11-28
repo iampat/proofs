@@ -1,0 +1,17 @@
+{
+  "candidate_id": "trackB_unconditional_log_transcendence_tet4_int_g00_76f25b0ed7",
+  "checked_at": "2026-11-28T07:02:14.778066+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/LogTranscendence.lean",
+  "notes": "Unconditional Lindemann transcendence of Real.log N for all integers N >= 2 (using LindemannWeierstrass.exp_polynomial_approx, exists_subset_sum_poly, modulo-N nonvanishing M = 1 (mod N), and symmetric-polynomial integrality). Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung4_log_transcendence",
+  "rung": 4,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.transcendental_log_nat",
+    "PiTower.transcendental_log_int"
+  ],
+  "zero_sorry_verified": true
+}

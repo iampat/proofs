@@ -1,0 +1,21 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T06:48:50.190789+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/ConditionalReductions.lean",
+  "notes": "Foundational Rung 4 scaffolding: logarithmic counter-assumption equivalence tetration Real.pi 4 = N \u2194 tetration Real.pi 3 * Real.log Real.pi = Real.log N (N \u2265 1), lower bound 3 < N, and IVT existence of real n-th super-roots for all n \u2265 1, y \u2265 1. Kernel axioms: [propext, Classical.choice, Quot.sound].",
+  "result_id": "rung4_foundational_reductions",
+  "rung": 4,
+  "schema_version": "1.0",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.tetration_succ_eq_iff_mul_log_eq",
+    "PiTower.tet4_pi_eq_int_iff_log",
+    "PiTower.tet4_pi_eq_int_gt_three",
+    "PiTower.continuousOn_tetration_Ici_one",
+    "PiTower.self_le_tetration",
+    "PiTower.exists_super_root_tetration"
+  ],
+  "zero_sorry_verified": true
+}

@@ -1,0 +1,177 @@
+{
+  "$defs": {
+    "DecoyTestOutcome": {
+      "description": "Result of substituting a single fake-pi decoy constant into a candidate.",
+      "properties": {
+        "decoy_family": {
+          "enum": [
+            "T_power_T_eq_2",
+            "third_super_root",
+            "fourth_super_root",
+            "near_pi_fourth_super_root"
+          ],
+          "title": "Decoy Family",
+          "type": "string"
+        },
+        "decoy_name": {
+          "title": "Decoy Name",
+          "type": "string"
+        },
+        "decoy_value_approx": {
+          "title": "Decoy Value Approx",
+          "type": "string"
+        },
+        "euler_residual_abs": {
+          "description": "|exp(i*alpha) + 1| at the decoy alpha.",
+          "title": "Euler Residual Abs",
+          "type": "string"
+        },
+        "proof_broke_on_decoy": {
+          "title": "Proof Broke On Decoy",
+          "type": "boolean"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "target_integer_N": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Integer N"
+        }
+      },
+      "required": [
+        "decoy_name",
+        "decoy_family",
+        "decoy_value_approx",
+        "euler_residual_abs",
+        "proof_broke_on_decoy",
+        "reason"
+      ],
+      "title": "DecoyTestOutcome",
+      "type": "object"
+    },
+    "IntervalAuditOutcome": {
+      "description": "Result of 500-digit mpmath.iv interval arithmetic auditing.",
+      "properties": {
+        "all_passed": {
+          "title": "All Passed",
+          "type": "boolean"
+        },
+        "checks_run": {
+          "title": "Checks Run",
+          "type": "integer"
+        },
+        "failures": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Failures",
+          "type": "array"
+        },
+        "precision_dps": {
+          "default": 500,
+          "title": "Precision Dps",
+          "type": "integer"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "all_passed",
+        "checks_run"
+      ],
+      "title": "IntervalAuditOutcome",
+      "type": "object"
+    }
+  },
+  "description": "Deterministic falsification verdict emitted by @redteam-critic.",
+  "properties": {
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "checked_at": {
+      "title": "Checked At",
+      "type": "string"
+    },
+    "counterexample_trace": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Counterexample Trace"
+    },
+    "decoy_gate_passed": {
+      "title": "Decoy Gate Passed",
+      "type": "boolean"
+    },
+    "decoy_outcomes": {
+      "items": {
+        "$ref": "#/$defs/DecoyTestOutcome"
+      },
+      "title": "Decoy Outcomes",
+      "type": "array"
+    },
+    "elapsed_seconds": {
+      "title": "Elapsed Seconds",
+      "type": "number"
+    },
+    "failure_mode": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Mode"
+    },
+    "interval_audit": {
+      "$ref": "#/$defs/IntervalAuditOutcome"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "REDTEAM_PASSED",
+        "REJECTED_MISSING_PI_IDENTITY",
+        "REJECTED_INTERVAL_FAILURE",
+        "REJECTED_ZERO_ESTIMATE",
+        "REJECTED_MALFORMED"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "status",
+    "decoy_gate_passed",
+    "interval_audit",
+    "elapsed_seconds"
+  ],
+  "title": "RedteamVerdict",
+  "type": "object"
+}

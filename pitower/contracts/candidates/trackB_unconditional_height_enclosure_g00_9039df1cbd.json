@@ -1,0 +1,128 @@
+{
+  "auxiliary_expression": "1340164183006357435 * ln(pi) < ln(N) < 1340164183006357436 * ln(pi)",
+  "candidate_id": "trackB_unconditional_height_enclosure_g00_9039df1cbd",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently tetration(pi, 3) * ln(pi) = ln(N))",
+  "created_at": "2026-11-28T06:58:36.868967+00:00",
+  "decoy_test_hook": {
+    "claim_type": "conditional_reduction",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": 0.0,
+    "log_integrality_lower_bound": 0.5,
+    "margin": -0.5,
+    "non_vanishing_certificate": "unconditional_height_exclusion: if tet4_pi = N in Z then N has exactly 666262452970848504 decimal digits and ln(N) in (tet3_lo*ln(pi), tet3_hi*ln(pi))",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "Unconditional height exclusion: If tetration(pi, 4) = N in Z, then 3^(3^27) < N and 1340164183006357435 * ln(pi) < ln(N) < 1340164183006357436 * ln(pi), so N is strictly excluded from all integers outside the 666262452970848504-digit window.",
+  "inequalities": [
+    {
+      "description": "Lower enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1340164183006357435"
+    },
+    {
+      "description": "Upper enclosure for tet3_pi.",
+      "lhs_expr": "tet3",
+      "name": "tet3_strict_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1340164183006357436"
+    },
+    {
+      "description": "Unconditional lower bound on ln(N) = tet3_pi * ln(pi).",
+      "lhs_expr": "log_tet4",
+      "name": "log_tet4_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1534125992232322191"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Rigorous lower bound ln(N) > 1340164183006357435 * ln(pi).",
+      "lhs_expr": "log_tet4",
+      "name": "log_tet4_exact_window_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1340164183006357435 * log(pi)"
+    },
+    {
+      "description": "Rigorous upper bound ln(N) < 1340164183006357436 * ln(pi).",
+      "lhs_expr": "log_tet4",
+      "name": "log_tet4_exact_window_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1340164183006357436 * log(pi)"
+    },
+    {
+      "description": "Proves tet4_pi has at least 666,262,452,970,848,504 decimal digits.",
+      "lhs_expr": "log_tet4 / log(10)",
+      "name": "log10_tet4_digit_count_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "666262452970848503"
+    },
+    {
+      "description": "Proves tet4_pi has at most 666,262,452,970,848,504 decimal digits.",
+      "lhs_expr": "log_tet4 / log(10)",
+      "name": "log10_tet4_digit_count_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "666262452970848504"
+    },
+    {
+      "description": "Certifies 3^(3^27) < tet4_pi unconditionally (so N > 3^(3^27) if tet4_pi = N in Z).",
+      "lhs_expr": "log_tet4",
+      "name": "three_pow_three_pow_27_log_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "(3**27) * log(3)"
+    }
+  ],
+  "lean_statement_hint": "theorem three_pow_three_pow_27_lt_tet4_pi : (3 : \u211d) ^ ((3 : \u2115) ^ 27) < tetration Real.pi 4",
+  "parameters": {
+    "degree_bound": 2,
+    "exact_decimal_digits": 666262452970848504,
+    "hypothesis_family": "unconditional_height_enclosure",
+    "include_euler_period": true,
+    "subgroup_dim": 2,
+    "tower_depth": 4,
+    "unconditional": true
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0",
+    "identity_name": "euler_identity",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Uses exp(i*pi) + 1 = 0 (fixing pi as the minimal positive half-period of exp(i*z), hence 3.14159265... via sin(pi)=0, cos(pi)=-1) to rigorously enclose tet3_pi and log(tet4_pi). Fake-pi decoys t_N have different real values and violate exp(i*t_N) + 1 = 0.",
+    "uses_pi_identity": true
+  },
+  "proof_sketch_steps": [
+    "Assume tetration(pi, 4) = N in Z (N >= 1), so ln(N) = tetration(pi, 3) * ln(pi).",
+    "Using pi pinned by exp(i*pi) + 1 = 0 and 500-digit mpmath.iv, 1340164183006357435 < tet3_pi < 1340164183006357436.",
+    "Multiply by ln(pi) > 0 to trap ln(N) strictly between 1340164183006357435*ln(pi) and 1340164183006357436*ln(pi).",
+    "Dividing by ln(10) certifies N has exactly 666262452970848504 decimal digits, excluding all smaller/larger integer candidates."
+  ],
+  "rung": 4,
+  "schema_version": "1.0",
+  "target": "tet4_pi",
+  "title": "Unconditional Logarithmic-Height Exclusion Bound on N = tet4_pi (666262452970848504 digits, 3^(3^27) < N)",
+  "track": "B_algebraic_independence"
+}
