@@ -67,7 +67,7 @@
       "type": "object"
     },
     "InequalityCheckSpec": {
-      "description": "An intermediate inequality or non-zero claim to be audited at 500-digit interval arithmetic.",
+      "description": "An intermediate inequality or non-zero claim to be audited at high-precision interval arithmetic.",
       "properties": {
         "description": {
           "default": "",
@@ -131,12 +131,12 @@
       "description": "Explicit specification of the defining analytic identity of pi invoked by a candidate.",
       "properties": {
         "analytic_expression": {
-          "description": "Human-readable defining identity, e.g. 'exp(i*pi) = -1' or 'exp(2*i*pi) = 1'.",
+          "description": "Human-readable defining identity, e.g. 'exp(i*pi) = -1 \u2227 3 < pi < 4'.",
           "title": "Analytic Expression",
           "type": "string"
         },
         "identity_name": {
-          "description": "Name of the identity, e.g. 'euler_period_identity', 'euler_identity', or 'none'.",
+          "description": "Name of the identity, e.g. 'euler_period_identity', 'euler_identity', 'nesterenko_modular', or 'none'.",
           "title": "Identity Name",
           "type": "string"
         },
@@ -173,7 +173,7 @@
       "type": "object"
     }
   },
-  "description": "Immutable candidate witness or reduction record emitted by @witness-evolver.",
+  "description": "Immutable candidate witness or reduction record emitted by @program-evolver / @witness-evolver.",
   "properties": {
     "auxiliary_expression": {
       "anyOf": [
@@ -186,6 +186,19 @@
       ],
       "default": null,
       "title": "Auxiliary Expression"
+    },
+    "branch_pinning_condition": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional analytic/interval branch pin distinguishing pi from odd multiples (2k+1)*pi, e.g. '3 < x < 4'.",
+      "title": "Branch Pinning Condition"
     },
     "candidate_id": {
       "title": "Candidate Id",
@@ -202,7 +215,7 @@
     },
     "decoy_test_hook": {
       "additionalProperties": true,
-      "description": "Machine-checkable specification for decoy-base substitution. Supports keys like 'claim_type' ('non_integer_tet2'|'non_integer_tet3'|'non_integer_tet4'|'conditional_reduction'|'consecutive_exclusion'), 'explicit_pi_residual_expr' (e.g. 'exp(I*x) + 1'), 'residual_tolerance', 'uses_only_transcendence', 'step_depends_on_euler_period', 'symbolic_vanishing_expr'.",
+      "description": "Machine-checkable specification for decoy-base substitution (including odd-multiple (2k+1)*pi checks).",
       "title": "Decoy Test Hook",
       "type": "object"
     },
@@ -258,6 +271,19 @@
     "pi_identity": {
       "$ref": "#/$defs/PiIdentitySpec"
     },
+    "pi_identity_family": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional classification, e.g. 'euler_period_pinned', 'nesterenko_modular', 'elliptic_agm'.",
+      "title": "Pi Identity Family"
+    },
     "proof_sketch_steps": {
       "items": {
         "type": "string"
@@ -266,24 +292,41 @@
       "type": "array"
     },
     "rung": {
-      "maximum": 4,
+      "maximum": 8,
       "minimum": 1,
       "title": "Rung",
       "type": "integer"
     },
     "schema_version": {
-      "default": "1.0",
+      "default": "1.1",
       "title": "Schema Version",
       "type": "string"
+    },
+    "synthesized_program_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional executable Python/SymPy proof-kernel source synthesized in Round 2 Track III.",
+      "title": "Synthesized Program Source"
     },
     "target": {
       "enum": [
         "tet2_pi",
         "tet3_pi",
         "tet4_pi",
+        "tet5_pi",
         "consecutive_exclusion",
         "schanuel_tet4",
-        "general_tetration"
+        "general_tetration",
+        "hermite_lindemann",
+        "gelfond_schneider",
+        "obstruction_meta"
       ],
       "title": "Target",
       "type": "string"
@@ -296,7 +339,8 @@
       "enum": [
         "A_auxiliary_squeeze",
         "B_algebraic_independence",
-        "C_sublinear_fractional"
+        "C_sublinear_fractional",
+        "V_nesterenko_modular"
       ],
       "title": "Track",
       "type": "string"

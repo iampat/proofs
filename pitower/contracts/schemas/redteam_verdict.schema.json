@@ -8,7 +8,11 @@
             "T_power_T_eq_2",
             "third_super_root",
             "fourth_super_root",
-            "near_pi_fourth_super_root"
+            "near_pi_fourth_super_root",
+            "ultra_near_pi_fourth_super_root",
+            "odd_multiple_pi",
+            "algebraic_base",
+            "liouville_base"
           ],
           "title": "Decoy Family",
           "type": "string"
@@ -59,7 +63,7 @@
       "type": "object"
     },
     "IntervalAuditOutcome": {
-      "description": "Result of 500-digit mpmath.iv interval arithmetic auditing.",
+      "description": "Result of high-precision mpmath.iv interval arithmetic auditing (500 to 2000+ dps).",
       "properties": {
         "all_passed": {
           "title": "All Passed",
@@ -149,7 +153,7 @@
       "$ref": "#/$defs/IntervalAuditOutcome"
     },
     "schema_version": {
-      "default": "1.0",
+      "default": "1.1",
       "title": "Schema Version",
       "type": "string"
     },
@@ -157,8 +161,10 @@
       "enum": [
         "REDTEAM_PASSED",
         "REJECTED_MISSING_PI_IDENTITY",
+        "REJECTED_AMBIGUOUS_PERIOD_BRANCH",
         "REJECTED_INTERVAL_FAILURE",
         "REJECTED_ZERO_ESTIMATE",
+        "REJECTED_SANDBOX_TIMEOUT",
         "REJECTED_MALFORMED"
       ],
       "title": "Status",

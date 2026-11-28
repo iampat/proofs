@@ -1,5 +1,5 @@
 {
-  "description": "Formal verification certificate emitted by @lean-formalizer.",
+  "description": "Formal verification certificate emitted by @lean-numerical / @lean-transcendence.",
   "properties": {
     "candidate_id": {
       "anyOf": [
@@ -42,13 +42,13 @@
       "type": "string"
     },
     "rung": {
-      "maximum": 4,
+      "maximum": 8,
       "minimum": 1,
       "title": "Rung",
       "type": "integer"
     },
     "schema_version": {
-      "default": "1.0",
+      "default": "1.1",
       "title": "Schema Version",
       "type": "string"
     },
