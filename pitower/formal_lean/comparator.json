@@ -1,0 +1,15 @@
+{
+  "challenge_module": "PiTower.ComparatorChallenge",
+  "solution_module": "PiTower",
+  "theorem_names": [
+    "PiTower.tet2_pi_not_int",
+    "PiTower.tet3_pi_not_int",
+    "PiTower.gelfond_schneider_real"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

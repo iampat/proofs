@@ -1,6 +1,6 @@
 [project]
 name = "pitower"
-version = "0.2.0"
+version = "0.3.0"
 description = "Neuro-symbolic mathematical discovery system investigating whether the fourth tetration of pi is an integer"
 requires-python = ">=3.11"
 dependencies = [
@@ -8,6 +8,7 @@ dependencies = [
     "sympy>=1.13.0",
     "numpy>=1.26.0",
     "pydantic>=2.6.0",
+    "gmpy2>=2.1.5",
 ]
 
 [project.optional-dependencies]
@@ -17,5 +18,13 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["witness_search", "redteam_filter", "curriculum_memory", "contracts", "diophantine_lab"]
+testpaths = [
+    "witness_search",
+    "redteam_filter",
+    "curriculum_memory",
+    "contracts",
+    "diophantine_lab",
+    "irrationality_lab",
+    "compute_frontier",
+]
 addopts = "-v"
