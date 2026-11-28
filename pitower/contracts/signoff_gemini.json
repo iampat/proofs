@@ -1,0 +1,14 @@
+{
+  "phase": "Phase 0",
+  "model_family": "gemini",
+  "model_id": "gemini-4-carbon-high",
+  "audited_commit_sha": "214a1344afba7211bbce4067e4cf966c04ee4b5c",
+  "frozen_manifest_sha256": "6e3401c8ab601004491c273f63f547913ce2f18f1fdbe148ed84020a20b7d09e",
+  "verdict": "NO FLAW",
+  "artifact_checklist": [
+    "Verified all 6 Phase 0 gates (pytest 52/52, redteam_filter.self_test, lake build 6181/6181, hardened Gate 4 grep, Gate 5 C++ Kernel.Environment.replay across 430 declarations, Gate 6 --mode draft & --self-test)",
+    "Verified O1 14-import FrozenRound3.lean (e6f66f8a...), lean-toolchain (582a63f8...), lake-manifest.json (68a4f04e...), and purposes_round3.md Part I (12f5bc49...) hashes match contracts/frozen_round3.json",
+    "Verified GitHub ruleset immutable-freeze-tags (id 28305816) active on refs/tags/freeze/** with zero bypass actors"
+  ],
+  "notes": "Phase 0 Two-Keys sign-off (Gemini Key). Note F1/F2 fail-closed items in audit_axioms.lean recorded by Claude Key for optional non-blocking cleanup prior to Phase D final Two-Keys sign-off."
+}
