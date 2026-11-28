@@ -16,7 +16,7 @@
 
 ---
 
-See [curriculum_memory/ROUND2_DISCOVERY_REPORT.md](curriculum_memory/ROUND2_DISCOVERY_REPORT.md) for the complete Rung 1–8 Frontier Map (and [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md) for the Round 1 report; specs in [purposes.md](purposes.md) and [purposes_round2.md](purposes_round2.md)).
+See [curriculum_memory/ROUND2_DISCOVERY_REPORT.md](curriculum_memory/ROUND2_DISCOVERY_REPORT.md) for the complete Rung 1–8 Frontier Map, [`../CLAUDE.md`](../CLAUDE.md) for the repository-wide dual-model theorem-proving playbook, and [purposes_round3.md](purposes_round3.md) for the Round 3 mathematical frontier and Gemini 4 + Claude Fable 5.2 execution plan (prior specs: [purposes.md](purposes.md), [purposes_round2.md](purposes_round2.md); Round 1 report: [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md)).
 
 ## Architecture & Directory Layout
 
