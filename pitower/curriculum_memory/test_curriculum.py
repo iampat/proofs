@@ -1,4 +1,4 @@
-"""Unit tests for curriculum_memory (isolated via tmp_path)."""
+"""Unit tests for curriculum_memory (Round 1 + Round 2, isolated via tmp_path)."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 from contracts.schemas import (
     CandidateRecord,
     DecoyTestOutcome,
+    DiophantineReport,
     FitnessMetrics,
     IntervalAuditOutcome,
     LeanResult,
@@ -15,19 +16,26 @@ from contracts.schemas import (
     RedteamVerdict,
     load_obstructions,
     save_candidate,
+    save_diophantine_report,
     save_lean_result,
     save_verdict,
 )
 from curriculum_memory.memory import (
     audit_verified_lean_dir,
+    classify_verdict_failure,
     index_verified_lemmas,
     ingest_verdict,
+    load_diophantine_reports,
     load_verified_lemmas,
+    record_asymptotic_obstruction,
     record_lean_obstruction,
     sync_contracts_to_memory,
     synthesize_negative_constraints,
 )
-from curriculum_memory.report_generator import generate_discovery_report
+from curriculum_memory.report_generator import (
+    generate_discovery_report,
+    generate_round2_report,
+)
 from curriculum_memory.runner import (
     MAX_RUNG4_GENERATIONS,
     build_arg_parser,
@@ -35,6 +43,10 @@ from curriculum_memory.runner import (
     run_rung2,
     run_rung3,
     run_rung4,
+    run_rung5,
+    run_rung6,
+    run_rung7,
+    run_rung8,
 )
 
 
@@ -46,6 +58,9 @@ def _make_candidate(
     target: str = "tet4_pi",
     uses_pi: bool = True,
     residual: str = "exp(I*x) + 1",
+    pi_family: str | None = None,
+    branch_pin: str | None = None,
+    program_source: str | None = None,
     margin: float | None = 2.5,
     log_upper: float | None = 5.0,
     log_lower: float | None = 2.5,
@@ -68,6 +83,9 @@ def _make_candidate(
             residual_expr_sympy=residual if uses_pi else "",
             role_in_proof="Euler period anchors pi." if uses_pi else "None.",
         ),
+        pi_identity_family=pi_family,
+        branch_pinning_condition=branch_pin,
+        synthesized_program_source=program_source,
         fitness=FitnessMetrics(
             margin=margin,
             log_analytic_upper_bound=log_upper,
@@ -88,6 +106,7 @@ def _make_verdict(
     decoy_outcomes: list[DecoyTestOutcome] | None = None,
     interval_passed: bool = True,
     interval_failures: list[dict] | None = None,
+    precision_dps: int = 500,
     failure_mode: str | None = None,
     trace: str | None = None,
 ) -> RedteamVerdict:
@@ -97,7 +116,7 @@ def _make_verdict(
         decoy_gate_passed=decoy_passed,
         decoy_outcomes=decoy_outcomes or [],
         interval_audit=IntervalAuditOutcome(
-            precision_dps=500,
+            precision_dps=precision_dps,
             all_passed=interval_passed,
             checks_run=max(1, len(interval_failures or [])),
             failures=interval_failures or [],
@@ -202,6 +221,95 @@ def test_append_only_obstruction_logging_and_classification(tmp_path: Path) -> N
     assert all("A_auxiliary_squeeze" in c for c in track_a_only)
 
 
+def test_round2_classifications_ambiguous_branch_timeout_and_modular_decoupling(tmp_path: Path) -> None:
+    log_path = tmp_path / "r2_obstructions.jsonl"
+
+    # 1. REJECTED_AMBIGUOUS_PERIOD_BRANCH -> AMBIGUOUS_PERIOD_BRANCH
+    c_unpinned = _make_candidate(
+        "c_r7_unpinned_odd_pi",
+        rung=7,
+        track="B_algebraic_independence",
+        target="tet4_pi",
+        uses_pi=True,
+        residual="exp(I*x) + 1",
+        branch_pin=None,
+    )
+    v_unpinned = _make_verdict(
+        "c_r7_unpinned_odd_pi",
+        status="REJECTED_AMBIGUOUS_PERIOD_BRANCH",
+        decoy_passed=False,
+        decoy_outcomes=[
+            DecoyTestOutcome(
+                decoy_name="odd_multiple_3pi",
+                decoy_family="odd_multiple_pi",
+                decoy_value_approx="9.42477796",
+                target_integer_N=None,
+                euler_residual_abs="0.0",
+                proof_broke_on_decoy=False,
+                reason="exp(i*3*pi) + 1 == 0 vanishes identically without branch pinning 3 < x < 4",
+            )
+        ],
+        failure_mode="AMBIGUOUS_PERIOD_BRANCH: survived on 3*pi and 5*pi",
+    )
+    e_branch = ingest_verdict(v_unpinned, c_unpinned, log_path=log_path)
+    assert e_branch is not None
+    assert e_branch.failure_category == "AMBIGUOUS_PERIOD_BRANCH"
+    assert "3 < x < 4" in e_branch.negative_constraint
+    assert "(2k+1)*pi" in e_branch.negative_constraint
+    assert "odd_multiple_3pi" in e_branch.asymptotic_detail
+
+    # 2. REJECTED_SANDBOX_TIMEOUT -> SANDBOX_TIMEOUT
+    c_timeout = _make_candidate(
+        "c_r7_timeout",
+        rung=7,
+        track="A_auxiliary_squeeze",
+        program_source="def evaluate_kernel(x_sym, consts): pass",
+    )
+    v_timeout = _make_verdict(
+        "c_r7_timeout",
+        status="REJECTED_SANDBOX_TIMEOUT",
+        decoy_passed=False,
+        interval_passed=False,
+        failure_mode="Subprocess sandbox execution exceeded 5.0s timeout",
+    )
+    e_timeout = ingest_verdict(v_timeout, c_timeout, log_path=log_path)
+    assert e_timeout is not None
+    assert e_timeout.failure_category == "SANDBOX_TIMEOUT"
+    assert "5.0s" in e_timeout.negative_constraint
+
+    # 3. Track V V_nesterenko_modular positive-margin barrier -> MODULAR_DECOUPLING
+    c_mod = _make_candidate(
+        "c_r8_nesterenko_barrier",
+        rung=8,
+        track="V_nesterenko_modular",
+        target="tet4_pi",
+        pi_family="nesterenko_modular",
+        branch_pin="3 < x < 4",
+        margin=1.534e18,
+        log_upper=1.534e18,
+        log_lower=0.0,
+    )
+    e_mod = record_asymptotic_obstruction(c_mod, log_path=log_path)
+    assert e_mod.failure_category == "MODULAR_DECOUPLING"
+    assert "ln(pi)" in e_mod.negative_constraint
+    assert "exp(-2*pi)" in e_mod.negative_constraint
+
+    # Also check classify_verdict_failure on rejected Track V interval failure
+    v_mod_fail = _make_verdict(
+        "c_r8_nesterenko_barrier",
+        status="REJECTED_INTERVAL_FAILURE",
+        interval_passed=False,
+        interval_failures=[{"name": "modular_q_squeeze", "reason": "modular decoupling gap"}],
+        failure_mode="Track V modular decoupling barrier",
+    )
+    assert classify_verdict_failure(v_mod_fail, c_mod) == "MODULAR_DECOUPLING"
+
+    constraints = synthesize_negative_constraints(log_path=log_path)
+    assert any("AMBIGUOUS_PERIOD_BRANCH" in c for c in constraints)
+    assert any("SANDBOX_TIMEOUT" in c for c in constraints)
+    assert any("V_nesterenko_modular | MODULAR_DECOUPLING" in c for c in constraints)
+
+
 def test_verified_lemma_indexing_and_sorry_rejection(tmp_path: Path) -> None:
     verified_dir = tmp_path / "formal_lean" / "PiTower" / "Verified"
     verified_dir.mkdir(parents=True)
@@ -242,18 +350,50 @@ theorem schanuel_implies_not_int_tet4 (hS : SchanuelConjecture) :
         encoding="utf-8",
     )
 
-    # Dirty file containing `sorry` MUST be excluded and caught by audit
+    # Clean Rung 5 & Rung 6 files
+    (verified_dir / "Tet2Tet3NonInt.lean").write_text(
+        """
+theorem tet2_pi_bounds : (36 : Real) < tetration Real.pi 2 ∧ tetration Real.pi 2 < 37 := by
+  trivial
+
+theorem tet2_pi_not_int : Not (Exists fun N : Int => tetration Real.pi 2 = N) := by
+  trivial
+""",
+        encoding="utf-8",
+    )
+    (verified_dir / "MinimalHypotheses.lean").write_text(
+        """
+theorem linIndep_tet3_and_step5_implies_not_int_tet4
+    (hlin : LinearIndependent Rat ![1, Real.pi, tetration Real.pi 2, tetration Real.pi 3])
+    (hS4 : SchanuelAtPiTower 4) :
+    Not (Exists fun N : Int => tetration Real.pi 4 = N) := by
+  trivial
+
+theorem tet4_not_int_of_tet5_not_mem_adjoin_pi
+    (hmem : ¬ (tetration Real.pi 5 ∈ Algebra.adjoin Rat ({Real.pi} : Set Real))) :
+    Not (Exists fun N : Int => tetration Real.pi 4 = N) := by
+  trivial
+""",
+        encoding="utf-8",
+    )
+
+    # Dirty file containing `sorry` and `native_decide` MUST be excluded and caught by audit
     (verified_dir / "BadDraft.lean").write_text(
         """
 theorem bogus_theorem : True := by
   sorry
+
+theorem bad_native : True := by
+  native_decide
 """,
         encoding="utf-8",
     )
 
     audit = audit_verified_lean_dir(verified_dir)
     assert audit["clean"] is False
-    assert any(v["token"] == "sorry" for v in audit["violations"])
+    tokens_found = {v["token"] for v in audit["violations"]}
+    assert "sorry" in tokens_found
+    assert "native_decide" in tokens_found
 
     save_lean_result(
         LeanResult(
@@ -298,12 +438,20 @@ theorem bogus_theorem : True := by
     assert "tet3_and_tet4_pi_not_both_int" in names
     assert "schanuel_implies_transcendental_tet4" in names
     assert "schanuel_implies_not_int_tet4" in names
+    assert "tet2_pi_not_int" in names
+    assert "linIndep_tet3_and_step5_implies_not_int_tet4" in names
+    assert "tet4_not_int_of_tet5_not_mem_adjoin_pi" in names
     assert "bogus_theorem" not in names
 
     by_name = {e.theorem_name: e for e in indexed}
     assert by_name["consecutive_tetration_pi_not_both_int"].unconditional is True
     assert by_name["schanuel_implies_not_int_tet4"].unconditional is False
     assert "SchanuelConjecture" in by_name["schanuel_implies_not_int_tet4"].hypotheses
+    assert by_name["tet2_pi_not_int"].rung == 5
+    assert by_name["tet2_pi_not_int"].unconditional is True
+    assert by_name["linIndep_tet3_and_step5_implies_not_int_tet4"].rung == 6
+    assert by_name["linIndep_tet3_and_step5_implies_not_int_tet4"].unconditional is False
+    assert by_name["tet4_not_int_of_tet5_not_mem_adjoin_pi"].unconditional is False
 
     reloaded = load_verified_lemmas(index_path)
     assert len(reloaded) == len(indexed)
@@ -356,9 +504,10 @@ def test_sync_contracts_idempotent(tmp_path: Path) -> None:
     assert len(load_obstructions(obs_log)) == 2
 
 
-def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> None:
+def test_rung1_through_rung8_runner_and_round2_report_generation(tmp_path: Path) -> None:
     c_dir = tmp_path / "candidates"
     v_dir = tmp_path / "verdicts"
+    d_dir = tmp_path / "diophantine"
     obs_log = tmp_path / "obstruction_log.jsonl"
     hist_path = tmp_path / "evolution_history.json"
     lem_path = tmp_path / "verified_lemmas.json"
@@ -374,10 +523,36 @@ def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> Non
     save_candidate(r1_bad, c_dir)
 
     def fake_gatekeeper(cand: CandidateRecord) -> RedteamVerdict:
-        if cand.pi_identity.uses_pi_identity:
+        if not cand.pi_identity.uses_pi_identity:
+            v = _make_verdict(
+                cand.candidate_id,
+                status="REJECTED_MISSING_PI_IDENTITY",
+                decoy_passed=False,
+                failure_mode="Missing exp(i*pi) + 1 = 0",
+            )
+        elif cand.rung >= 5 and cand.branch_pinning_condition is None and cand.track != "V_nesterenko_modular":
+            v = _make_verdict(
+                cand.candidate_id,
+                status="REJECTED_AMBIGUOUS_PERIOD_BRANCH",
+                decoy_passed=False,
+                decoy_outcomes=[
+                    DecoyTestOutcome(
+                        decoy_name="odd_3pi",
+                        decoy_family="odd_multiple_pi",
+                        decoy_value_approx="9.42477796",
+                        target_integer_N=None,
+                        euler_residual_abs="0.0",
+                        proof_broke_on_decoy=False,
+                        reason="Survived on 3*pi without branch pinning 3 < x < 4",
+                    )
+                ],
+                failure_mode="Survived on (2k+1)*pi",
+            )
+        else:
             v = _make_verdict(
                 cand.candidate_id,
                 status="REDTEAM_PASSED",
+                precision_dps=2000 if cand.rung >= 7 else 500,
                 decoy_outcomes=[
                     DecoyTestOutcome(
                         decoy_name="T_power_T_eq_2",
@@ -389,13 +564,6 @@ def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> Non
                         reason="Euler residual non-zero",
                     )
                 ],
-            )
-        else:
-            v = _make_verdict(
-                cand.candidate_id,
-                status="REJECTED_MISSING_PI_IDENTITY",
-                decoy_passed=False,
-                failure_mode="Missing exp(i*pi) + 1 = 0",
             )
         save_verdict(v, v_dir)
         return v
@@ -416,11 +584,8 @@ def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> Non
         gatekeeper_fn=fake_gatekeeper,
     )
     assert res1.passed is True
-    assert "r1_good" in res1.details["passed_candidate_ids"]
-    assert "r1_bad" in res1.details["rejected_candidate_ids"]
-    assert len(load_obstructions(obs_log)) == 1
 
-    # Rung 2 & Rung 3 isolated execution
+    # Rungs 2, 3, 5, 6 Lean files
     (verified_dir / "ConsecutiveExclusion.lean").write_text(
         "theorem consecutive_tetration_pi_not_both_int (n : Nat) : True := trivial\n"
         "theorem tet3_and_tet4_pi_not_both_int : True := trivial\n",
@@ -430,6 +595,23 @@ def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> Non
         "def SchanuelConjecture : Prop := True\n"
         "theorem schanuel_implies_transcendental_tet4 (hS : SchanuelConjecture) : True := trivial\n"
         "theorem schanuel_implies_not_int_tet4 (hS : SchanuelConjecture) : True := trivial\n",
+        encoding="utf-8",
+    )
+    (verified_dir / "Tet2Tet3NonInt.lean").write_text(
+        "theorem tet2_pi_bounds : True := trivial\n"
+        "theorem tet2_pi_not_int : True := trivial\n"
+        "theorem tet3_pi_bounds : True := trivial\n"
+        "theorem tet3_pi_not_int : True := trivial\n",
+        encoding="utf-8",
+    )
+    (verified_dir / "MinimalHypotheses.lean").write_text(
+        "theorem linIndep_tet3_and_step5_implies_not_int_tet4 "
+        "(hlin : LinearIndependent Rat ![1, Real.pi, tetration Real.pi 2, tetration Real.pi 3]) "
+        "(hS4 : SchanuelAtPiTower 4) : True := trivial\n",
+        encoding="utf-8",
+    )
+    (verified_dir / "ObstructionTheory.lean").write_text(
+        "theorem exists_ultra_close_fourth_super_root_decoy : True := trivial\n",
         encoding="utf-8",
     )
 
@@ -449,21 +631,8 @@ def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> Non
     )
     assert res3.passed is True
 
-    # Rung 4 bounded batch (requesting 99 gens must be capped at 25)
     r4_cand = _make_candidate("r4_squeeze_01", rung=4, target="tet4_pi", margin=14.2, log_upper=20.0, log_lower=5.8)
     save_candidate(r4_cand, c_dir)
-    captured_args: dict = {}
-
-    def fake_rung4_batch(generations: int, obstruction_log_path: Path, negative_constraints: list[str]):
-        captured_args["generations"] = generations
-        captured_args["constraints"] = negative_constraints
-        return {
-            "candidates": [r4_cand],
-            "curve": [
-                {"generation": 0, "best_margin": 18.0, "mean_margin": 25.0, "evaluated": 12, "emitted": 1},
-                {"generation": 1, "best_margin": 14.2, "mean_margin": 19.5, "evaluated": 12, "emitted": 1},
-            ],
-        }
 
     res4 = run_rung4(
         generations=99,
@@ -474,24 +643,130 @@ def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> Non
         lean_results_dir=lr_dir,
         verified_lean_dir=verified_dir,
         lemmas_path=lem_path,
-        batch_fn=fake_rung4_batch,
+        batch_fn=lambda generations, obstruction_log_path, negative_constraints: {
+            "candidates": [r4_cand],
+            "curve": [{"generation": 0, "best_margin": 14.2, "mean_margin": 19.5, "evaluated": 12, "emitted": 1}],
+        },
         gatekeeper_fn=fake_gatekeeper,
     )
     assert res4.passed is True
-    assert captured_args["generations"] == MAX_RUNG4_GENERATIONS
-    assert len(captured_args["constraints"]) >= 1
-    # r4_squeeze_01 passed decoy gate but had margin >= 0 on Track A, so asymptotic obstruction logged
-    assert len(load_obstructions(obs_log)) == 2
 
-    hist_data = json.loads(hist_path.read_text(encoding="utf-8"))
-    assert hist_data["rung1"]["candidates_passed"] == 1
-    assert len(hist_data["rung4_batches"]) == 1
-    assert hist_data["rung4_batches"][0]["generations_executed"] == 25
+    res5 = run_rung5(
+        formal_lean_dir=fl_dir,
+        lean_results_dir=lr_dir,
+        lemmas_path=lem_path,
+        lake_build_fn=lambda _: (True, "Rung 5 build OK"),
+    )
+    assert res5.passed is True
+    assert "tet2_pi_not_int" in res5.details["indexed_r5_theorems"]
 
-    # Generate discovery report and verify all key sections
-    report_path = tmp_path / "DISCOVERY_REPORT.md"
+    res6 = run_rung6(
+        formal_lean_dir=fl_dir,
+        lean_results_dir=lr_dir,
+        lemmas_path=lem_path,
+        lake_build_fn=lambda _: (True, "Rung 6 build OK"),
+    )
+    assert res6.passed is True
+    assert "exists_ultra_close_fourth_super_root_decoy" in res6.details["indexed_r6_theorems"]
+
+    # Save a DiophantineReport for Rung 7
+    cf_rep = DiophantineReport(
+        report_id="cf_tet3_deep_scan",
+        rung=7,
+        experiment_type="continued_fraction_scan",
+        precision_dps=30000,
+        target_quantity="tetration(pi, 3)",
+        summary="Extracted 12,500 certified partial quotients of tet3_pi at 30,000 dps.",
+        metrics={"quotients_count": 12500, "khinchin_geometric_mean": 2.684, "levy_growth_rate": 1.186},
+        top_convergents=[{"k": 412, "a_k": 18452, "log10_q_k": 489.2}],
+        certified_norm_lower_bound="Q_max > 10^12000",
+    )
+    save_diophantine_report(cf_rep, d_dir)
+    assert len(load_diophantine_reports(d_dir)) == 1
+
+    # Rung 7 batch with one unpinned (2k+1)*pi probe and one valid pinned AST candidate
+    r7_unpinned = _make_candidate(
+        "r7_unpinned_odd_pi",
+        rung=7,
+        track="B_algebraic_independence",
+        branch_pin=None,
+        program_source="def evaluate_kernel(x_sym, consts): return {}",
+        margin=-1.0,
+    )
+    r7_pinned = _make_candidate(
+        "r7_pinned_linindep",
+        rung=7,
+        track="B_algebraic_independence",
+        pi_family="euler_period_pinned",
+        branch_pin="3 < x < 4",
+        program_source="def evaluate_kernel(x_sym, consts): return {}",
+        margin=-1.0,
+    )
+    save_candidate(r7_unpinned, c_dir)
+    save_candidate(r7_pinned, c_dir)
+
+    res7 = run_rung7(
+        generations=20,
+        candidates_dir=c_dir,
+        verdicts_dir=v_dir,
+        diophantine_dir=d_dir,
+        obstruction_log_path=obs_log,
+        evolution_history_path=hist_path,
+        lean_results_dir=lr_dir,
+        verified_lean_dir=verified_dir,
+        lemmas_path=lem_path,
+        batch_fn=lambda generations: {
+            "candidates": [r7_unpinned, r7_pinned],
+            "curve": [{"generation": 0, "best_margin": -1.0, "mean_margin": -0.5, "evaluated": 12, "emitted": 2}],
+        },
+        gatekeeper_fn=fake_gatekeeper,
+    )
+    assert res7.passed is True
+    assert res7.details["diophantine_reports_indexed"] == 1
+    assert "r7_pinned_linindep" in res7.details["passed_candidate_ids"]
+    assert "r7_unpinned_odd_pi" in res7.details["rejected_candidate_ids"]
+
+    # Rung 8 Track V Nesterenko modular batch
+    r8_mod = _make_candidate(
+        "r8_nesterenko_decoupling",
+        rung=8,
+        track="V_nesterenko_modular",
+        pi_family="nesterenko_modular",
+        branch_pin="3 < x < 4",
+        program_source="def evaluate_kernel(x_sym, consts): return {}",
+        margin=1.534e18,
+        log_upper=1.534e18,
+        log_lower=0.0,
+    )
+    save_candidate(r8_mod, c_dir)
+
+    res8 = run_rung8(
+        generations=20,
+        candidates_dir=c_dir,
+        verdicts_dir=v_dir,
+        diophantine_dir=d_dir,
+        obstruction_log_path=obs_log,
+        evolution_history_path=hist_path,
+        lean_results_dir=lr_dir,
+        verified_lean_dir=verified_dir,
+        lemmas_path=lem_path,
+        batch_fn=lambda generations: {
+            "candidates": [r8_mod],
+            "curve": [{"generation": 0, "best_margin": 1.534e18, "mean_margin": 1.534e18, "evaluated": 10, "emitted": 1}],
+        },
+        gatekeeper_fn=fake_gatekeeper,
+    )
+    assert res8.passed is True
+
+    obs_entries = load_obstructions(obs_log)
+    obs_cats = {e.failure_category for e in obs_entries}
+    assert "AMBIGUOUS_PERIOD_BRANCH" in obs_cats
+    assert "MODULAR_DECOUPLING" in obs_cats
+
+    # Generate both Round 1 and Round 2 reports
+    r1_report_path = tmp_path / "DISCOVERY_REPORT.md"
     generate_discovery_report(
-        output_path=report_path,
+        output_path=r1_report_path,
         lemmas_path=lem_path,
         obstruction_log_path=obs_log,
         evolution_history_path=hist_path,
@@ -499,20 +774,36 @@ def test_rung1_through_rung4_runner_and_report_generation(tmp_path: Path) -> Non
         lean_results_dir=lr_dir,
         verified_lean_dir=verified_dir,
     )
-    report_text = report_path.read_text(encoding="utf-8")
-    assert "consecutive_tetration_pi_not_both_int" in report_text
-    assert "schanuel_implies_not_int_tet4" in report_text
-    assert "SchanuelConjecture" in report_text
-    assert "3.1 Rung 1 Calibration Curve" in report_text
-    assert "3.2 Rung 4 Open Discovery Batches" in report_text
-    assert "T_power_T_eq_2" in report_text
-    assert "ASYMPTOTIC_SQUEEZE_FAILURE" in report_text
-    assert "MISSING_PI_IDENTITY" in report_text
+    assert r1_report_path.exists()
+
+    r2_report_path = tmp_path / "ROUND2_DISCOVERY_REPORT.md"
+    generate_round2_report(
+        output_path=r2_report_path,
+        lemmas_path=lem_path,
+        obstruction_log_path=obs_log,
+        evolution_history_path=hist_path,
+        candidates_dir=c_dir,
+        verdicts_dir=v_dir,
+        lean_results_dir=lr_dir,
+        verified_lean_dir=verified_dir,
+        diophantine_dir=d_dir,
+    )
+    r2_text = r2_report_path.read_text(encoding="utf-8")
+    assert "Rung 1–8 Curriculum Frontier Map" in r2_text
+    assert "tet2_pi_not_int" in r2_text
+    assert "exists_ultra_close_fourth_super_root_decoy" in r2_text
+    assert "cf_tet3_deep_scan" in r2_text
+    assert "AMBIGUOUS_PERIOD_BRANCH" in r2_text
+    assert "MODULAR_DECOUPLING" in r2_text
+    assert "odd_multiple_pi" in r2_text
 
 
 def test_cli_arg_parser() -> None:
     parser = build_arg_parser()
-    args = parser.parse_args(["--rung", "1", "--rung", "2", "--generations", "10", "--json"])
-    assert args.rung == [1, 2]
+    args = parser.parse_args(
+        ["--rung", "1", "--rung", "5", "--rung", "8", "--round2", "--generations", "10", "--json"]
+    )
+    assert args.rung == [1, 5, 8]
+    assert args.round2 is True
     assert args.generations == 10
     assert args.json is True

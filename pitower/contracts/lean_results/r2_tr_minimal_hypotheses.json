@@ -1,0 +1,41 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T15:03:37.470227+00:00",
+  "explicit_hypotheses": [
+    "LinearIndependent \u211a ![1, Real.pi, tetration Real.pi 2, tetration Real.pi 3]",
+    "PiTower.SchanuelAtPiTower 4",
+    "\u00ac (tetration Real.pi 5 \u2208 Algebra.adjoin \u211a ({Real.pi} : Set \u211d))",
+    "AlgebraicIndependent \u211a ![Real.pi, tetration Real.pi 5]",
+    "PiTower.SchanuelAt piTet4ThreeTuple",
+    "PiTower.SchanuelAt (piLogIntTwoTuple N)"
+  ],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/MinimalHypotheses.lean",
+  "notes": "Rung 6 Minimal Conditional Lattice: proves LinearIndependent downgrade (strictly weaker than AlgebraicIndependent), 2-element (pi, tet5_pi) collapse, unconditional 2-tuple & 3-tuple linear independence under tet4_pi = N with 2/3-tuple Schanuel algebraic independence consequences, and Euler-period / prime-power splitting bridges. Kernel axioms audited: [propext, Classical.choice, Quot.sound] only.",
+  "result_id": "r2_tr_minimal_hypotheses",
+  "rung": 6,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.schanuel_implies_schanuelAt",
+    "PiTower.algIndep_real_of_ofReal",
+    "PiTower.transcendental_real_of_ofReal",
+    "PiTower.algIndep_tet3_implies_linIndep_one_pi_tet2_tet3",
+    "PiTower.linearIndependent_piTowerExponents_four_of_linIndep_tet3",
+    "PiTower.linIndep_tet3_and_step5_implies_algIndep_piTowerFamily_four",
+    "PiTower.linIndep_tet3_and_step5_implies_transcendental_tet4",
+    "PiTower.linIndep_tet3_and_step5_implies_not_int_tet4",
+    "PiTower.tet4_not_int_of_tet5_not_mem_adjoin_pi",
+    "PiTower.tet4_not_rat_of_algIndep_pi_tet5",
+    "PiTower.tet4_not_int_of_algIndep_pi_tet5",
+    "PiTower.linIndep_three_tuple_of_tet4_int",
+    "PiTower.linIndep_two_tuple_of_int_ge_two",
+    "PiTower.schanuel3_and_tet4_int_implies_algIndep_pi_log_pi_tet3",
+    "PiTower.schanuel2_and_tet4_int_implies_algIndep_pi_tet3_mul_log_pi",
+    "PiTower.tet4_int_implies_exp_two_pi_I_mul_eq_one",
+    "PiTower.tet4_int_implies_sin_pi_mul_eq_zero",
+    "PiTower.tet4_pi_eq_pow_iff_div_log",
+    "PiTower.linear_form_logs_excludes_tet4_pow"
+  ],
+  "zero_sorry_verified": true
+}

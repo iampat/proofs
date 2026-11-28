@@ -1,0 +1,128 @@
+{
+  "auxiliary_expression": "|53553163753268*(-cos(x))*tet3 - 71770031948804083573579099295465|*log(pi) < log(pi)/1842226106441331 <= |53553163753268*log(N) - 71770031948804083573579099295465*log(pi)|",
+  "branch_pinning_condition": "3 < x < 4",
+  "candidate_id": "astC_deep_cf_baker_mahler_bridge_g00_045e3ae9a1",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently tetration(pi, 3) * ln(pi) = ln(N))",
+  "created_at": "2026-11-28T14:44:41.072917+00:00",
+  "decoy_test_hook": {
+    "branch_pinning_condition": "3 < x < 4",
+    "claim_type": "non_integer_tet4",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -35.03575665846229,
+    "log_integrality_lower_bound": -35.01458237410108,
+    "margin": -0.021174284361208606,
+    "non_vanishing_certificate": "Baker-Mahler CF convergent 71770031948804083573579099295465/53553163753268 (q_next=1842226106441331); mpmath.iv(2000dps): |BM_linform| in [6.08364990656934e-16, 6.08364990656934e-16] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "Baker-Mahler conditional bridge: any integer N >= 1 satisfying |53553163753268*ln(N) - 71770031948804083573579099295465*ln(pi)| >= ln(pi)/1842226106441331 cannot equal tet4_pi.",
+  "inequalities": [
+    {
+      "description": "Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.",
+      "lhs_expr": "(x - 3) * (4 - x)",
+      "name": "pi_branch_pin_poly",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Linear form in logs is strictly positive.",
+      "lhs_expr": "abs(53553163753268 * (-cos(x)) * tet3 - 71770031948804083573579099295465) * log(pi)",
+      "name": "bm_cf_pos",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Rigorous CF linear-form upper bound < ln(pi)/q_{k+1}.",
+      "lhs_expr": "abs(53553163753268 * (-cos(x)) * tet3 - 71770031948804083573579099295465) * log(pi)",
+      "name": "bm_cf_upper_eps",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "log(pi) / 1842226106441331"
+    },
+    {
+      "description": "Lower interval anchor x > 3.",
+      "lhs_expr": "x",
+      "name": "pi_gt_three_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "3"
+    },
+    {
+      "description": "Upper interval anchor x < 4.",
+      "lhs_expr": "x",
+      "name": "pi_lt_four_upper",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "4"
+    }
+  ],
+  "lean_statement_hint": "theorem deep_cf_baker_mahler_bridge (N : \u2124) (hN : 1 \u2264 N) (p q : \u2124) (\u03b5 : \u211d) (h_up : |(q : \u211d) * tetration Real.pi 3 - p| * Real.log Real.pi < \u03b5) (h_lo : \u03b5 \u2264 |(q : \u211d) * Real.log (N : \u211d) - p * Real.log Real.pi|) : tetration Real.pi 4 \u2260 (N : \u211d)",
+  "parameters": {
+    "agm_steps": 8,
+    "branch_pin_mode": "interval_3_4",
+    "cauchy_radius_R": 3.5,
+    "cert_dps": 2000,
+    "cf_depth": 28,
+    "deep_cf_q_max": "Q_max = 1.232904950848513e+18008 (10^18008.09)",
+    "deep_cf_spikes_loaded": 15,
+    "degree_bound": 2,
+    "diff_weight": 2,
+    "extra_checks_count": 2,
+    "family": "deep_cf_baker_mahler_bridge",
+    "include_euler_period": true,
+    "include_zero_estimate": true,
+    "integral_order": 2,
+    "pade_L": 7,
+    "pade_M": 7,
+    "pi_identity_family": "euler_period_pinned",
+    "power_m": 5,
+    "prime_power_k": 2,
+    "pslq_norm_lower_bound": "||m||_2 >= 10^123.26 on {1, pi, tet2_pi, tet3_pi}; ||m||_2 >= 10^36.14 on Nesterenko 7-tuple; ||m||_2 >= 10^9.25 on deg<=3 monomials",
+    "q_series_order": 8,
+    "residual_variant": 0,
+    "subgroup_dim": 3,
+    "target": "tet4_pi",
+    "tet3_convergent_p": 71770031948804083573579099295465,
+    "tet3_convergent_q": 53553163753268,
+    "tet3_next_q": 1842226106441331,
+    "track": "C_sublinear_fractional"
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0 \u2227 3 < pi < 4",
+    "identity_name": "euler_period_pinned",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Pins pi via exp(i*x)+1=0 and 3 < x < 4 so (-cos(x))*tet3 = tet3_pi and CF convergents apply genuinely.",
+    "uses_pi_identity": true
+  },
+  "pi_identity_family": "euler_period_pinned",
+  "proof_sketch_steps": [
+    "Assume tet4_pi = N in Z; invoke exp(i*pi)+1=0 and 3 < pi < 4.",
+    "Use certified CF convergent 71770031948804083573579099295465/53553163753268 (next 1842226106441331; deep scan Q_max=Q_max = 1.232904950848513e+18008 (10^18008.09)).",
+    "Verify 0 < |53553163753268*tet3 - 71770031948804083573579099295465|*ln(pi) < ln(pi)/1842226106441331 at 2000 dps."
+  ],
+  "rung": 7,
+  "schema_version": "1.1",
+  "synthesized_program_source": "import math\nimport mpmath as mp\nimport sympy as sp\n\ndef evaluate_kernel(x_sym, consts=None):\n    branch_pin = '3 < x < 4'\n    log_upper = -35.03575665846229\n    log_lower = -35.01458237410108\n    margin_val = -0.021174284361208606\n    ineq_list = [{'name': 'pi_branch_pin_poly', 'lhs_expr': '(x - 3) * (4 - x)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.'}, {'name': 'euler_real_residual_check', 'lhs_expr': 'abs(cos(x) + 1)', 'rhs_expr': '1e-450', 'relation': '<', 'parameter_sweep': {}, 'description': 'Real projection of Euler identity exp(i*pi) + 1 = 0.'}, {'name': 'bm_cf_pos', 'lhs_expr': 'abs(53553163753268 * (-cos(x)) * tet3 - 71770031948804083573579099295465) * log(pi)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Linear form in logs is strictly positive.'}, {'name': 'bm_cf_upper_eps', 'lhs_expr': 'abs(53553163753268 * (-cos(x)) * tet3 - 71770031948804083573579099295465) * log(pi)', 'rhs_expr': 'log(pi) / 1842226106441331', 'relation': '<', 'parameter_sweep': {}, 'description': 'Rigorous CF linear-form upper bound < ln(pi)/q_{k+1}.'}, {'name': 'pi_gt_three_lower', 'lhs_expr': 'x', 'rhs_expr': '3', 'relation': '>', 'parameter_sweep': {}, 'description': 'Lower interval anchor x > 3.'}, {'name': 'pi_lt_four_upper', 'lhs_expr': 'x', 'rhs_expr': '4', 'relation': '<', 'parameter_sweep': {}, 'description': 'Upper interval anchor x < 4.'}]\n    if isinstance(x_sym, sp.Basic):\n        res_sym = sp.exp(sp.I * x_sym) + 1\n        return {\n            'residual_expr': res_sym,\n            'branch_pin': branch_pin,\n            'log_analytic_upper_bound': log_upper,\n            'log_integrality_lower_bound': log_lower,\n            'margin': margin_val,\n            'vanished_identically': False,\n            'non_vanishing_certificate': 'Baker-Mahler CF convergent 71770031948804083573579099295465/53553163753268 (q_next=1842226106441331); mpmath.iv(2000dps): |BM_linform| in [6.08364990656934e-16, 6.08364990656934e-16] (strictly bounded away from 0)',\n            'auxiliary_expression': '|53553163753268*(-cos(x))*tet3 - 71770031948804083573579099295465|*log(pi) < log(pi)/1842226106441331 <= |53553163753268*log(N) - 71770031948804083573579099295465*log(pi)|',\n            'inequalities': ineq_list,\n            'lean_statement_hint': 'theorem deep_cf_baker_mahler_bridge (N : \u2124) (hN : 1 \u2264 N) (p q : \u2124) (\u03b5 : \u211d) (h_up : |(q : \u211d) * tetration Real.pi 3 - p| * Real.log Real.pi < \u03b5) (h_lo : \u03b5 \u2264 |(q : \u211d) * Real.log (N : \u211d) - p * Real.log Real.pi|) : tetration Real.pi 4 \u2260 (N : \u211d)',\n            'pi_identity_family': 'euler_period_pinned',\n            'identity_name': 'euler_period_pinned',\n            'analytic_expression': 'exp(i*pi) + 1 = 0 \u2227 3 < pi < 4',\n            'role_in_proof': 'Pins pi via exp(i*x)+1=0 and 3 < x < 4 so (-cos(x))*tet3 = tet3_pi and CF convergents apply genuinely.',\n            'uses_pi_identity': True,\n            'required_for_validity': True,\n            'proof_sketch_steps': ['Assume tet4_pi = N in Z; invoke exp(i*pi)+1=0 and 3 < pi < 4.', 'Use certified CF convergent 71770031948804083573579099295465/53553163753268 (next 1842226106441331; deep scan Q_max=Q_max = 1.232904950848513e+18008 (10^18008.09)).', 'Verify 0 < |53553163753268*tet3 - 71770031948804083573579099295465|*ln(pi) < ln(pi)/1842226106441331 at 2000 dps.'],\n            'parameters': {'track': 'C_sublinear_fractional', 'target': 'tet4_pi', 'family': 'deep_cf_baker_mahler_bridge', 'pi_identity_family': 'euler_period_pinned', 'branch_pin_mode': 'interval_3_4', 'residual_variant': 0, 'pade_L': 7, 'pade_M': 7, 'diff_weight': 2, 'integral_order': 2, 'cauchy_radius_R': 3.5, 'power_m': 5, 'include_zero_estimate': True, 'subgroup_dim': 3, 'degree_bound': 2, 'include_euler_period': True, 'cf_depth': 28, 'prime_power_k': 2, 'q_series_order': 8, 'agm_steps': 8, 'extra_checks_count': 2, 'cert_dps': 2000, 'tet3_convergent_p': 71770031948804083573579099295465, 'tet3_convergent_q': 53553163753268, 'tet3_next_q': 1842226106441331, 'deep_cf_spikes_loaded': 15, 'deep_cf_q_max': 'Q_max = 1.232904950848513e+18008 (10^18008.09)', 'pslq_norm_lower_bound': '||m||_2 >= 10^123.26 on {1, pi, tet2_pi, tet3_pi}; ||m||_2 >= 10^36.14 on Nesterenko 7-tuple; ||m||_2 >= 10^9.25 on deg<=3 monomials'},\n            'decoy_test_hook': {'claim_type': 'non_integer_tet4', 'explicit_pi_residual_expr': 'exp(I*x) + 1', 'residual_tolerance': 0.0, 'uses_only_transcendence': False, 'step_depends_on_euler_period': True, 'symbolic_vanishing_expr': 'exp(I*x) + 1', 'branch_pinning_condition': '3 < x < 4'},\n        }\n    ctx = consts if (consts is not None and not isinstance(consts, dict)) else mp\n    x_val = ctx.mpc(x_sym)\n    res_val = ctx.exp(ctx.mpc(0, 1) * x_val) + 1\n    pin_ok = bool(ctx.re(x_val) > 3 and ctx.re(x_val) < 4 and abs(ctx.im(x_val)) < ctx.mpf('1e-10'))\n    return {\n        'residual': res_val,\n        'residual_value': res_val,\n        'residual_abs': abs(res_val),\n        'branch_pin': branch_pin,\n        'branch_pin_satisfied': pin_ok,\n        'log_analytic_upper_bound': log_upper,\n        'log_integrality_lower_bound': log_lower,\n        'margin': margin_val,\n        'inequalities': ineq_list,\n        'lean_statement_hint': 'theorem deep_cf_baker_mahler_bridge (N : \u2124) (hN : 1 \u2264 N) (p q : \u2124) (\u03b5 : \u211d) (h_up : |(q : \u211d) * tetration Real.pi 3 - p| * Real.log Real.pi < \u03b5) (h_lo : \u03b5 \u2264 |(q : \u211d) * Real.log (N : \u211d) - p * Real.log Real.pi|) : tetration Real.pi 4 \u2260 (N : \u211d)',\n    }\n",
+  "target": "tet4_pi",
+  "title": "AST Deep-CF Baker\u2013Mahler Bridge (q=53553163753268, q_next=1842226106441331, spikes=15)",
+  "track": "C_sublinear_fractional"
+}

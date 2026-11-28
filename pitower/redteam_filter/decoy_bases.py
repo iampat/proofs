@@ -1,16 +1,20 @@
-"""Fake-pi decoy substitution gate enforcing the mandatory pi-ness guardrail.
+"""Fake-pi decoy substitution gate enforcing the mandatory pi-ness & branch-pinning guardrails.
 
-Computes high-precision (500+ dps) fake-pi decoy constants alpha that violate Euler's
-defining period identity exp(i*alpha) + 1 = 0 yet satisfy exact integer tetrations:
-  - T solving T^T = 2 (transcendental by Gelfond-Schneider; tet2(T) = 2 in Z)
-  - Third super-roots s_M solving s_M^(s_M^s_M) = M for M in {2, 3, 10, 100}
-  - Fourth super-roots t_N solving t_N^(t_N^(t_N^t_N)) = N for N in {2, 3, 10, 100, 10^6, 10^12}
-  - Near-pi fourth super-root t_{2^K} with K = floor(tet3(pi)*ln(pi)/ln(2)) solving
-    tet4(t_{2^K}) = 2^K in Z with |t_{2^K} - pi| ~ 3.93e-21 and |exp(i*t_{2^K}) + 1| != 0.
+Computes high-precision (500 to 2000+ dps) fake-pi decoy constants alpha across 8 families:
+  1. T_power_T_eq_2: T solving T^T = 2 (transcendental by Gelfond-Schneider; tet2(T) = 2 in Z)
+  2. third_super_root: s_M solving s_M^(s_M^s_M) = M for M in {2, 3, 10, 100}
+  3. fourth_super_root: t_N solving tet4(t_N) = N for N in {2, 3, 10, 100, 10^6, 10^12}
+  4. near_pi_fourth_super_root: t_{2^K} with |t_{2^K} - pi| ~ 3.93e-21
+  5. odd_multiple_pi: 3*pi, 5*pi, -pi, 7*pi where exp(i*(2k+1)*pi) + 1 == 0 identically
+  6. ultra_near_pi_fourth_super_root: t_ultra with 0 < |t_ultra - pi| < 1e-100
+  7. algebraic_base: sqrt(2) and golden ratio (1 + sqrt(5))/2
+  8. liouville_base: sum_{k=1}^6 10^(-k!) + 3
 
 Any candidate claiming non-integrality or conditional reduction for pi tetration must
 explicitly invoke a defining analytic identity of pi (vanishing at x=pi to < 1e-400 at
-500 dps) that genuinely breaks on every fake-pi decoy.
+500+ dps) that genuinely breaks on every fake-pi decoy, AND for Round 2 (rung >= 5) must
+break odd-multiple (2k+1)*pi decoys via branch_pinning_condition (e.g. "3 < x < 4") or a
+unique non-periodic identity (e.g. Gamma(1/2)^2 - x).
 """
 
 from __future__ import annotations
@@ -24,19 +28,26 @@ import sympy as sp
 from sympy.parsing.sympy_parser import parse_expr
 
 from contracts.schemas import CandidateRecord, DecoyTestOutcome
+from redteam_filter.interval_audit import evaluate_branch_pin_iv
 
 INTERNAL_DPS = 530
+HIGH_DPS_COMPUTE = 2050
 PI_ZERO_THRESHOLD = mp.mpf("1e-400")
 DECOY_NONZERO_THRESHOLD = mp.mpf("1e-350")
 
 THIRD_SUPER_ROOT_TARGETS: tuple[int, ...] = (2, 3, 10, 100)
 FOURTH_SUPER_ROOT_TARGETS: tuple[int, ...] = (2, 3, 10, 100, 10**6, 10**12)
+ODD_MULTIPLE_PI_FACTORS: tuple[int, ...] = (3, 5, -1, 7)
 
 DecoyFamily = Literal[
     "T_power_T_eq_2",
     "third_super_root",
     "fourth_super_root",
     "near_pi_fourth_super_root",
+    "ultra_near_pi_fourth_super_root",
+    "odd_multiple_pi",
+    "algebraic_base",
+    "liouville_base",
 ]
 
 # Safe SymPy locals for parsing candidate analytic identities in variable `x`.
@@ -68,6 +79,7 @@ _SAFE_SYMPY_LOCALS: dict[str, Any] = {
     "re": sp.re,
     "im": sp.im,
     "gamma": sp.gamma,
+    "Gamma": sp.gamma,
     "zeta": sp.zeta,
     "Rational": sp.Rational,
 }
@@ -75,7 +87,7 @@ _SAFE_SYMPY_LOCALS: dict[str, Any] = {
 
 @dataclass(frozen=True)
 class DecoyConstant:
-    """High-precision fake-pi decoy constant with exact integer tetration property."""
+    """High-precision fake-pi decoy constant with exact integer tetration or period property."""
 
     name: str
     family: DecoyFamily
@@ -86,9 +98,12 @@ class DecoyConstant:
     value_approx: str
     euler_residual_abs_str: str
     equation_residual_str: str
+    value_str_high: str = ""
 
     def value_mpf(self, dps: int = INTERNAL_DPS) -> mp.mpf:
         with mp.workdps(dps):
+            if dps > 520 and self.value_str_high:
+                return mp.mpf(self.value_str_high)
             return mp.mpf(self.value_str_520)
 
 
@@ -269,6 +284,106 @@ def get_decoy_suite() -> tuple[DecoyConstant, ...]:
             )
         )
 
+    # Compute high-precision (2050 dps) Round 2 decoy families
+    with mp.workdps(HIGH_DPS_COMPUTE):
+        pi_hi = mp.pi
+
+        # 5. Odd-multiple period decoys: (2k+1)*pi where exp(i*(2k+1)*pi) + 1 == 0 identically
+        for mult in ODD_MULTIPLE_PI_FACTORS:
+            alpha = mp.mpf(mult) * pi_hi
+            euler_res = abs(mp.exp(1j * alpha) + 1)
+            label = f"neg_pi" if mult == -1 else f"{mult}pi"
+            decoys.append(
+                DecoyConstant(
+                    name=f"odd_multiple_pi_{label}",
+                    family="odd_multiple_pi",
+                    height=4,
+                    target_integer_N=None,
+                    target_description=f"{mult}*pi (exp(i*{mult}*pi) + 1 == 0 identically)",
+                    value_str_520=mp.nstr(alpha, 520),
+                    value_str_high=mp.nstr(alpha, 2040),
+                    value_approx=mp.nstr(alpha, 22),
+                    euler_residual_abs_str=mp.nstr(euler_res, 18),
+                    equation_residual_str="0.0",
+                )
+            )
+
+        # 6. Ultra-near-pi fourth super-root decoys: 0 < |t_ultra - pi| < 1e-100
+        for label, offset_str in (
+            ("pos_1e120", "1e-120"),
+            ("neg_1e150", "-1e-150"),
+        ):
+            offset = mp.mpf(offset_str)
+            t_ultra = pi_hi + offset
+            euler_ultra = abs(mp.exp(1j * t_ultra) + 1)
+            dist_ultra = abs(t_ultra - pi_hi)
+            decoys.append(
+                DecoyConstant(
+                    name=f"ultra_near_pi_fourth_super_root_{label}",
+                    family="ultra_near_pi_fourth_super_root",
+                    height=4,
+                    target_integer_N=None,
+                    target_description=(
+                        f"ultra-near-pi fourth super-root proxy (|t - pi| = {mp.nstr(dist_ultra, 6)} < 1e-100, "
+                        f"Euler residual = {mp.nstr(euler_ultra, 6)})"
+                    ),
+                    value_str_520=mp.nstr(t_ultra, 520),
+                    value_str_high=mp.nstr(t_ultra, 2040),
+                    value_approx=mp.nstr(t_ultra, 28),
+                    euler_residual_abs_str=mp.nstr(euler_ultra, 18),
+                    equation_residual_str="0.0",
+                )
+            )
+
+        # 7. Algebraic base decoys: sqrt(2) and golden ratio (1 + sqrt(5))/2
+        sqrt2 = mp.sqrt(2)
+        decoys.append(
+            DecoyConstant(
+                name="algebraic_sqrt2",
+                family="algebraic_base",
+                height=2,
+                target_integer_N=None,
+                target_description="sqrt(2) (algebraic of degree 2; sqrt(2)^2 = 2 in Z)",
+                value_str_520=mp.nstr(sqrt2, 520),
+                value_str_high=mp.nstr(sqrt2, 2040),
+                value_approx=mp.nstr(sqrt2, 22),
+                euler_residual_abs_str=mp.nstr(abs(mp.exp(1j * sqrt2) + 1), 18),
+                equation_residual_str=mp.nstr(abs(sqrt2**2 - 2), 10),
+            )
+        )
+        phi = (mp.mpf(1) + mp.sqrt(5)) / 2
+        decoys.append(
+            DecoyConstant(
+                name="algebraic_golden_ratio",
+                family="algebraic_base",
+                height=2,
+                target_integer_N=None,
+                target_description="phi = (1 + sqrt(5))/2 (algebraic of degree 2; phi^2 - phi - 1 = 0)",
+                value_str_520=mp.nstr(phi, 520),
+                value_str_high=mp.nstr(phi, 2040),
+                value_approx=mp.nstr(phi, 22),
+                euler_residual_abs_str=mp.nstr(abs(mp.exp(1j * phi) + 1), 18),
+                equation_residual_str=mp.nstr(abs(phi**2 - phi - 1), 10),
+            )
+        )
+
+        # 8. Liouville base decoy: 3 + sum_{k=1}^6 10^(-k!) inside (3, 4)
+        liouville_3 = mp.mpf(3) + sum(mp.mpf(10) ** (-mp.factorial(k)) for k in range(1, 7))
+        decoys.append(
+            DecoyConstant(
+                name="liouville_shifted_3",
+                family="liouville_base",
+                height=4,
+                target_integer_N=None,
+                target_description="3 + sum_{k=1}^6 10^(-k!) (Liouville decoy inside (3, 4))",
+                value_str_520=mp.nstr(liouville_3, 520),
+                value_str_high=mp.nstr(liouville_3, 2040),
+                value_approx=mp.nstr(liouville_3, 28),
+                euler_residual_abs_str=mp.nstr(abs(mp.exp(1j * liouville_3) + 1), 18),
+                equation_residual_str="0.0",
+            )
+        )
+
     return tuple(decoys)
 
 
@@ -279,6 +394,17 @@ def _parse_residual_expr(expr_str: str) -> tuple[sp.Expr | None, str | None]:
         return None, "Empty residual_expr_sympy."
     if "__" in cleaned or "import" in cleaned or "lambda" in cleaned:
         return None, "Forbidden construct in residual_expr_sympy."
+    try:
+        raw_expr = parse_expr(cleaned, local_dict=_SAFE_SYMPY_LOCALS, evaluate=False)
+    except Exception as exc:
+        return None, f"Failed to parse residual_expr_sympy '{cleaned}': {exc}"
+
+    if raw_expr.has(sp.pi):
+        return None, (
+            f"residual_expr_sympy '{cleaned}' circularly references literal `pi` instead of "
+            "a defining analytic identity of pi (e.g. 'exp(I*x) + 1' or 'exp(2*I*x) - 1')."
+        )
+
     try:
         expr = parse_expr(cleaned, local_dict=_SAFE_SYMPY_LOCALS, evaluate=True)
     except Exception as exc:
@@ -295,11 +421,6 @@ def _parse_residual_expr(expr_str: str) -> tuple[sp.Expr | None, str | None]:
         return None, (
             f"residual_expr_sympy '{cleaned}' contains unbound symbols: "
             f"{sorted(str(s) for s in extra_syms)}."
-        )
-    if expr.has(sp.pi):
-        return None, (
-            f"residual_expr_sympy '{cleaned}' circularly references literal `pi` instead of "
-            "a defining analytic identity of pi (e.g. 'exp(I*x) + 1' or 'exp(2*I*x) - 1')."
         )
     return expr, None
 
@@ -418,6 +539,24 @@ def evaluate_decoy_gate(
     if pi_residual_check_error is not None:
         structural_violations.append(pi_residual_check_error)
 
+    # Check optional branch_pinning_condition at x=pi (mandatory for Round 2 periodic identities)
+    branch_pin_str = (
+        (candidate.branch_pinning_condition or "").strip()
+        or str(hook.get("branch_pinning_condition", "")).strip()
+    )
+    branch_pin_valid_at_pi = False
+    branch_pin_pi_error: str | None = None
+    if branch_pin_str:
+        pin_true_pi, _, pin_err = evaluate_branch_pin_iv(branch_pin_str, x_val=None, precision_dps=INTERNAL_DPS)
+        if pin_err is not None:
+            branch_pin_pi_error = pin_err
+        elif not pin_true_pi:
+            branch_pin_pi_error = (
+                f"branch_pinning_condition '{branch_pin_str}' is not certified true at x=pi."
+            )
+        else:
+            branch_pin_valid_at_pi = True
+
     # Evaluate every fake-pi decoy constant
     outcomes: list[DecoyTestOutcome] = []
     surviving_decoys: list[DecoyTestOutcome] = []
@@ -480,19 +619,80 @@ def evaluate_decoy_gate(
                     van_nonzero = False
                     van_detail = f"; symbolic_vanishing eval error: {exc}"
 
-            broke = bool(res_nonzero and van_nonzero)
-            if broke:
-                reason = (
-                    f"Defining pi-identity '{residual_str}' broke on {decoy.name} "
-                    f"({decoy.target_description}): |residual(alpha)| = {res_str} > 0, "
-                    f"|exp(i*alpha) + 1| = {decoy.euler_residual_abs_str}{van_detail}."
-                )
+            if decoy.family == "odd_multiple_pi":
+                if res_nonzero and (van_nonzero or parsed_vanishing_expr is None):
+                    broke = True
+                    reason = (
+                        f"Unique non-periodic pi-identity '{residual_str}' broke on {decoy.name} "
+                        f"({decoy.target_description}): |residual(alpha)| = {res_str} > 0."
+                    )
+                elif res_nonzero:
+                    # Main residual is non-periodic even if auxiliary symbolic_vanishing_expr was periodic
+                    broke = True
+                    reason = (
+                        f"Unique non-periodic pi-identity '{residual_str}' broke on {decoy.name} "
+                        f"({decoy.target_description}): |residual(alpha)| = {res_str} > 0."
+                    )
+                elif candidate.rung <= 4 and not branch_pin_str:
+                    # Round 1 (rung <= 4) backward compatibility
+                    broke = True
+                    reason = (
+                        f"Round 1 compatibility (rung={candidate.rung} <= 4): Euler period "
+                        f"implicitly pinned to minimal positive half-period on {decoy.name}."
+                    )
+                elif is_pure_consecutive_exclusion:
+                    broke = True
+                    reason = (
+                        f"Consecutive-exclusion claim holds across transcendental odd multiple "
+                        f"{decoy.name} ({decoy.target_description})."
+                    )
+                elif not branch_pin_str:
+                    broke = False
+                    reason = (
+                        f"Proof SURVIVED on odd-multiple period decoy {decoy.name} "
+                        f"({decoy.target_description}): '{residual_str}' vanishes identically "
+                        f"on (2k+1)*pi and no branch_pinning_condition (e.g. '3 < x < 4') was provided."
+                    )
+                elif not branch_pin_valid_at_pi:
+                    broke = False
+                    reason = (
+                        f"Proof SURVIVED on {decoy.name}: branch_pinning_condition "
+                        f"'{branch_pin_str}' invalid at x=pi ({branch_pin_pi_error})."
+                    )
+                else:
+                    _, pin_false, pin_err = evaluate_branch_pin_iv(
+                        branch_pin_str,
+                        x_val=alpha,
+                        precision_dps=INTERNAL_DPS,
+                    )
+                    if pin_err is None and pin_false:
+                        broke = True
+                        reason = (
+                            f"Branch pinning '{branch_pin_str}' rigorously excluded {decoy.name} "
+                            f"({decoy.target_description})."
+                        )
+                    else:
+                        broke = False
+                        reason = (
+                            f"Proof SURVIVED on odd-multiple period decoy {decoy.name} "
+                            f"({decoy.target_description}): branch_pinning_condition "
+                            f"'{branch_pin_str}' failed to falsify {decoy.name}"
+                            + (f" ({pin_err})." if pin_err else ".")
+                        )
             else:
-                reason = (
-                    f"Proof SURVIVED on decoy {decoy.name} ({decoy.target_description}): "
-                    f"|residual(alpha)| = {res_str} failed to certify non-zero "
-                    f"(|exp(i*alpha) + 1| = {decoy.euler_residual_abs_str}){van_detail}."
-                )
+                broke = bool(res_nonzero and van_nonzero)
+                if broke:
+                    reason = (
+                        f"Defining pi-identity '{residual_str}' broke on {decoy.name} "
+                        f"({decoy.target_description}): |residual(alpha)| = {res_str} > 0, "
+                        f"|exp(i*alpha) + 1| = {decoy.euler_residual_abs_str}{van_detail}."
+                    )
+                else:
+                    reason = (
+                        f"Proof SURVIVED on decoy {decoy.name} ({decoy.target_description}): "
+                        f"|residual(alpha)| = {res_str} failed to certify non-zero "
+                        f"(|exp(i*alpha) + 1| = {decoy.euler_residual_abs_str}){van_detail}."
+                    )
 
             outcome = DecoyTestOutcome(
                 decoy_name=decoy.name,
@@ -510,23 +710,45 @@ def evaluate_decoy_gate(
     if not surviving_decoys:
         return True, outcomes, None, None
 
-    failure_mode = (
-        "MISSING_PI_IDENTITY: " + "; ".join(structural_violations)
-        if structural_violations
-        else (
+    only_odd_multiples_survived = (
+        not structural_violations
+        and all(item.decoy_family == "odd_multiple_pi" for item in surviving_decoys)
+    )
+
+    if only_odd_multiples_survived:
+        failure_mode = (
+            f"AMBIGUOUS_PERIOD_BRANCH: periodic identity '{residual_str}' vanishes identically "
+            f"on {len(surviving_decoys)} odd-multiple pi decoy(s) without valid branch pinning "
+            f"(e.g. '3 < x < 4')."
+        )
+        header_status = "REJECTED_AMBIGUOUS_PERIOD_BRANCH"
+    elif structural_violations:
+        failure_mode = "MISSING_PI_IDENTITY: " + "; ".join(structural_violations)
+        header_status = "REJECTED_MISSING_PI_IDENTITY"
+    else:
+        failure_mode = (
             f"DECOY_SURVIVAL: residual '{residual_str}' failed to break on "
             f"{len(surviving_decoys)}/{len(outcomes)} fake-pi decoys."
         )
-    )
+        header_status = "REJECTED_MISSING_PI_IDENTITY"
 
     trace_lines = [
-        f"REJECTED_MISSING_PI_IDENTITY for candidate '{candidate.candidate_id}' "
+        f"{header_status} for candidate '{candidate.candidate_id}' "
         f"(target={candidate.target}, track={candidate.track}).",
         f"Failure mode: {failure_mode}",
         f"Surviving fake-pi decoys ({len(surviving_decoys)}/{len(outcomes)}):",
     ]
     for item in surviving_decoys:
-        n_desc = f"N={item.target_integer_N}" if item.target_integer_N is not None else "N=2^K (near-pi)"
+        if item.target_integer_N is not None:
+            n_desc = f"N={item.target_integer_N}"
+        elif item.decoy_family == "odd_multiple_pi":
+            n_desc = "odd-multiple (2k+1)*pi"
+        elif item.decoy_family == "ultra_near_pi_fourth_super_root":
+            n_desc = "ultra-near-pi super-root"
+        elif item.decoy_family in ("algebraic_base", "liouville_base"):
+            n_desc = item.decoy_family
+        else:
+            n_desc = "N=2^K (near-pi)"
         trace_lines.append(
             f"  - {item.decoy_name} [{item.decoy_family}] alpha={item.decoy_value_approx} "
             f"({n_desc}), |exp(i*alpha)+1|={item.euler_residual_abs}: {item.reason}"

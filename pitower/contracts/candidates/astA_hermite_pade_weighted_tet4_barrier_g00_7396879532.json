@@ -1,0 +1,108 @@
+{
+  "auxiliary_expression": "F_w(z) = sum c_{j,l} exp(I*x*j*z) * x^(w*l*z), R=2.9*tet3",
+  "branch_pinning_condition": "3 < x < 4",
+  "candidate_id": "astA_hermite_pade_weighted_tet4_barrier_g00_7396879532",
+  "counter_assumption": "tetration(pi, 4) = N in Z (equivalently tetration(pi, 3) * ln(pi) = ln(N))",
+  "created_at": "2026-11-28T14:42:47.898268+00:00",
+  "decoy_test_hook": {
+    "branch_pinning_condition": "3 < x < 4",
+    "claim_type": "non_integer_tet4",
+    "explicit_pi_residual_expr": "exp(I*x) + 1",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "exp(I*x) + 1",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": 9.926281631524484e+19,
+    "log_integrality_lower_bound": 0.0,
+    "margin": 9.926281631524484e+19,
+    "non_vanishing_certificate": "weighted_cauchy_barrier: growth=9.926e+19 vs decay=3.808e+01",
+    "vanished_identically": false
+  },
+  "generation": 0,
+  "hypothesis_statement": "Weighted Hermite-Pad\u00e9 asymptotic squeeze probe for tet4_pi",
+  "inequalities": [
+    {
+      "description": "Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.",
+      "lhs_expr": "(x - 3) * (4 - x)",
+      "name": "pi_branch_pin_poly",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Real projection of Euler identity exp(i*pi) + 1 = 0.",
+      "lhs_expr": "abs(cos(x) + 1)",
+      "name": "euler_real_residual_check",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Lower bound on ln(tet4_pi).",
+      "lhs_expr": "log_tet4",
+      "name": "tet4_log_lower",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "1534125992232322191"
+    },
+    {
+      "description": "Quantifies weighted Cauchy growth barrier exceeding Siegel zero-order decay.",
+      "lhs_expr": "(6 * pi + 6 * log(pi)) * 2.88 * tet3",
+      "name": "weighted_cauchy_dominates_decay",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "36 * log(2.88)"
+    }
+  ],
+  "lean_statement_hint": null,
+  "parameters": {
+    "agm_steps": 9,
+    "branch_pin_mode": "interval_3_4",
+    "cauchy_radius_R": 2.88,
+    "cert_dps": 500,
+    "cf_depth": 26,
+    "degree_bound": 3,
+    "diff_weight": 1,
+    "extra_checks_count": 0,
+    "family": "hermite_pade_weighted_tet4_barrier",
+    "include_euler_period": true,
+    "include_zero_estimate": true,
+    "integral_order": 3,
+    "log_cauchy_growth": 9.926281631524484e+19,
+    "log_zero_decay": 38.080450589322766,
+    "pade_L": 6,
+    "pade_M": 6,
+    "pi_identity_family": "euler_period_pinned",
+    "power_m": 5,
+    "prime_power_k": 2,
+    "q_series_order": 7,
+    "residual_variant": 0,
+    "subgroup_dim": 4,
+    "target": "tet4_pi",
+    "track": "A_auxiliary_squeeze"
+  },
+  "parent_id": null,
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0 \u2227 3 < pi < 4",
+    "identity_name": "euler_period_pinned",
+    "required_for_validity": true,
+    "residual_expr_sympy": "exp(I*x) + 1",
+    "role_in_proof": "Pins pi via exp(i*x)+1=0 and 3 < x < 4; maps Cauchy-vs-Siegel obstruction on tet4_pi.",
+    "uses_pi_identity": true
+  },
+  "pi_identity_family": "euler_period_pinned",
+  "proof_sketch_steps": [
+    "Assume tet4_pi = N in Z and pin pi with exp(i*pi)+1=0 and 3 < pi < 4.",
+    "Construct weighted Hermite-Pad\u00e9 auxiliary F_w with D=49, S=12, T=3, weight=1.",
+    "Honest barrier: log_upper ~ 9.926e+19 > 0 due to tet3 ~ 1.34e18."
+  ],
+  "rung": 7,
+  "schema_version": "1.1",
+  "synthesized_program_source": "import math\nimport mpmath as mp\nimport sympy as sp\n\ndef evaluate_kernel(x_sym, consts=None):\n    branch_pin = '3 < x < 4'\n    log_upper = 9.926281631524484e+19\n    log_lower = 0.0\n    margin_val = 9.926281631524484e+19\n    ineq_list = [{'name': 'pi_branch_pin_poly', 'lhs_expr': '(x - 3) * (4 - x)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.'}, {'name': 'euler_real_residual_check', 'lhs_expr': 'abs(cos(x) + 1)', 'rhs_expr': '1e-450', 'relation': '<', 'parameter_sweep': {}, 'description': 'Real projection of Euler identity exp(i*pi) + 1 = 0.'}, {'name': 'tet4_log_lower', 'lhs_expr': 'log_tet4', 'rhs_expr': '1534125992232322191', 'relation': '>', 'parameter_sweep': {}, 'description': 'Lower bound on ln(tet4_pi).'}, {'name': 'weighted_cauchy_dominates_decay', 'lhs_expr': '(6 * pi + 6 * log(pi)) * 2.88 * tet3', 'rhs_expr': '36 * log(2.88)', 'relation': '>', 'parameter_sweep': {}, 'description': 'Quantifies weighted Cauchy growth barrier exceeding Siegel zero-order decay.'}]\n    if isinstance(x_sym, sp.Basic):\n        res_sym = sp.exp(sp.I * x_sym) + 1\n        return {'residual_expr': res_sym, 'branch_pin': branch_pin, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'vanished_identically': False, 'non_vanishing_certificate': 'weighted_cauchy_barrier: growth=9.926e+19 vs decay=3.808e+01', 'auxiliary_expression': 'F_w(z) = sum c_{j,l} exp(I*x*j*z) * x^(w*l*z), R=2.9*tet3', 'inequalities': ineq_list, 'lean_statement_hint': None, 'pi_identity_family': 'euler_period_pinned', 'identity_name': 'euler_period_pinned', 'analytic_expression': 'exp(i*pi) + 1 = 0 \u2227 3 < pi < 4', 'role_in_proof': 'Pins pi via exp(i*x)+1=0 and 3 < x < 4; maps Cauchy-vs-Siegel obstruction on tet4_pi.', 'uses_pi_identity': True, 'required_for_validity': True, 'proof_sketch_steps': ['Assume tet4_pi = N in Z and pin pi with exp(i*pi)+1=0 and 3 < pi < 4.', 'Construct weighted Hermite-Pad\u00e9 auxiliary F_w with D=49, S=12, T=3, weight=1.', 'Honest barrier: log_upper ~ 9.926e+19 > 0 due to tet3 ~ 1.34e18.'], 'parameters': {'track': 'A_auxiliary_squeeze', 'target': 'tet4_pi', 'family': 'hermite_pade_weighted_tet4_barrier', 'pi_identity_family': 'euler_period_pinned', 'branch_pin_mode': 'interval_3_4', 'residual_variant': 0, 'pade_L': 6, 'pade_M': 6, 'diff_weight': 1, 'integral_order': 3, 'cauchy_radius_R': 2.88, 'power_m': 5, 'include_zero_estimate': True, 'subgroup_dim': 4, 'degree_bound': 3, 'include_euler_period': True, 'cf_depth': 26, 'prime_power_k': 2, 'q_series_order': 7, 'agm_steps': 9, 'extra_checks_count': 0, 'cert_dps': 500, 'log_cauchy_growth': 9.926281631524484e+19, 'log_zero_decay': 38.080450589322766}, 'decoy_test_hook': {'claim_type': 'non_integer_tet4', 'explicit_pi_residual_expr': 'exp(I*x) + 1', 'residual_tolerance': 0.0, 'uses_only_transcendence': False, 'step_depends_on_euler_period': True, 'symbolic_vanishing_expr': 'exp(I*x) + 1', 'branch_pinning_condition': '3 < x < 4'}}\n    ctx = consts if consts is not None and (not isinstance(consts, dict)) else mp\n    x_val = ctx.mpc(x_sym)\n    res_val = ctx.exp(ctx.mpc(0, 1) * x_val) + 1\n    pin_ok = bool(ctx.re(x_val) > 3 and ctx.re(x_val) < 4 and (abs(ctx.im(x_val)) < ctx.mpf('1e-10')))\n    return {'residual': res_val, 'residual_value': res_val, 'residual_abs': abs(res_val), 'branch_pin': branch_pin, 'branch_pin_satisfied': pin_ok, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'inequalities': ineq_list, 'lean_statement_hint': None}",
+  "target": "tet4_pi",
+  "title": "AST Weighted Hermite\u2013Pad\u00e9 barrier on tet4_pi (L=6, M=6, w=1, R=2.9)",
+  "track": "A_auxiliary_squeeze"
+}

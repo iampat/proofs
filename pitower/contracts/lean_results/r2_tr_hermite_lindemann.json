@@ -1,0 +1,21 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T15:03:37.470362+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/HermiteLindemann.lean",
+  "notes": "Rung 5 Unconditional General Hermite-Lindemann Theorem over C and R (plus Hermite's theorem for e, general transcendence of log(x) for positive algebraic x != 1, and direct 4-line transcendence of pi) proved via symmetric-polynomial integrality, lexicographic maximal-exponent sum-of-squares positivity, and LindemannWeierstrass.exp_polynomial_approx. Kernel axioms audited: [propext, Classical.choice, Quot.sound] only.",
+  "result_id": "r2_tr_hermite_lindemann",
+  "rung": 5,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.isAlgebraic_int_of_isAlgebraic_rat",
+    "PiTower.transcendental_exp_of_isAlgebraic_ne_zero",
+    "PiTower.transcendental_real_exp_of_isAlgebraic_ne_zero",
+    "PiTower.transcendental_exp_one",
+    "PiTower.transcendental_log_of_isAlgebraic_pos_ne_one",
+    "PiTower.transcendental_pi_of_hermite_lindemann"
+  ],
+  "zero_sorry_verified": true
+}

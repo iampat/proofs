@@ -1,0 +1,119 @@
+{
+  "auxiliary_expression": "A_m = (((-exp(I*x))**3 * x^x - 36) * (37 - (-exp(I*x))**3 * x^x))^10",
+  "branch_pinning_condition": "3 < x < 4",
+  "candidate_id": "astA_pade_legendre_tet2_squeeze_g12_e34f809f0e",
+  "counter_assumption": "tetration(pi, 2) = N in Z",
+  "created_at": "2026-11-28T14:44:41.057732+00:00",
+  "decoy_test_hook": {
+    "branch_pinning_condition": "3 < x < 4",
+    "claim_type": "non_integer_tet4",
+    "explicit_pi_residual_expr": "gamma(Rational(3, 2) + exp(I*x))**2 - x",
+    "residual_tolerance": 0.0,
+    "step_depends_on_euler_period": true,
+    "symbolic_vanishing_expr": "gamma(Rational(3, 2) + exp(I*x))**2 - x",
+    "uses_only_transcendence": false
+  },
+  "fitness": {
+    "is_infinite_penalty": false,
+    "log_analytic_upper_bound": -13.920384079220844,
+    "log_integrality_lower_bound": 0.0,
+    "margin": -13.920384079220844,
+    "non_vanishing_certificate": "Pade[6/7] diff_weight=3; mpmath.iv(500dps): |A_pade_w| in [9.004384017020539e-7, 9.004384017020539e-7] (strictly bounded away from 0)",
+    "vanished_identically": false
+  },
+  "generation": 12,
+  "hypothesis_statement": "tetration(pi, 2) = pi^pi is not an integer",
+  "inequalities": [
+    {
+      "description": "Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.",
+      "lhs_expr": "(x - 3) * (4 - x)",
+      "name": "pi_branch_pin_poly",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Non-periodic Gamma(1/2)^2 = x identity distinguishing pi from all (2k+1)*pi.",
+      "lhs_expr": "abs(gamma(1/2)**2 - x)",
+      "name": "gamma_half_sq_pin",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "1e-450"
+    },
+    {
+      "description": "Pad\u00e9 denominator strictly positive.",
+      "lhs_expr": "-(x * log(x))**7/8648640 + 7*(x * log(x))**6/1235520 - 7*(x * log(x))**5/51480 + 7*(x * log(x))**4/3432 - 35*(x * log(x))**3/1716 + 7*(x * log(x))**2/52 - 7*(x * log(x))/13 + 1",
+      "name": "pade_q_pos",
+      "parameter_sweep": {},
+      "relation": ">",
+      "rhs_expr": "0"
+    },
+    {
+      "description": "Hermite Pad\u00e9 integral remainder bound.",
+      "lhs_expr": "abs((-(x * log(x))**7/8648640 + 7*(x * log(x))**6/1235520 - 7*(x * log(x))**5/51480 + 7*(x * log(x))**4/3432 - 35*(x * log(x))**3/1716 + 7*(x * log(x))**2/52 - 7*(x * log(x))/13 + 1) * ((-cos(x))**3 * tet2) - ((x * log(x))**6/1235520 + (x * log(x))**5/25740 + (x * log(x))**4/1144 + 5*(x * log(x))**3/429 + 5*(x * log(x))**2/52 + 6*(x * log(x))/13 + 1))",
+      "name": "pade_hermite_rem",
+      "parameter_sweep": {},
+      "relation": "<",
+      "rhs_expr": "(3628800 / 542861032610856960000) * ((x * log(x)))**14 * exp((x * log(x)))"
+    },
+    {
+      "description": "Weighted Pad\u00e9 squeeze < 1.",
+      "lhs_expr": "((((-cos(x))**3 * tet2) - 36) * (37 - ((-cos(x))**3 * tet2)))**m",
+      "name": "pade_squeeze_sub_unit",
+      "parameter_sweep": {
+        "m": [
+          1,
+          10
+        ]
+      },
+      "relation": "<",
+      "rhs_expr": "(1/4)**m"
+    }
+  ],
+  "lean_statement_hint": "theorem tet2_pi_not_int : \u00ac \u2203 N : \u2124, tetration Real.pi 2 = (N : \u211d)",
+  "parameters": {
+    "agm_steps": 7,
+    "branch_pin_mode": "nonperiodic_gamma_euler",
+    "cauchy_radius_R": 2.77,
+    "cert_dps": 500,
+    "cf_depth": 28,
+    "degree_bound": 4,
+    "diff_weight": 3,
+    "extra_checks_count": 0,
+    "family": "pade_legendre_tet2_squeeze",
+    "include_euler_period": true,
+    "include_zero_estimate": true,
+    "integral_order": 2,
+    "pade_L": 6,
+    "pade_M": 7,
+    "pi_identity_family": "gamma_reflection",
+    "power_m": 10,
+    "prime_power_k": 5,
+    "q_series_order": 10,
+    "residual_variant": 4,
+    "subgroup_dim": 5,
+    "target": "tet2_pi",
+    "track": "A_auxiliary_squeeze"
+  },
+  "parent_id": "astA_pade_legendre_tet3_squeeze_g07_813fd04e35",
+  "pi_identity": {
+    "analytic_expression": "exp(i*pi) + 1 = 0 \u2227 3 < pi < 4",
+    "identity_name": "euler_period_pinned",
+    "required_for_validity": true,
+    "residual_expr_sympy": "-x + gamma(exp(I*x) + 3/2)**2",
+    "role_in_proof": "Uses exp(i*x)+1=0 with branch pin 3 < x < 4 so (-exp(i*x))^w = 1; breaks on decoys and (2k+1)*pi.",
+    "uses_pi_identity": true
+  },
+  "pi_identity_family": "gamma_reflection",
+  "proof_sketch_steps": [
+    "Assume tetration(pi, 2) = N in Z; invoke exp(i*pi)+1=0 and 3 < pi < 4.",
+    "Evaluate Pad\u00e9 [6/7] kernel with differential weight w=3.",
+    "Certify 0 < A_m < (1/4)^10 < 1 at 500 dps, contradiction."
+  ],
+  "rung": 7,
+  "schema_version": "1.1",
+  "synthesized_program_source": "import math\nimport mpmath as mp\nimport sympy as sp\n\ndef evaluate_kernel(x_sym, consts=None):\n    branch_pin = '3 < x < 4'\n    log_upper = -13.920384079220844\n    log_lower = 0.0\n    margin_val = -13.920384079220844\n    ineq_list = [{'name': 'pi_branch_pin_poly', 'lhs_expr': '(x - 3) * (4 - x)', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Polynomial branch pin isolating pi in (3, 4) away from odd multiples (2k+1)*pi.'}, {'name': 'gamma_half_sq_pin', 'lhs_expr': 'abs(gamma(1/2)**2 - x)', 'rhs_expr': '1e-450', 'relation': '<', 'parameter_sweep': {}, 'description': 'Non-periodic Gamma(1/2)^2 = x identity distinguishing pi from all (2k+1)*pi.'}, {'name': 'pade_q_pos', 'lhs_expr': '-(x * log(x))**7/8648640 + 7*(x * log(x))**6/1235520 - 7*(x * log(x))**5/51480 + 7*(x * log(x))**4/3432 - 35*(x * log(x))**3/1716 + 7*(x * log(x))**2/52 - 7*(x * log(x))/13 + 1', 'rhs_expr': '0', 'relation': '>', 'parameter_sweep': {}, 'description': 'Pad\u00e9 denominator strictly positive.'}, {'name': 'pade_hermite_rem', 'lhs_expr': 'abs((-(x * log(x))**7/8648640 + 7*(x * log(x))**6/1235520 - 7*(x * log(x))**5/51480 + 7*(x * log(x))**4/3432 - 35*(x * log(x))**3/1716 + 7*(x * log(x))**2/52 - 7*(x * log(x))/13 + 1) * ((-cos(x))**3 * tet2) - ((x * log(x))**6/1235520 + (x * log(x))**5/25740 + (x * log(x))**4/1144 + 5*(x * log(x))**3/429 + 5*(x * log(x))**2/52 + 6*(x * log(x))/13 + 1))', 'rhs_expr': '(3628800 / 542861032610856960000) * ((x * log(x)))**14 * exp((x * log(x)))', 'relation': '<', 'parameter_sweep': {}, 'description': 'Hermite Pad\u00e9 integral remainder bound.'}, {'name': 'pade_squeeze_sub_unit', 'lhs_expr': '((((-cos(x))**3 * tet2) - 36) * (37 - ((-cos(x))**3 * tet2)))**m', 'rhs_expr': '(1/4)**m', 'relation': '<', 'parameter_sweep': {'m': [1, 10]}, 'description': 'Weighted Pad\u00e9 squeeze < 1.'}]\n    if isinstance(x_sym, sp.Basic):\n        res_sym = sp.gamma(sp.Rational(3, 2) + sp.exp(sp.I * x_sym)) ** 2 - x_sym\n        return {'residual_expr': res_sym, 'branch_pin': branch_pin, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'vanished_identically': False, 'non_vanishing_certificate': 'Pade[6/7] diff_weight=3; mpmath.iv(500dps): |A_pade_w| in [9.004384017020539e-7, 9.004384017020539e-7] (strictly bounded away from 0)', 'auxiliary_expression': 'A_m = (((-exp(I*x))**3 * x^x - 36) * (37 - (-exp(I*x))**3 * x^x))^10', 'inequalities': ineq_list, 'lean_statement_hint': 'theorem tet2_pi_not_int : \u00ac \u2203 N : \u2124, tetration Real.pi 2 = (N : \u211d)', 'pi_identity_family': 'gamma_reflection', 'identity_name': 'euler_period_pinned', 'analytic_expression': 'exp(i*pi) + 1 = 0 \u2227 3 < pi < 4', 'role_in_proof': 'Uses exp(i*x)+1=0 with branch pin 3 < x < 4 so (-exp(i*x))^w = 1; breaks on decoys and (2k+1)*pi.', 'uses_pi_identity': True, 'required_for_validity': True, 'proof_sketch_steps': ['Assume tetration(pi, 2) = N in Z; invoke exp(i*pi)+1=0 and 3 < pi < 4.', 'Evaluate Pad\u00e9 [6/7] kernel with differential weight w=3.', 'Certify 0 < A_m < (1/4)^10 < 1 at 500 dps, contradiction.'], 'parameters': {'track': 'A_auxiliary_squeeze', 'target': 'tet2_pi', 'family': 'pade_legendre_tet2_squeeze', 'pi_identity_family': 'gamma_reflection', 'branch_pin_mode': 'nonperiodic_gamma_euler', 'residual_variant': 4, 'pade_L': 6, 'pade_M': 7, 'diff_weight': 3, 'integral_order': 2, 'cauchy_radius_R': 2.77, 'power_m': 10, 'include_zero_estimate': True, 'subgroup_dim': 5, 'degree_bound': 4, 'include_euler_period': True, 'cf_depth': 28, 'prime_power_k': 5, 'q_series_order': 10, 'agm_steps': 7, 'extra_checks_count': 0, 'cert_dps': 500}, 'decoy_test_hook': {'claim_type': 'non_integer_tet4', 'explicit_pi_residual_expr': 'gamma(Rational(3, 2) + exp(I*x))**2 - x', 'residual_tolerance': 0.0, 'uses_only_transcendence': False, 'step_depends_on_euler_period': True, 'symbolic_vanishing_expr': 'gamma(Rational(3, 2) + exp(I*x))**2 - x', 'branch_pinning_condition': '3 < x < 4'}}\n    ctx = consts if consts is not None and (not isinstance(consts, dict)) else mp\n    x_val = ctx.mpc(x_sym)\n    res_val = ctx.gamma(ctx.mpf('1.5') + ctx.exp(ctx.mpc(0, 1) * x_val)) ** 2 - x_val\n    pin_ok = bool(ctx.re(x_val) > 3 and ctx.re(x_val) < 4 and (abs(ctx.im(x_val)) < ctx.mpf('1e-10')))\n    return {'residual': res_val, 'residual_value': res_val, 'residual_abs': abs(res_val), 'branch_pin': branch_pin, 'branch_pin_satisfied': pin_ok, 'log_analytic_upper_bound': log_upper, 'log_integrality_lower_bound': log_lower, 'margin': margin_val, 'inequalities': ineq_list, 'lean_statement_hint': 'theorem tet2_pi_not_int : \u00ac \u2203 N : \u2124, tetration Real.pi 2 = (N : \u211d)'}",
+  "target": "tet2_pi",
+  "title": "AST Pad\u00e9\u2013Hermite [6/7] weighted squeeze for tet2_pi (w=3, m=10)",
+  "track": "A_auxiliary_squeeze"
+}

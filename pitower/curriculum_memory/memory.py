@@ -1,6 +1,6 @@
 """Append-only obstruction memory, negative-constraint synthesis, and verified lemma index.
 
-Ownership: `@obstruction-curator` (writes strictly inside `curriculum_memory/`).
+Ownership: `@obstruction-curator-r2` (writes strictly inside `curriculum_memory/`).
 """
 
 from __future__ import annotations
@@ -14,10 +14,12 @@ from typing import Any
 
 from contracts.schemas import (
     CANDIDATES_DIR,
+    DIOPHANTINE_DIR,
     LEAN_RESULTS_DIR,
     REPO_ROOT,
     VERDICTS_DIR,
     CandidateRecord,
+    DiophantineReport,
     FailureCategory,
     LeanResult,
     ObstructionEntry,
@@ -26,6 +28,7 @@ from contracts.schemas import (
     VerifiedLemmaEntry,
     append_obstruction,
     load_candidate,
+    load_diophantine_report,
     load_lean_result,
     load_obstructions,
     load_verdict,
@@ -37,9 +40,12 @@ DEFAULT_OBSTRUCTION_LOG = CURRICULUM_DIR / "obstruction_log.jsonl"
 DEFAULT_VERIFIED_LEMMAS = CURRICULUM_DIR / "verified_lemmas.json"
 DEFAULT_EVOLUTION_HISTORY = CURRICULUM_DIR / "evolution_history.json"
 DEFAULT_REPORT_PATH = CURRICULUM_DIR / "DISCOVERY_REPORT.md"
+DEFAULT_ROUND2_REPORT_PATH = CURRICULUM_DIR / "ROUND2_DISCOVERY_REPORT.md"
 DEFAULT_VERIFIED_LEAN_DIR = REPO_ROOT / "formal_lean" / "PiTower" / "Verified"
 
-_BANNED_LEAN_TOKENS_RE = re.compile(r"\b(sorry|axiom|admit|unsafe|implemented_by)\b")
+_BANNED_LEAN_TOKENS_RE = re.compile(
+    r"\b(sorry|axiom|admit|unsafe|native_decide|implemented_by)\b"
+)
 _LEAN_DECL_START_RE = re.compile(
     r"^(?:protected\s+)?(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_']*)\b",
     re.MULTILINE,
@@ -57,6 +63,24 @@ _ASYMPTOTIC_KEYWORDS = (
     "lower bound",
     "growth",
     "decay",
+)
+
+_CONDITIONAL_HYP_KEYWORDS = (
+    "Conjecture",
+    "Hypothesis",
+    "FourExp",
+    "SixExp",
+    "Subgroup",
+    "TowerSchanuel",
+    "RestrictedSchanuel",
+    "SchanuelAtPiTower",
+    "Schanuel",
+    "GelfondSchneider",
+    "AlgebraicIndependent",
+    "LinearIndependent",
+    "Algebra.adjoin",
+    "IntermediateField.adjoin",
+    "Nesterenko",
 )
 
 
@@ -77,8 +101,20 @@ def classify_verdict_failure(
     if verdict.status == "REDTEAM_PASSED":
         return None
 
-    # 1. Fake-pi decoy gate & defining pi identity failures
+    # 1. Explicit Round 2 sandbox timeout
+    if verdict.status == "REJECTED_SANDBOX_TIMEOUT":
+        return "SANDBOX_TIMEOUT"
+
+    # 2. Explicit Round 2 odd-multiple (2k+1)*pi ambiguous period branch failure
+    if verdict.status == "REJECTED_AMBIGUOUS_PERIOD_BRANCH":
+        return "AMBIGUOUS_PERIOD_BRANCH"
+
+    # 3. Fake-pi decoy gate & defining pi identity failures
     if verdict.status == "REJECTED_MISSING_PI_IDENTITY" or not verdict.decoy_gate_passed:
+        failure_mode_upper = (verdict.failure_mode or "").upper()
+        if "AMBIGUOUS_PERIOD_BRANCH" in failure_mode_upper:
+            return "AMBIGUOUS_PERIOD_BRANCH"
+
         identity_name = (candidate.pi_identity.identity_name or "").strip().lower()
         residual_expr = (candidate.pi_identity.residual_expr_sympy or "").strip()
         hook = candidate.decoy_test_hook or {}
@@ -94,17 +130,19 @@ def classify_verdict_failure(
 
         survived_decoys = [d for d in verdict.decoy_outcomes if not d.proof_broke_on_decoy]
         if survived_decoys:
+            if all(d.decoy_family == "odd_multiple_pi" for d in survived_decoys):
+                return "AMBIGUOUS_PERIOD_BRANCH"
             return "DECOY_SURVIVAL"
         return "MISSING_PI_IDENTITY"
 
-    # 2. Zero-estimate / identical vanishing failures
+    # 4. Zero-estimate / identical vanishing failures
     if verdict.status == "REJECTED_ZERO_ESTIMATE" or (
         candidate.fitness.vanished_identically
         and not candidate.fitness.non_vanishing_certificate
     ):
         return "ZERO_ESTIMATE_FAILURE"
 
-    # 3. Interval audit failures vs asymptotic squeeze failures
+    # 5. Interval audit failures vs asymptotic squeeze / modular decoupling failures
     text_blob = " ".join(
         [
             verdict.failure_mode or "",
@@ -119,7 +157,17 @@ def classify_verdict_failure(
         or (candidate.fitness.margin is not None and candidate.fitness.margin >= 0.0)
     )
 
+    if "timeout" in text_blob and verdict.status == "REJECTED_MALFORMED":
+        return "SANDBOX_TIMEOUT"
+
     if verdict.status == "REJECTED_INTERVAL_FAILURE" or not verdict.interval_audit.all_passed:
+        if candidate.track == "V_nesterenko_modular" and (
+            non_negative_margin
+            or has_asymptotic_signal
+            or "decoupl" in text_blob
+            or "modular" in text_blob
+        ):
+            return "MODULAR_DECOUPLING"
         if (
             candidate.track == "A_auxiliary_squeeze"
             and (non_negative_margin or has_asymptotic_signal)
@@ -127,9 +175,11 @@ def classify_verdict_failure(
             return "ASYMPTOTIC_SQUEEZE_FAILURE"
         return "INTERVAL_VIOLATION"
 
-    # 4. Malformed fallback
+    # 6. Malformed / fallback
     if candidate.fitness.vanished_identically:
         return "ZERO_ESTIMATE_FAILURE"
+    if candidate.track == "V_nesterenko_modular" and non_negative_margin:
+        return "MODULAR_DECOUPLING"
     if candidate.track == "A_auxiliary_squeeze" and non_negative_margin:
         return "ASYMPTOTIC_SQUEEZE_FAILURE"
     return "INTERVAL_VIOLATION"
@@ -141,6 +191,11 @@ def _build_asymptotic_detail(
     candidate: CandidateRecord,
 ) -> str:
     parts: list[str] = [f"verdict={verdict.status}", f"target={candidate.target}"]
+
+    if candidate.pi_identity_family:
+        parts.append(f"pi_family={candidate.pi_identity_family}")
+    if candidate.branch_pinning_condition is not None or category == "AMBIGUOUS_PERIOD_BRANCH":
+        parts.append(f"branch_pin={candidate.branch_pinning_condition!r}")
 
     fit = candidate.fitness
     if (
@@ -166,7 +221,7 @@ def _build_asymptotic_detail(
             for d in survived[:4]
         ]
         parts.append("survived_decoys=[" + "; ".join(decoy_strs) + "]")
-    elif category == "MISSING_PI_IDENTITY":
+    elif category in {"MISSING_PI_IDENTITY", "AMBIGUOUS_PERIOD_BRANCH"}:
         parts.append(
             f"pi_identity(uses={candidate.pi_identity.uses_pi_identity}, "
             f"name={candidate.pi_identity.identity_name!r}, "
@@ -181,7 +236,7 @@ def _build_asymptotic_detail(
             fail_strs.append(f"{name}: {reason}")
         parts.append(
             f"interval_failures({len(verdict.interval_audit.failures)}/"
-            f"{verdict.interval_audit.checks_run}@500dps)=["
+            f"{verdict.interval_audit.checks_run}@{verdict.interval_audit.precision_dps}dps)=["
             + "; ".join(fail_strs)
             + "]"
         )
@@ -213,6 +268,19 @@ def _synthesize_single_constraint(
             "transcendence-only arguments that ignore exp(i*pi) = -1."
         )
 
+    if category == "AMBIGUOUS_PERIOD_BRANCH":
+        survived = [d for d in verdict.decoy_outcomes if not d.proof_broke_on_decoy]
+        decoy_list = ", ".join(
+            f"{d.decoy_name} ({d.decoy_family})" for d in survived[:3]
+        ) or "odd-multiple period decoys (2k+1)*pi"
+        return (
+            f"For {track} targeting {candidate.target}, candidate invoked a 2*pi-periodic Euler "
+            f"identity (e.g. exp(i*x) + 1 = 0) without branch pinning and survived on [{decoy_list}]; "
+            "require explicit branch pinning `branch_pinning_condition='3 < x < 4'` (minimal positive "
+            "half-period enclosure) or a non-periodic analytic identity (such as Nesterenko's "
+            "q = exp(-2*x) modular relation or Gamma(1/2)^2 = x) to exclude (2k+1)*pi decoys."
+        )
+
     if category == "DECOY_SURVIVAL":
         survived = [d for d in verdict.decoy_outcomes if not d.proof_broke_on_decoy]
         decoy_list = ", ".join(
@@ -223,6 +291,24 @@ def _synthesize_single_constraint(
             f"[{decoy_list}] where |exp(i*alpha)+1| != 0; bind the auxiliary identity or "
             "algebraic relation directly to the Euler period exp(i*pi) + 1 = 0 so substitution "
             "of any decoy alpha with exp(i*alpha) != -1 invalidates the proof step."
+        )
+
+    if category == "SANDBOX_TIMEOUT":
+        return (
+            f"For {track} targeting {candidate.target}, synthesized proof-kernel program exceeded "
+            "the 5.0s isolated subprocess sandbox timeout or resource budget; simplify symbolic "
+            "AST depth, bound series truncation order, and avoid unguarded symbolic integration."
+        )
+
+    if category == "MODULAR_DECOUPLING":
+        fit = candidate.fitness
+        return (
+            f"For {track} targeting {candidate.target}, positive-margin modular decoupling barrier "
+            f"persists (margin={_format_float(fit.margin)}): ln(pi) decouples tet4_pi = exp(tet3_pi * ln(pi)) "
+            "from the Eisenstein modular algebra Q(pi, exp(pi), Gamma(1/4)) at q = exp(-2*pi) "
+            "because modular forms in q = exp(-2*pi) do not generate ln(pi); pair Nesterenko "
+            "algebraic independence {pi, exp(pi), Gamma(1/4)} with an explicit log-bridge "
+            "hypothesis or pivot to orthogonal conditional reductions."
         )
 
     if category == "ASYMPTOTIC_SQUEEZE_FAILURE":
@@ -309,6 +395,17 @@ def record_asymptotic_obstruction(
             f"For {candidate.track} targeting {candidate.target}, auxiliary construction vanished "
             "identically (A_m == 0); enforce non-trivial coefficient normalization and attach a "
             "verified zero-estimate / non-vanishing certificate."
+        )
+    elif candidate.track == "V_nesterenko_modular":
+        category = "MODULAR_DECOUPLING"
+        constraint = (
+            f"For {candidate.track} targeting {candidate.target}, positive-margin modular decoupling "
+            f"barrier persists (margin={_format_float(fit.margin)}, "
+            f"log_upper={_format_float(fit.log_analytic_upper_bound)}, "
+            f"log_lower={_format_float(fit.log_integrality_lower_bound)}): ln(pi) decouples "
+            "tet4_pi = exp(tet3_pi * ln(pi)) from the Eisenstein modular algebra "
+            "Q(pi, exp(pi), Gamma(1/4)) at q = exp(-2*pi); pair Nesterenko algebraic independence "
+            "with an explicit log-bridge hypothesis or pivot to orthogonal conditional reductions."
         )
     else:
         category = "ASYMPTOTIC_SQUEEZE_FAILURE"
@@ -397,7 +494,7 @@ def synthesize_negative_constraints(
 ) -> list[str]:
     """Summarize active negative constraints grouped by (track, failure_category).
 
-    Designed for direct injection into `@witness-evolver`'s mutation prompts.
+    Designed for direct injection into `@program-evolver` / `@witness-evolver` mutation prompts.
     """
     target_log = log_path or DEFAULT_OBSTRUCTION_LOG
     entries = load_obstructions(target_log)
@@ -441,7 +538,6 @@ def synthesize_negative_constraints(
 
 def _strip_lean_comments(source: str) -> str:
     """Remove Lean block comments `/- ... -/` and line comments `-- ...` for declaration parsing."""
-    # Remove nested or simple block comments iteratively
     out: list[str] = []
     i = 0
     n = len(source)
@@ -463,7 +559,10 @@ def _strip_lean_comments(source: str) -> str:
 
 
 def audit_verified_lean_dir(verified_lean_dir: Path | None = None) -> dict[str, Any]:
-    """Audit all `.lean` files in `PiTower/Verified/` for banned tokens (`sorry`/`axiom`/`admit`/`unsafe`)."""
+    """Audit all `.lean` files in `PiTower/Verified/` for banned tokens.
+
+    Checks for `sorry`, `axiom`, `admit`, `unsafe`, `native_decide`, and `implemented_by`.
+    """
     vdir = verified_lean_dir or DEFAULT_VERIFIED_LEAN_DIR
     if not vdir.exists():
         return {
@@ -502,11 +601,137 @@ def _infer_rung_from_module(module_path: str) -> int:
     lower = module_path.lower()
     if "consecutiveexclusion" in lower or "defs" in lower or "pitranscendental" in lower:
         return 2
-    if "schanuel" in lower:
+    if "schanuel" in lower and "minimal" not in lower and "obstruction" not in lower:
         return 3
-    if "conditionalreduction" in lower:
+    if "conditionalreduction" in lower or "logtranscendence" in lower:
         return 4
+    if (
+        "intervalbounds" in lower
+        or "tet2tet3nonint" in lower
+        or "hermitelindemann" in lower
+        or "gelfondschneider" in lower
+        or "rung5" in lower
+    ):
+        return 5
+    if (
+        "minimalhypotheses" in lower
+        or "obstructiontheory" in lower
+        or "rung6" in lower
+    ):
+        return 6
+    if "rung7" in lower:
+        return 7
+    if "rung8" in lower or "nesterenko" in lower or "modular" in lower:
+        return 8
     return 4
+
+
+def _split_signature_binders_and_type(signature: str) -> tuple[list[str], str]:
+    """Split a Lean theorem signature into top-level explicit `( ... )` binders and return type."""
+    binders: list[str] = []
+    paren_depth = 0
+    brace_depth = 0
+    bracket_depth = 0
+    current_paren_start: int | None = None
+    top_colon_idx: int | None = None
+
+    i = 0
+    n = len(signature)
+    while i < n:
+        ch = signature[i]
+        if ch == "(":
+            if paren_depth == 0 and brace_depth == 0 and bracket_depth == 0:
+                current_paren_start = i + 1
+            paren_depth += 1
+        elif ch == ")":
+            if paren_depth > 0:
+                paren_depth -= 1
+                if (
+                    paren_depth == 0
+                    and brace_depth == 0
+                    and bracket_depth == 0
+                    and current_paren_start is not None
+                ):
+                    content = signature[current_paren_start:i].strip()
+                    if ":" in content:
+                        binders.append(content)
+                    current_paren_start = None
+        elif ch == "{":
+            brace_depth += 1
+        elif ch == "}":
+            if brace_depth > 0:
+                brace_depth -= 1
+        elif ch == "[":
+            bracket_depth += 1
+        elif ch == "]":
+            if bracket_depth > 0:
+                bracket_depth -= 1
+        elif (
+            ch == ":"
+            and paren_depth == 0
+            and brace_depth == 0
+            and bracket_depth == 0
+            and signature[i : i + 2] != ":="
+        ):
+            top_colon_idx = i
+            break
+        i += 1
+
+    ret_type = signature[top_colon_idx + 1 :].strip() if top_colon_idx is not None else ""
+    return binders, ret_type
+
+
+def _find_signature_end(block: str) -> int:
+    """Find the index where the theorem signature ends (`:=`, `where`, or pattern arm `|`),
+    ignoring any `let <var> := <val>` bindings inside the type signature.
+    """
+    masked = re.sub(
+        r"\blet\s+[^:=\n]+:=",
+        lambda m: " " * len(m.group(0)),
+        block,
+    )
+    sig_end_match = re.search(r":=|\bwhere\b|\n[ \t]*\|", masked)
+    if sig_end_match:
+        return sig_end_match.start()
+    first_line = block.splitlines()[0] if block else ""
+    return len(first_line)
+
+
+def _is_conditional_hypothesis_binder(binder: str) -> bool:
+    """Return True if a binder represents an explicit conditional conjecture/independence hypothesis
+    on pi-tower constants (rather than a generic transfer lemma over arbitrary quantified functions).
+    """
+    if not any(kw in binder for kw in _CONDITIONAL_HYP_KEYWORDS):
+        return False
+    # Generic transfer lemmas over arbitrary `v : Fin m → ℝ` or `f : Fin m → ℂ`
+    if any(
+        kw in binder
+        for kw in (
+            "AlgebraicIndependent",
+            "LinearIndependent",
+            "Algebra.adjoin",
+            "IntermediateField.adjoin",
+        )
+    ) and not any(
+        anchor in binder
+        for anchor in (
+            "Real.pi",
+            "tetration",
+            "piTower",
+            "piSchanuel",
+            "piLog",
+            "piTet",
+            "Conjecture",
+            "Hypothesis",
+            "Schanuel",
+            "GelfondSchneider",
+            "FourExp",
+            "SixExp",
+            "Nesterenko",
+        )
+    ):
+        return False
+    return True
 
 
 def _extract_lean_theorems_from_file(
@@ -515,10 +740,10 @@ def _extract_lean_theorems_from_file(
 ) -> list[dict[str, Any]]:
     """Extract theorem/lemma names, type signatures, and explicit hypotheses from a clean `.lean` file."""
     raw = lean_file.read_text(encoding="utf-8")
-    if _BANNED_LEAN_TOKENS_RE.search(raw):
+    cleaned = _strip_lean_comments(raw)
+    if _BANNED_LEAN_TOKENS_RE.search(cleaned):
         return []
 
-    cleaned = _strip_lean_comments(raw)
     if formal_lean_root and formal_lean_root in lean_file.parents:
         rel_module = lean_file.relative_to(formal_lean_root).as_posix()
     elif "PiTower" in lean_file.parts:
@@ -535,36 +760,37 @@ def _extract_lean_theorems_from_file(
         end = matches[i + 1].start() if i + 1 < len(matches) else len(cleaned)
         block = cleaned[start:end]
 
-        # Extract signature up to `:=`, `where`, or pattern-matching arm `\n  |`
-        sig_end_match = re.search(r":=|\bwhere\b|\n[ \t]*\|", block)
-        sig_raw = block[: sig_end_match.start()] if sig_end_match else block.splitlines()[0]
+        sig_end = _find_signature_end(block)
+        sig_raw = block[:sig_end]
         signature = " ".join(sig_raw.split())
 
         hypotheses: list[str] = []
         if "SchanuelConjecture" in signature:
             hypotheses.append("SchanuelConjecture")
-        # Also detect named hypothesis binders referencing explicit conjectures / conditional assumptions
-        for binder in re.findall(r"\(([^()]+:[^()]+)\)", signature):
-            if any(
-                kw in binder
-                for kw in (
-                    "Conjecture",
-                    "Hypothesis",
-                    "FourExp",
-                    "SixExp",
-                    "Subgroup",
-                    "TowerSchanuel",
-                    "RestrictedSchanuel",
-                    "SchanuelAtPiTower",
-                    "GelfondSchneider",
-                    "AlgebraicIndependent",
-                )
-            ):
+
+        binders, ret_type = _split_signature_binders_and_type(signature)
+        for binder in binders:
+            if _is_conditional_hypothesis_binder(binder):
                 b_clean = " ".join(binder.split())
                 if b_clean not in hypotheses and not (
                     "SchanuelConjecture" in b_clean and "SchanuelConjecture" in hypotheses
                 ):
                     hypotheses.append(b_clean)
+
+        # Also detect arrow-style conditional reductions targeting tetration Real.pi 4
+        if not hypotheses and "→" in ret_type and "tetration Real.pi 4" in ret_type:
+            parts = [p.strip() for p in ret_type.split("→")]
+            if len(parts) >= 2:
+                conclusion = parts[-1]
+                if any(
+                    target_pat in conclusion
+                    for target_pat in ("tetration Real.pi 4", "Transcendental", "AlgebraicIndependent")
+                ):
+                    for premise in parts[:-1]:
+                        if _is_conditional_hypothesis_binder(premise):
+                            p_clean = " ".join(premise.split())
+                            if p_clean not in hypotheses:
+                                hypotheses.append(p_clean)
 
         results.append(
             {
@@ -593,8 +819,9 @@ def index_verified_lemmas(
 ) -> list[VerifiedLemmaEntry]:
     """Index all machine-verified Lean 4 theorems from `contracts/lean_results/` and `PiTower/Verified/`.
 
-    Any `.lean` file containing `sorry`, `axiom`, `admit`, `unsafe`, or `implemented_by` is
-    strictly excluded. Writes the sorted index to `curriculum_memory/verified_lemmas.json`.
+    Any `.lean` file containing `sorry`, `axiom`, `admit`, `unsafe`, `native_decide`, or
+    `implemented_by` is strictly excluded. Writes the sorted index to
+    `curriculum_memory/verified_lemmas.json`.
     """
     lr_dir = lean_results_dir or LEAN_RESULTS_DIR
     v_dir = verified_lean_dir or DEFAULT_VERIFIED_LEAN_DIR
@@ -615,7 +842,8 @@ def index_verified_lemmas(
                 else lf.name
             )
             raw = lf.read_text(encoding="utf-8")
-            if _BANNED_LEAN_TOKENS_RE.search(raw):
+            cleaned = _strip_lean_comments(raw)
+            if _BANNED_LEAN_TOKENS_RE.search(cleaned):
                 dirty_modules.add(rel_mod)
                 continue
             clean_modules.add(rel_mod)
@@ -696,11 +924,26 @@ def load_verified_lemmas(index_path: Path | None = None) -> list[VerifiedLemmaEn
     return [VerifiedLemmaEntry.model_validate(item) for item in items]
 
 
+def load_diophantine_reports(diophantine_dir: Path | None = None) -> list[DiophantineReport]:
+    """Load all schema-validated `DiophantineReport` JSONs from `contracts/diophantine/`."""
+    d_dir = diophantine_dir or DIOPHANTINE_DIR
+    if not d_dir.exists():
+        return []
+    reports: list[DiophantineReport] = []
+    for rp in sorted(d_dir.glob("*.json")):
+        try:
+            reports.append(load_diophantine_report(rp))
+        except Exception:
+            continue
+    return reports
+
+
 def sync_contracts_to_memory(
     candidates_dir: Path | None = None,
     verdicts_dir: Path | None = None,
     lean_results_dir: Path | None = None,
     verified_lean_dir: Path | None = None,
+    diophantine_dir: Path | None = None,
     log_path: Path | None = None,
     lemmas_path: Path | None = None,
 ) -> dict[str, Any]:
@@ -713,6 +956,7 @@ def sync_contracts_to_memory(
     v_dir = verdicts_dir or VERDICTS_DIR
     lr_dir = lean_results_dir or LEAN_RESULTS_DIR
     vl_dir = verified_lean_dir or DEFAULT_VERIFIED_LEAN_DIR
+    d_dir = diophantine_dir or DIOPHANTINE_DIR
     obs_log = log_path or DEFAULT_OBSTRUCTION_LOG
     lem_idx = lemmas_path or DEFAULT_VERIFIED_LEMMAS
 
@@ -737,7 +981,7 @@ def sync_contracts_to_memory(
                 if cand_path.exists():
                     candidate = load_candidate(cand_path)
                     non_neg_barrier = (
-                        candidate.rung == 4
+                        candidate.rung in {4, 7, 8}
                         and (
                             candidate.fitness.is_infinite_penalty
                             or (
@@ -747,14 +991,15 @@ def sync_contracts_to_memory(
                         )
                     )
                     if non_neg_barrier:
-                        cat: FailureCategory = (
-                            "ZERO_ESTIMATE_FAILURE"
-                            if (
-                                candidate.fitness.vanished_identically
-                                and not candidate.fitness.non_vanishing_certificate
-                            )
-                            else "ASYMPTOTIC_SQUEEZE_FAILURE"
-                        )
+                        if (
+                            candidate.fitness.vanished_identically
+                            and not candidate.fitness.non_vanishing_certificate
+                        ):
+                            cat: FailureCategory = "ZERO_ESTIMATE_FAILURE"
+                        elif candidate.track == "V_nesterenko_modular":
+                            cat = "MODULAR_DECOUPLING"
+                        else:
+                            cat = "ASYMPTOTIC_SQUEEZE_FAILURE"
                         if (candidate.candidate_id, cat) not in logged_keys:
                             entry = record_asymptotic_obstruction(candidate, log_path=obs_log)
                             logged_keys.add((entry.candidate_id, entry.failure_category))
@@ -792,6 +1037,7 @@ def sync_contracts_to_memory(
         verified_lean_dir=vl_dir,
         output_path=lem_idx,
     )
+    diophantine_reports = load_diophantine_reports(d_dir)
 
     return {
         "verdicts_scanned": verdicts_scanned,
@@ -799,5 +1045,6 @@ def sync_contracts_to_memory(
         "verdicts_rejected": rejected_count,
         "new_obstructions_logged": len(new_obstructions),
         "total_obstructions": len(existing) + len(new_obstructions),
-        "verified_lemmas_count": len(lemmas),
+        "total_verified_lemmas": len(lemmas),
+        "diophantine_reports_indexed": len(diophantine_reports),
     }

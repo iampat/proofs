@@ -4,45 +4,30 @@
 
 **Question:** Is ${}^4\pi = \pi^{\pi^{\pi^\pi}}$ (evaluated top-down) an integer?
 
-- **Status:** Still **open** unconditionally—direct computation is out of reach (${}^4\pi$ has **666,262,452,970,848,504 digits**), and our evolutionary search mapped the exact analytic, exponential-matrix, and continued-fraction barriers blocking existing techniques.
-- **What we proved (58 Lean 4 theorems, 0 `sorry`):**
-  - **Unconditionally:** ${}^n\pi$ and ${}^{n+1}\pi$ can never both be integers (using our Lean proof of $\pi$'s transcendence); if ${}^4\pi = N \in \mathbb{Z}$, then ${}^3\pi$ is irrational, ${}^3\pi \ln \pi$ is transcendental, and $N > 3^{3^{27}}$.
-  - **Conditionally:** Schanuel's Conjecture—and a strictly weaker 4-tuple restriction (`TowerSchanuelUpTo4`)—implies ${}^4\pi$ is transcendental and not an integer.
-- **Guardrail & Numerics:** 500-digit interval arithmetic certifies $36 < {}^2\pi < 37$ and $1340164183006357435 < {}^3\pi < 1340164183006357436$, while a fake-$\pi$ decoy filter rejects any argument that omits $e^{i\pi} = -1$.
+- **Status:** Still **open** unconditionally—direct computation is out of reach (${}^4\pi$ has **exactly 666,262,452,970,848,504 decimal digits**, now kernel-certified in Lean 4), and our Rung 1–8 campaign both formalized the sharpest conditional reductions and machine-checked the exact structural meta-theorems explaining why classical analytic, exponential-matrix, finite-precision, and modular approaches stall.
+- **What we proved in Lean 4 (**147** public theorems across **13** verified modules: **116 unconditional**, **31 Prop-conditional**, **0 `sorry`/`axiom`/`native_decide`**):**
+  - **Unconditionally:**
+    - Full **Hermite–Lindemann** (`transcendental_exp_of_isAlgebraic_ne_zero`, $\pi$, $e$, $\ln \alpha$) and full **Gelfond–Schneider** (`gelfond_schneider_complex`, `gelfond_schneider_real`, $2^{\sqrt{2}}$, $e^\pi$, modular nome $q = e^{-2\pi}$, and transcendental decoy $\exists T > 1,\ \operatorname{Transcendental}\,\mathbb{Q}\,T \wedge T^T = 2$).
+    - Machine-checked interval enclosures **`tet2_pi_not_int`** ($36 < {}^2\pi < 37$), **`tet3_pi_not_int`** ($1340164183006357435 < {}^3\pi < 1340164183006357436$), and **`tet4_pi_decimal_digit_bounds`** ($10^{666262452970848503} < N < 10^{666262452970848504}$).
+    - Consecutive exclusion ($\forall n,\ \neg({}^n\pi \in \mathbb{Z} \wedge {}^{n+1}\pi \in \mathbb{Z})$), plus consequences of ${}^4\pi = N \in \mathbb{Z}$: $\operatorname{Irrational}({}^3\pi)$, $\operatorname{Transcendental}\,\mathbb{Q}({}^3\pi \ln \pi)$, $\sin(\pi \cdot {}^4\pi) = 0$, and unconditional $\mathbb{Q}$-linear independence of $(i\pi, \ln \pi, {}^3\pi \ln \pi)$.
+    - **Formal Impossibility & Sharpness Meta-Theorems:** Existence of an ultra-close fourth super-root decoy $t > \pi$ with $t - \pi < 3^{-3^{27}}$, ${}^4 t \in \mathbb{Z}$, and $e^{it} \neq -1$; odd-multiple $(2k+1)\pi$ period ambiguity + unique $(3 < x < 4)$ branch pinning; Schanuel dimension-5 rank-gap sharpness ($\operatorname{trdeg} \le 4 < 5$); Four/Six Exponentials vacuum on $\ln \pi$; and Nesterenko modular decoupling ($\operatorname{trdeg}\,\mathbb{Q}(\pi, e^\pi, \Gamma(1/4), {}^4\pi) \le 3$ under ${}^4\pi \in \mathbb{Z}$).
+  - **Conditionally:** Universal `SchanuelConjecture`, 4-tuple `TowerSchanuelUpTo4`, degree-1 **`LinearIndependent ℚ ![1, π, ²π, ³π] + SchanuelAtPiTower 4`**, 2-element **`¬ (⁵π ∈ ℚ[π])`** / `AlgebraicIndependent ℚ ![π, ⁵π]`, and orthogonal **`NesterenkoModularTowerLift`** each imply ${}^4\pi \notin \mathbb{Z}$.
+- **Deep Diophantine Lab & Hardened AST Search:** 36,000-digit Lehmer-certified continued fractions (**34,750** quotients of ${}^3\pi$, $Q_{\max} > 10^{18008}$), 2,000-dps PSLQ norm bounds ($\|m\|_2 \ge 10^{123.26}$ on $\{1, \pi, {}^2\pi, {}^3\pi\}$), and MAP-Elites AST proof-kernel synthesis audited against **21 fake-$\pi$ decoys** (including $(2k+1)\pi$ and $|t - \pi| < 10^{-120}$) in an isolated `<5s` subprocess sandbox.
 
 ---
 
-A neuro-symbolic mathematical discovery repository investigating whether the fourth tetration of $\pi$ (${}^4\pi = \pi^{\pi^{\pi^\pi}}$, evaluated top-down / right-associatively) belongs to $\mathbb{Z}$, combining evolutionary witness search, adversarial fake-$\pi$ decoy & 500-digit interval filtering, formal Lean 4 + Mathlib verification, and an append-only 4-rung curriculum memory.
+See [curriculum_memory/ROUND2_DISCOVERY_REPORT.md](curriculum_memory/ROUND2_DISCOVERY_REPORT.md) for the complete Rung 1–8 Frontier Map (and [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md) for the Round 1 report; specs in [purposes.md](purposes.md) and [purposes_round2.md](purposes_round2.md)).
 
-See [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md) for the Round 1 report, and [purposes_round2.md](purposes_round2.md) for the Round 2 mathematical frontier plan and `/swarm` execution spec.
+## Architecture & Directory Layout
 
-## Key Results Summary
-
-- **Rung 1 (500-Digit Interval & Squeeze Calibration)**:
-  - Certified $36 < \pi^\pi < 37$ and $1340164183006357435 < \pi^{\pi^\pi} < 1340164183006357436$ at 500 decimal digits via `mpmath.iv` (`redteam_filter/prove_tet3_nonint.py`).
-  - Rediscovered 6 Euler-anchored Track A & Track C auxiliary squeezes (`best_margin = -22.2885`), all breaking on all 12 fake-$\pi$ decoys ($T^T=2$, $s_M$, $t_N$, near-$\pi$ $t_{2^K}$).
-- **Rung 2 (Unconditional Consecutive-Tetration Exclusion in Lean 4)**:
-  - Proved `PiTower.transcendental_pi : Transcendental ℚ Real.pi` unconditionally from Mathlib's Lindemann–Weierstrass theorem and $e^{i\pi} = -1$ (`formal_lean/PiTower/Verified/PiTranscendental.lean`).
-  - Proved unconditionally that for all $n \in \mathbb{N}$, ${}^n\pi$ and ${}^{n+1}\pi$ cannot both be integers (`consecutive_tetration_pi_not_both_int`), nor can ${}^n\pi \in \mathbb{Q}$ while ${}^{n+1}\pi$ is algebraic (`formal_lean/PiTower/Verified/ConsecutiveExclusion.lean`).
-- **Rung 3 (Conditional Schanuel Proof in Lean 4)**:
-  - Defined `SchanuelConjecture : Prop` as an explicit hypothesis parameter (not a global axiom) and proved `SchanuelConjecture → Transcendental ℚ (tetration Real.pi 4)` and `SchanuelConjecture → ¬ ∃ N : ℤ, tetration Real.pi 4 = N` (`formal_lean/PiTower/Verified/SchanuelImpliesTet4.lean`).
-- **Rung 4 (Open Discovery, Obstruction Mapping & Weaker Formal Reductions)**:
-  - Executed two bounded evolutionary batches (18-gen exploratory boundary mapping + 25-gen constraint-guided discovery), logging 9 mathematical obstructions in `curriculum_memory/obstruction_log.jsonl` and driving mean population margin from $+5.45 \times 10^{19}$ down to $-0.8226$ with zero infinite-penalty failures in Batch 2.
-  - Machine-verified **58** total Lean 4 theorems (**47 unconditional**, **11 conditional** on explicit `Prop` hypotheses) across 6 modules in `formal_lean/PiTower/Verified/` with zero `sorry`/`axiom`/`admit`/`unsafe`, including:
-    - Unconditional log-transcendence `transcendental_log_int` ($N \ge 2 \implies \operatorname{Transcendental}\,\mathbb{Q}(\ln N)$) and `${}^4\pi = N \implies \operatorname{Irrational}({}^3\pi) \wedge \operatorname{Transcendental}\,\mathbb{Q}({}^3\pi \ln \pi) \wedge 3^{3^{27}} < N$.
-    - Strictly weaker pointwise `TowerSchanuelUpTo4` and single-step `AlgebraicIndependent ℚ ![π, ²π, ³π] + SchanuelAtPiTower 4` reductions.
-    - Unconditional fake-$\pi$ decoy separation (`exists_irrational_tet2_eq_two : ∃ T > 1, Irrational T ∧ T^T = 2` + conditional Gelfond–Schneider lift) and Diophantine / linear-form-in-logarithms exclusion bridges.
-
-## Directory Ownership
-
-| Swarm Role | Owned Directory | Responsibility |
-|---|---|---|
-| Coordinator | `contracts/`, `README.md`, `Makefile` | JSON schemas, curriculum board management, verified milestone merges |
-| `@witness-evolver` | `witness_search/` | Evolutionary search engine & scalar margin evaluator |
-| `@redteam-critic` | `redteam_filter/` | Fake-$\pi$ decoy gate & 500-digit `mpmath.iv` interval fuzzer |
-| `@lean-formalizer` | `formal_lean/` | Lean 4 + Mathlib formalization (`Staging/` and `Verified/`) |
-| `@obstruction-curator` | `curriculum_memory/` | Append-only `obstruction_log.jsonl`, verified lemma index, 4-rung runner, `DISCOVERY_REPORT.md` |
-| `@verifier` | Read-only across repo | Runs `pytest`, `redteam_filter.self_test`, `lake build`, and zero-sorry audits |
+| Directory | Responsibility |
+|---|---|
+| `formal_lean/PiTower/Verified/` | 13 strictly `sorry`/`axiom`/`native_decide`-free Lean 4 + Mathlib (`v4.36.0`) modules (147 public theorems) |
+| `witness_search/` | Siegel/PSLQ/Padé evaluators, parameterized Tracks A/B/C, and Round 2 MAP-Elites AST proof-kernel synthesizer (`program_pool.py`, `ast_synthesizer.py`) |
+| `redteam_filter/` | 21-decoy gate (incl. $(2k+1)\pi$ branch check), `<5s` AST-whitelisted subprocess sandbox (`sandbox_gate.py`), and 500–2,000-dps `mpmath.iv` interval fuzzer |
+| `diophantine_lab/` | 36,000-digit Lehmer-certified CF scanner (`cf_scanner.py`), 2,000-dps PSLQ/FBA norm bounds (`pslq_bounds.py`), and Eisenstein/prime-power probes (`modular_probes.py`) |
+| `curriculum_memory/` | Append-only `obstruction_log.jsonl` (14 obstructions), `verified_lemmas.json` (147 theorems), 8-rung curriculum runner, and `ROUND2_DISCOVERY_REPORT.md` |
+| `contracts/` | Pydantic v2 schemas and validated JSON records (`40` candidates, `40` verdicts, `15` Lean certificates, `4` Diophantine reports) |
 
 ## Verification Suite
 
@@ -50,12 +35,12 @@ See [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.m
 make verify
 ```
 
-Or run the four mandatory acceptance gates directly inside `.venv`:
+Or run all five mandatory acceptance gates directly inside `.venv`:
 
 ```bash
 source .venv/bin/activate
-pytest witness_search/ redteam_filter/ curriculum_memory/ -v
+pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ -v
 python -m redteam_filter.self_test
 (cd formal_lean && lake build)
-! grep -rnE "\b(sorry|axiom|admit)\b" formal_lean/PiTower/Verified/
+! grep -rnE "\b(sorry|axiom|admit|unsafe|native_decide|implemented_by)\b" formal_lean/PiTower/Verified/
 ```

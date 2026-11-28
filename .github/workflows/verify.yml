@@ -1,0 +1,44 @@
+name: Verify PiTower
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-python:
+    name: Python Tests & Red-Team Decoy Gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pitower
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Set up Python 3.12 & dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python mpmath sympy numpy pydantic pytest
+          uv pip install --python .venv/bin/python gmpy2 || true
+      - name: Run pytest across all suites
+        run: .venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ -v
+      - name: Run Red-Team decoy & branch self-test
+        run: .venv/bin/python -m redteam_filter.self_test
+
+  verify-lean:
+    name: Lean 4 + Mathlib Build & Zero-Sorry Audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pitower
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: pitower/formal_lean
+          test: false
+          lint: false
+      - name: Enforce zero sorry / axiom / admit / unsafe / native_decide in Verified/
+        run: |
+          ! grep -rnE "\b(sorry|axiom|admit|unsafe|native_decide|implemented_by)\b" formal_lean/PiTower/Verified/

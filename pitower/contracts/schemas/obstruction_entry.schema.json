@@ -16,11 +16,14 @@
     "failure_category": {
       "enum": [
         "MISSING_PI_IDENTITY",
+        "AMBIGUOUS_PERIOD_BRANCH",
         "ASYMPTOTIC_SQUEEZE_FAILURE",
         "ZERO_ESTIMATE_FAILURE",
         "INTERVAL_VIOLATION",
         "LEAN_PROOF_BLOCKED",
-        "DECOY_SURVIVAL"
+        "DECOY_SURVIVAL",
+        "SANDBOX_TIMEOUT",
+        "MODULAR_DECOUPLING"
       ],
       "title": "Failure Category",
       "type": "string"
@@ -46,13 +49,13 @@
       "type": "string"
     },
     "rung": {
-      "maximum": 4,
+      "maximum": 8,
       "minimum": 1,
       "title": "Rung",
       "type": "integer"
     },
     "schema_version": {
-      "default": "1.0",
+      "default": "1.1",
       "title": "Schema Version",
       "type": "string"
     },
@@ -60,7 +63,8 @@
       "enum": [
         "A_auxiliary_squeeze",
         "B_algebraic_independence",
-        "C_sublinear_fractional"
+        "C_sublinear_fractional",
+        "V_nesterenko_modular"
       ],
       "title": "Track",
       "type": "string"

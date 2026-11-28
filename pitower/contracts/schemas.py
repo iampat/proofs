@@ -1,11 +1,12 @@
 """Strict Pydantic v2 contract schemas for inter-worker immutable JSON/JSONL exchange.
 
-Directory ownership rules:
-- Coordinator owns `contracts/` schemas, `README.md`, `Makefile`.
-- `@witness-evolver` writes candidate JSON records into `contracts/candidates/<candidate_id>.json`.
-- `@redteam-critic` writes verdict JSON records into `contracts/verdicts/<candidate_id>.json`.
-- `@lean-formalizer` writes Lean certificate records into `contracts/lean_results/<result_id>.json`.
-- `@obstruction-curator` appends JSONL records to `curriculum_memory/obstruction_log.jsonl`.
+Directory ownership rules (Round 1 + Round 2 backward-compatible):
+- Coordinator owns `contracts/` schemas, `README.md`, `Makefile`, `.github/`.
+- `@program-evolver` / `@witness-evolver` writes candidate JSON records into `contracts/candidates/<candidate_id>.json`.
+- `@redteam-critic-r2` writes verdict JSON records into `contracts/verdicts/<candidate_id>.json`.
+- `@lean-numerical` and `@lean-transcendence` write Lean certificate records into `contracts/lean_results/<result_id>.json`.
+- `@diophantine-lab` writes Diophantine/PSLQ report JSONs into `contracts/diophantine/<report_id>.json`.
+- `@obstruction-curator-r2` appends JSONL records to `curriculum_memory/obstruction_log.jsonl`.
 """
 
 from __future__ import annotations
@@ -23,38 +24,49 @@ CONTRACTS_DIR = REPO_ROOT / "contracts"
 CANDIDATES_DIR = CONTRACTS_DIR / "candidates"
 VERDICTS_DIR = CONTRACTS_DIR / "verdicts"
 LEAN_RESULTS_DIR = CONTRACTS_DIR / "lean_results"
+DIOPHANTINE_DIR = CONTRACTS_DIR / "diophantine"
 SCHEMAS_DIR = CONTRACTS_DIR / "schemas"
 
 TrackType = Literal[
     "A_auxiliary_squeeze",
     "B_algebraic_independence",
     "C_sublinear_fractional",
+    "V_nesterenko_modular",
 ]
 
 TargetType = Literal[
     "tet2_pi",
     "tet3_pi",
     "tet4_pi",
+    "tet5_pi",
     "consecutive_exclusion",
     "schanuel_tet4",
     "general_tetration",
+    "hermite_lindemann",
+    "gelfond_schneider",
+    "obstruction_meta",
 ]
 
 VerdictStatus = Literal[
     "REDTEAM_PASSED",
     "REJECTED_MISSING_PI_IDENTITY",
+    "REJECTED_AMBIGUOUS_PERIOD_BRANCH",
     "REJECTED_INTERVAL_FAILURE",
     "REJECTED_ZERO_ESTIMATE",
+    "REJECTED_SANDBOX_TIMEOUT",
     "REJECTED_MALFORMED",
 ]
 
 FailureCategory = Literal[
     "MISSING_PI_IDENTITY",
+    "AMBIGUOUS_PERIOD_BRANCH",
     "ASYMPTOTIC_SQUEEZE_FAILURE",
     "ZERO_ESTIMATE_FAILURE",
     "INTERVAL_VIOLATION",
     "LEAN_PROOF_BLOCKED",
     "DECOY_SURVIVAL",
+    "SANDBOX_TIMEOUT",
+    "MODULAR_DECOUPLING",
 ]
 
 
@@ -70,10 +82,10 @@ class PiIdentitySpec(BaseModel):
         description="Whether this candidate explicitly invokes a defining analytic identity of pi."
     )
     identity_name: str = Field(
-        description="Name of the identity, e.g. 'euler_period_identity', 'euler_identity', or 'none'."
+        description="Name of the identity, e.g. 'euler_period_identity', 'euler_identity', 'nesterenko_modular', or 'none'."
     )
     analytic_expression: str = Field(
-        description="Human-readable defining identity, e.g. 'exp(i*pi) = -1' or 'exp(2*i*pi) = 1'."
+        description="Human-readable defining identity, e.g. 'exp(i*pi) = -1 ∧ 3 < pi < 4'."
     )
     residual_expr_sympy: str = Field(
         default="",
@@ -89,7 +101,7 @@ class PiIdentitySpec(BaseModel):
 
 
 class InequalityCheckSpec(BaseModel):
-    """An intermediate inequality or non-zero claim to be audited at 500-digit interval arithmetic."""
+    """An intermediate inequality or non-zero claim to be audited at high-precision interval arithmetic."""
 
     name: str
     lhs_expr: str = Field(
@@ -134,11 +146,11 @@ class FitnessMetrics(BaseModel):
 
 
 class CandidateRecord(BaseModel):
-    """Immutable candidate witness or reduction record emitted by @witness-evolver."""
+    """Immutable candidate witness or reduction record emitted by @program-evolver / @witness-evolver."""
 
-    schema_version: str = "1.0"
+    schema_version: str = "1.1"
     candidate_id: str
-    rung: int = Field(ge=1, le=4)
+    rung: int = Field(ge=1, le=8)
     track: TrackType
     target: TargetType
     created_at: str = Field(default_factory=utc_now_iso)
@@ -150,6 +162,18 @@ class CandidateRecord(BaseModel):
         description="Explicit counter-assumption, e.g. 'tetration(pi, 4) = N in Z (tetration(pi, 3)*ln(pi) = ln(N))'."
     )
     pi_identity: PiIdentitySpec
+    pi_identity_family: str | None = Field(
+        default=None,
+        description="Optional classification, e.g. 'euler_period_pinned', 'nesterenko_modular', 'elliptic_agm'.",
+    )
+    branch_pinning_condition: str | None = Field(
+        default=None,
+        description="Optional analytic/interval branch pin distinguishing pi from odd multiples (2k+1)*pi, e.g. '3 < x < 4'.",
+    )
+    synthesized_program_source: str | None = Field(
+        default=None,
+        description="Optional executable Python/SymPy proof-kernel source synthesized in Round 2 Track III.",
+    )
     auxiliary_expression: str | None = None
     parameters: dict[str, Any] = Field(default_factory=dict)
     fitness: FitnessMetrics
@@ -158,12 +182,7 @@ class CandidateRecord(BaseModel):
     lean_statement_hint: str | None = None
     decoy_test_hook: dict[str, Any] = Field(
         default_factory=dict,
-        description=(
-            "Machine-checkable specification for decoy-base substitution. Supports keys like "
-            "'claim_type' ('non_integer_tet2'|'non_integer_tet3'|'non_integer_tet4'|'conditional_reduction'|'consecutive_exclusion'), "
-            "'explicit_pi_residual_expr' (e.g. 'exp(I*x) + 1'), 'residual_tolerance', "
-            "'uses_only_transcendence', 'step_depends_on_euler_period', 'symbolic_vanishing_expr'."
-        ),
+        description="Machine-checkable specification for decoy-base substitution (including odd-multiple (2k+1)*pi checks).",
     )
 
 
@@ -176,6 +195,10 @@ class DecoyTestOutcome(BaseModel):
         "third_super_root",
         "fourth_super_root",
         "near_pi_fourth_super_root",
+        "ultra_near_pi_fourth_super_root",
+        "odd_multiple_pi",
+        "algebraic_base",
+        "liouville_base",
     ]
     decoy_value_approx: str
     target_integer_N: int | None = None
@@ -185,7 +208,7 @@ class DecoyTestOutcome(BaseModel):
 
 
 class IntervalAuditOutcome(BaseModel):
-    """Result of 500-digit mpmath.iv interval arithmetic auditing."""
+    """Result of high-precision mpmath.iv interval arithmetic auditing (500 to 2000+ dps)."""
 
     precision_dps: int = 500
     all_passed: bool
@@ -197,7 +220,7 @@ class IntervalAuditOutcome(BaseModel):
 class RedteamVerdict(BaseModel):
     """Deterministic falsification verdict emitted by @redteam-critic."""
 
-    schema_version: str = "1.0"
+    schema_version: str = "1.1"
     candidate_id: str
     status: VerdictStatus
     decoy_gate_passed: bool
@@ -210,12 +233,12 @@ class RedteamVerdict(BaseModel):
 
 
 class LeanResult(BaseModel):
-    """Formal verification certificate emitted by @lean-formalizer."""
+    """Formal verification certificate emitted by @lean-numerical / @lean-transcendence."""
 
-    schema_version: str = "1.0"
+    schema_version: str = "1.1"
     result_id: str
     candidate_id: str | None = None
-    rung: int = Field(ge=1, le=4)
+    rung: int = Field(ge=1, le=8)
     module_path: str
     theorem_names: list[str]
     status: Literal["LEAN_PROVED", "LEAN_STAGED", "LEAN_BLOCKED"]
@@ -229,10 +252,10 @@ class LeanResult(BaseModel):
 class ObstructionEntry(BaseModel):
     """Append-only obstruction entry stored in curriculum_memory/obstruction_log.jsonl."""
 
-    schema_version: str = "1.0"
+    schema_version: str = "1.1"
     entry_id: str
     candidate_id: str
-    rung: int = Field(ge=1, le=4)
+    rung: int = Field(ge=1, le=8)
     track: TrackType
     failure_category: FailureCategory
     asymptotic_detail: str
@@ -252,13 +275,33 @@ class VerifiedLemmaEntry(BaseModel):
     """Index entry for a verified Lean 4 theorem in PiTower/Verified/."""
 
     lemma_id: str
-    rung: int = Field(ge=1, le=4)
+    rung: int = Field(ge=1, le=8)
     module_path: str
     theorem_name: str
     statement_summary: str
     unconditional: bool
     hypotheses: list[str] = Field(default_factory=list)
     verified_at: str = Field(default_factory=utc_now_iso)
+
+
+class DiophantineReport(BaseModel):
+    """High-precision Diophantine / continued-fraction / PSLQ report emitted by @diophantine-lab."""
+
+    schema_version: str = "1.0"
+    report_id: str
+    rung: int = Field(default=7, ge=1, le=8)
+    experiment_type: Literal[
+        "continued_fraction_scan",
+        "pslq_relation_bound",
+        "prime_power_modular_probe",
+    ]
+    precision_dps: int = Field(ge=100)
+    target_quantity: str
+    summary: str
+    metrics: dict[str, Any] = Field(default_factory=dict)
+    top_convergents: list[dict[str, Any]] = Field(default_factory=list)
+    certified_norm_lower_bound: str | None = None
+    created_at: str = Field(default_factory=utc_now_iso)
 
 
 def _write_json_strict(path: Path, data: dict[str, Any]) -> Path:
@@ -295,6 +338,15 @@ def load_lean_result(path: Path) -> LeanResult:
     return LeanResult.model_validate_json(path.read_text(encoding="utf-8"))
 
 
+def save_diophantine_report(report: DiophantineReport, directory: Path | None = None) -> Path:
+    target_dir = directory or DIOPHANTINE_DIR
+    return _write_json_strict(target_dir / f"{report.report_id}.json", report.model_dump())
+
+
+def load_diophantine_report(path: Path) -> DiophantineReport:
+    return DiophantineReport.model_validate_json(path.read_text(encoding="utf-8"))
+
+
 def append_obstruction(entry: ObstructionEntry, log_path: Path) -> Path:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     line = json.dumps(entry.model_dump(), sort_keys=True, allow_nan=False) + "\n"
@@ -324,6 +376,7 @@ def export_json_schemas(output_dir: Path | None = None) -> list[Path]:
         "lean_result.schema.json": LeanResult,
         "obstruction_entry.schema.json": ObstructionEntry,
         "verified_lemma_entry.schema.json": VerifiedLemmaEntry,
+        "diophantine_report.schema.json": DiophantineReport,
     }
     written: list[Path] = []
     for filename, model in models.items():

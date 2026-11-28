@@ -47,6 +47,21 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "run_rung1_calibration": ("witness_search.evolver", "run_rung1_calibration"),
     "run_rung4_batch": ("witness_search.evolver", "run_rung4_batch"),
     "run_rung4_exploratory_batch": ("witness_search.evolver", "run_rung4_exploratory_batch"),
+    "MapElitesProgramPool": ("witness_search.program_pool", "MapElitesProgramPool"),
+    "ProgramEntry": ("witness_search.program_pool", "ProgramEntry"),
+    "KernelExecutionResult": ("witness_search.program_pool", "KernelExecutionResult"),
+    "classify_complexity_tier": ("witness_search.program_pool", "classify_complexity_tier"),
+    "execute_kernel_program": ("witness_search.program_pool", "execute_kernel_program"),
+    "validate_kernel_ast": ("witness_search.program_pool", "validate_kernel_ast"),
+    "ASTSynthesisResult": ("witness_search.ast_synthesizer", "ASTSynthesisResult"),
+    "KernelGenome": ("witness_search.ast_synthesizer", "KernelGenome"),
+    "SynthesizerContext": ("witness_search.ast_synthesizer", "SynthesizerContext"),
+    "load_synthesizer_context": ("witness_search.ast_synthesizer", "load_synthesizer_context"),
+    "run_rung7_batch1_exploratory": ("witness_search.ast_synthesizer", "run_rung7_batch1_exploratory"),
+    "run_rung7_batch2_constrained": ("witness_search.ast_synthesizer", "run_rung7_batch2_constrained"),
+    "run_rung8_track_v_moonshot": ("witness_search.ast_synthesizer", "run_rung8_track_v_moonshot"),
+    "synthesize_and_evaluate_kernel": ("witness_search.ast_synthesizer", "synthesize_and_evaluate_kernel"),
+    "transform_kernel_source_ast": ("witness_search.ast_synthesizer", "transform_kernel_source_ast"),
 }
 
 __all__ = sorted(_EXPORTS.keys())

@@ -1,0 +1,208 @@
+{
+  "candidate_id": "astA_pade_legendre_tet2_squeeze_g12_e34f809f0e",
+  "checked_at": "2026-11-28T14:43:47.967480+00:00",
+  "counterexample_trace": null,
+  "decoy_gate_passed": true,
+  "decoy_outcomes": [
+    {
+      "decoy_family": "T_power_T_eq_2",
+      "decoy_name": "T_power_T_eq_2",
+      "decoy_value_approx": "1.55961046946236934997",
+      "euler_residual_abs": "1.42210099786564278",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on T_power_T_eq_2 (T^T = 2 (transcendental by Gelfond-Schneider)): |residual(alpha)| = 1.24030794765 > 0, |exp(i*alpha) + 1| = 1.42210099786564278; |symbolic_vanishing(alpha)| = 1.24030794765.",
+      "target_integer_N": 2
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M2",
+      "decoy_value_approx": "1.476684337357869947089",
+      "euler_residual_abs": "1.47917079806371003",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on third_super_root_M2 (s_2^(s_2^s_2) = 2): |residual(alpha)| = 1.15648513454 > 0, |exp(i*alpha) + 1| = 1.47917079806371003; |symbolic_vanishing(alpha)| = 1.15648513454.",
+      "target_integer_N": 2
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M3",
+      "decoy_value_approx": "1.6350784746363752459",
+      "euler_residual_abs": "1.36803663260105488",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on third_super_root_M3 (s_3^(s_3^s_3) = 3): |residual(alpha)| = 1.31767044867 > 0, |exp(i*alpha) + 1| = 1.36803663260105488; |symbolic_vanishing(alpha)| = 1.31767044867.",
+      "target_integer_N": 3
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M10",
+      "decoy_value_approx": "1.92358403644202733935",
+      "euler_residual_abs": "1.14410211952149281",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on third_super_root_M10 (s_10^(s_10^s_10) = 10): |residual(alpha)| = 1.62294675713 > 0, |exp(i*alpha) + 1| = 1.14410211952149281; |symbolic_vanishing(alpha)| = 1.62294675713.",
+      "target_integer_N": 10
+    },
+    {
+      "decoy_family": "third_super_root",
+      "decoy_name": "third_super_root_M100",
+      "decoy_value_approx": "2.21279580632589966514",
+      "euler_residual_abs": "0.895770036812308746",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on third_super_root_M100 (s_100^(s_100^s_100) = 100): |residual(alpha)| = 1.94801861978 > 0, |exp(i*alpha) + 1| = 0.895770036812308746; |symbolic_vanishing(alpha)| = 1.94801861978.",
+      "target_integer_N": 100
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N2",
+      "decoy_value_approx": "1.446601432429864174597",
+      "euler_residual_abs": "1.49925039211725152",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on fourth_super_root_N2 (tet4(t_2) = 2): |residual(alpha)| = 1.12641460801 > 0, |exp(i*alpha) + 1| = 1.49925039211725152; |symbolic_vanishing(alpha)| = 1.12641460801.",
+      "target_integer_N": 2
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N3",
+      "decoy_value_approx": "1.563627903284840548836",
+      "euler_residual_abs": "1.41927330850480818",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on fourth_super_root_N3 (tet4(t_3) = 3): |residual(alpha)| = 1.2444011062 > 0, |exp(i*alpha) + 1| = 1.41927330850480818; |symbolic_vanishing(alpha)| = 1.2444011062.",
+      "target_integer_N": 3
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N10",
+      "decoy_value_approx": "1.73431248697339863252",
+      "euler_residual_abs": "1.29399500472952759",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on fourth_super_root_N10 (tet4(t_10) = 10): |residual(alpha)| = 1.42090192124 > 0, |exp(i*alpha) + 1| = 1.29399500472952759; |symbolic_vanishing(alpha)| = 1.42090192124.",
+      "target_integer_N": 10
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N100",
+      "decoy_value_approx": "1.866215167505448972654",
+      "euler_residual_abs": "1.1906799970611874",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on fourth_super_root_N100 (tet4(t_100) = 100): |residual(alpha)| = 1.56093014211 > 0, |exp(i*alpha) + 1| = 1.1906799970611874; |symbolic_vanishing(alpha)| = 1.56093014211.",
+      "target_integer_N": 100
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N1e6",
+      "decoy_value_approx": "2.028811445046080240335",
+      "euler_residual_abs": "1.05624933101817992",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on fourth_super_root_N1e6 (tet4(t_1e6) = 1000000): |residual(alpha)| = 1.73869365519 > 0, |exp(i*alpha) + 1| = 1.05624933101817992; |symbolic_vanishing(alpha)| = 1.73869365519.",
+      "target_integer_N": 1000000
+    },
+    {
+      "decoy_family": "fourth_super_root",
+      "decoy_name": "fourth_super_root_N1e12",
+      "decoy_value_approx": "2.110232337178818205865",
+      "euler_residual_abs": "0.986253343599340561",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on fourth_super_root_N1e12 (tet4(t_1e12) = 1000000000000): |residual(alpha)| = 1.83020170768 > 0, |exp(i*alpha) + 1| = 0.986253343599340561; |symbolic_vanishing(alpha)| = 1.83020170768.",
+      "target_integer_N": 1000000000000
+    },
+    {
+      "decoy_family": "near_pi_fourth_super_root",
+      "decoy_name": "near_pi_fourth_super_root_2pow2213275961092431622",
+      "decoy_value_approx": "3.14159265358979323845871208",
+      "euler_residual_abs": "3.931303075910868e-21",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on near_pi_fourth_super_root_2pow2213275961092431622 (tet4(t) = 2^2213275961092431622 in Z (|t - pi| = 3.9313031e-21, Euler residual = 3.9313031e-21)): |residual(alpha)| = 4.86599364242e-20 > 0, |exp(i*alpha) + 1| = 3.931303075910868e-21; |symbolic_vanishing(alpha)| = 4.86599364242e-20.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "odd_multiple_pi",
+      "decoy_name": "odd_multiple_pi_3pi",
+      "decoy_value_approx": "9.424777960769379715388",
+      "euler_residual_abs": "1.13240080204992434e-2050",
+      "proof_broke_on_decoy": true,
+      "reason": "Unique non-periodic pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on odd_multiple_pi_3pi (3*pi (exp(i*3*pi) + 1 == 0 identically)): |residual(alpha)| = 6.28318530718 > 0.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "odd_multiple_pi",
+      "decoy_name": "odd_multiple_pi_5pi",
+      "decoy_value_approx": "15.70796326794896619231",
+      "euler_residual_abs": "5.97101315528274762e-2051",
+      "proof_broke_on_decoy": true,
+      "reason": "Unique non-periodic pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on odd_multiple_pi_5pi (5*pi (exp(i*5*pi) + 1 == 0 identically)): |residual(alpha)| = 12.5663706144 > 0.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "odd_multiple_pi",
+      "decoy_name": "odd_multiple_pi_neg_pi",
+      "decoy_value_approx": "-3.141592653589793238463",
+      "euler_residual_abs": "2.16187764697274887e-2051",
+      "proof_broke_on_decoy": true,
+      "reason": "Unique non-periodic pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on odd_multiple_pi_neg_pi (-1*pi (exp(i*-1*pi) + 1 == 0 identically)): |residual(alpha)| = 6.28318530718 > 0.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "odd_multiple_pi",
+      "decoy_name": "odd_multiple_pi_7pi",
+      "decoy_value_approx": "21.99114857512855266924",
+      "euler_residual_abs": "6.18018290066251886e-2052",
+      "proof_broke_on_decoy": true,
+      "reason": "Unique non-periodic pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on odd_multiple_pi_7pi (7*pi (exp(i*7*pi) + 1 == 0 identically)): |residual(alpha)| = 18.8495559215 > 0.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "ultra_near_pi_fourth_super_root",
+      "decoy_name": "ultra_near_pi_fourth_super_root_pos_1e120",
+      "decoy_value_approx": "3.141592653589793238462643383",
+      "euler_residual_abs": "1.0e-120",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on ultra_near_pi_fourth_super_root_pos_1e120 (ultra-near-pi fourth super-root proxy (|t - pi| = 1.0e-120 < 1e-100, Euler residual = 1.0e-120)): |residual(alpha)| = 1.23775591667e-119 > 0, |exp(i*alpha) + 1| = 1.0e-120; |symbolic_vanishing(alpha)| = 1.23775591667e-119.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "ultra_near_pi_fourth_super_root",
+      "decoy_name": "ultra_near_pi_fourth_super_root_neg_1e150",
+      "decoy_value_approx": "3.141592653589793238462643383",
+      "euler_residual_abs": "1.0e-150",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on ultra_near_pi_fourth_super_root_neg_1e150 (ultra-near-pi fourth super-root proxy (|t - pi| = 1.0e-150 < 1e-100, Euler residual = 1.0e-150)): |residual(alpha)| = 1.23775591667e-149 > 0, |exp(i*alpha) + 1| = 1.0e-150; |symbolic_vanishing(alpha)| = 1.23775591667e-149.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "algebraic_base",
+      "decoy_name": "algebraic_sqrt2",
+      "decoy_value_approx": "1.414213562373095048802",
+      "euler_residual_abs": "1.5204891941512603",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on algebraic_sqrt2 (sqrt(2) (algebraic of degree 2; sqrt(2)^2 = 2 in Z)): |residual(alpha)| = 1.09426705171 > 0, |exp(i*alpha) + 1| = 1.5204891941512603; |symbolic_vanishing(alpha)| = 1.09426705171.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "algebraic_base",
+      "decoy_name": "algebraic_golden_ratio",
+      "decoy_value_approx": "1.618033988749894848205",
+      "euler_residual_abs": "1.38042015614496166",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on algebraic_golden_ratio (phi = (1 + sqrt(5))/2 (algebraic of degree 2; phi^2 - phi - 1 = 0)): |residual(alpha)| = 1.3001116862 > 0, |exp(i*alpha) + 1| = 1.38042015614496166; |symbolic_vanishing(alpha)| = 1.3001116862.",
+      "target_integer_N": null
+    },
+    {
+      "decoy_family": "liouville_base",
+      "decoy_name": "liouville_shifted_3",
+      "decoy_value_approx": "3.110001000000000000000001",
+      "euler_residual_abs": "0.0315903398770395596",
+      "proof_broke_on_decoy": true,
+      "reason": "Defining pi-identity '-x + gamma(exp(I*x) + 3/2)**2' broke on liouville_shifted_3 (3 + sum_{k=1}^6 10^(-k!) (Liouville decoy inside (3, 4))): |residual(alpha)| = 0.385246264166 > 0, |exp(i*alpha) + 1| = 0.0315903398770395596; |symbolic_vanishing(alpha)| = 0.385246264166.",
+      "target_integer_N": null
+    }
+  ],
+  "elapsed_seconds": 0.339322,
+  "failure_mode": null,
+  "interval_audit": {
+    "all_passed": true,
+    "checks_run": 6,
+    "failures": [],
+    "precision_dps": 500,
+    "summary": "All 6 interval & zero-estimate check(s) certified at 500 dps."
+  },
+  "schema_version": "1.1",
+  "status": "REDTEAM_PASSED"
+}

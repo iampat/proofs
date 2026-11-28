@@ -1,4 +1,50 @@
 {
+  "diophantine_reports": [
+    {
+      "certified_norm_lower_bound": "Q_max = 2.057376497784208e+18008 (10^18008.31)",
+      "created_at": "2026-11-28T14:34:29.277096+00:00",
+      "experiment_type": "continued_fraction_scan",
+      "precision_dps": 36000,
+      "report_id": "cf_lnpi_deep_scan",
+      "rung": 7,
+      "summary": "Lehmer interval-certified 36000-digit continued-fraction scan of ln(pi): extracted 35127 exact partial quotients (a_0 = 1, max spike a_20553 = 20384). Empirical Khinchin mean = 2.667172 (rel err 0.6807%), Levy growth rate ln(q_N)/N = 1.180450 (rel err 0.5157%). Unconditional rational denominator exclusion: ln(pi) != p/q for all 1 <= q <= Q_max with Q_max = 2.057376497784208e+18008 (18009 decimal digits, log10(Q_max) = 18008.31).",
+      "target_quantity": "ln(pi)",
+      "top_convergents_count": 15
+    },
+    {
+      "certified_norm_lower_bound": "Q_max = 1.232904950848513e+18008 (10^18008.09)",
+      "created_at": "2026-11-28T14:34:29.276880+00:00",
+      "experiment_type": "continued_fraction_scan",
+      "precision_dps": 36000,
+      "report_id": "cf_tet3_deep_scan",
+      "rung": 7,
+      "summary": "Lehmer interval-certified 36000-digit continued-fraction scan of tet3_pi = pi^(pi^pi): extracted 34750 exact partial quotients (a_0 = 1340164183006357435, max spike a_9467 = 252752). Empirical Khinchin mean = 2.705630 (rel err 0.7514%), Levy growth rate ln(q_N)/N = 1.193242 (rel err 0.5624%). Unconditional rational denominator exclusion: tet3_pi = pi^(pi^pi) != p/q for all 1 <= q <= Q_max with Q_max = 1.232904950848513e+18008 (18009 decimal digits, log10(Q_max) = 18008.09).",
+      "target_quantity": "tet3_pi = pi^(pi^pi)",
+      "top_convergents_count": 15
+    },
+    {
+      "certified_norm_lower_bound": "tet3_pi/k != p/q for q <= 10^5008.8; PSLQ modular 7-tuple ||m||_2 >= 10^12.01",
+      "created_at": "2026-11-28T14:34:54.900760+00:00",
+      "experiment_type": "prime_power_modular_probe",
+      "precision_dps": 10000,
+      "report_id": "prime_power_and_nesterenko_probes",
+      "rung": 7,
+      "summary": "Prime-power counter-assumption CF scan across 11 exponents k in [2, 3, 4, 5, 6, 8, 10, 12, 16, 32, 64] at 10000 dps (~9577 certified quotients per k; largest spike a_9427(tet3_pi/2) = 126375) plus 1000-dps Ramanujan-Eisenstein modular evaluation at q = exp(-2*pi): verified E_2(q) = 3/pi (residual 10^-1000.0), E_4(q) = 3*Gamma(1/4)^8/(64*pi^6) (residual 10^-1030.25), E_6(q) = 0 (residual 10^-1030.12), and PSLQ norm lower bound ||m||_2 >= 10^12.01 on {1, pi, ln(pi), E_4(e^-2pi), e^-2pi, tet2_pi, tet3_pi}.",
+      "target_quantity": "tet3_pi / k (k in {2..64}) & Eisenstein E_2, E_4, E_6 at q = exp(-2*pi)",
+      "top_convergents_count": 11
+    },
+    {
+      "certified_norm_lower_bound": "||m||_2 >= 10^123.26 on {1, pi, tet2_pi, tet3_pi}; ||m||_2 >= 10^36.14 on Nesterenko 7-tuple; ||m||_2 >= 10^9.25 on deg<=3 monomials",
+      "created_at": "2026-11-28T14:34:54.250030+00:00",
+      "experiment_type": "pslq_relation_bound",
+      "precision_dps": 2000,
+      "report_id": "pslq_pi_tower_relations",
+      "rung": 7,
+      "summary": "2,000-digit PSLQ integer-relation exclusion across 4 pi-tower & Nesterenko bases (all relations excluded = True): (1) {1, pi, tet2_pi, tet3_pi} certified ||m||_2 >= 10^123.26 (supporting Round 2's weakened LinearIndependent Q ![1, pi, tet2, tet3] hypothesis); (2) Nesterenko 7-tuple {1, pi, ln(pi), tet2_pi, tet3_pi, exp(pi), Gamma(1/4)} certified ||m||_2 >= 10^36.14; (3) 15-element degree <= 3 monomial basis in (pi, ln(pi), tet2_pi, tet3_pi) certified ||m||_2 >= 10^9.25.",
+      "target_quantity": "{1, pi, ln(pi), tet2_pi, tet3_pi, exp(pi), Gamma(1/4)} & degree <= 3 monomials",
+      "top_convergents_count": 4
+    }
+  ],
   "rung1": {
     "candidates_evaluated": 6,
     "candidates_passed": 6,
@@ -788,6 +834,1169 @@
       "total_population_evaluated": 300
     }
   ],
+  "rung7_batches": [
+    {
+      "batch_id": "rung7_batch1_exploratory",
+      "batch_mode": "exploratory",
+      "candidates_evaluated": 5,
+      "candidates_passed": 4,
+      "candidates_rejected": 1,
+      "curve": [
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g00_af76d12fd4",
+          "best_margin": -6.960192039610422,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 0,
+          "infinite_penalty_count": 0,
+          "mean_margin": 2.5145230428108374e+19,
+          "niche_count": 5,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g01_c51afe6243",
+          "best_margin": -8.352230447532506,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 1,
+          "infinite_penalty_count": 0,
+          "mean_margin": -1.9246399530734704,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 4
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g02_0b4b7c49b3",
+          "best_margin": -9.74426885545459,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 2,
+          "infinite_penalty_count": 0,
+          "mean_margin": -4.553762009311404,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g03_6114bb4683",
+          "best_margin": -11.136307263376676,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 3,
+          "infinite_penalty_count": 0,
+          "mean_margin": -4.034394391885773,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g04_0c6588e7a5",
+          "best_margin": -11.136307263376676,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 4,
+          "infinite_penalty_count": 0,
+          "mean_margin": -3.8360459784211853,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g05_b26a519304",
+          "best_margin": -11.136307263376676,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 5,
+          "infinite_penalty_count": 0,
+          "mean_margin": -3.16172360138932,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 5,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g06_926858b0b2",
+          "best_margin": -12.528345671298759,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 6,
+          "infinite_penalty_count": 0,
+          "mean_margin": -3.2133751879247314,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g07_f8b389fcea",
+          "best_margin": -12.528345671298759,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 7,
+          "infinite_penalty_count": 0,
+          "mean_margin": -4.782065182382228,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g08_3e9de6b099",
+          "best_margin": -13.920384079220844,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 8,
+          "infinite_penalty_count": 0,
+          "mean_margin": -4.706069983372488,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g09_7daf096a93",
+          "best_margin": -15.312422487142928,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 9,
+          "infinite_penalty_count": 0,
+          "mean_margin": -6.867476008720203,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g10_f302ac4811",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 10,
+          "infinite_penalty_count": 0,
+          "mean_margin": -5.820800417233489,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g11_b971220a88",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 11,
+          "infinite_penalty_count": 0,
+          "mean_margin": -6.348108391294572,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g12_d84c078dde",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 12,
+          "infinite_penalty_count": 0,
+          "mean_margin": -7.957862830106876,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g13_d801b0d4fd",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 13,
+          "infinite_penalty_count": 0,
+          "mean_margin": -5.924103590304312,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g14_99ea8e9095",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 14,
+          "infinite_penalty_count": 0,
+          "mean_margin": -8.311166003177698,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 1,
+            "C_sublinear_fractional": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g15_f037e30f67",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 15,
+          "infinite_penalty_count": 0,
+          "mean_margin": -5.91881001921401,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g16_c64912fffb",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 16,
+          "infinite_penalty_count": 0,
+          "mean_margin": -8.479877233077657,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g17_a0dda23a40",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 17,
+          "infinite_penalty_count": 0,
+          "mean_margin": -10.442934844960783,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g18_261922de5e",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 18,
+          "infinite_penalty_count": 0,
+          "mean_margin": -10.570581630505934,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 1,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g19_d0c88b71b2",
+          "best_margin": -16.70446089506501,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 19,
+          "infinite_penalty_count": 0,
+          "mean_margin": -4.385050779411445,
+          "niche_count": 6,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 3
+          }
+        }
+      ],
+      "diophantine_reports_indexed": 4,
+      "generations_executed": 20,
+      "generations_requested": 20,
+      "negative_constraints": [
+        "[A_auxiliary_squeeze | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=3.706e+19, worst_margin=9.926e+19] For A_auxiliary_squeeze targeting tet4_pi, asymptotic squeeze failed (margin=9.92628e+19, log_upper=9.92628e+19, log_lower=0); explore parameter regimes where analytic upper-bound decay outpaces Siegel/Liouville integrality lower bounds.",
+        "[A_auxiliary_squeeze | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=3.706e+19, worst_margin=9.926e+19] For A_auxiliary_squeeze targeting tet4_pi, asymptotic squeeze failed (margin=3.70579e+19, log_upper=3.70579e+19, log_lower=0); explore parameter regimes where analytic upper-bound decay outpaces Siegel/Liouville integrality lower bounds.",
+        "[A_auxiliary_squeeze | ZERO_ESTIMATE_FAILURE | count=1] For A_auxiliary_squeeze targeting tet4_pi, reject trivial/identically vanishing constructions (A_m == 0); attach an explicit non-vanishing certificate (Wronskian / multiplicity zero estimate or 500-dps interval lower bound > 0) before emitting.",
+        "[B_algebraic_independence | AMBIGUOUS_PERIOD_BRANCH | count=1, best_margin=-1, worst_margin=-1] For B_algebraic_independence targeting tet4_pi, candidate invoked a 2*pi-periodic Euler identity (e.g. exp(i*x) + 1 = 0) without branch pinning and survived on [odd_multiple_pi_3pi (odd_multiple_pi), odd_multiple_pi_5pi (odd_multiple_pi), odd_multiple_pi_neg_pi (odd_multiple_pi)]; require explicit branch pinning `branch_pinning_condition='3 < x < 4'` (minimal positive half-period enclosure) or a non-periodic analytic identity (such as Nesterenko's q = exp(-2*x) modular relation or Gamma(1/2)^2 = x) to exclude (2k+1)*pi decoys.",
+        "[B_algebraic_independence | ASYMPTOTIC_SQUEEZE_FAILURE | count=3, best_margin=1, worst_margin=1] For B_algebraic_independence targeting tet4_pi, hypothesis rank/transcendence-degree deficit remains non-negative (margin=1); pivot from rank-deficient 4/6-exponentials templates toward restricted 5-tuple Tower-Schanuel, single-step lift from AlgebraicIndependent {pi, tet2, tet3}, or unconditional Lindemann-Weierstrass consequences (Irrational tet3_pi, Transcendental(tet3_pi*ln pi))."
+      ],
+      "negative_constraints_count": 5,
+      "obstructions_logged": 3,
+      "passed_candidate_ids": [
+        "astA_pade_legendre_tet2_squeeze_g10_f302ac4811",
+        "astC_deep_cf_baker_mahler_bridge_g00_5a7c438c8e",
+        "astB_waldschmidt_roy_subgroup_probe_g00_1b21cc68c0",
+        "astA_hermite_pade_weighted_tet4_barrier_g00_7396879532"
+      ],
+      "recorded_at": "2026-11-28T14:42:47.900091+00:00",
+      "rejected_candidate_ids": [
+        "astB_unpinned_euler_period_probe_g00_06449d760e"
+      ]
+    },
+    {
+      "batch_id": "rung7_batch2_constrained",
+      "batch_mode": "constrained",
+      "candidates_evaluated": 9,
+      "candidates_passed": 9,
+      "candidates_rejected": 0,
+      "curve": [
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g00_ce9b752f2e",
+          "best_margin": -15.655495284959683,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 0,
+          "infinite_penalty_count": 0,
+          "mean_margin": 6.823595565376485e+18,
+          "niche_count": 4,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g01_f42add855e",
+          "best_margin": -15.655495284959683,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 1,
+          "infinite_penalty_count": 0,
+          "mean_margin": -3.237900515112788,
+          "niche_count": 7,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g02_0725f86d36",
+          "best_margin": -18.78659434195162,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 2,
+          "infinite_penalty_count": 0,
+          "mean_margin": -3.66959815125551,
+          "niche_count": 7,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 5,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g03_8ba7c66e47",
+          "best_margin": -28.17989151292743,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 3,
+          "infinite_penalty_count": 0,
+          "mean_margin": 3.3928617525240545e+19,
+          "niche_count": 8,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g04_9c33feaf84",
+          "best_margin": -15.655495284959683,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 4,
+          "infinite_penalty_count": 0,
+          "mean_margin": -2.7494091108858534,
+          "niche_count": 8,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 6,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet2_squeeze_g05_34f3889a5a",
+          "best_margin": -8.352230447532506,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 5,
+          "infinite_penalty_count": 0,
+          "mean_margin": -1.509266777563651,
+          "niche_count": 9,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 1,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 4
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g06_dfe3a11ff9",
+          "best_margin": -32.87654009841533,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 6,
+          "infinite_penalty_count": 0,
+          "mean_margin": -11.708266632493245,
+          "niche_count": 9,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g07_e66fbe57bc",
+          "best_margin": -32.87654009841533,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 7,
+          "infinite_penalty_count": 0,
+          "mean_margin": -10.633187835496699,
+          "niche_count": 9,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 4
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g08_46fdca4128",
+          "best_margin": -28.17989151292743,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 8,
+          "infinite_penalty_count": 0,
+          "mean_margin": -11.073580018610953,
+          "niche_count": 9,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g09_d10cc20479",
+          "best_margin": -37.57318868390324,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 9,
+          "infinite_penalty_count": 0,
+          "mean_margin": -19.34122616378867,
+          "niche_count": 9,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 6,
+            "B_algebraic_independence": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g10_cfea7ba64c",
+          "best_margin": -25.04879245593549,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 10,
+          "infinite_penalty_count": 0,
+          "mean_margin": -8.400616935353213,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g11_ef47754e33",
+          "best_margin": -42.26983726939114,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 11,
+          "infinite_penalty_count": 0,
+          "mean_margin": -19.914420969561085,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g12_85e928f747",
+          "best_margin": -37.57318868390324,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 12,
+          "infinite_penalty_count": 0,
+          "mean_margin": -13.198894709374382,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 4
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g13_098e100891",
+          "best_margin": -46.966485854879046,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 13,
+          "infinite_penalty_count": 0,
+          "mean_margin": -13.436522195838483,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 3,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g14_665eb0c342",
+          "best_margin": -28.17989151292743,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 14,
+          "infinite_penalty_count": 0,
+          "mean_margin": -7.620488956650381,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 2,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g15_c03b5ed371",
+          "best_margin": -51.66313444036695,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 15,
+          "infinite_penalty_count": 0,
+          "mean_margin": -29.01697258611342,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 6,
+            "B_algebraic_independence": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g16_d7c310ec18",
+          "best_margin": -31.310990569919365,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 16,
+          "infinite_penalty_count": 0,
+          "mean_margin": -23.681112220312897,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 6,
+            "B_algebraic_independence": 1,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g17_c5e65ea86b",
+          "best_margin": -46.966485854879046,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 17,
+          "infinite_penalty_count": 0,
+          "mean_margin": -16.3723987455022,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g18_5b9dba7cae",
+          "best_margin": -51.66313444036695,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 18,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.641223003807536e+19,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 3
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g19_1f58c87615",
+          "best_margin": -56.35978302585486,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 19,
+          "infinite_penalty_count": 0,
+          "mean_margin": -41.92092208753304,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 7,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g20_a9ba87cd1d",
+          "best_margin": -37.57318868390324,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 20,
+          "infinite_penalty_count": 0,
+          "mean_margin": -13.880040285089104,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 4,
+            "C_sublinear_fractional": 1
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g21_0fb9704bc9",
+          "best_margin": -37.57318868390324,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 21,
+          "infinite_penalty_count": 0,
+          "mean_margin": -14.366601007078126,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "B_algebraic_independence": 1,
+            "C_sublinear_fractional": 4
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g22_65c7ef47a3",
+          "best_margin": -51.66313444036695,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 22,
+          "infinite_penalty_count": 0,
+          "mean_margin": -16.14531293306032,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 3,
+            "C_sublinear_fractional": 5
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g23_c55f5071c2",
+          "best_margin": -56.35978302585486,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 23,
+          "infinite_penalty_count": 0,
+          "mean_margin": -25.219405122162915,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 5,
+            "B_algebraic_independence": 1,
+            "C_sublinear_fractional": 2
+          }
+        },
+        {
+          "best_candidate_id": "astA_pade_legendre_tet3_squeeze_g24_23a3399fb1",
+          "best_margin": -37.57318868390324,
+          "best_track": "A_auxiliary_squeeze",
+          "finite_count": 8,
+          "generation": 24,
+          "infinite_penalty_count": 0,
+          "mean_margin": -18.2597362425713,
+          "niche_count": 11,
+          "total_evaluated": 8,
+          "track_counts": {
+            "A_auxiliary_squeeze": 4,
+            "B_algebraic_independence": 2,
+            "C_sublinear_fractional": 2
+          }
+        }
+      ],
+      "diophantine_reports_indexed": 4,
+      "generations_executed": 25,
+      "generations_requested": 25,
+      "negative_constraints": [
+        "[A_auxiliary_squeeze | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=3.706e+19, worst_margin=9.926e+19] For A_auxiliary_squeeze targeting tet4_pi, asymptotic squeeze failed (margin=9.92628e+19, log_upper=9.92628e+19, log_lower=0); explore parameter regimes where analytic upper-bound decay outpaces Siegel/Liouville integrality lower bounds.",
+        "[A_auxiliary_squeeze | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=3.706e+19, worst_margin=9.926e+19] For A_auxiliary_squeeze targeting tet4_pi, asymptotic squeeze failed (margin=3.70579e+19, log_upper=3.70579e+19, log_lower=0); explore parameter regimes where analytic upper-bound decay outpaces Siegel/Liouville integrality lower bounds.",
+        "[A_auxiliary_squeeze | ZERO_ESTIMATE_FAILURE | count=1] For A_auxiliary_squeeze targeting tet4_pi, reject trivial/identically vanishing constructions (A_m == 0); attach an explicit non-vanishing certificate (Wronskian / multiplicity zero estimate or 500-dps interval lower bound > 0) before emitting.",
+        "[B_algebraic_independence | AMBIGUOUS_PERIOD_BRANCH | count=1, best_margin=-1, worst_margin=-1] For B_algebraic_independence targeting tet4_pi, candidate invoked a 2*pi-periodic Euler identity (e.g. exp(i*x) + 1 = 0) without branch pinning and survived on [odd_multiple_pi_3pi (odd_multiple_pi), odd_multiple_pi_5pi (odd_multiple_pi), odd_multiple_pi_neg_pi (odd_multiple_pi)]; require explicit branch pinning `branch_pinning_condition='3 < x < 4'` (minimal positive half-period enclosure) or a non-periodic analytic identity (such as Nesterenko's q = exp(-2*x) modular relation or Gamma(1/2)^2 = x) to exclude (2k+1)*pi decoys.",
+        "[B_algebraic_independence | ASYMPTOTIC_SQUEEZE_FAILURE | count=3, best_margin=1, worst_margin=1] For B_algebraic_independence targeting tet4_pi, hypothesis rank/transcendence-degree deficit remains non-negative (margin=1); pivot from rank-deficient 4/6-exponentials templates toward restricted 5-tuple Tower-Schanuel, single-step lift from AlgebraicIndependent {pi, tet2, tet3}, or unconditional Lindemann-Weierstrass consequences (Irrational tet3_pi, Transcendental(tet3_pi*ln pi)).",
+        "[B_algebraic_independence | MISSING_PI_IDENTITY | count=1, best_margin=0, worst_margin=0] For B_algebraic_independence targeting tet4_pi, require an explicit defining analytic identity of pi (uses_pi_identity=True, non-empty residual_expr_sympy such as 'exp(I*x) + 1' vanishing at x=pi, step_depends_on_euler_period=True) and forbid transcendence-only arguments that ignore exp(i*pi) = -1.",
+        "[C_sublinear_fractional | ASYMPTOTIC_SQUEEZE_FAILURE | count=4, best_margin=1.534e+18, worst_margin=1.534e+18] For C_sublinear_fractional targeting tet4_pi, sublinear continued-fraction / fractional resolution barrier persists (margin=1.53413e+18 vs tet3*ln(pi) ~ 1.534e18); pair convergents of tet3_pi with conditional linear-forms-in-logarithms exclusion bridges |q*ln(N) - p*ln(pi)| or unconditional height/digit enclosures."
+      ],
+      "negative_constraints_count": 7,
+      "obstructions_logged": 1,
+      "passed_candidate_ids": [
+        "astA_pade_legendre_tet3_squeeze_g19_1f58c87615",
+        "astA_pade_legendre_tet2_squeeze_g12_e34f809f0e",
+        "astB_linIndep_tet3_step5_g00_977e30ac06",
+        "astB_tet5_not_in_poly_pi_g00_744f0ab141",
+        "astB_schanuel_3tuple_consequence_g00_f83649a439",
+        "astB_waldschmidt_roy_trdeg2_lift_g00_b3bbddc631",
+        "astC_prime_power_splitting_bridge_g10_629879b881",
+        "astC_deep_cf_baker_mahler_bridge_g00_045e3ae9a1",
+        "astA_hermite_pade_weighted_tet4_barrier_g00_3d3097c1d8"
+      ],
+      "recorded_at": "2026-11-28T14:44:42.105993+00:00",
+      "rejected_candidate_ids": []
+    }
+  ],
+  "rung8_batches": [
+    {
+      "batch_id": "rung8_track_v_moonshot",
+      "candidates_evaluated": 4,
+      "candidates_passed": 4,
+      "candidates_rejected": 0,
+      "curve": [
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g00_e980f8a561",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 0,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g01_7e804bda54",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 1,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.5105871421806043,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g02_2426868803",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 2,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.5105871421806043,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g03_8d64d77b6a",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 3,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.5105871421806043,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_elliptic_agm_gamma_reduction_g04_389cd3deaf",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 4,
+          "infinite_penalty_count": 0,
+          "mean_margin": 3.835314980580806e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g05_0431fed931",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 5,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.7552935710903022,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g06_1f1c6f5f75",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 6,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.7552935710903022,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g07_96430e4774",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 7,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g08_48a7f1c4a5",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 8,
+          "infinite_penalty_count": 0,
+          "mean_margin": -1.0,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g09_157137df55",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 9,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.8776467855451511,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g10_64ada37548",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 10,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g11_42f45cd8b8",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 11,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g12_988141d2e8",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 12,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.7552935710903022,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g13_3695e50ab6",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 13,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.8776467855451511,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g14_1c90255ba3",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 14,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g15_c5bd713c52",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 15,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g16_304dd7d67d",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 16,
+          "infinite_penalty_count": 0,
+          "mean_margin": 3.835314980580806e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_elliptic_agm_gamma_reduction_g17_6ae613c111",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 17,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.5105871421806043,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g18_920ffa3498",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 18,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.6329403566354532,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g19_f9edb19fd4",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 19,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g20_ffa53da92a",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 20,
+          "infinite_penalty_count": 0,
+          "mean_margin": 1.917657490290403e+17,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g21_6f8cf7adcb",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 21,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.6329403566354532,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_elliptic_agm_gamma_reduction_g22_4388ae3e3d",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 22,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.6329403566354532,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_elliptic_agm_gamma_reduction_g23_d05ee99752",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 23,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.6329403566354532,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        },
+        {
+          "best_candidate_id": "astV_nesterenko_eisenstein_conditional_lift_g24_5d4e6e88c8",
+          "best_margin": -1.0,
+          "best_track": "V_nesterenko_modular",
+          "finite_count": 8,
+          "generation": 24,
+          "infinite_penalty_count": 0,
+          "mean_margin": -0.7552935710903022,
+          "niche_count": 3,
+          "total_evaluated": 8,
+          "track_counts": {
+            "V_nesterenko_modular": 8
+          }
+        }
+      ],
+      "diophantine_reports_indexed": 4,
+      "generations_executed": 25,
+      "generations_requested": 25,
+      "negative_constraints": [
+        "[A_auxiliary_squeeze | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=3.706e+19, worst_margin=9.926e+19] For A_auxiliary_squeeze targeting tet4_pi, asymptotic squeeze failed (margin=9.92628e+19, log_upper=9.92628e+19, log_lower=0); explore parameter regimes where analytic upper-bound decay outpaces Siegel/Liouville integrality lower bounds.",
+        "[A_auxiliary_squeeze | ASYMPTOTIC_SQUEEZE_FAILURE | count=2, best_margin=3.706e+19, worst_margin=9.926e+19] For A_auxiliary_squeeze targeting tet4_pi, asymptotic squeeze failed (margin=3.70579e+19, log_upper=3.70579e+19, log_lower=0); explore parameter regimes where analytic upper-bound decay outpaces Siegel/Liouville integrality lower bounds.",
+        "[A_auxiliary_squeeze | ZERO_ESTIMATE_FAILURE | count=1] For A_auxiliary_squeeze targeting tet4_pi, reject trivial/identically vanishing constructions (A_m == 0); attach an explicit non-vanishing certificate (Wronskian / multiplicity zero estimate or 500-dps interval lower bound > 0) before emitting.",
+        "[B_algebraic_independence | AMBIGUOUS_PERIOD_BRANCH | count=1, best_margin=-1, worst_margin=-1] For B_algebraic_independence targeting tet4_pi, candidate invoked a 2*pi-periodic Euler identity (e.g. exp(i*x) + 1 = 0) without branch pinning and survived on [odd_multiple_pi_3pi (odd_multiple_pi), odd_multiple_pi_5pi (odd_multiple_pi), odd_multiple_pi_neg_pi (odd_multiple_pi)]; require explicit branch pinning `branch_pinning_condition='3 < x < 4'` (minimal positive half-period enclosure) or a non-periodic analytic identity (such as Nesterenko's q = exp(-2*x) modular relation or Gamma(1/2)^2 = x) to exclude (2k+1)*pi decoys.",
+        "[B_algebraic_independence | ASYMPTOTIC_SQUEEZE_FAILURE | count=3, best_margin=1, worst_margin=1] For B_algebraic_independence targeting tet4_pi, hypothesis rank/transcendence-degree deficit remains non-negative (margin=1); pivot from rank-deficient 4/6-exponentials templates toward restricted 5-tuple Tower-Schanuel, single-step lift from AlgebraicIndependent {pi, tet2, tet3}, or unconditional Lindemann-Weierstrass consequences (Irrational tet3_pi, Transcendental(tet3_pi*ln pi)).",
+        "[B_algebraic_independence | MISSING_PI_IDENTITY | count=1, best_margin=0, worst_margin=0] For B_algebraic_independence targeting tet4_pi, require an explicit defining analytic identity of pi (uses_pi_identity=True, non-empty residual_expr_sympy such as 'exp(I*x) + 1' vanishing at x=pi, step_depends_on_euler_period=True) and forbid transcendence-only arguments that ignore exp(i*pi) = -1.",
+        "[C_sublinear_fractional | ASYMPTOTIC_SQUEEZE_FAILURE | count=4, best_margin=1.534e+18, worst_margin=1.534e+18] For C_sublinear_fractional targeting tet4_pi, sublinear continued-fraction / fractional resolution barrier persists (margin=1.53413e+18 vs tet3*ln(pi) ~ 1.534e18); pair convergents of tet3_pi with conditional linear-forms-in-logarithms exclusion bridges |q*ln(N) - p*ln(pi)| or unconditional height/digit enclosures."
+      ],
+      "negative_constraints_count": 7,
+      "obstructions_logged": 1,
+      "passed_candidate_ids": [
+        "astV_nesterenko_eisenstein_conditional_lift_g00_e980f8a561",
+        "astV_elliptic_agm_gamma_reduction_g00_39612e768b",
+        "astV_eisenstein_ramanujan_pinning_bridge_g00_7ab5cb4be6",
+        "astV_nesterenko_modular_decoupling_barrier_g00_7d17af7cbf"
+      ],
+      "recorded_at": "2026-11-28T14:44:42.106313+00:00",
+      "rejected_candidate_ids": []
+    }
+  ],
   "schema_version": "1.0",
-  "updated_at": "2026-11-28T06:59:41.892867+00:00"
+  "updated_at": "2026-11-28T14:44:42.106769+00:00"
 }

@@ -1,0 +1,20 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-28T15:08:31.580862+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/GelfondSchneider.lean",
+  "notes": "Rung 5 Gold Milestone: Unconditional Complex and Real Gelfond-Schneider Theorem (Schneider's derivative-free auxiliary exponential-polynomial method via NumberField.house Siegel's lemma, Liouville norm lower bound, removable-singularity zero factorization, and Schwarz maximum-modulus interpolation). Discharges Round 1's GelfondSchneiderProp hypothesis completely, proving unconditionally: (1) exists_transcendental_tet2_eq_two (transcendental fake-pi decoy with T^T = 2), (2) Hilbert's 7th problem 2^sqrt(2), and (3) Gelfond's constant e^pi. Kernel axioms audited: [propext, Classical.choice, Quot.sound] only.",
+  "result_id": "r2_tr_gelfond_schneider",
+  "rung": 5,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.gelfond_schneider_complex",
+    "PiTower.gelfond_schneider_real",
+    "PiTower.exists_transcendental_tet2_eq_two",
+    "PiTower.transcendental_two_rpow_sqrt_two",
+    "PiTower.transcendental_exp_pi"
+  ],
+  "zero_sorry_verified": true
+}

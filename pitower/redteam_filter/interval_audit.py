@@ -1,8 +1,8 @@
-"""500-digit mpmath.iv rigorous interval arithmetic fuzzer and zero-estimate auditor.
+"""High-precision (500 to 2000+ dps) mpmath.iv rigorous interval arithmetic fuzzer and zero-estimate auditor.
 
 Evaluates every InequalityCheckSpec across its parameter_sweep using rigorous interval
-enclosures at 500 decimal digits (no float truncation of decimal literals). Also enforces
-non-vanishing / zero-estimate checks on FitnessMetrics.
+enclosures at 500–2000 decimal digits (no float truncation of decimal literals). Also enforces
+non-vanishing / zero-estimate checks on FitnessMetrics and rigorous branch-pin verification.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import ast
 import io
 import itertools
 import math
+import re
 import tokenize
 from typing import Any
 
@@ -21,6 +22,12 @@ from contracts.schemas import CandidateRecord, InequalityCheckSpec, IntervalAudi
 from redteam_filter.prove_tet3_nonint import iv_workdps
 
 MAX_SWEEP_POINTS_PER_CHECK = 512
+DEFAULT_PRECISION_DPS = 500
+HIGH_PRECISION_DPS = 2000
+MAX_PRECISION_DPS = 2000
+
+_NUMERIC_STR_RE = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$")
+_LONG_DIGIT_LITERAL_RE = re.compile(r"\d{80,}")
 
 IV_REAL_TYPE = type(iv.mpf(1))
 IV_COMPLEX_TYPE = type(iv.mpc(0, 1))
@@ -151,6 +158,32 @@ def _iv_atan(x: iv.mpf) -> iv.mpf:
     return iv.mpf([a_lo, a_hi])
 
 
+def _iv_asin(x: iv.mpf) -> iv.mpf:
+    """Monotone interval enclosure for asin(x) on [-1, 1] with outward safety pad."""
+    lo, hi = _iv_real_endpoints(x)
+    if lo < -1 or hi > 1:
+        raise ValueError("asin requires interval inside [-1, 1]")
+    dps = iv.dps
+    with mp.workdps(dps + 30):
+        eps = mp.mpf(10) ** (-(dps + 15))
+        a_lo = mp.asin(lo) - eps
+        a_hi = mp.asin(hi) + eps
+    return iv.mpf([a_lo, a_hi])
+
+
+def _iv_acos(x: iv.mpf) -> iv.mpf:
+    """Antitone interval enclosure for acos(x) on [-1, 1] with outward safety pad."""
+    lo, hi = _iv_real_endpoints(x)
+    if lo < -1 or hi > 1:
+        raise ValueError("acos requires interval inside [-1, 1]")
+    dps = iv.dps
+    with mp.workdps(dps + 30):
+        eps = mp.mpf(10) ** (-(dps + 15))
+        a_lo = mp.acos(hi) - eps
+        a_hi = mp.acos(lo) + eps
+    return iv.mpf([a_lo, a_hi])
+
+
 def _iv_factorial(x: iv.mpf) -> iv.mpf:
     lo, hi = _iv_real_endpoints(x)
     if lo == hi and lo == mp.floor(lo) and lo >= 0:
@@ -193,11 +226,9 @@ def _build_iv_env(
     params = extra_params or {}
 
     x_val = _to_iv_number(params["x"]) if "x" in params else pi_val
-    tet1 = x_val
-    tet2 = x_val ** x_val
-    tet3 = x_val ** tet2
-    log_x = iv.log(x_val) if (isinstance(x_val, IV_REAL_TYPE) and (x_val > 0) is True) else iv.mpf(0)
-    log_tet4 = tet3 * log_x
+    is_real_pos = isinstance(x_val, IV_REAL_TYPE) and (x_val > 0) is True
+    safe_tet_base = is_real_pos and ((x_val <= iv.mpf("4.5")) is True)
+
     ln10 = iv.log(iv.mpf(10))
     ln2 = iv.log(iv.mpf(2))
 
@@ -208,26 +239,32 @@ def _build_iv_env(
         "E": e_val,
         "I": iv.mpc(0, 1),
         "i": iv.mpc(0, 1),
-        "tet1": tet1,
-        "tet2": tet2,
-        "tet3": tet3,
-        "log_tet4": log_tet4,
-        "ln_tet4": log_tet4,
-        "log10_tet4": log_tet4 / ln10,
-        "log2_tet4": log_tet4 / ln2,
+        "tet1": x_val,
         "ln_pi": iv.log(pi_val),
         "log_pi": iv.log(pi_val),
     }
 
-    # Lazily add tet4 only if x_val > 0 (computable in mpmath.iv via exp(log_tet4))
-    if isinstance(x_val, IV_REAL_TYPE) and (x_val > 0) is True:
-        variables["tet4"] = iv.exp(log_tet4)
+    if safe_tet_base:
+        tet2 = x_val ** x_val
+        tet3 = x_val ** tet2
+        log_x = iv.log(x_val)
+        log_tet4 = tet3 * log_x
+        variables["tet2"] = tet2
+        variables["tet3"] = tet3
+        variables["log_tet4"] = log_tet4
+        variables["ln_tet4"] = log_tet4
+        variables["log10_tet4"] = log_tet4 / ln10
+        variables["log2_tet4"] = log_tet4 / ln2
+        if (log_tet4 < iv.mpf(10000)) is True:
+            variables["tet4"] = iv.exp(log_tet4)
 
     for key, raw_val in params.items():
         if key == "x":
             continue
         if isinstance(raw_val, (int, float, mp.mpf, IV_REAL_TYPE, IV_COMPLEX_TYPE)) and not isinstance(raw_val, bool):
             variables[key] = _to_iv_number(raw_val)
+        elif isinstance(raw_val, str) and _NUMERIC_STR_RE.match(raw_val.strip()):
+            variables[key] = iv.mpf(raw_val.strip())
 
     functions: dict[str, Any] = {
         "_num": lambda s: iv.mpf(s),
@@ -243,6 +280,8 @@ def _build_iv_env(
         "sinh": lambda z: (iv.exp(z) - iv.exp(-z)) / 2,
         "cosh": lambda z: (iv.exp(z) + iv.exp(-z)) / 2,
         "tanh": lambda z: (iv.exp(z) - iv.exp(-z)) / (iv.exp(z) + iv.exp(-z)),
+        "asin": _iv_asin,
+        "acos": _iv_acos,
         "atan": _iv_atan,
         "abs": abs,
         "fabs": abs,
@@ -258,7 +297,9 @@ def _build_iv_env(
         "dist_int": _iv_dist_int,
         "factorial": _iv_factorial,
         "gamma": iv.gamma,
+        "Gamma": iv.gamma,
         "lgamma": _iv_lgamma,
+        "agm": iv.agm,
         "tetration": _iv_tetration,
     }
     return variables, functions
@@ -415,11 +456,170 @@ def has_zero_estimate_violation(candidate: CandidateRecord) -> bool:
     return len(cert) == 0
 
 
+def resolve_precision_dps(
+    candidate: CandidateRecord,
+    requested_dps: int | None = None,
+) -> int:
+    """Resolve interval audit precision (500 to 2000 dps) from request or candidate metadata."""
+    if requested_dps is not None:
+        return max(50, min(int(requested_dps), MAX_PRECISION_DPS))
+
+    params = candidate.parameters or {}
+    cert_dps = params.get("cert_dps", DEFAULT_PRECISION_DPS)
+    if isinstance(cert_dps, (int, float)) and not isinstance(cert_dps, bool) and cert_dps > DEFAULT_PRECISION_DPS:
+        return HIGH_PRECISION_DPS
+
+    pslq_dps = params.get("pslq_dps", 0)
+    if isinstance(pslq_dps, (int, float)) and not isinstance(pslq_dps, bool) and pslq_dps > DEFAULT_PRECISION_DPS:
+        return HIGH_PRECISION_DPS
+
+    for depth_key in ("cf_depth", "num_quotients", "cf_quotients"):
+        depth_val = params.get(depth_key, 0)
+        if isinstance(depth_val, (int, float)) and not isinstance(depth_val, bool) and depth_val >= 50:
+            return HIGH_PRECISION_DPS
+
+    for spec in candidate.inequalities:
+        for text in (spec.lhs_expr, spec.rhs_expr):
+            if _LONG_DIGIT_LITERAL_RE.search(text):
+                return HIGH_PRECISION_DPS
+
+    return DEFAULT_PRECISION_DPS
+
+
+def _negate_compare_op(op: ast.cmpop) -> str | None:
+    if isinstance(op, ast.Lt):
+        return ">="
+    if isinstance(op, ast.LtE):
+        return ">"
+    if isinstance(op, ast.Gt):
+        return "<="
+    if isinstance(op, ast.GtE):
+        return "<"
+    if isinstance(op, ast.Eq):
+        return "!="
+    if isinstance(op, ast.NotEq):
+        return "=="
+    return None
+
+
+def _compare_op_str(op: ast.cmpop) -> str | None:
+    if isinstance(op, ast.Lt):
+        return "<"
+    if isinstance(op, ast.LtE):
+        return "<="
+    if isinstance(op, ast.Gt):
+        return ">"
+    if isinstance(op, ast.GtE):
+        return ">="
+    if isinstance(op, ast.NotEq):
+        return "!="
+    if isinstance(op, ast.Eq):
+        return "=="
+    return None
+
+
+def _check_iv_eq(lhs: iv.mpf | iv.mpc, rhs: iv.mpf | iv.mpc) -> bool:
+    """Return True iff lhs and rhs are both degenerate identical intervals."""
+    if not _iv_is_finite(lhs) or not _iv_is_finite(rhs):
+        return False
+    return bool((lhs == rhs) is True)
+
+
+def _eval_pin_ast_node(
+    node: ast.AST,
+    variables: dict[str, iv.mpf | iv.mpc],
+    functions: dict[str, Any],
+) -> tuple[bool, bool]:
+    """Evaluate a boolean/comparison AST node returning (definitely_true, definitely_false)."""
+    if isinstance(node, ast.Expression):
+        return _eval_pin_ast_node(node.body, variables, functions)
+
+    if isinstance(node, ast.BoolOp):
+        parts = [_eval_pin_ast_node(v, variables, functions) for v in node.values]
+        if isinstance(node.op, ast.And):
+            return all(t for t, _ in parts), any(f for _, f in parts)
+        if isinstance(node.op, ast.Or):
+            return any(t for t, _ in parts), all(f for _, f in parts)
+        raise ValueError(f"Unsupported boolean operator in branch_pinning_condition: {type(node.op).__name__}")
+
+    if isinstance(node, ast.Compare):
+        cur = _eval_ast_node(node.left, variables, functions)
+        all_true = True
+        any_false = False
+        for op, comp in zip(node.ops, node.comparators):
+            nxt = _eval_ast_node(comp, variables, functions)
+            op_str = _compare_op_str(op)
+            neg_str = _negate_compare_op(op)
+            if op_str is None or neg_str is None:
+                raise ValueError(f"Unsupported comparison operator: {type(op).__name__}")
+            if op_str == "==":
+                ok_true = _check_iv_eq(cur, nxt)
+                ok_false, _ = _check_iv_relation(cur, nxt, "!=")
+            elif op_str == "!=":
+                ok_true, _ = _check_iv_relation(cur, nxt, "!=")
+                ok_false = _check_iv_eq(cur, nxt)
+            else:
+                ok_true, _ = _check_iv_relation(cur, nxt, op_str)
+                ok_false, _ = _check_iv_relation(cur, nxt, neg_str)
+            all_true = all_true and ok_true
+            any_false = any_false or ok_false
+            cur = nxt
+        return all_true, any_false
+
+    raise ValueError(
+        f"branch_pinning_condition must be a comparison or conjunction, got {type(node).__name__}"
+    )
+
+
+def evaluate_branch_pin_iv(
+    cond_str: str,
+    x_val: mp.mpf | None = None,
+    precision_dps: int = 530,
+) -> tuple[bool, bool, str | None]:
+    """Evaluate a branch_pinning_condition in mpmath.iv at `x_val` (defaults to `iv.pi`).
+
+    Returns:
+        (definitely_true, definitely_false, error_message)
+    """
+    cleaned = (cond_str or "").strip()
+    if not cleaned:
+        return False, False, "Empty branch_pinning_condition."
+    if "__" in cleaned or "import" in cleaned or "lambda" in cleaned:
+        return False, False, "Forbidden construct in branch_pinning_condition."
+
+    normalized = cleaned.replace("∧", " and ").replace("&&", " and ").replace(";", " and ")
+    try:
+        rewritten = _rewrite_numeric_literals(normalized)
+        tree = ast.parse(rewritten, mode="eval")
+    except Exception as exc:
+        return False, False, f"Failed to parse branch_pinning_condition '{cleaned}': {exc}"
+
+    names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    if "pi" in names:
+        return False, False, (
+            f"branch_pinning_condition '{cleaned}' circularly references literal `pi`."
+        )
+    if "x" not in names:
+        return False, False, (
+            f"branch_pinning_condition '{cleaned}' does not depend on variable `x`."
+        )
+
+    try:
+        with iv_workdps(precision_dps):
+            params = {"x": x_val} if x_val is not None else {}
+            variables, functions = _build_iv_env(params)
+            def_true, def_false = _eval_pin_ast_node(tree, variables, functions)
+            return def_true, def_false, None
+    except Exception as exc:
+        return False, False, f"Error evaluating branch_pinning_condition '{cleaned}': {exc}"
+
+
 def audit_intervals(
     candidate: CandidateRecord,
-    precision_dps: int = 500,
+    precision_dps: int | None = None,
 ) -> IntervalAuditOutcome:
     """Audit all InequalityCheckSpec entries and zero-estimate claims at `precision_dps`."""
+    resolved_dps = resolve_precision_dps(candidate, requested_dps=precision_dps)
     failures: list[dict[str, Any]] = []
     checks_run = 0
 
@@ -437,15 +637,16 @@ def audit_intervals(
             }
         )
 
-    # Base numeric parameters from candidate.parameters
-    base_params: dict[str, Any] = {
-        k: v
-        for k, v in (candidate.parameters or {}).items()
-        if isinstance(v, (int, float)) and not isinstance(v, bool)
-    }
+    # Base numeric parameters from candidate.parameters (including large numeric strings)
+    base_params: dict[str, Any] = {}
+    for k, v in (candidate.parameters or {}).items():
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            base_params[k] = v
+        elif isinstance(v, str) and _NUMERIC_STR_RE.match(v.strip()):
+            base_params[k] = v.strip()
 
     # 2. Interval-fuzz every InequalityCheckSpec across parameter_sweep
-    with iv_workdps(precision_dps):
+    with iv_workdps(resolved_dps):
         for spec in candidate.inequalities:
             sweep_points = _iter_sweep_points(spec.parameter_sweep)
             try:
@@ -507,16 +708,16 @@ def audit_intervals(
     all_passed = len(failures) == 0
     if all_passed:
         summary = (
-            f"All {checks_run} interval & zero-estimate check(s) certified at {precision_dps} dps."
+            f"All {checks_run} interval & zero-estimate check(s) certified at {resolved_dps} dps."
         )
     else:
         summary = (
-            f"{len(failures)} failure(s) out of {checks_run} check(s) at {precision_dps} dps: "
+            f"{len(failures)} failure(s) out of {checks_run} check(s) at {resolved_dps} dps: "
             + "; ".join(f"{f['check_name']} ({f['failure_type']})" for f in failures[:5])
         )
 
     return IntervalAuditOutcome(
-        precision_dps=precision_dps,
+        precision_dps=resolved_dps,
         all_passed=all_passed,
         checks_run=checks_run,
         failures=failures,

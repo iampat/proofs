@@ -1,4 +1,4 @@
-"""PiTower Redteam Filter — deterministic fake-pi decoy gate and 500-digit interval auditor."""
+"""PiTower Redteam Filter — hardened fake-pi decoy gate, sandbox gate, and 500–2000-digit interval auditor."""
 
 from __future__ import annotations
 
@@ -10,8 +10,13 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "evaluate_decoy_gate": ("redteam_filter.decoy_bases", "evaluate_decoy_gate"),
     "get_decoy_suite": ("redteam_filter.decoy_bases", "get_decoy_suite"),
     "audit_intervals": ("redteam_filter.interval_audit", "audit_intervals"),
+    "evaluate_branch_pin_iv": ("redteam_filter.interval_audit", "evaluate_branch_pin_iv"),
     "evaluate_iv_expression": ("redteam_filter.interval_audit", "evaluate_iv_expression"),
+    "resolve_precision_dps": ("redteam_filter.interval_audit", "resolve_precision_dps"),
     "prove_tet2_and_tet3_nonint": ("redteam_filter.prove_tet3_nonint", "prove_tet2_and_tet3_nonint"),
+    "SandboxAuditResult": ("redteam_filter.sandbox_gate", "SandboxAuditResult"),
+    "audit_program_ast": ("redteam_filter.sandbox_gate", "audit_program_ast"),
+    "run_sandbox_gate": ("redteam_filter.sandbox_gate", "run_sandbox_gate"),
     "evaluate_candidate": ("redteam_filter.gatekeeper", "evaluate_candidate"),
     "evaluate_candidate_file": ("redteam_filter.gatekeeper", "evaluate_candidate_file"),
     "evaluate_candidates_dir": ("redteam_filter.gatekeeper", "evaluate_candidates_dir"),
