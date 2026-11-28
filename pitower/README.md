@@ -1,5 +1,17 @@
 # PiTower: Neuro-Symbolic Discovery System for ${}^4\pi = \pi^{\pi^{\pi^\pi}}$
 
+## Summary
+
+**Question:** Is ${}^4\pi = \pi^{\pi^{\pi^\pi}}$ (evaluated top-down) an integer?
+
+- **Status:** Still **open** unconditionally—direct computation is out of reach (${}^4\pi$ has **666,262,452,970,848,504 digits**), and our evolutionary search mapped the exact analytic, exponential-matrix, and continued-fraction barriers blocking existing techniques.
+- **What we proved (58 Lean 4 theorems, 0 `sorry`):**
+  - **Unconditionally:** ${}^n\pi$ and ${}^{n+1}\pi$ can never both be integers (using our Lean proof of $\pi$'s transcendence); if ${}^4\pi = N \in \mathbb{Z}$, then ${}^3\pi$ is irrational, ${}^3\pi \ln \pi$ is transcendental, and $N > 3^{3^{27}}$.
+  - **Conditionally:** Schanuel's Conjecture—and a strictly weaker 4-tuple restriction (`TowerSchanuelUpTo4`)—implies ${}^4\pi$ is transcendental and not an integer.
+- **Guardrail & Numerics:** 500-digit interval arithmetic certifies $36 < {}^2\pi < 37$ and $1340164183006357435 < {}^3\pi < 1340164183006357436$, while a fake-$\pi$ decoy filter rejects any argument that omits $e^{i\pi} = -1$.
+
+---
+
 A neuro-symbolic mathematical discovery repository investigating whether the fourth tetration of $\pi$ (${}^4\pi = \pi^{\pi^{\pi^\pi}}$, evaluated top-down / right-associatively) belongs to $\mathbb{Z}$, combining evolutionary witness search, adversarial fake-$\pi$ decoy & 500-digit interval filtering, formal Lean 4 + Mathlib verification, and an append-only 4-rung curriculum memory.
 
 See [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md) for the full empirical and formal report.
