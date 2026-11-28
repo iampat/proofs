@@ -14,7 +14,7 @@
 
 A neuro-symbolic mathematical discovery repository investigating whether the fourth tetration of $\pi$ (${}^4\pi = \pi^{\pi^{\pi^\pi}}$, evaluated top-down / right-associatively) belongs to $\mathbb{Z}$, combining evolutionary witness search, adversarial fake-$\pi$ decoy & 500-digit interval filtering, formal Lean 4 + Mathlib verification, and an append-only 4-rung curriculum memory.
 
-See [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md) for the full empirical and formal report.
+See [curriculum_memory/DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md) for the Round 1 report, and [ROUND2_PROPOSAL.md](ROUND2_PROPOSAL.md) + [ROUND2_HANDOFF.md](ROUND2_HANDOFF.md) for the Round 2 frontier plan and multi-model swarm execution playbook.
 
 ## Key Results Summary
 
