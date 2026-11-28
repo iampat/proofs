@@ -1,0 +1,1601 @@
+{
+ "schema": "pitower.frozen_round.v1",
+ "project": "pitower",
+ "round": 3,
+ "document_status": "FROZEN",
+ "freeze_tag": "freeze/pitower-round-3",
+ "date": "2026-11-28",
+ "oracle": {
+  "family": "claude",
+  "model": "claude-fable-5-2",
+  "role": "Statement (O1) and Oracle Owner of FrozenRound3.lean, FrozenRound3Check.lean and this manifest (Phase 0, step I0.3)",
+  "authored_against_commit": "a8a57e24a012c159ba2ddd91ac9b9bdcaad23dca"
+ },
+ "protocol_1": {
+  "date": "2026-11-28",
+  "summary": "Two blind drafts were derived from Part I alone and saved before they were compared. The Coordinator diffed them and recorded the reconciliation. FrozenRound3.lean and this manifest are the reconciled outcome.",
+  "drafts": {
+   "claude": {
+    "model": "claude-fable-5-2",
+    "branch": "t3/pitower-round3-blind-derivation",
+    "head_commit": "cecca7096c9c79ddfd198df43fdae09fcd9df3ea",
+    "lean_file_commit": "b59267ac7df9eace168cfd527019e576577bac30",
+    "lean_file_commit_time": "2026-11-28 12:42:22 local",
+    "base_commit": "ba2cffb49df45b675715208839fc36cb05c8a0eb",
+    "lean_file_sha256": "5032221fb500148b14e25f3b733826e4306cbb5ac777121dcaece8feb8b8ae68",
+    "part_one_hashed_by_the_draft": "Part I before the corrections D1-D6 (whole-file SHA-256 f3276623dbb635496a62f08da0ca3d485f431128595b3bb75e18cb3339626e18)"
+   },
+   "gemini": {
+    "model": "gemini-4-carbon-high",
+    "record": "protocol1_gemini_draft.md, a Coordinator scratch record that is not committed to this repository",
+    "sha256": "6e924a501b8159c5ed88f3e1fb518cdea423654f848c87ad8288ed1a912bad39",
+    "bytes": 12392,
+    "file_time": "2026-11-28 12:31:09 local, as seen by the Oracle; earlier than the first claude draft commit"
+   }
+  },
+  "reconciliation": {
+   "record": "protocol1_reconciliation.md, a Coordinator scratch record that is not committed to this repository",
+   "sha256": "8cdc423f34f6a6a21017e1f41ff49b296f0af7343903b96c120f44192ea6e2ba",
+   "bytes": 2730,
+   "file_time": "2026-11-28 13:11:33 local, as seen by the Oracle; later than both drafts",
+   "agreeing": [
+    "tetration",
+    "T_T1_1a",
+    "T_T1_1b",
+    "T_T1_1c",
+    "T_T1_2",
+    "T_T1_3",
+    "T_T1_4a",
+    "T_T1_4b",
+    "T_T2_3a",
+    "T_T2_3b",
+    "T_T2_3c",
+    "T_T2_3d"
+   ],
+   "agreeing_note": "The record calls these an exact match. The two texts differ in form (the gemini draft writes non-integrality through a helper predicate and orders the binders of T1_1c differently); the Oracle proved them equivalent in Lean (see lean.verification).",
+   "differences_resolved": [
+    {
+     "ids": [
+      "T2_1a_i",
+      "T2_1a_ii"
+     ],
+     "gemini": "base quantified over ℚ; part (ii) written as 'for every N ≤ 1 the tower is not N'",
+     "claude": "base quantified over ℝ; part (ii) written as 'every integer value is at least 2'",
+     "adopted": "claude (implies the gemini form)"
+    },
+    {
+     "ids": [
+      "T2_1a_iii"
+     ],
+     "gemini": "N : ℕ with 2 ≤ N",
+     "claude": "N : ℤ with 2 ≤ N",
+     "adopted": "claude (Part I says 'every integer N ≥ 2'; implies the gemini form)"
+    },
+    {
+     "ids": [
+      "T2_2"
+     ],
+     "gemini": "Schanuel instance as an algebraically independent triple among the six numbers, over ℂ",
+     "claude": "Schanuel instance as transcendence degree at least 3 of the generated field, over ℝ (SchanuelAt)",
+     "adopted": "claude"
+    }
+   ],
+   "witnesses": "All 22 W_<id>_<tag> specifications of the claude draft were adopted. The gemini draft listed its counter-instances informally.",
+   "T1_5": "KEEP CLOSED, unanimous",
+   "part_one_corrections": "D1-D6, applied to Part I before the hashes were computed (see part_one_discrepancies)"
+  },
+  "recommendation": "Commit both scratch records to the repository so that the two SHA-256 values above can be checked by a later reader.",
+  "claude_draft_blinding": {
+   "read": [
+    "CLAUDE.md",
+    "pitower/purposes_round3.md lines 1-140 (Part I is lines 5-140)"
+   ],
+   "not_read": [
+    "any .lean file under pitower/formal_lean/PiTower/Verified/ (the directory was not listed either)",
+    "Part II of pitower/purposes_round3.md",
+    "the other family's draft"
+   ],
+   "deviations": [
+    "Lines 1-4 of purposes_round3.md (the invocation line and a separator) were read together with Part I.",
+    "A grep for '^# PART' displayed the Part II header line (line 143) and nothing else of Part II.",
+    "Directory names inside the main checkout's .lake folder were listed once to locate the toolchain.",
+    "File names under pitower/contracts/ were listed, which shows Round 1-2 result names. After the Lean commit, the first 60 lines of pitower/contracts/test_schemas.py and grep hits from pitower/contracts/schemas.py and pitower/Makefile were displayed, to check that the new manifest would not be picked up by an existing schema test. No contract JSON record was opened.",
+    "The task brief itself supplied Lean-style signatures for T1_1c, T1_2, T1_3, T1_4b, T2_3c and T2_3d; they were checked independently against Part I and adopted without change."
+   ],
+   "external_lean_repositories": "None was opened before commit b59267a. Afterwards only metadata, READMEs and documentation tables were read through the GitHub API; no repository was cloned. No Lean statement or proof of the Six Exponentials Theorem was read. The comparator statements PiExponent.lean and Catalan.lean of openai/math (Track III subject matter) were read."
+  }
+ },
+ "lean": {
+  "file": "pitower/formal_lean/PiTower/Verified/FrozenRound3.lean",
+  "module": "PiTower.Verified.FrozenRound3",
+  "namespace": "PiTower.FrozenRound3",
+  "check_file": "pitower/formal_lean/PiTower/Verified/FrozenRound3Check.lean",
+  "check_module": "PiTower.Verified.FrozenRound3Check",
+  "imports": [
+   "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+   "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+   "Mathlib.Analysis.SpecialFunctions.Exp",
+   "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+   "Mathlib.Analysis.Real.Pi.Bounds",
+   "Mathlib.Analysis.Real.Sqrt",
+   "Mathlib.NumberTheory.Real.Irrational",
+   "Mathlib.RingTheory.Algebraic.Basic",
+   "Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis",
+   "Mathlib.FieldTheory.IntermediateField.Adjoin.Basic",
+   "Mathlib.LinearAlgebra.LinearIndependent.Defs"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "contents": {
+   "helpers": [
+    "tetration",
+    "SchanuelAt"
+   ],
+   "target_defs": 15,
+   "witness_defs": 22,
+   "theorems": 0,
+   "proofs": 0
+  },
+  "naming": {
+   "target_definition": "PiTower.FrozenRound3.T_<id> (a def of type Prop in module PiTower.Verified.FrozenRound3)",
+   "target_check_theorem": "PiTower.FrozenRound3.frozen_<id> : T_<id> (a theorem in module PiTower.Verified.FrozenRound3Check; required exactly when the target's status is 'proved'; that module may declare nothing else)",
+   "witness_definition": "PiTower.FrozenRound3.<name>, with <name> = W_<id>_<tag> (a def of type Prop in module PiTower.Verified.FrozenRound3)",
+   "witness_theorem": "PiTower.O3Witnesses.o3_<name> : PiTower.FrozenRound3.<name> (a theorem in module PiTower.Verified.O3Witnesses; this is the name Gate 5 looks up when a witness row has status 'proved')",
+   "comparator": "Gate 6 requires 'PiTower.FrozenRound3.frozen_<id>' in formal_lean/comparator.json theorem_names for every proved Lean target."
+  },
+  "import_header": {
+   "permanent": true,
+   "why": "Lean accepts imports only at the top of a file, Gate 6 accepts only byte-for-byte prefix extensions of this file, and Gate 5 requires every T_<id> and W_<name> to be defined in this module. So the import list cannot grow after the freeze tag. The staged T4_2 statement and every amendment T_<id>_v2 may use only declarations reachable from these imports.",
+   "transitive_modules": 4358,
+   "transitive_mathlib_modules": 2348,
+   "reachable_examples": [
+    "Algebra.trdeg",
+    "AlgebraicIndependent",
+    "IsTranscendenceBasis",
+    "IntermediateField.adjoin",
+    "Module.finrank",
+    "Module.rank",
+    "Submodule.span",
+    "LinearIndependent",
+    "AddSubgroup.zmultiples",
+    "AddMonoidHom",
+    "MonoidHom",
+    "Units",
+    "Multiplicative",
+    "Polynomial",
+    "MvPolynomial",
+    "FractionRing",
+    "TensorProduct",
+    "Cardinal",
+    "Complex.exp",
+    "Complex.log"
+   ],
+   "not_reachable_examples": [
+    "IsAlgClosed",
+    "AlgebraicClosure",
+    "IsAlgClosure",
+    "RatFunc",
+    "FirstOrder.Language"
+   ],
+   "alternative_offered": "Three further Mathlib imports (FieldTheory.IsAlgClosed.AlgebraicClosure, FieldTheory.AlgebraicClosure, Analysis.Complex.Polynomial.Basic) make IsAlgClosed, AlgebraicClosure, IsAlgClosure, the relative algebraicClosure and the instance Complex.isAlgClosed reachable (4784 modules, 2774 from Mathlib). The library root already loads all three (4933 modules, 2909 from Mathlib), so they add nothing to a whole-library replay. All 39 definitions elaborate to identical terms with or without them. Adding them is possible only before the freeze tag and needs both families."
+  },
+  "verification": [
+   "Run by the Oracle on 2026-11-28 on the committed bytes, with Lean 4.36.0 and the pinned Mathlib build.",
+   "Elaboration of FrozenRound3.lean: exit 0, no output. Elaboration of FrozenRound3Check.lean against it: exit 0, no output.",
+   "Gate 4 forbidden-token regex over the whole of PiTower/Verified/ including both files: no match (grep exit status 1).",
+   "The file body from the namespace line to the end is byte-identical to the claude blind draft (12536 bytes); only the header comment and the import list changed.",
+   "Import-set independence: the 39 definitions were elaborated under 'import Mathlib' and under the import list above. 35 are syntactically identical terms. T_T1_4a, W_T1_4a_x_indep and W_T1_4a_y_indep differ only in an instance path (NormedField.toNormedCommRing through Complex.instNormedField here; CommCStarAlgebra.toNormedCommRing under 'import Mathlib'), SchanuelAt only in an embedded proof term; each of the four is equal to its counterpart by rfl. A Lean file proving all 39 equalities between the two elaborations compiles with exit 0.",
+   "Other family's draft: the twelve signatures the reconciliation record lists as agreeing were compiled from the gemini draft and proved equivalent to the frozen definitions: tetration by induction, seven statements by Iff.rfl, T2_3a, T2_3b and T2_3d after identifying the two copies of tetration, and T1_1c after also reordering binders. The frozen T2_1a_i, T2_1a_ii and T2_1a_iii each imply the gemini form. The two T2_2 forms were not compared in Lean.",
+   "Non-vacuity: all 22 witness specifications, and the targets T_T2_1a_i and T_T2_1a_ii, were proved again in scratch files against the committed file; '#print axioms' reported only propext, Classical.choice, Quot.sound for each. These scratch proofs are not part of the repository."
+  ],
+  "notes": [
+   "The file is a classic (non-module-system) Lean file, like the other Verified modules. Under lake each Mathlib import prints a warning that Mathlib is designed for the module system. The 'module' keyword is deliberately absent: it would hide the bodies of the T_<id> definitions from the check module.",
+   "The same statement text can elaborate to different instance paths under a different import set. A builder should therefore state its final theorem as the frozen constant itself (for example 'theorem six_exponentials : PiTower.FrozenRound3.T_T1_4a := by unfold PiTower.FrozenRound3.T_T1_4a; ...') and not as a re-typed copy of the statement.",
+   "The inlined PiTower.FrozenRound3.tetration is a different constant from the Round 1-2 PiTower.tetration. Proofs must be about the frozen one.",
+   "PiTower.lean must import PiTower.Verified.FrozenRound3 and PiTower.Verified.FrozenRound3Check (Gate 5). That file belongs to the Coordinator."
+  ]
+ },
+ "hashes": {
+  "frozen_lean_sha256": "3f7a03758d34186280936f85f2891d95d99e176acb4a119c30cdbbb89808f63f",
+  "lean_toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+  "lake_manifest_sha256": "68a4f04e19af040f6b774cf0bbba49bdfcad289b007c22313ffffa7c3737fcf4",
+  "purposes_part1_sha256": "12f5bc49fcf4d690efd3ef93d3b18cd6d26671ab52715815c93133646b756b91"
+ },
+ "hash_inputs": {
+  "note": "Informational. Gate 6 reads only the four fields of 'hashes'.",
+  "computed_on": "the tree of commit a8a57e24a012c159ba2ddd91ac9b9bdcaad23dca plus the Oracle files",
+  "frozen_lean": {
+   "path": "pitower/formal_lean/PiTower/Verified/FrozenRound3.lean",
+   "bytes": 15172,
+   "rule": "SHA-256 of the exact file bytes"
+  },
+  "lean_toolchain": {
+   "path": "pitower/formal_lean/lean-toolchain",
+   "bytes": 25,
+   "rule": "SHA-256 of the exact file bytes"
+  },
+  "lake_manifest": {
+   "path": "pitower/formal_lean/lake-manifest.json",
+   "bytes": 3125,
+   "rule": "SHA-256 of the exact file bytes"
+  },
+  "purposes_part1": {
+   "path": "pitower/purposes_round3.md",
+   "bytes": 23672,
+   "whole_file_bytes": 40855,
+   "whole_file_sha256": "3f32a81b25603de8eaf086b88ece7bc0d970da1786fcd3892eaecec0a7c8354d",
+   "rule": "extract_purposes_part1_bytes of scripts/verify_round_integrity.py: UTF-8 text with CRLF read as LF, from the start of the single line '# PART I — MATHEMATICAL PROBLEM, FRONTIER & GUARDRAILS' up to, not including, the single '# PART II' header line; trailing whitespace and one trailing '---' rule removed; one final LF appended."
+  },
+  "consequence": "Gate 6 compares these three non-Lean hashes with the working tree on every run, so lean-toolchain, lake-manifest.json and Part I cannot change for the rest of Round 3. Part II is not hashed."
+ },
+ "manifest_rules": {
+  "immutable_after_the_freeze_tag": [
+   "the bytes of FrozenRound3.lean (append-only)",
+   "per target: tier, evidence_class, expected_novelty_tag, external_human_gate, primary_target",
+   "the target list (no deletion); a refuted target stays refuted",
+   "hashes.lean_toolchain_sha256, hashes.lake_manifest_sha256, hashes.purposes_part1_sha256"
+  ],
+  "mutable_by_the_oracle": [
+   "per target: status (open to proved or refuted; staged_freeze to open at its staged tag), proof_symbol, counterexample_artifact",
+   "per witness: status, proof_symbol",
+   "hashes.frozen_lean_sha256 at a staged or amendment tag",
+   "descriptive fields"
+  ],
+  "oracle_policy_not_checked_by_a_gate": [
+   "A target is marked proved only when every witness named in its necessity list is proved.",
+   "Witness rows and necessity items are not deleted or weakened after the freeze tag; new ones are appended.",
+   "A target is marked proved only after its proof has passed a kernel replay (the sandboxed comparator of the Linux CI, or an equivalent replay of the project modules). On 2026-11-28 the local Gates 4 and 5 at commit a8a57e2 accepted a scratch declaration installed without kernel checking from a Verified module that had no direct metaprogramming import, so a green local Gate 5 alone is not evidence of a proof."
+  ]
+ },
+ "targets": [
+  {
+   "id": "T1_1a",
+   "deliverable": "T1.1",
+   "track": "I",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T1_1a",
+   "frozen_check_name": "frozen_T1_1a",
+   "mathematical_status": "theorem; elementary proof via unique factorization (q^p a perfect q-th power forces q ≥ 2^q)",
+   "statement_summary": "∀ r : ℚ, 0 < r → r ∉ ℤ → Irrational (r ^ r)",
+   "necessity": [
+    {
+     "hypothesis": "0 < r",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_1a_pos"
+    },
+    {
+     "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_1a_nonint"
+    }
+   ],
+   "o2": "irrationality over an infinite family; stated as a ∀-theorem over ℚ",
+   "kill_criteria": "Not promoted if the proof needs any hypothesis beyond the two frozen ones (STATEMENT–CLAIM MISMATCH). Protocol 3 after 2 failed strategies or 45 minutes.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T1_1b",
+   "deliverable": "T1.1",
+   "track": "I",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T1_1b",
+   "frozen_check_name": "frozen_T1_1b",
+   "mathematical_status": "theorem; one application of Gelfond–Schneider with base r and exponent r^r (algebraic, irrational by T1_1a)",
+   "statement_summary": "∀ r : ℚ, 0 < r → r ∉ ℤ → Transcendental ℚ (r ^ (r ^ r))",
+   "necessity": [
+    {
+     "hypothesis": "0 < r",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_1b_pos"
+    },
+    {
+     "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_1b_nonint"
+    }
+   ],
+   "o2": "transcendence over an infinite family; stated as a ∀-theorem over ℚ",
+   "kill_criteria": "Not promoted unless it rests on the in-house Gelfond–Schneider theorem with no added hypothesis. Depends on T1_1a.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T1_1c",
+   "deliverable": "T1.1",
+   "track": "I",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T1_1c",
+   "frozen_check_name": "frozen_T1_1c",
+   "mathematical_status": "theorem; corollary of T1_1a and T1_1b (height 1 is trivial)",
+   "statement_summary": "∀ r : ℚ, 0 < r → ∀ h ∈ {1,2,3}, tetration r h ∈ ℤ → r ∈ ℤ",
+   "necessity": [
+    {
+     "hypothesis": "0 < r",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_1c_pos"
+    },
+    {
+     "hypothesis": "h ∈ {1,2,3}: exclusion of h = 0",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_1c_height"
+    },
+    {
+     "hypothesis": "h ∈ {1,2,3}: upper restriction h ≤ 3",
+     "necessity": "open",
+     "citation": "Waldschmidt, Diophantine Approximation on Linear Algebraic Groups (2000), Ch. 1; Part I §1.2. Removing the restriction at h = 4 is exactly target T2_3a. Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof.",
+     "note": "Schanuel's conjecture predicts the statement for every h ≥ 1, so the restriction marks the reach of current proof techniques, not a known obstruction."
+    }
+   ],
+   "o2": "APPLIES and is met by the statement: ∀-theorem over all positive rationals (infinite family, unbounded values)",
+   "kill_criteria": "Counts only as the uniform ∀-statement; any proof that inspects digits or a floor of a tower value is rejected.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T1_2",
+   "deliverable": "T1.2",
+   "track": "I",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T1_2",
+   "frozen_check_name": "frozen_T1_2",
+   "mathematical_status": "theorem; Gelfond–Schneider at base -1 (logarithm i*pi) and exponent -i*a*log pi",
+   "statement_summary": "∀ a : ℝ, a ≠ 0 → a algebraic → log π algebraic → Transcendental ℚ (π ^ (a π))",
+   "necessity": [
+    {
+     "hypothesis": "a ≠ 0",
+     "necessity": "witness",
+     "level": "conclusion",
+     "witness": "W_T1_2_a_ne_zero",
+     "note": "A statement-level counter-instance would need log pi algebraic, which is conjecturally false."
+    },
+    {
+     "hypothesis": "IsAlgebraic ℚ a",
+     "necessity": "witness",
+     "level": "conclusion",
+     "witness": "W_T1_2_a_alg",
+     "note": "Same remark: only the conclusion-level form is provable."
+    },
+    {
+     "hypothesis": "IsAlgebraic ℚ (Real.log Real.pi)",
+     "necessity": "open",
+     "citation": "Waldschmidt (2000), Ch. 1: irrationality of log pi and of pi^pi is open; Part I §1.2. Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof.",
+     "note": "Dropping it asserts pi^(a*pi) transcendental for every nonzero real algebraic a, which is open. Schanuel's conjecture at (i*pi, log pi, a*pi*log pi) implies that conclusion, so the hypothesis is conjecturally unnecessary. The target is equivalent to the unconditional disjunction 'log pi transcendental or pi^(a*pi) transcendental'."
+    }
+   ],
+   "o2": "not a non-integrality claim; O2 does not apply",
+   "kill_criteria": "Not promoted if the in-house Gelfond–Schneider statement does not cover base -1 with a non-real algebraic exponent without extra hypotheses. Never described as progress on pi^pi itself.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T1_3",
+   "deliverable": "T1.3",
+   "track": "I",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T1_3",
+   "frozen_check_name": "frozen_T1_3",
+   "mathematical_status": "theorem; Gelfond–Schneider at base -1 and exponent -i*a",
+   "statement_summary": "∀ a : ℝ, a ≠ 0 → a algebraic → Transcendental ℚ (exp (a π))",
+   "necessity": [
+    {
+     "hypothesis": "a ≠ 0",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_3_a_ne_zero"
+    },
+    {
+     "hypothesis": "IsAlgebraic ℚ a",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_3_a_alg"
+    }
+   ],
+   "o2": "not a non-integrality claim; O2 does not apply",
+   "kill_criteria": "Same dependency on the in-house Gelfond–Schneider theorem as T1_2. The restriction to real a is a type restriction and is needed: a = i*q with q rational gives a root of unity.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T1_4a",
+   "deliverable": "T1.4a",
+   "track": "I",
+   "tier": "Silver",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "re-formalization (prior: carlok/diaz-modulus-lean, ChironTheCentaur/rh-lab-ca-maximizers, LeanPool/lean-pool, telaviv/strong-six-exponentials)",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T1_4a",
+   "frozen_check_name": "frozen_T1_4a",
+   "mathematical_status": "theorem (Lang 1966; Ramachandra 1967/68); already formalized in Lean 4 by others",
+   "statement_summary": "x₀,x₁ ℚ-independent, y₀,y₁,y₂ ℚ-independent in ℂ ⇒ some exp (xᵢ yⱼ) transcendental",
+   "necessity": [
+    {
+     "hypothesis": "LinearIndependent ℚ x",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_4a_x_indep"
+    },
+    {
+     "hypothesis": "LinearIndependent ℚ y",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_4a_y_indep"
+    },
+    {
+     "hypothesis": "three y's rather than two (rank 3)",
+     "necessity": "open",
+     "citation": "Four Exponentials Conjecture (Lang 1966; Waldschmidt 2000, Ch. 1). Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof. Only the transcendence-degree-one case is a theorem (Waldschmidt 1973; Brownawell 1974).",
+     "note": "The frozen witnesses allow a degenerate tuple; they show some independence is needed, not that rank 3 is."
+    }
+   ],
+   "o2": "not a non-integrality claim; O2 does not apply",
+   "kill_criteria": "CLEAN ROOM: any code copied or adapted from an existing Lean formalization voids the deliverable. Zero first-formalization credit under any outcome. If the auxiliary-function construction does not compile by mid-round, de-scope: T1_4b then carries T1_4a as an explicit Prop parameter and is tagged restatement (conditional), with no Silver credit.",
+   "primary_target": false,
+   "tier_credit": true,
+   "prior_art_note": "The tag is the Part I tier-matrix row verbatim; it is immutable after the freeze tag. Same-author extracts of carlok/diaz-modulus-lean found by the claude sweep, not separate origins: carlok/six-exponentials-lean and carlok/strong-six-exponentials-palomar (strong form). The claude blind draft carried the longer tag: re-formalization (prior: carlok/diaz-modulus-lean; carlok/six-exponentials-lean; ChironTheCentaur/rh-lab-ca-maximizers; LeanPool/lean-pool; strong form in telaviv/strong-six-exponentials and carlok/strong-six-exponentials-palomar)"
+  },
+  {
+   "id": "T1_4b",
+   "deliverable": "T1.4b",
+   "track": "I",
+   "tier": "Silver",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T1_4b",
+   "frozen_check_name": "frozen_T1_4b",
+   "mathematical_status": "theorem; corollary of T1_4a at x = (a log pi, a pi log pi), y = (pi, pi^2, pi^3)",
+   "statement_summary": "∀ a : ℝ, a ≠ 0 → one of π^(aπ), π^(aπ²), π^(aπ³), π^(aπ⁴) is transcendental",
+   "necessity": [
+    {
+     "hypothesis": "a ≠ 0",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T1_4b_a_ne_zero"
+    },
+    {
+     "hypothesis": "four exponents pi^1..pi^4 rather than fewer",
+     "necessity": "open",
+     "citation": "Waldschmidt (2000), Ch. 1: transcendence of pi^pi alone is open. Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof."
+    }
+   ],
+   "o2": "not a non-integrality claim; O2 does not apply",
+   "kill_criteria": "Counts as unconditional only if T1_4a is proved in Verified/. Uses transcendence of pi (in-house).",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T2_1a_i",
+   "deliverable": "T2.1a",
+   "track": "II",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_1a_i",
+   "frozen_check_name": "frozen_T2_1a_i",
+   "mathematical_status": "theorem; elementary (scratch-proved by the Oracle against the frozen file)",
+   "statement_summary": "∀ r : ℝ, 0 < r < 1 → 0 < tetration r 4 < 1 ∧ tetration r 4 ∉ ℤ",
+   "necessity": [
+    {
+     "hypothesis": "0 < r",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T2_1a_i_pos"
+    },
+    {
+     "hypothesis": "r < 1",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T2_1a_i_lt_one"
+    }
+   ],
+   "o2": "bounds the tower inside (0,1) for a whole interval of real bases; no numerical enclosure of a specific value",
+   "kill_criteria": "None expected. Stated over ℝ, which implies the rational case named in Part I.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T2_1a_ii",
+   "deliverable": "T2.1a",
+   "track": "II",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_1a_ii",
+   "frozen_check_name": "frozen_T2_1a_ii",
+   "mathematical_status": "theorem; elementary (scratch-proved by the Oracle against the frozen file)",
+   "statement_summary": "∀ r : ℝ, 1 < r → 1 < tetration r 4 ∧ (tetration r 4 = N → 2 ≤ N)",
+   "necessity": [
+    {
+     "hypothesis": "1 < r",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T2_1a_ii_gt_one"
+    }
+   ],
+   "o2": "uniform inequality over all real bases > 1",
+   "kill_criteria": "None expected. Stated over ℝ, which implies the rational case named in Part I.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T2_1a_iii",
+   "deliverable": "T2.1a",
+   "track": "II",
+   "tier": "Bronze",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "routine",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_1a_iii",
+   "frozen_check_name": "frozen_T2_1a_iii",
+   "mathematical_status": "theorem; proof via T1_1a, Gelfond–Schneider (N = r^β with β algebraic irrational) and unique factorization. 60-second falsification: integer-relation search over 528 (r, N) pairs found no relation; controls fired.",
+   "statement_summary": "∀ r : ℚ, 1 < r → r ∉ ℤ → ∀ N : ℤ, 2 ≤ N → (log r, r^r log r, log N) ℚ-linearly independent",
+   "necessity": [
+    {
+     "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T2_1a_iii_nonint"
+    },
+    {
+     "hypothesis": "1 < r",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T2_1a_iii_gt_one"
+    },
+    {
+     "hypothesis": "2 ≤ N",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T2_1a_iii_N_ge_two"
+    }
+   ],
+   "o2": "not a non-integrality claim; O2 does not apply",
+   "kill_criteria": "Not promoted if any hypothesis about the tower of height 4 is added. Depends on T1_1a and in-house Gelfond–Schneider for a real base.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T2_2",
+   "deliverable": "T2.2",
+   "track": "II",
+   "tier": "Reference",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "restatement (conditional)",
+   "external_human_gate": "no",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_2",
+   "frozen_check_name": "frozen_T2_2",
+   "mathematical_status": "conditional theorem: independence from T2_1a_iii, then the field generated by the six numbers is algebraic over ℚ(log r, r^(r^r)) when tetration r 4 = N, contradicting transcendence degree ≥ 3",
+   "statement_summary": "∀ r : ℚ, 1 < r → r ∉ ℤ → ∀ N : ℤ, 2 ≤ N → SchanuelAt (log r, r^r log r, log N) → tetration r 4 ≠ N",
+   "necessity": [
+    {
+     "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T2_2_nonint"
+    },
+    {
+     "hypothesis": "SchanuelAt at (log r, r^r log r, log N)",
+     "necessity": "open",
+     "citation": "Schanuel's conjecture (Lang 1966); Part I §1.2. Dropping the hypothesis gives T2_3a for r > 1. Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof."
+    },
+    {
+     "hypothesis": "1 < r",
+     "necessity": "not_applicable",
+     "note": "Scoping only: for 0 < r < 1 the conclusion holds unconditionally by T2_1a_i."
+    },
+    {
+     "hypothesis": "2 ≤ N",
+     "necessity": "not_applicable",
+     "note": "Scoping only: for r > 1 and N ≤ 1 the conclusion holds unconditionally by T2_1a_ii."
+    }
+   ],
+   "o2": "conditional; never counted toward any unconditional tier",
+   "kill_criteria": "Laundering guard: the hypothesis must stay exactly the single (r, N)-indexed instance of Schanuel's statement at n = 3 with its independence antecedent. Any stronger or reshaped hypothesis is a VACUITY / HYPOTHESIS LAUNDERING verdict. The proof must discharge independence through T2_1a_iii.",
+   "primary_target": false,
+   "tier_credit": false
+  },
+  {
+   "id": "T2_3a",
+   "deliverable": "T2.3a",
+   "track": "II",
+   "tier": "Breakthrough",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "new mathematics",
+   "external_human_gate": "yes",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_3a",
+   "frozen_check_name": "frozen_T2_3a",
+   "mathematical_status": "OPEN (first open height for rational bases; implied by Schanuel's conjecture). Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof.",
+   "statement_summary": "∀ r : ℚ, 0 < r → tetration r 4 ∈ ℤ → r ∈ ℤ",
+   "necessity": [
+    {
+     "hypothesis": "0 < r",
+     "necessity": "open",
+     "citation": "Mathlib v4.36.0 (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842), Real.rpow_def_of_neg: for a negative base the real power is a convention value. Checked 2026-11-28.",
+     "note": "Domain restriction. No counter-instance was found for negative non-integer rationals at height 4 (r = -1/2 gives -1/2), and none is expected to be meaningful."
+    },
+    {
+     "hypothesis": "base is rational",
+     "necessity": "witness",
+     "level": "true-negative",
+     "witness": "W_T2_3a_real_superroot",
+     "note": "Non-integer real fourth super-roots exist; their irrationality is itself open."
+    }
+   ],
+   "o2": "APPLIES and is met by the statement: ∀-theorem over all positive rationals",
+   "kill_criteria": "Any claimed proof is rejected if it (1) encloses or floors a tower value, (2) also proves the statement for the real super-root of W_T2_3a_real_superroot, or (3) adds a hypothesis. Requires Two Keys and human-owner approval.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T2_3b",
+   "deliverable": "T2.3b",
+   "track": "II",
+   "tier": "Breakthrough",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "new mathematics",
+   "external_human_gate": "yes",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_3b",
+   "frozen_check_name": "frozen_T2_3b",
+   "mathematical_status": "OPEN. Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof.",
+   "statement_summary": "tetration (22/7) 4 ∉ ℤ",
+   "necessity": [
+    {
+     "hypothesis": "none (the target has no hypothesis)",
+     "necessity": "not_applicable"
+    },
+    {
+     "hypothesis": "true negative for any method blind to the arithmetic of the base",
+     "necessity": "witness",
+     "level": "true-negative",
+     "witness": "W_T2_3a_real_superroot"
+    }
+   ],
+   "o2": "APPLIES WITH AUDIT: single-instance non-integrality. It counts as a Lean-kernel theorem under O1, but may be called floor-free only with an audit showing no enclosure of the tower value enters the proof. A brute-force floor is infeasible (about 7.58e17 digits).",
+   "kill_criteria": "Same three rejection tests as T2_3a.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T2_3c",
+   "deliverable": "T2.3c",
+   "track": "II",
+   "tier": "Breakthrough",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "new mathematics",
+   "external_human_gate": "yes",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_3c",
+   "frozen_check_name": "frozen_T2_3c",
+   "mathematical_status": "OPEN (Waldschmidt 2000, Ch. 1). Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof.",
+   "statement_summary": "Irrational (π ^ π) ∨ Irrational (2 ^ (2 ^ √2))",
+   "necessity": [
+    {
+     "hypothesis": "none",
+     "necessity": "not_applicable",
+     "note": "No hypothesis. Proposed (not frozen) method decoys: s = log2(log2 6) gives 2^(2^s) = 6 with 1 < s < 2; some t in (3, 4) has t^t = 28."
+    }
+   ],
+   "o2": "EXEMPT: irrationality of a single named constant (CLAUDE.md §2.2)",
+   "kill_criteria": "A proof of either disjunct suffices. Rejected if the argument also applies to the two decoys above.",
+   "primary_target": false,
+   "tier_credit": true
+  },
+  {
+   "id": "T2_3d",
+   "deliverable": "T2.3d",
+   "track": "II",
+   "tier": "Breakthrough",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "new mathematics",
+   "external_human_gate": "yes",
+   "status": "open",
+   "proof_symbol": null,
+   "lean_def": "PiTower.FrozenRound3.T_T2_3d",
+   "frozen_check_name": "frozen_T2_3d",
+   "mathematical_status": "OPEN. Checked 2026-11-28: arXiv API 24-month search (Schanuel / four exponentials / six exponentials / tetration / power tower / pi^pi / e^e / log pi), the openai/math catalogue (375 families, keyword scan), GitHub repository and code search, and a web search returned no claimed proof.",
+   "statement_summary": "tetration π 4 ∉ ℤ",
+   "necessity": [
+    {
+     "hypothesis": "none (the target has no hypothesis)",
+     "necessity": "not_applicable"
+    },
+    {
+     "hypothesis": "true negative inside the unit interval of pi",
+     "necessity": "witness",
+     "level": "true-negative",
+     "witness": "W_T2_3d_decoy"
+    },
+    {
+     "hypothesis": "true negative for any method blind to the arithmetic of the base",
+     "necessity": "witness",
+     "level": "true-negative",
+     "witness": "W_T2_3a_real_superroot"
+    }
+   ],
+   "o2": "APPLIES WITH AUDIT: single-instance non-integrality; see T2_3b. A brute-force floor needs about 2.21e18 bits.",
+   "kill_criteria": "Rejected if it (1) encloses or floors the tower value, (2) uses only 3 < pi < 4 or non-integrality of pi (refuted by W_T2_3d_decoy), or (3) adds a hypothesis. Requires Two Keys and human-owner approval.",
+   "primary_target": true,
+   "tier_credit": true
+  },
+  {
+   "id": "T4_2",
+   "deliverable": "T4.2",
+   "track": "IV",
+   "tier": "Gold",
+   "evidence_class": "Lean kernel",
+   "expected_novelty_tag": "first formalization",
+   "external_human_gate": "no",
+   "status": "staged_freeze",
+   "proof_symbol": null,
+   "lean_def": null,
+   "frozen_check_name": "frozen_T4_2",
+   "mathematical_status": "statement not yet frozen; depends on the outcome of T4.1",
+   "statement_summary": "finite partial exponential field with cyclic-kernel generator and a 5-point configuration encoding an integer tower of height 4; embedding into a free kernel-preserving extension with non-negative predimension over the algebraic numbers",
+   "necessity": [],
+   "o2": "to be assessed at the staged freeze",
+   "kill_criteria": "Freeze only after T4.1 passes Protocol 2, by Protocol 1, under tag freeze/pitower-round-3-staged-T4_2. Re-run the Lean prior-art sweep on that day. The statement is appended to FrozenRound3.lean and may use only Mathlib declarations reachable from the frozen import header (see lean.import_header). Dropped if it cannot be written that way.",
+   "staged": {
+    "prerequisite": "T4.1 passes Protocol 2",
+    "tag": "freeze/pitower-round-3-staged-T4_2",
+    "prior_art_today": "2026-11-28: GitHub code search 'predimension language:Lean' = 0 hits; repository searches 'exponential field Zilber language:Lean' and 'pseudo-exponential language:Lean' = 0 hits; openai/math lean/OAI/ModelTheory holds only AbstractElementary, Categoricity, Choiceless. michael-haufschild-gib/hgt exists (no licence) and was not opened."
+   },
+   "primary_target": false,
+   "tier_credit": true
+  }
+ ],
+ "o3_witnesses": [
+  {
+   "name": "W_T1_1a_nonint",
+   "lean_def": "PiTower.FrozenRound3.W_T1_1a_nonint",
+   "target": "T1_1a",
+   "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+   "level": "statement",
+   "instance": "r = 1: 1^1 = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_1a_pos",
+   "lean_def": "PiTower.FrozenRound3.W_T1_1a_pos",
+   "target": "T1_1a",
+   "hypothesis": "0 < r",
+   "level": "statement",
+   "instance": "r = -1/2: Mathlib's real power gives (-1/2)^(-1/2) = sqrt 2 * cos(-pi/2) = 0 (convention value at a negative base)",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_1b_nonint",
+   "lean_def": "PiTower.FrozenRound3.W_T1_1b_nonint",
+   "target": "T1_1b",
+   "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+   "level": "statement",
+   "instance": "r = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_1b_pos",
+   "lean_def": "PiTower.FrozenRound3.W_T1_1b_pos",
+   "target": "T1_1b",
+   "hypothesis": "0 < r",
+   "level": "statement",
+   "instance": "r = -1/2: r^r = 0, then r^0 = 1 (convention value)",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_1c_pos",
+   "lean_def": "PiTower.FrozenRound3.W_T1_1c_pos",
+   "target": "T1_1c",
+   "hypothesis": "0 < r",
+   "level": "statement",
+   "instance": "r = -1/2, h = 2, N = 0 (convention value)",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_1c_height",
+   "lean_def": "PiTower.FrozenRound3.W_T1_1c_height",
+   "target": "T1_1c",
+   "hypothesis": "h ∈ {1,2,3} (exclusion of h = 0)",
+   "level": "statement",
+   "instance": "r = 1/2, h = 0, N = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_2_a_ne_zero",
+   "lean_def": "PiTower.FrozenRound3.W_T1_2_a_ne_zero",
+   "target": "T1_2",
+   "hypothesis": "a ≠ 0",
+   "level": "conclusion",
+   "instance": "a = 0: pi^0 = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_2_a_alg",
+   "lean_def": "PiTower.FrozenRound3.W_T1_2_a_alg",
+   "target": "T1_2",
+   "hypothesis": "IsAlgebraic ℚ a",
+   "level": "conclusion",
+   "instance": "a = log 2 / (pi * log pi): pi^(a*pi) = 2",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_3_a_ne_zero",
+   "lean_def": "PiTower.FrozenRound3.W_T1_3_a_ne_zero",
+   "target": "T1_3",
+   "hypothesis": "a ≠ 0",
+   "level": "statement",
+   "instance": "a = 0: exp 0 = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_3_a_alg",
+   "lean_def": "PiTower.FrozenRound3.W_T1_3_a_alg",
+   "target": "T1_3",
+   "hypothesis": "IsAlgebraic ℚ a",
+   "level": "statement",
+   "instance": "a = log 2 / pi: exp(a*pi) = 2",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_4a_x_indep",
+   "lean_def": "PiTower.FrozenRound3.W_T1_4a_x_indep",
+   "target": "T1_4a",
+   "hypothesis": "LinearIndependent ℚ x",
+   "level": "statement",
+   "instance": "x = (0, 0), y = (1, i, pi)",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_4a_y_indep",
+   "lean_def": "PiTower.FrozenRound3.W_T1_4a_y_indep",
+   "target": "T1_4a",
+   "hypothesis": "LinearIndependent ℚ y",
+   "level": "statement",
+   "instance": "x = (1, i), y = (0, 0, 0)",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T1_4b_a_ne_zero",
+   "lean_def": "PiTower.FrozenRound3.W_T1_4b_a_ne_zero",
+   "target": "T1_4b",
+   "hypothesis": "a ≠ 0",
+   "level": "statement",
+   "instance": "a = 0: all four numbers equal 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_1a_i_pos",
+   "lean_def": "PiTower.FrozenRound3.W_T2_1a_i_pos",
+   "target": "T2_1a_i",
+   "hypothesis": "0 < r",
+   "level": "statement",
+   "instance": "r = 0: tetration 0 4 = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_1a_i_lt_one",
+   "lean_def": "PiTower.FrozenRound3.W_T2_1a_i_lt_one",
+   "target": "T2_1a_i",
+   "hypothesis": "r < 1",
+   "level": "statement",
+   "instance": "r = 1: tetration 1 4 = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_1a_ii_gt_one",
+   "lean_def": "PiTower.FrozenRound3.W_T2_1a_ii_gt_one",
+   "target": "T2_1a_ii",
+   "hypothesis": "1 < r (weakened to 0 < r)",
+   "level": "statement",
+   "instance": "r = 1",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_1a_iii_nonint",
+   "lean_def": "PiTower.FrozenRound3.W_T2_1a_iii_nonint",
+   "target": "T2_1a_iii",
+   "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+   "level": "statement",
+   "instance": "r = 2, N = 2: first and third entries coincide",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_1a_iii_gt_one",
+   "lean_def": "PiTower.FrozenRound3.W_T2_1a_iii_gt_one",
+   "target": "T2_1a_iii",
+   "hypothesis": "1 < r (weakened to 0 < r)",
+   "level": "statement",
+   "instance": "r = 1/2, N = 2: log(1/2) + log 2 = 0",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_1a_iii_N_ge_two",
+   "lean_def": "PiTower.FrozenRound3.W_T2_1a_iii_N_ge_two",
+   "target": "T2_1a_iii",
+   "hypothesis": "2 ≤ N (weakened to 1 ≤ N)",
+   "level": "statement",
+   "instance": "r = 3/2, N = 1: log 1 = 0",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_2_nonint",
+   "lean_def": "PiTower.FrozenRound3.W_T2_2_nonint",
+   "target": "T2_2",
+   "hypothesis": "r is not an integer (¬ ∃ m : ℤ, r = m)",
+   "level": "statement",
+   "instance": "r = 2, N = 65536: the triple is dependent, so the Schanuel instance holds vacuously, and tetration 2 4 = 65536",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_3a_real_superroot",
+   "lean_def": "PiTower.FrozenRound3.W_T2_3a_real_superroot",
+   "target": "T2_3a",
+   "hypothesis": "base is rational (type ℚ; true negative over ℝ)",
+   "level": "true-negative",
+   "instance": "intermediate value theorem on [1, 2]: some t in (1, 2) has tetration t 4 = 3",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T2_3d_decoy",
+   "lean_def": "PiTower.FrozenRound3.W_T2_3d_decoy",
+   "target": "T2_3d",
+   "hypothesis": "none (true negative in the unit interval of pi)",
+   "level": "true-negative",
+   "instance": "intermediate value theorem on [3, 4] with two integer targets: some t in (3, 4), t ≠ pi, has an integer tower of height 4",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  }
+ ],
+ "o3_witnesses_proposed_not_frozen": [
+  {
+   "name": "W_T2_3d_ultraclose",
+   "target": "T2_3d",
+   "informal": "some real t with 0 < t - pi < 3^(-3^27) has an integer tower of height 4",
+   "reason_not_frozen": "Part I §1.1 reports this as kernel-certified in Round 2, but the claude blind draft did not read the Round 2 signature and did not scratch-prove it, and the reconciliation did not add it. It can be appended at a later append-only freeze tag once both families agree on the exact Lean form."
+  },
+  {
+   "name": "W_T2_3c_two_tower_decoy",
+   "target": "T2_3c",
+   "informal": "s = log2(log2 6) satisfies 1 < s < 2 and 2^(2^s) = 6",
+   "reason_not_frozen": "not requested; not scratch-proved"
+  },
+  {
+   "name": "W_T2_3c_self_power_decoy",
+   "target": "T2_3c",
+   "informal": "some t with 3 < t < 4 has t^t = 28",
+   "reason_not_frozen": "not requested; not scratch-proved"
+  }
+ ],
+ "oracle_applicability": {
+  "O1": "applies to every entry of 'targets'",
+  "O2": "see the per-target 'o2' field: met by statement for T1_1c and T2_3a; applies with audit to T2_3b and T2_3d; exempt for T2_3c; not applicable to transcendence and linear-independence targets",
+  "O3": "22 frozen witness specifications; hypotheses with open necessity are listed per target with a dated citation. Every witness row is referenced by at least one target, and every 'witness' necessity item names a witness row.",
+  "O4": "not applicable to the Lean targets; applies to T3.1, T3.2a, T3.3 and T5.1",
+  "O5": "tags are the rows of the Part I tier matrix, verbatim"
+ },
+ "tier_values": [
+  "Bronze",
+  "Silver",
+  "Gold",
+  "Breakthrough",
+  "Reference"
+ ],
+ "status_values": [
+  "open",
+  "proved",
+  "refuted",
+  "staged_freeze"
+ ],
+ "non_lean_deliverables": [
+  {
+   "id": "T2.1b",
+   "tier": "Bronze",
+   "track": "II",
+   "evidence_class": "LLM-audited (unrefereed)",
+   "expected_novelty_tag": "routine",
+   "kill_criteria": "Dropped to 'not delivered' if no concrete obstruction for the triple (log r, r^r log r, log N) is identified against Roy (2001)."
+  },
+  {
+   "id": "T3.1",
+   "tier": "Bronze",
+   "track": "III",
+   "evidence_class": "certified computation",
+   "expected_novelty_tag": "numerical",
+   "kill_criteria": "Fails if any of the three peer-reviewed benchmarks (Hata 1993, Salikhov 2008, Zeilberger–Zudilin 2020) is not reproduced by both independent methods in interval arithmetic."
+  },
+  {
+   "id": "T3.2a",
+   "tier": "Silver",
+   "track": "III",
+   "evidence_class": "certified computation",
+   "expected_novelty_tag": "numerical",
+   "kill_criteria": "Scope as in Part I: an independent numerical and exact replication of Bai (arXiv:2609.11276) and Niedbala Giraudin (arXiv:2609.37459) inside the Salikhov–Zeilberger–Zudilin contour-integral family. Either confirmation or refutation counts. Report it as a replication inside that family, superseded globally if the public claim mu(pi) = 2 stands."
+  },
+  {
+   "id": "T3.2b",
+   "tier": "Silver",
+   "track": "III",
+   "evidence_class": "LLM-audited (unrefereed)",
+   "expected_novelty_tag": "routine",
+   "kill_criteria": "Scope as in Part I: a mathematical and statement-level audit of Niedbala Giraudin's closed-form law, the Machin-like necessity condition and the local optimality derivation, plus Bai's arithmetic denominator chamber. Tag routine, zero formalization credit: frenzymath/PiIrrationalityMeasure already reports a third-party Lean formalization of Bai's theorem. Not delivered if it only restates the papers without checking a derivation step."
+  },
+  {
+   "id": "T3.3",
+   "tier": "Gold",
+   "track": "III",
+   "evidence_class": "certified computation",
+   "expected_novelty_tag": "new mathematics",
+   "kill_criteria": "As in Part I: a certified bound strictly below the lowest unrefuted public claim swept in Phase 0. The pi and log 2 branches are closed unless a concrete flaw is exhibited in the public artifacts (openai/math family 017; arXiv:2610.10192). Remaining baselines on 2026-11-28: zeta(2) < 4.62675, zeta(3) < 5.4197 (unvetted < 4.974), Catalan G <= 270, L(2, chi_-3) <= 13.6839; re-sweep within 24 hours before any claim. See t3_3_baselines."
+  },
+  {
+   "id": "T4.1",
+   "tier": "Silver",
+   "track": "IV",
+   "evidence_class": "LLM-audited (unrefereed)",
+   "expected_novelty_tag": "routine (or new mathematics if beyond base)",
+   "kill_criteria": "Tagged routine if the full-field statement follows from algebraic independence of logarithms over the base. Must state that an algebraic barrier does not exclude order-theoretic or analytic arguments."
+  },
+  {
+   "id": "T5.1",
+   "tier": "Bronze",
+   "track": "V",
+   "evidence_class": "certified computation",
+   "expected_novelty_tag": "numerical",
+   "kill_criteria": "Fails if the two guard precisions disagree on any of the four ladder rungs."
+  }
+ ],
+ "optional_slots": {
+  "T1_5": {
+   "decision": "KEEP CLOSED",
+   "decided_by": "unanimous (gemini + claude)",
+   "status_note": "Not a manifest target. No Lean statement is drafted.",
+   "reasons": [
+    "The classical layer next to Track I is already formalized in Lean 4 on the same toolchain (Lean 4.36.0, Mathlib v4.36.0) in carlok/diaz-modulus-lean (Apache-2.0): Hermite–Lindemann, Lindemann–Weierstrass, Gelfond–Schneider, six / five / strong six exponentials, Roy's rank bound, four exponentials in transcendence degree one, Schneider's eighth problem, Baker's theorem, a Schneider–Lang criterion for Cartesian products, Gel'fond's transcendence criterion.",
+    "What remains unformalized near Track I is not tractable in one round next to the clean-room T1_4a: Nesterenko's theorem and its components (Ramanujan differential system, Nesterenko's multiplicity estimate, Philippon's criterion), Chudnovsky's theorem on Gamma(1/4), Schneider–Lang for elliptic functions.",
+    "Every cheap pi-tower corollary available from those theorems is tagged routine and cannot fill a first-formalization slot."
+   ],
+   "candidates_considered": [
+    {
+     "candidate": "Nesterenko: algebraic independence of pi, e^pi, Gamma(1/4)",
+     "lean_prior_art": "2026-11-28: none found (GitHub repo search 'Nesterenko language:Lean' = 0; code search = 10 incidental mentions, no formalization; Mathlib PR search = 0)",
+     "verdict": "unformalized but out of reach for one round"
+    },
+    {
+     "candidate": "a component toward Nesterenko (Philippon's criterion or the multiplicity estimate)",
+     "lean_prior_art": "2026-11-28: none found; Gel'fond's one-variable criterion exists (carlok/transcendence-criterion-palomar)",
+     "verdict": "each is a research-scale formalization; rejected"
+    },
+    {
+     "candidate": "Schneider–Lang criterion",
+     "lean_prior_art": "Cartesian-product form in carlok/diaz-modulus-lean",
+     "verdict": "no first-formalization credit for that form; the general form is too large"
+    },
+    {
+     "candidate": "Baker / five exponentials / strong six exponentials / Brownawell–Waldschmidt",
+     "lean_prior_art": "carlok/diaz-modulus-lean; telaviv/strong-six-exponentials",
+     "verdict": "already formalized"
+    }
+   ],
+   "consequence": "Gold rests on {T3.3, T4.2}. Given t3_3_baselines.decision, Gold realistically rests on T4.2.",
+   "option_for_human_owner": "CLAUDE.md §3.2 permits an attributed port after an origin and licence check and explicit human-owner approval. carlok/diaz-modulus-lean is Apache-2.0 and its owner profile gives Italy. With approval, routine pi-tower corollaries of Baker, five exponentials and Brownawell–Waldschmidt would become cheap, at zero formalization credit.",
+   "decision_record": "Both blind sweeps recommended keeping the slot closed (gemini draft §3.1; claude draft). Recorded in the Protocol 1 reconciliation record of 2026-11-28."
+  }
+ },
+ "t3_3_baselines": {
+  "date": "2026-11-28",
+  "rule": "A T3.3 record must be strictly below the lowest public claim that no concrete artifact has refuted, re-swept within 24 hours before the claim. A bound below the peer-reviewed baseline but above an unrefereed claim must be labelled exactly that and is not a record.",
+  "evidence_labels": {
+   "peer_reviewed": "published in a refereed journal",
+   "lean_public": "public Lean artifact whose README reports a clean kernel/axiom audit; NOT re-run in this sweep",
+   "preprint": "arXiv or other preprint with a verifier; unrefereed",
+   "unvetted": "repository or preprint without independent verification"
+  },
+  "constants": {
+   "pi": {
+    "peer_reviewed": {
+     "bound": "7.103205334137...",
+     "source": "Zeilberger & Zudilin, Moscow J. Comb. Number Theory 9 (2020) 407-419; arXiv:1912.06345",
+     "status": "resolved (arXiv API journal reference; Wikipedia revision 2026-10-20)"
+    },
+    "other_claims": [
+     {
+      "bound": "< 7.102252364091047",
+      "source": "J. Duan, GitHub duanjr/pi-irrationality-measure (created 2026-08-22)",
+      "label": "unvetted",
+      "note": "no arXiv identifier found; cited in Part I since the pre-freeze correction D2"
+     },
+     {
+      "bound": "< 7.101862832357",
+      "source": "Y. Bai, arXiv:2609.11276v2 (2026-09-10, revised 2026-09-11)",
+      "label": "preprint"
+     },
+     {
+      "bound": "< 7101862832357/10^12 (Bai's theorem)",
+      "source": "GitHub frenzymath/PiIrrationalityMeasure (created 2026-09-17); README: Comparator targets passed 2026-09-15, Lean 4.33.0",
+      "label": "lean_public",
+      "note": "cited in Part I since the pre-freeze correction D2"
+     },
+     {
+      "bound": "family minimum 7.101862832356 at Bai's point",
+      "source": "D. Niedbala Giraudin, arXiv:2609.37459v2 (2026-09-28, revised 2026-10-05)",
+      "label": "preprint"
+     }
+    ],
+    "lowest_public_claim": {
+     "bound": "= 2 (optimal)",
+     "source": "OpenAI, 'The irrationality exponent of pi is 2', dated 2026-09-24; GitHub openai/math family 017 (repository created 2026-10-06, Apache-2.0, Lean 4.34.1); comparator statement lean/ComparatorChallenges/PiExponent.lean with permitted axioms propext, Quot.sound, Classical.choice",
+     "label": "lean_public",
+     "corroboration": "GitHub aidilamrym-ops/the-asymmetric-wager-msaf-family017 (2026-10-10) reports 869/869 modules and the standard axiom footprint; Wikipedia revision 2026-10-20 calls the proof 'unverified'",
+     "note": "Cited in Part I since the pre-freeze correction D1. Not peer-reviewed. Not re-verified in this sweep."
+    },
+    "t3_3_viability": "CLOSED. No bound strictly below 2 exists for an irrational number, so the pi branch of T3.3 cannot be met unless the public Lean artifact is shown defective by a concrete artifact."
+   },
+   "zeta(2) = pi^2/6": {
+    "peer_reviewed": {
+     "bound": "5.09541178... (quoted as 5.095412)",
+     "source": "W. Zudilin, Ann. Math. Québec 38 (2014) 101-117",
+     "status": "value and journal per Wikipedia revision 2026-10-20 and arXiv:2610.02912 abstract; page range recalled, not re-fetched"
+    },
+    "other_claims": [
+     {
+      "bound": "<= 5.0495243",
+      "source": "GitHub qedbook/zeta2-irrationality-measure (created 2026-09-25, Apache-2.0); attributed to J. Kleid in arXiv:2610.02912",
+      "label": "lean_public"
+     },
+     {
+      "bound": "< 5.0193784",
+      "source": "D. Niedbala Giraudin, arXiv:2610.02912v1 (2026-10-02)",
+      "label": "preprint"
+     }
+    ],
+    "lowest_public_claim": {
+     "bound": "< 4.62675 (exact: <= 62636575/13537936 = 4.626744800684536...)",
+     "source": "Leibtag, Barkan, Kalisch, Weinbaum, Shalyt, Kaminer, 'New Directions in Irrationality', arXiv:2610.27799v1 (2026-10-20), Theorem 2; exact rational value from GitHub BigO-Hunter/zeta-measure-certificates (created 2026-11-03)",
+     "label": "preprint"
+    },
+    "t3_3_viability": "Only with a construction strictly below 4.62675. A Zudilin-type parameter search is unlikely to reach it."
+   },
+   "zeta(3)": {
+    "peer_reviewed": {
+     "bound": "5.513891",
+     "source": "G. Rhin & C. Viola, Acta Arith. 97 (2001) 269-293",
+     "status": "value per arXiv:2609.26980 abstract and Wikipedia revision 2026-10-20; page range recalled, not re-fetched"
+    },
+    "other_claims": [
+     {
+      "bound": "< 5.5138800",
+      "source": "D. Niedbala Giraudin, arXiv:2609.26980v1 (2026-09-22)",
+      "label": "preprint"
+     },
+     {
+      "bound": "< 5.4197 (exact: <= 3760250/693817 = 5.419656768283279...)",
+      "source": "Leibtag et al., arXiv:2610.27799v1 (2026-10-20), Theorem 2",
+      "label": "preprint"
+     },
+     {
+      "bound": "<= 5.303681511",
+      "source": "A. Kolumum Raja, GitHub Recommendium-Labs/zeta3-irrationality-measure (created 2026-11-27); README states the proofs are AI-generated and not peer-reviewed",
+      "label": "unvetted"
+     }
+    ],
+    "lowest_public_claim": {
+     "bound": "<= 2225439040605380000/447428816560392051 < 4.974",
+     "source": "M. Davidson, GitHub morley988/improved-irrationality-measure-of-zeta3 (manuscript dated 2026-11-19)",
+     "label": "unvetted",
+     "note": "This is the repository claiming mu(zeta(3)) < 5. Its README states the final Lean theorem rests on eight finite numerical assumptions checked outside the kernel."
+    },
+    "t3_3_viability": "Only with a construction strictly below 4.974, or below 5.3037 if the Davidson claim is refuted by a concrete artifact."
+   },
+   "log 2": {
+    "peer_reviewed": {
+     "bound": "3.57455391",
+     "source": "R. Marcovecchio, Acta Arith. 139 (2009) 147-184; earlier 3.891399, E. A. Rukhadze (1987)",
+     "status": "value per Wikipedia revision 2026-10-20 (3.57455...); bibliographic details recalled, not re-fetched"
+    },
+    "other_claims": [
+     {
+      "bound": "= 2 for log r, every positive rational r ≠ 1",
+      "source": "J. Liu, K. Jiang, P. Zhang, arXiv:2610.10192v3 (first version 2026-10-07)",
+      "label": "preprint"
+     },
+     {
+      "bound": "= 2",
+      "source": "GitHub jdb19937/log-irrationality-measure (2026-10-08), KitaKen1/log2-irrationality-exponent (2026-10-07), rohitkrjha/logarithm-measure (2026-10-08, Zenodo 10.5281/zenodo.23241863), r52367950-max/rational-log-irrationality (2026-10-07)",
+      "label": "lean_public",
+      "note": "all adapt the OpenAI formalization for pi; the last README states no human expert review"
+     },
+     {
+      "bound": "= 2, and exponent n for linear forms in n logarithms of rationals (ineffective)",
+      "source": "G. V. Chudnovsky, arXiv:2610.28079v1 (2026-10-20) and arXiv:2611.30820v1 (2026-11-23), Lean sources as ancillary files",
+      "label": "preprint"
+     }
+    ],
+    "lowest_public_claim": {
+     "bound": "= 2 (optimal)",
+     "source": "the claims above",
+     "label": "lean_public",
+     "note": "October 2026 claims. At least four independent public Lean artifacts exist; none is refereed and none was re-run here."
+    },
+    "t3_3_viability": "CLOSED. A bound between 2 and 3.5745 would be either moot or unverifiable as a record."
+   },
+   "Catalan G": {
+    "peer_reviewed": {
+     "bound": "none",
+     "source": "irrationality of G is not established in the refereed literature, so no refereed measure exists",
+     "status": "recalled; consistent with the 2026 sources below describing the OpenAI proof as the first"
+    },
+    "other_claims": [
+     {
+      "bound": "G irrational (no exponent)",
+      "source": "OpenAI, 'Catalan's constant is irrational', dated 2026-09-24; openai/math family 005; comparator statement lean/ComparatorChallenges/Catalan.lean",
+      "label": "lean_public"
+     },
+     {
+      "bound": "<= 295",
+      "source": "GitHub BigO-Hunter/catalan-295-litsey-port (README board note dated 2026-11-26): Lean port of Litsey's proof",
+      "label": "lean_public"
+     },
+     {
+      "bound": "280.59",
+      "source": "Carreira, as cited in the slitsey README ('not formalized'); see GitHub MarcosCarreira/catalan-designs",
+      "label": "unvetted"
+     },
+     {
+      "bound": "< 2402; 528.2315; 410",
+      "source": "GitHub proof-factory/catalan-exponent (2026-10-15); a 'Davis chain' repository named in the BigO-Hunter port README (not checked); BigO-Hunter/catalan-irrationality-measure-411",
+      "label": "unvetted"
+     }
+    ],
+    "lowest_public_claim": {
+     "bound": "<= 270",
+     "source": "S. Litsey, 'An irrationality measure for Catalan's constant', Hexagon preprint hexagon:2610.00187; GitHub slitsey/catalan-irrationality-measure (created 2026-10-10, Apache-2.0)",
+     "label": "lean_public"
+    },
+    "t3_3_viability": "Only strictly below 270, on a board that has moved several times in seven weeks."
+   },
+   "L(2, chi_-3)": {
+    "peer_reviewed": {
+     "bound": "none refereed",
+     "source": "irrationality: Calegari, Dimitrov, Tang, arXiv:2408.15403 (2024)",
+     "status": "resolved (arXiv API; no journal reference listed there)"
+    },
+    "other_claims": [
+     {
+      "bound": "24781 (effective)",
+      "source": "Calegari, Dimitrov, Tang, arXiv:2510.04156v1 (2025-10-05), Theorem 5.1",
+      "label": "preprint",
+      "note": "verified in the paper's HTML text today; also valid for rational combinations with pi^2"
+     },
+     {
+      "bound": "<= 13.7046",
+      "source": "GitHub BigO-Hunter/catalan-295-litsey-port (Lean port)",
+      "label": "lean_public"
+     }
+    ],
+    "lowest_public_claim": {
+     "bound": "<= 13.6839",
+     "source": "S. Litsey, 'Irrationality measures from Löwner determinants', Hexagon preprint hexagon:2610.00401; slitsey README",
+     "label": "lean_public"
+    },
+    "t3_3_viability": "Only strictly below 13.6839."
+   }
+  },
+  "also_noted": [
+   "zeta(5): irrationality claimed by A. Fauzan (Zenodo 10.5281/zenodo.22826419, September 2026), exponent 260; 171 (Giraudin, arXiv:2611.01708, conditional on Fauzan); 88 (Davidson, GitHub); 87 (Litsey, Lean)",
+   "Gamma(1/4) <= 3.24e26 and Gamma(1/3) <= 1.74e26 (Giraudin, arXiv:2611.01711; earlier Bruiltet 2002: 1e143, 1e151)",
+   "lemniscate period: exponent 2 claimed with a Lean formalization (G. V. Chudnovsky, arXiv:2610.26539, 2026-10-19)",
+   "arctan(1/2) <= 8.585166 (Bai, arXiv:2608.19782, 2026-08-20)"
+  ],
+  "decision": "Part I now states this directly: the pi and log 2 branches of T3.3 are closed unless a concrete flaw is exhibited in the public artifacts, and T4.2 is the primary unpreempted Gold target. On the four remaining constants every baseline is an unrefereed 2026 claim that moved within the last ten weeks, and several competitors carry Lean proofs while T3.3 offers only certified computation. Do not count on T3.3 for Gold."
+ },
+ "part_one_discrepancies": {
+  "status": "All six discrepancies raised by the claude blind draft are resolved in Part I. None is open.",
+  "open": 0,
+  "resolved_in_commit": "a8a57e24a012c159ba2ddd91ac9b9bdcaad23dca",
+  "checked": "2026-11-28, by the Oracle, against the Part I text whose hash is hashes.purposes_part1_sha256",
+  "items": [
+   {
+    "id": "D1",
+    "status": "resolved",
+    "severity_when_raised": "blocking",
+    "where": "Part I §1.3 item 5, T3.2a, T3.3, §3",
+    "finding_in_the_blind_draft": "Part I does not mention the OpenAI claim mu(pi) = 2 (dated 2026-09-24, public Lean formalization). T3.3 asks for a bound strictly below the best verified exponent for pi, which is impossible if 2 stands.",
+    "artifact": "https://github.com/openai/math (CONTENTS.md family 017; lean/docs/017.md; lean/ComparatorChallenges/PiExponent.lean), read 2026-11-28",
+    "resolution": "Part I §1.3 item 5 and §3 now cite the OpenAI claim mu(pi) = 2 and arXiv:2610.10192 (mu(log r) = 2). T3.2a is scoped to the contour-integral family and noted as superseded globally if the claim stands. T3.3 closes the pi and log 2 branches unless a concrete flaw in those artifacts is exhibited."
+   },
+   {
+    "id": "D2",
+    "status": "resolved",
+    "severity_when_raised": "blocking",
+    "where": "T3.2b",
+    "finding_in_the_blind_draft": "A Lean formalization of Bai's theorem already exists, so 'either rigorous confirmation or rigorous refutation counts' is pre-empted. Part I also omits Duan's intermediate bound 7.102252364091047.",
+    "artifact": "https://github.com/frenzymath/PiIrrationalityMeasure (created 2026-09-17); https://github.com/duanjr/pi-irrationality-measure (created 2026-08-22)",
+    "resolution": "T3.2b is re-scoped to an audit of Giraudin's closed-form law, the Machin-like condition and the optimality derivation plus Bai's arithmetic chamber, tagged routine with zero formalization credit. Part I cites frenzymath/PiIrrationalityMeasure and Duan's bound 7.102252364091047."
+   },
+   {
+    "id": "D3",
+    "status": "resolved",
+    "severity_when_raised": "blocking",
+    "where": "Part I §1.3 item 5 and §3",
+    "finding_in_the_blind_draft": "arXiv:2510.04156 is described as concerning algebraic numbers only, 'NOT pi or periods'. Its abstract and §§3.3, 5.1 give a new proof of the transcendence of pi and an explicit irrationality measure 24781 for L(2, chi_-3).",
+    "artifact": "arXiv:2510.04156v1 abstract (arXiv API) and Theorem 5.1 (HTML text), read 2026-11-28",
+    "resolution": "Part I §1.3 item 5 and §3 now describe arXiv:2510.04156 correctly: Theorem 5.1 gives a holonomy proof of the transcendence of pi and mu(L(2, chi_-3)) <= 24781, next to the effective S-unit and Thue–Mahler bounds."
+   },
+   {
+    "id": "D4",
+    "status": "resolved",
+    "severity_when_raised": "major",
+    "where": "T3.3 baseline sentence",
+    "finding_in_the_blind_draft": "The baselines for zeta(2), zeta(3), log 2, Catalan and L(2, chi_-3) all moved in September-November 2026; see t3_3_baselines.",
+    "artifact": "sources listed per constant",
+    "resolution": "The T3.3 sentence lists the late-2026 baselines for zeta(2), zeta(3), Catalan G and L(2, chi_-3); §3 lists the sources."
+   },
+   {
+    "id": "D5",
+    "status": "resolved",
+    "severity_when_raised": "minor",
+    "where": "Part I §1.1 and the T1.4a row of the tier matrix",
+    "finding_in_the_blind_draft": "Further Lean 4 six-exponentials formalizations exist beyond those named: ChironTheCentaur/rh-lab-ca-maximizers (2026-11-26, Apache-2.0) and a file LeanPool/SixExponentials.lean in LeanPool/lean-pool. The re-formalization tag should list them.",
+    "artifact": "GitHub repository and code search, 2026-11-28",
+    "resolution": "Part I §1.1, the T1.4a row of the tier matrix and §3 name ChironTheCentaur/rh-lab-ca-maximizers and LeanPool/lean-pool."
+   },
+   {
+    "id": "D6",
+    "status": "resolved",
+    "severity_when_raised": "minor",
+    "where": "Part I §1.1",
+    "finding_in_the_blind_draft": "'carlok/diaz-modulus-lean (committed 2026-09-13)' could not be confirmed to the day: the repository was created 2026-08-20 and last pushed 2026-11-28; the commit date of the six-exponentials proof was not checked.",
+    "artifact": "GitHub API repository metadata, 2026-11-28",
+    "resolution": "Part I §1.1 now dates carlok/diaz-modulus-lean as 'Aug–Nov 2026' and no longer names a commit day."
+   }
+  ]
+ },
+ "prior_art_sweep": {
+  "date": "2026-11-28",
+  "methods": [
+   "arXiv API (export.arxiv.org): identifier lookups with title, author and date compared to the citation; keyword searches restricted to 2024-11-28 .. 2026-11-28",
+   "GitHub API through the authenticated gh client: repository metadata, READMEs, documentation tables, pull requests, repository and code search",
+   "web search for the OpenAI release, the zeta(5) claim, open-status checks and the pi digit record",
+   "Wikipedia 'Irrationality measure', raw wikitext of revision 1381135109 (2026-10-20)",
+   "grep of the pinned Mathlib sources (rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842)"
+  ],
+  "limits": [
+   "No external Lean artifact was built or re-verified. Every 'lean_public' label repeats what the artifact's own README reports.",
+   "GitHub code search covers indexed repositories only.",
+   "Zenodo was searched through its API for pi^pi, Schanuel, tetration / power tower, four exponentials, log pi and e^e (last 12 months, twelve most recent records per query). No record claiming a proof was seen; one unvetted record describes a 'reduction for Schanuel's conjecture' (10.5281/zenodo.24092095, 2026-11-09). Zenodo is unmoderated, so this is indicative only.",
+   "The Hexagon preprint server (hexagonmath.org), which hosts the Litsey preprints, could not be searched: a web search returned no pages from it. The 'open' labels are therefore unchecked against that venue.",
+   "This section is the claude-family sweep. The gemini-family sweep is §3 of the Coordinator's Protocol 1 draft (see protocol_1.drafts.gemini). The two were reconciled on 2026-11-28; the disagreements are the six items of part_one_discrepancies."
+  ],
+  "citations": [
+   {
+    "cite": "arXiv:2609.11276 (Bai)",
+    "status": "resolved",
+    "detail": "v2; submitted 2026-09-10, revised 2026-09-11; title and author match"
+   },
+   {
+    "cite": "arXiv:2609.37459 (Niedbala Giraudin)",
+    "status": "resolved",
+    "detail": "v2; submitted 2026-09-28, revised 2026-10-05; title matches"
+   },
+   {
+    "cite": "arXiv:2609.26980 (Niedbala Giraudin, zeta(3))",
+    "status": "resolved",
+    "detail": "v1; 2026-09-22; claims < 5.5138800"
+   },
+   {
+    "cite": "arXiv:2610.02912 (Niedbala Giraudin, zeta(2))",
+    "status": "resolved",
+    "detail": "v1; 2026-10-02; claims < 5.0193784"
+   },
+   {
+    "cite": "arXiv:2610.27799 (Leibtag et al.)",
+    "status": "resolved",
+    "detail": "v1; 2026-10-20; 'New Directions in Irrationality'; claims mu(zeta(2)) < 4.62675, mu(zeta(3)) < 5.4197"
+   },
+   {
+    "cite": "arXiv:1912.06345 (Zeilberger–Zudilin)",
+    "status": "resolved",
+    "detail": "journal reference Moscow J. Comb. Number Th. 9 (2020) 407-419"
+   },
+   {
+    "cite": "arXiv:2603.24823 (Karatarakis–Wiedijk)",
+    "status": "resolved",
+    "detail": "v1; 2026-03-25; cs.LO"
+   },
+   {
+    "cite": "arXiv:2408.15403 (Calegari–Dimitrov–Tang)",
+    "status": "resolved",
+    "detail": "v2; 2024-08-27"
+   },
+   {
+    "cite": "arXiv:2510.04156 (Calegari–Dimitrov–Tang)",
+    "status": "resolved",
+    "detail": "exists (2025-10-05); Part I described it wrongly when the blind draft was written and has been corrected (D3)"
+   },
+   {
+    "cite": "arXiv:0912.4019 and arXiv:0810.4285 (Kirby)",
+    "status": "resolved",
+    "detail": "journal references Algebra and Number Theory 7(4):943-980, 2013 and Bull. Lond. Math. Soc. 42 (2010) 879-890"
+   },
+   {
+    "cite": "mathlib4 PR #28013 (Lindemann–Weierstrass)",
+    "status": "resolved",
+    "detail": "open; author astrainfinita; created 2025-08-05; updated 2026-11-24; continues #6718 (closed 2025-08-05, unmerged)"
+   },
+   {
+    "cite": "carlok/diaz-modulus-lean",
+    "status": "resolved",
+    "detail": "Apache-2.0; created 2026-08-20; pushed 2026-11-28; Lean 4.36.0 / Mathlib v4.36.0; README: 729 results, standard axioms only; owner profile: Italy"
+   },
+   {
+    "cite": "carlok/six-exponentials-lean",
+    "status": "resolved",
+    "detail": "Apache-2.0; created 2026-11-22; extract of the above"
+   },
+   {
+    "cite": "telaviv/strong-six-exponentials",
+    "status": "resolved",
+    "detail": "no licence; created 2026-10-18; pushed 2026-11-06; owner profile: Oakland, CA; cite-only"
+   },
+   {
+    "cite": "michael-haufschild-gib/hgt",
+    "status": "resolved",
+    "detail": "no licence; created 2026-06-19; not opened"
+   },
+   {
+    "cite": "astrainfinita/transcendental (Lean 3)",
+    "status": "resolved",
+    "detail": "created 2022-04-19; no licence"
+   },
+   {
+    "cite": "StorageReview & Micron, 314 trillion digits of pi",
+    "status": "resolved",
+    "detail": "web sources give the run as 2025-07-31 to 2025-11-18 and a Guinness record; one source dates completion 2025-12-11"
+   },
+   {
+    "cite": "Bernard (ITP 2017), Eberl (Isabelle AFP), Zilber (2005), Salikhov (2008), Hata (1993), Roy (1992, 2001), Waldschmidt (1973, 1988, 2000), Brownawell (1974), Ramachandra (1967/68), Lang (1966)",
+    "status": "unverified today",
+    "detail": "recalled from memory and consistent with the attribution table of carlok/diaz-modulus-lean; not re-fetched"
+   }
+  ],
+  "lean_prior_art": {
+   "mathlib_master_and_prs": [
+    "pinned Mathlib: Algebra.trdeg present; only Lindemann/AnalyticalPart for transcendence; no Schanuel, Gelfond–Schneider, six exponentials or tetration",
+    "open PRs: #28013 Lindemann–Weierstrass (updated 2026-11-24); #42911 Gelfond–Schneider (updated 2026-09-12) with #35735, #35743, #35744, #39874",
+    "PR search returned nothing for six exponentials, Schanuel, Baker, tetration, Nesterenko, irrationality measure"
+   ],
+   "six_exponentials_and_neighbours": [
+    "carlok/diaz-modulus-lean and its extracts (six-exponentials-lean, strong-six-exponentials-palomar, four-exponentials-palomar, four-exponentials-trdeg-one-lean, transcendence-criterion-palomar)",
+    "telaviv/strong-six-exponentials",
+    "ChironTheCentaur/rh-lab-ca-maximizers (2026-11-26, Apache-2.0)",
+    "LeanPool/lean-pool, file LeanPool/SixExponentials.lean"
+   ],
+   "schanuel_and_towers": [
+    "AEjonanonymous/Schanuels-Conjecture (2026-11-09, MIT): described as a 'differential-algebraic reduction'; unvetted; not opened",
+    "kwfcfc/Schanuels-conjecture (2026-08-31): no description; not opened",
+    "PianothShaveck/tetration-congruence-lean: integer tetration congruences, unrelated to real towers",
+    "no Lean statement of a real tower of height 4, of T2_1a_iii, or of the T2_2 instance was found"
+   ],
+   "openai_math": "730 manuscripts in 375 families (created 2026-10-06). Keyword scan of the catalogue: families 005 (Catalan irrational) and 017 (mu(pi) = 2) are relevant to Track III; nothing on Schanuel, four or six exponentials, Gelfond–Schneider, towers, pi^pi, e^e, log pi or exponential fields."
+  },
+  "open_status_confirmations": [
+   "e + pi: stated open in arXiv:2606.17303 (2026-06-15)",
+   "pi^pi, 2^(2^sqrt 2), log pi, e^e, the tower of height 4 over 22/7 and over pi: no claimed proof found by any method above",
+   "Four Exponentials and Schanuel: still treated as conjectures in arXiv:2611.11404 (2026-11-08), arXiv:2610.27963 (2026-10-20), arXiv:2510.01440"
+  ]
+ },
+ "security_notes": [
+  "RamanujanMachine/new-directions-in-irrationality (supplement of arXiv:2610.27799): the organization profile gives location Israel. Under the owner's standing rule it must not be cloned, installed or depended on. It was not. The paper is cited as literature only. Any replication of its bounds must be independent; using its code would need explicit human-owner approval.",
+  "BigO-Hunter/zeta-measure-certificates states that it repackages checks from that supplement; treat it the same way until its contents are checked.",
+  "telaviv/strong-six-exponentials: the account name is a handle; the profile gives Oakland, CA. It carries no licence and stays cite-only under the clean-room rule.",
+  "Part II §5.2 (not hashed) names RamanujanMachine/new-directions-in-irrationality and BigO-Hunter/zeta-measure-certificates as cite-only: not to be cloned, copied or depended on without explicit human-owner approval."
+ ],
+ "kill_criteria": {
+  "track_I": "T1_1*, T1_2, T1_3: not promoted with any added hypothesis; Protocol 3 after 2 failed strategies or 45 minutes. T1_4a: clean-room breach voids it; de-scope at mid-round if the auxiliary function does not compile. T1_4b: unconditional only with T1_4a proved. T1_5: closed.",
+  "track_II": "T2_1a: none expected. T2_2: reference only, hypothesis fixed to the single Schanuel instance. T2_3a-d: reject any proof that encloses a tower value, that also applies to the frozen decoys, or that adds a hypothesis; Two Keys and human-owner approval before any claim. No CF, PSLQ or AST search (Part I stop-list).",
+  "track_III": "T3.1: both methods must reproduce all three refereed benchmarks. T3.2a and T3.2b: as scoped in Part I (replication inside the contour-integral family; audit tagged routine). T3.3: pi and log 2 closed unless a concrete flaw in the public artifacts is exhibited; elsewhere only strictly below the lowest unrefuted public claim, re-swept within 24 hours.",
+  "track_IV": "T4.1: routine unless a genuinely stronger property is separated. T4.2: staged freeze only after T4.1 passes Protocol 2; repeat the prior-art sweep that day; the statement must fit the frozen import header.",
+  "track_V": "T5.1: any disagreement between the two guard precisions on a ladder rung fails the deliverable."
+ },
+ "integration_requirements": [
+  "Integrate this commit unchanged. The three Oracle files are written only by the Oracle.",
+  "Add 'import PiTower.Verified.FrozenRound3' and 'import PiTower.Verified.FrozenRound3Check' to PiTower.lean. Without them Gate 5 fails by design.",
+  "Before tagging, lean-toolchain, lake-manifest.json, Part I of purposes_round3.md and FrozenRound3.lean must be byte-identical to what 'hashes' records. After the tag none of the first three can change in Round 3.",
+  "Decide the import header before the tag (see lean.import_header). After the tag it cannot change.",
+  "Push the tag freeze/pitower-round-3 on the integrated commit. Gate 6 cannot detect a moved base tag on its own; that protection is the GitHub tag ruleset 'immutable-freeze-tags' (refs/tags/freeze/**: no deletion, no update, no non-fast-forward, no bypass actor), which was active when the Oracle read it on 2026-11-28 and must stay active.",
+  "The staged tag is written freeze/pitower-round-3-staged-T4_2 here and in the Gate 6 self-test, and freeze/pitower-round-3-staged-t42 in Part II §6. Gate 6 accepts both spellings; use one.",
+  "Whoever proves an O3 witness names the theorem PiTower.O3Witnesses.o3_<name> (see lean.naming)."
+ ]
+}
