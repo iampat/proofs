@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
-          project-path: pitower/formal_lean
+          lake-package-directory: pitower/formal_lean
           test: false
           lint: false
       - name: Enforce zero sorry / axiom / admit / unsafe / native_decide in Verified/
