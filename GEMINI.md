@@ -1,0 +1,3 @@
+# GEMINI.md
+
+All Gemini agents and `/swarm` workers operating in `iampat/proofs` MUST read and follow [`CLAUDE.md`](CLAUDE.md) verbatim — including Section 0 (*If You Are Running as a Delegated Child / Subagent*), the Five Uncheatable Oracle Rules (`O1–O5`), Two Keys commit-bound sign-offs, and the mandatory Round $N \to N+1$ / `PARK` & PR/merge lifecycle.
