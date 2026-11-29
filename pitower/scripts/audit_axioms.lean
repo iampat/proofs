@@ -223,7 +223,14 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_434_div_10_pi,
    `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_44_pi,
    `PiTower.EffectivePiAndLogTwoMeasures.not_liouville_pi,
-   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi]
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -248,7 +255,14 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.BeukersZetaThreeIrrationality.beukers_irrational_zeta_three,
    `PiTower.BeukersZetaThreeIrrationality.beukers_zeta_three_irrationality_measure_lt_29,
    `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
-   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three]
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -291,7 +305,14 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
    `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three,
    `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_re_riemannZeta_three,
-   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi]
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]

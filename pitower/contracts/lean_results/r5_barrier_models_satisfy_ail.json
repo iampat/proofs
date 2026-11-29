@@ -1,0 +1,32 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T10:06:42+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/BarrierModelsSatisfyAil.lean",
+  "notes": "Round 5 Track R5.10a (briefed as the 66th PiTower/Verified module; the scratch Gate 5 run with it wired in on top of 362baca counted 64 Verified modules). SCOPE: closes the prose-to-kernel gap in the docstrings of T_T4_2 (frozen_T4_2) and T_R4_1b (frozen_R4_1b), which claimed in prose that the barrier models satisfy AIL, Baker, 4E, 6E while the formal Props stop at Zilber predimension nonnegativity off D0. Master lemma satisfiesAIL_of_predim_avoiding_subspace (any char-0 field, E a hom with E 0 = 1): (i) some d0 in D0 with E d0 transcendental over Q, (ii) rank_Q V <= trdeg_{Qbar} Qbar(V u E V) for every finite-dimensional V with not D0 <= V => SatisfiesAIL. Proof: E maps span_Q(lam) to algebraic values (isAlgebraic_E_of_mem_span: span induction, q.den (q x) = q.num x, IsAlgebraic.of_pow), so d0 notin V; Qbar(V u E V) = Qbar(range lam); n <= trdeg makes lam a transcendence basis (Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite), hence algebraically independent over Qbar and over Q (restrictScalars). Anchors: T4.2 uses y 1 = l with E l = pi_K; R4.1b uses t 1 = beta*lam with E(beta*lam) = gamma. t4_2_barrier_full_transcendence_suite / r4_1b_barrier_full_transcendence_suite restate the tower data of each model (^4 pi_K = N, resp. ^4_lam r = N, kernel, transcendence of pi_K resp. tau, gamma) and add SatisfiesAIL, SatisfiesHermiteLindemann, SatisfiesGelfondSchneider, SatisfiesBaker, SatisfiesFourExp, SatisfiesFiveExp, SatisfiesSixExp; Baker/4E/6E come from frozen_R4_1a (AIL => Baker, 4E, 6E on algebraically closed fields). Lindemann-Weierstrass is NOT derived (AIL constrains logarithms of algebraic numbers only); the R4.1b docstring's LW and SC_2 claims remain prose. O5 claims ledger: (1) satisfiesAIL_of_predim_avoiding_subspace, isAlgebraic_E_of_mem_span, t4_2_barrier_full_transcendence_suite, r4_1b_barrier_full_transcendence_suite: first formalization (abstract argument is standard: predimension inequality => AIL, cf. Zilber 2005 and Kirby 2010); (2) satisfiesHermiteLindemann_of_satisfiesAIL, satisfiesGelfondSchneider_of_satisfiesBaker, fullSuite_of_satisfiesAIL, E_nsmul, E_neg, E_zsmul, zilberPredim_round3_iff_round4 (Iff.rfl bridge between the two syntactically identical frozen copies): routine; (3) SatisfiesFiveExp and satisfiesFiveExp_of_satisfiesFourExp, and 6E: trivial corollaries of 4E (5E is the 4E disjunct by Or.inl; 6E via frozen_R4_1a sixExp_of_fourExp) - routine, no independent content; (4) O3 witnesses: o3_transcendental_anchor_necessary ((Q, E = 1), D0 = top: hypothesis (ii) holds non-vacuously since the only V with not top <= V is bot, and one such V exists; no anchor; AIL fails at ![1]), o3_barrier_fails_at_height_1 (Transcendental Q pi_K excludes pi_K = N for every integer N, whereas height 4 is not excluded): routine. Evidence class: Lean kernel. External / Human Gate: no. Not a statement about (C, exp): the barrier conclusion is that AIL, HL, GS, Baker, 4E, 5E, 6E together cannot refute ^4 pi = N for any N >= 2 by an argument valid in all exponential fields. Prior-art check 2026-11-29: pinned Mathlib (fc4f59e5, 2026-11-16) has no Zilber / predimension / pseudo-exponential / exponential-field material (grep, zero hits); repo (adea00b): SatisfiesAIL used only in FrozenRound4 and AbstractExpImplications; no prior proof that either barrier model satisfies AIL. Background: B. Zilber, Pseudo-exponentiation on algebraically closed fields of characteristic zero, Ann. Pure Appl. Logic 132 (2005) 67-95; J. Kirby, Exponential algebraicity in exponential fields, Bull. LMS 42 (2010). Contents: 17 public declarations (3 defs + 14 theorems; 20 module constants). Verification: lake build PiTower.Verified.BarrierModelsSatisfyAil exit 0 (6443 jobs, no non-module warnings from this file); Gate 4 hardened grep rc=1 across PiTower/Verified/ (positive control rc=0); single-module Lean.Kernel.Environment.replay of 20/20 constants onto the module's own imports OK; union collectAxioms over all module constants = [propext, Classical.choice, Quot.sound]; full Gate 5 audit_axioms.lean in a scratch tree with the import appended to PiTower.lean: PASS (4563 declarations, 64 Verified modules). rung 10 follows the Round-5 track convention. PiTower.lean and audit_axioms.lean not modified; Coordinator wires the root import.",
+  "result_id": "r5_barrier_models_satisfy_ail",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.BarrierModelsSatisfyAil.SatisfiesHermiteLindemann",
+    "PiTower.BarrierModelsSatisfyAil.SatisfiesGelfondSchneider",
+    "PiTower.BarrierModelsSatisfyAil.SatisfiesFiveExp",
+    "PiTower.BarrierModelsSatisfyAil.E_nsmul",
+    "PiTower.BarrierModelsSatisfyAil.E_neg",
+    "PiTower.BarrierModelsSatisfyAil.E_zsmul",
+    "PiTower.BarrierModelsSatisfyAil.isAlgebraic_E_of_mem_span",
+    "PiTower.BarrierModelsSatisfyAil.zilberPredim_round3_iff_round4",
+    "PiTower.BarrierModelsSatisfyAil.satisfiesAIL_of_predim_avoiding_subspace",
+    "PiTower.BarrierModelsSatisfyAil.satisfiesHermiteLindemann_of_satisfiesAIL",
+    "PiTower.BarrierModelsSatisfyAil.satisfiesGelfondSchneider_of_satisfiesBaker",
+    "PiTower.BarrierModelsSatisfyAil.satisfiesFiveExp_of_satisfiesFourExp",
+    "PiTower.BarrierModelsSatisfyAil.fullSuite_of_satisfiesAIL",
+    "PiTower.BarrierModelsSatisfyAil.t4_2_barrier_full_transcendence_suite",
+    "PiTower.BarrierModelsSatisfyAil.r4_1b_barrier_full_transcendence_suite",
+    "PiTower.BarrierModelsSatisfyAil.o3_transcendental_anchor_necessary",
+    "PiTower.BarrierModelsSatisfyAil.o3_barrier_fails_at_height_1"
+  ],
+  "zero_sorry_verified": true
+}

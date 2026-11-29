@@ -59,5 +59,8 @@ import PiTower.Verified.IteratedExpGrowthWall
 import PiTower.Verified.ZudilinNonInjectiveAndLogThree
 import PiTower.Verified.TijdemanZeroEstimate
 import PiTower.Verified.FiveExponentialsTheorem
+import PiTower.Verified.MatsuokaFourierFreeBasel
+import PiTower.Verified.BarrierModelsSatisfyAil
+import PiTower.Verified.SzzbPiMeasurePntFree
 import PiTower.Verified.WeakPntClassicalMeasures
 import PiTower.Verified.FrozenRound4Check

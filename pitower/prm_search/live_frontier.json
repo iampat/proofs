@@ -2,10 +2,10 @@
   "round": 5,
   "branch": "pitower/round-5",
   "base_main_sha": "98083fe",
-  "updated_at": "2026-11-29T02:59:30-07:00",
-  "milestone": 21,
-  "verified_lean_modules_repo": 63,
-  "audited_kernel_declarations": 4543,
+  "updated_at": "2026-11-29T03:11:30-07:00",
+  "milestone": 22,
+  "verified_lean_modules_repo": 66,
+  "audited_kernel_declarations": 4999,
   "pytest_checks_green": 468,
   "hourly_advisory_cycle": 5,
   "hourly_advisory_doc": "pitower/curriculum_memory/HOURLY_TOP10_GUIDELINES.md",
@@ -13,27 +13,21 @@
   "what_we_have_summary": {
     "round4_pr5_merged_to_main_green": true,
     "pr6_github_actions_gates_1_to_6_green_on_63_modules": true,
-    "cycle5_hourly_claude_gemini_top10_published": "Cycle #5 (T+4h) independent Claude Opus 5.5 (ultrathink) & Gemini 4 Hydrogen (xhigh) Top-10 guidelines published at 63-module / 4,543-decl baseline and steered to all active provers as guidelines (not an order)",
-    "r5_9b_five_exponentials_scope_and_equivalence_43_consts_landed": "63rd Verified/ module (4,543 total kernel decls, 100% green on Linux lake comparator!): proves algebraicSlopeTwoPoint_iff_gelfondSchneider & conditional pi_three_value_of_fiveExponentials",
-    "r5_8c_gate5_closure_auditor_landed": "Mechanical BFS transitive constant-closure auditor in audit_axioms.lean",
-    "r5_8b_weak_pnt_classical_measures_54_consts_landed": "62nd Verified/ module: classical benchmark measures via isolated WeakPNT",
-    "r5_8a_tijdeman_zero_estimate_215_consts_landed": "61st Verified/ module: unconditional pure Newton-ODE Tijdeman zero estimate + exp(exp z) - 1 Wall-3 contrast",
-    "r5_7e_zudilin_noninjective_and_log3_110_consts_landed": "60th Verified/ module: Zudilin Prop. 2 without InjOn + PNT-free Irrational (Real.log 3) + o3_log3_one_form_not_tendsto_zero"
+    "r5_9a_szzb_pi_measure_pnt_free_365_consts_landed": "66th Verified/ module (4,999 total kernel decls!): window-free SZZB(2,1,2) PNT-free, irrational_pi-free & hasSum_zeta_two-free ~LiouvilleWith 11 Real.pi (10.965 < 11), ~LiouvilleWith 22 Real.pi (straight line), 3rd clean-room Irrational Real.pi, and 6283/2000 < pi < 31417/10000",
+    "r5_10a_barrier_models_satisfy_ail_20_consts_landed": "65th Verified/ module: proves in the Lean kernel that both T4.2 (^4 pi_K = N) and R4.1b (^4_lam r = N) exponential-field barrier models satisfy AIL, HL, GS, Baker, 4E, 5E, and 6E",
+    "r5_10b_matsuoka_fourier_free_basel_71_consts_landed": "64th Verified/ module: Matsuoka 1961 Fourier-free Basel proof + 100% C1+C2+C3-clean Irrational (pi^2), ~LiouvilleWith (434/10) pi, and O2 infinite family forall q > 0, Irrational (pi * sqrt q)",
+    "cycle5_hourly_claude_gemini_top10_published": "Cycle #5 (T+4h) independent Claude Opus 5.5 & Gemini 4 Hydrogen Top-10 guidelines published and broadcast to all active provers"
   },
   "what_is_missing_right_now": {
-    "active_wave7_and_wave8a_threads": [
-      "R5.9a (gemini-4-neon xhigh): SzzbPiMeasurePntFree.lean (64th Verified/ module — PNT-free & hasSum_zeta_two-free ~LiouvilleWith 11 Real.pi)",
-      "R5.9c (claude-fable-5-2 max): PiTowerTrdegTwo.lean (65th Verified/ module — trdeg >= 2 & algebraic independence over Q(pi) in the pi-tower)",
-      "R5.10a (claude-opus-5-5 ultrathink): BarrierModelsSatisfyAil.lean (66th Verified/ module — T4.2 & R4.1b models satisfy AIL, HL, Baker, 4E, 5E, 6E in Lean kernel)",
-      "R5.10b (gemini-4-argon high): MatsuokaFourierFreeBasel.lean (67th Verified/ module — Fourier-free Basel & C1+C2+C3-clean Irrational (pi^2) + O2 family Irrational (pi * sqrt q))"
-    ],
-    "next_cycle5_guided_candidates": [
-      "AsymmetricGelfondAndCubic.lean (Cycle #5 Gemini #1 + Claude #7: bilinear delta*tau Gelfond criterion + Gelfond's 1949 cubic theorem AlgebraicIndependent Q ![2^{cbrt 2}, 2^{cbrt 4}])",
-      "UniformAlladiRobinsonAndPrimeWindow.lean (Cycle #5 Gemini #6, #8: O2 uniform rational-log measures + WeakPNT ~LiouvilleWith (86/10) Real.pi)",
-      "FrozenRound5 + ComparatorChallenge.lean + Gate-5 Rule C4 sync (Cycle #5 Claude #1, #5 & Gemini #3)"
+    "active_and_launching_wave8b_threads": [
+      "R5.9c (claude-fable-5-2 max): PiTowerTrdegTwo.lean (67th Verified/ module — trdeg >= 2 & algebraic independence over Q(pi) in the pi-tower)",
+      "R5.11a (gemini-4-argon high): UniformAlladiRobinsonAndRatLogs.lean (68th Verified/ module — O2 uniform PNT-free rational-log measures)",
+      "R5.11b (claude-opus-5-5 ultrathink): AsymmetricGelfondAndBrownawell.lean (69th Verified/ module — bilinear delta*tau Gelfond criterion + Brownawell-Waldschmidt (3x2)/(2x3) trdeg >= 2)",
+      "R5.11c (gemini-4-neon xhigh): HansonConstantFreeLcmAndSubNinePi.lean (70th Verified/ module — Hanson C=1 lcmUpto n <= 3^n + WeakPNT SZZB ~LiouvilleWith (86/10) Real.pi)"
     ],
     "deeper_open_mathematical_gaps": [
       "Ordered Real-Closed ELA Field Model (Theorem B completion)",
+      "Round 5 O1 Freeze (FrozenRound5) + ComparatorChallenge sync",
       "Primary open problem ^4 pi notin Z & Catalan G notin Q"
     ]
   }
