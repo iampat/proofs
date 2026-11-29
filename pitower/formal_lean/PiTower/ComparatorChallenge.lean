@@ -664,3 +664,23 @@ theorem kronecker_escape_of_eight_le (T : ℕ) (hT : 8 ≤ T) :
       (L : ℝ) * S * Real.exp 1 < (T : ℝ) * S ^ 2 * Real.log (Real.exp 1) := sorry
 
 end PiTower.MoonshotZeroDefectAnalyticRigidity
+
+namespace PiTower.MoonshotSuperRootDichotomyAndBounds
+
+theorem tetration_four_not_int_of_Ioc_1446 {r : ℚ} (hr1 : 1 < r) (hrhi : r ≤ 1446 / 1000) :
+    ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_four_not_int_of_Icc_1447_three_half {r : ℚ} (hrlo : 1447 / 1000 ≤ r)
+    (hrhi : r ≤ 3 / 2) :
+    ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_five_div_four_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (5 / 4 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_four_div_three_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (4 / 3 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_three_div_two_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (3 / 2 : ℝ) 4 = (N : ℝ) := sorry
+
+end PiTower.MoonshotSuperRootDichotomyAndBounds

@@ -559,7 +559,17 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.MoonshotZeroDefectAnalyticRigidity.metric_separation_theorem,
    `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_stall,
    `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_escape_of_eight_le,
-   `PiTower.MoonshotZeroDefectAnalyticRigidity.lock4_kronecker_exponent_balance]
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.lock4_kronecker_exponent_balance,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot3_two_bounds,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot4_two_bounds,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_four_not_int_of_Ioc_1446,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_four_not_int_of_Icc_1447_three_half,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_three_div_two_four_not_int,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.irrational_superRoot3,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.irrational_superRoot3_two,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot3_transcendental_dichotomy,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot4_transcendental_trichotomy,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.lock1_superRoot3_transcendence_barrier]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -806,7 +816,17 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.MoonshotZeroDefectAnalyticRigidity.metric_separation_theorem,
    `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_stall,
    `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_escape_of_eight_le,
-   `PiTower.MoonshotZeroDefectAnalyticRigidity.lock4_kronecker_exponent_balance]
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.lock4_kronecker_exponent_balance,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot3_two_bounds,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot4_two_bounds,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_four_not_int_of_Ioc_1446,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_four_not_int_of_Icc_1447_three_half,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_three_div_two_four_not_int,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.irrational_superRoot3,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.irrational_superRoot3_two,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot3_transcendental_dichotomy,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot4_transcendental_trichotomy,
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.lock1_superRoot3_transcendence_barrier]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
