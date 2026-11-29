@@ -2,13 +2,13 @@
 
 **Scope.** Wilf–Zeilberger rational certificates and higher-rank conservative matrix fields (CMFs)
 for irrationality measures of ζ(2), ζ(3), Catalan's constant G and L(2, χ₋₃).
-**Outcome class.** `ADVANCE`-type contribution: benchmark reproduction + certified local floor +
-search-space pruning. **No record is claimed** (`breakthrough_claimed = false`).
+**Outcome class.** `ADVANCE`-type contribution: benchmark reproductions, certified floors of the
+searched families, search-space pruning. **No record is claimed** (`breakthrough_claimed = false`).
 
 | Artifact | Path |
 |---|---|
 | Engine (clean-room) | `pitower/prm_search/fable_wz_cmf_search.py` |
-| Tests (23, ≈ 4 s) | `pitower/prm_search/test_fable_wz_cmf.py` |
+| Tests (26, ≈ 6 s) | `pitower/prm_search/test_fable_wz_cmf.py` |
 | Certified report | `pitower/contracts/irrationality/r4_fable_wz_cmf.json` |
 | Live snapshot | `pitower/prm_search/snapshots/fable_wz_cmf_snapshot.json` |
 
@@ -19,15 +19,19 @@ search-space pruning. **No record is claimed** (`breakthrough_claimed = false`).
 | Constant | Best result of this explorer | Round 4 baseline (Part I, not re-verified here) | Status |
 |---|---|---|---|
 | ζ(2) | μ ≤ **5.441242507451411** on the oblique direction (12,12,14,14,13) | 4.62675 | re-derivation (prior: Rhin–Viola 1996); **above** baseline |
-| ζ(2) | μ ≤ 7.275062722506804 on (5,7,6,7,7) — best direction with entries ≤ 7 | — | scan floor |
+| ζ(2) | μ ≤ 5.981230791410056 on (5,7,7,8,8) — best direction with entries ≤ 8 | — | certified scan floor |
 | ζ(2) | μ ≤ 11.850782191052343 on the classical 1D ray (1,1,1,1,1) | — | anchor (prior: Apéry / Beukers 1979) |
-| ζ(3) | μ ≤ **13.417820233353766** on the diagonal of the 3×3 field | 5.4197 | anchor (prior: Apéry 1979); **above** baseline |
+| ζ(3) | μ ≤ **6.687834229819756** on the oblique kernel L=(5,6,6,7), R=5, D=(14,15) | 5.4197 | re-derivation level (prior: Hata 2000, Rhin–Viola 2001); **above** baseline |
+| ζ(3) | μ ≤ 13.417820233353766 on the diagonal of the 3×3 field | — | anchor (prior: Apéry 1979) |
 | L(2, χ₋₃) | **no certificate**: best efficiency c₀/c₂ = 0.599 (need > 1) | 13.6839 | 2-term WZ-CMF trajectories pruned |
 | Catalan G | **no certificate**: best efficiency c₀/c₂ = 0.261 (need > 1) | 270 | 2-term WZ-CMF trajectories pruned |
 
 Notation: a trajectory gives exact forms ℓₙ = qₙ·ξ − pₙ with |ℓₙ| = e^(−c₀ n), |qₙ| ≤ e^(c₁ n),
 and integer normaliser Dₙ = e^(c₂ n). Then τ = c₀ − c₂, σ = c₁ + c₂ and **μ̂ = 1 + σ/τ** when τ > 0.
 "Efficiency" is c₀/c₂; a proof of irrationality needs it to exceed 1.
+
+**1D classical rays versus oblique directions:** ζ(2) 11.8508 → 5.4412; ζ(3) 13.4178 → 6.6878.
+In both cases the gain needs a *transformation orbit* of kernels, not just a better direction.
 
 ---
 
@@ -37,16 +41,20 @@ and integer normaliser Dₙ = e^(c₂ n). Then τ = c₀ − c₂, σ = c₁ + c
 |---|---|---|---|---|---|
 | F1 | WZ-certificate / CMF engine with exact flatness (5-axis ζ(2) field; 3×3 ζ(3) and L(2,χ₋₃) fields; 2×2 Catalan field) | `routine` | `certified computation` | no | 2026-11-28 † |
 | F2 | μ(ζ(2)) ≤ 11.8507821910523 on the classical ray, from kernels alone | `numerical` | `certified computation` | no | 2026-11-28 † |
-| F3 | μ(ζ(2)) ≤ 5.44124250745141 on (12,12,14,14,13) via the orbit prime-window law — parameter-only benchmark reproduction by a second, independent method | `numerical` | `certified computation` | no | 2026-11-28 † |
-| F4 | ζ(2) direction scan: best direction with entries ≤ 7 is (5,7,6,7,7); no ±1 neighbour of the Rhin–Viola direction improves on it | `numerical` | `certified computation` | no | 2026-11-28 † |
+| F3 | μ(ζ(2)) ≤ 5.44124250745141 on (12,12,14,14,13) via the orbit prime-window law over the full order-120 group — parameter-only benchmark reproduction by a second, independent method | `numerical` | `certified computation` | no | 2026-11-28 † |
+| F4 | ζ(2) scans with the full group: best direction with entries ≤ 8 is (5,7,7,8,8), μ ≤ 5.98123079; no ±1 neighbour of the Rhin–Viola direction improves on it | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F5 | μ(ζ(3)) ≤ 13.4178202333538 on the diagonal of the 3×3 derivative field | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F6 | Catalan: no convergent 2-term trajectory among 264 reflection-symmetric kernels; clean-room re-derivation of the recurrence λ² − 11λ − 1 | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F7 | L(2,χ₋₃): no convergent 2-term trajectory among 412 cubic kernels + dual well-poised kernels; cubic and dual forms proportional for n ≤ 40 | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F8 | Structural explanation of F6/F7 (scale obstruction); all-n validity of proportionality and cone degeneracy | `routine` | `LLM-audited (unrefereed)` | no | 2026-11-28 † |
+| F9 | ζ(3) oblique directions: certified μ(ζ(3)) ≤ 6.687834 with the Bailey/S5 orbit law and decay from the positive ₇F₆ series | `numerical` | `certified computation` | no | 2026-11-28 † |
+| F10 | Transformation groups recovered by the engine: ζ(2) group completed to order 120 by exact search (4th generator χ); ζ(3) kernel transformations with factorial cocycles derived from Bailey's formula and verified exactly | `numerical` | `certified computation` | no | 2026-11-28 † |
 
 † Offline check: model knowledge through mid-2026 plus the dated sources of `purposes_round4.md`
 Part I. **No live literature search was run by this explorer**, and the post-cutoff baselines
-(4.62675, 5.4197, 270, 13.6839) were taken as given, not reconstructed.
+(4.62675, 5.4197, 270, 13.6839) were taken as given, not reconstructed. Prior art named from
+memory: Apéry 1979, Beukers 1979, Bailey 1935, Rhin–Viola 1996 / 2001, Hata 2000, Zudilin
+2003 / 2004 / 2014, Rivoal–Zudilin 2003.
 
 ---
 
@@ -54,11 +62,11 @@ Part I. **No live literature search was run by this explorer**, and the post-cut
 
 Every reported bound separates three claims; μ is called certified only when all three hold.
 
-| Claim | How it is established | ζ(2) rays | ζ(3) diagonal | G / L(2,χ₋₃) |
+| Claim | How it is established | ζ(2) rays | ζ(3) rays | G / L(2,χ₋₃) |
 |---|---|---|---|---|
 | Exponents enclosed | `mpmath.iv` at 110 dps; saddle roots by Krawczyk; window integral with interval digamma | yes | yes | c₂ yes; c₀, c₁ numeric |
-| Remainder follows the small root | positive-term series ⇒ Laplace asymptotics are two-sided | yes | yes, through Ball's positive series (forms identical for n ≤ 40; all-n identity is classical) | not needed (τ < 0) |
-| Denominator law for all n | valuation lemma (§5) on exact cells of the limiting window function + PNT | yes | yes | yes (upper bound on Dₙ) |
+| Remainder follows the small root | positive-term series ⇒ Laplace asymptotics are two-sided | yes | yes, through the positive ₇F₆ series (Ball's series on the diagonal); identities re-verified exactly for n ≤ 6 (n ≤ 40 on the diagonal), all-n validity is classical (Bailey) | not needed (τ < 0) |
+| Denominator law for all n | valuation lemma (§4.5) on exact cells of the limiting window function + PNT | yes | yes | yes (upper bound on Dₙ) |
 
 - Exact `gmpy2.mpq` forms (qₙ, pₙ) are tabulated for n = 1…40 with SHA-256 digests (n ≤ 20 / 10 for
   the two heaviest twisted kernels), each with a rigorous non-zero remainder enclosure.
@@ -67,6 +75,7 @@ Every reported bound separates three claims; μ is called certified only when al
 - The denominator lemma is elementary but **not machine-checked**; it was audited against exact
   valuations: 0 violations in > 4000 (kernel, n, prime) checks over 8 kernel families, including
   the ramified primes 2 and 3, and it is attained in 79–100 % of the cases.
+- Interval endpoints agree to ≥ 30 digits; the μ enclosures are ≈ 10⁻⁷⁵ wide.
 
 ---
 
@@ -89,7 +98,8 @@ Every reported bound separates three claims; μ is called certified only when al
    the limiting window function is evaluated exactly on its breakpoint arrangement and
    integrated against dx/x² (digamma tail).
 6. **Transformation orbits.** Several kernels with the same sum (up to explicit factorial
-   ratios) may be used prime by prime; the law is the maximum over the orbit.
+   ratios) may be used prime by prime; the law is the maximum over the orbit. Every identity is
+   verified exactly on the linear forms before it may enter a law.
 
 | Field | Axes | Rank | Flatness checks |
 |---|---|---|---|
@@ -108,36 +118,62 @@ Exact cocycle walks along the diagonals and along oblique directions (e.g. (5,7,
 
 - **Anchor.** Ray (1,1,1,1,1): WZ recurrence −36ℓ₅ + 465ℓ₆ + 49ℓ₇ = 0, roots ∓φ^(∓5),
   c₀ = c₁ = 5 log φ, c₂ = 2 ⇒ μ ≤ 11.850782191052342695952876051.
-- **Orbit.** τ, σ and φ (Thomae's ₃F₂(1) transformation, derived on the parameters and verified
-  exactly) generate a 60-element orbit = 30 distinct kernels for (12,12,14,14,13).
-- **Benchmark (O4).** Orbit law on 1428 exact cells: c₂ = 19.9342915971283, with
+- **Group.** τ, σ and φ (Thomae's ₃F₂(1) transformation) generate only an index-2 subgroup
+  (60 elements). The scan exposed this: two neighbours of the record direction had exactly its μ
+  without being in the orbit. An exact search at the generic point (6,9,13,11,8) found 120
+  invariant parameter vectors and extracted the simplest missing element
+  χ: (h,i,j,k,l) → (h, i, k+l−i, i+j−l, l). The full group has order 120
+  (320 orbit identities verified exactly, 0 failures).
+- **Benchmark (O4).** Orbit law over 60 kernels on 1428 exact cells: c₂ = 19.9342915971283, with
   c₀ = 31.2717885712077, c₁ = 30.4182818922548 ⇒
-  **μ ≤ 5.44124250745141106333207190041**, equal to the classical value to all printed digits.
-  A single kernel alone gives c₂ = 23.7677 and only μ ≤ 8.2209 — the orbit is essential.
-- **Scan, entries ≤ 7** (348 canonical directions, exact law): 88 converge; best
-  (5,7,6,7,7) with μ ≤ 7.2750627; e.g. (5,6,6,7,7) improves from 16.46 (single kernel) to 7.2889
-  (orbit).
-- **Neighbourhood of the record direction** (40 directions within ±1 in one or two coordinates):
-  every neighbour is either equal by symmetry or worse (next 6.2953 at (11,11,14,14,13)).
+  **μ ≤ 5.44124250745141106333207190041**, equal to the classical value to all printed digits
+  (same c₂ with the 30 kernels of the subgroup). A single kernel alone gives c₂ = 23.7677 and
+  only μ ≤ 8.2209 — the orbit is essential.
+- **Scan, entries ≤ 8, full group** (554 canonical directions, exact law): 136 converge; best
+  (5,7,7,8,8) with μ ≤ 5.9812307914 (single kernel: 9.889), then (6,8,7,8,8) 7.0010 and
+  (5,7,7,7,8) 7.1037.
+- **Neighbourhood of the record direction** (39 canonical directions within ±1 in one or two
+  coordinates, full group): the record class is strictly best; next 6.0810 at (12,12,15,15,13).
 - **The cone is complete.** Outside the classical cone the ζ(2)-coefficient vanishes identically
   (562 of 562 lattice points with entries ≤ 4): directions leaving it are gated at −∞.
 - **Whipple.** The very-well-poised ₆F₅(−1) representation (triple poles, alternating) is
   derived and verified exactly, but adds no p-adic information inside the cone
   (0 improvements in 1912 checks; orbit law unchanged).
+- **Not reproduced:** 5.0954 (Zudilin 2014) needs representations beyond this orbit.
 
 ---
 
-## 6. ζ(3)
+## 6. ζ(3): classical diagonal versus oblique directions
 
-- The 2-axis derivative kernel [(t−n)ₙ/n!]²[m!/(t)ₘ₊₁]² is **not** rank 2: the engine proves no
-  3-term contiguity and finds a 3×3 field whose forms are 2-term (1, ζ(3)) exactly on n ≤ m and
-  pick up ζ(2) for n > m.
-- Diagonal: recurrence roots (1+√2)^(±4) and 1; c₂ = 3 exactly (dₙ³) ⇒
-  **μ ≤ 13.4178202333537657845801992466**.
-- Oblique derivative rays with the exact single-kernel law are all worse (most do not converge;
-  best conditional values 29.8, 340, 384).
-- Not done: the well-poised ₇F₆ orbit (order-1920 group) needed for 5.513891. Single-kernel
-  laws are too weak for well-poised kernels (Ball's series proves c₂ = 5.77 where the truth is 3).
+- **Field.** The 2-axis derivative kernel [(t−n)ₙ/n!]²[m!/(t)ₘ₊₁]² is **not** rank 2: the engine
+  proves no 3-term contiguity and finds a 3×3 field whose forms are 2-term (1, ζ(3)) exactly on
+  n ≤ m and pick up ζ(2) for n > m.
+- **Diagonal.** Roots (1+√2)^(±4) and 1; c₂ = 3 exactly (dₙ³) ⇒
+  μ ≤ 13.4178202333537657845801992466.
+- **Small oblique rays lose.** All 146 distinct kernels with entries ≤ 3 are worse than the
+  diagonal under a single-kernel law (best 16.34).
+- **Hidden transformations, first seen by exact search.** Among kernels with entries ≤ 4, 383
+  pairs of distinct rational kernels share p/q at n = 1 and 92 stay proportional at n = 2; e.g.
+  (1,2;1,1;1,2) ~ (1,3;0,2;0,2) with multiplier (−1)ⁿ C(2n,n)/C(3n,n), exact for n ≤ 6.
+- **… then derived.** A balanced derivative kernel is a Barnes integral J(L;R;D); Bailey's
+  formula makes it a very-well-poised ₇F₆(1), symmetric in five parameters. Each kernel gets up
+  to 14 companions with factorial multipliers N(K,j)/N(K′,j′),
+  N = ∏Γ(Lᵢ)·∏_{i≠j}Γ(R+Lᵢ). The ₇F₆ itself is a positive series, which makes the decay rigorous.
+- **Scan** (6341 kernel classes, l ≤ 8, r ≤ 3; 1965 with a verified positive series; orbit law):
+  315 converge.
+
+| Kernel (L; R; D) | Orbit | c₀ | c₁ | c₂ orbit (single) | μ ≤ orbit (single) |
+|---|---|---|---|---|---|
+| (5,6,6,7); 5; (14,15) | 14 kernels, 576 cells | 28.3957633406 | 28.9790359519 | 19.8167828633 (22.0894) | **6.6878342298197563** (9.0979) |
+| (6,6,7,7); 2; (14,14) | 5 kernels, 396 cells | 26.0310142620 | 26.2816694071 | 18.9406113119 (20.1243) | 7.377956378108955 (8.8565) |
+| (1,1,1,1); 0; (2,2) — diagonal | 1 kernel | 3.5254943481 | 3.5254943481 | 3 | 13.4178202333538 |
+
+- Dual method: the numerically extrapolated recurrence roots agree with the rigorous exponents
+  (e.g. −28.39576335 / +28.97903595 for the best kernel).
+- The value 7.377956… of the symmetric kernel coincides with the bound published by Hata (2000)
+  to the digits recalled — an unplanned benchmark agreement, not independently sourced here.
+- **Not reproduced:** 5.513891 (Rhin–Viola 2001). The search stopped at l ≤ 8 and the orbit
+  contains only the Bailey/S5 companions of the equal-zero-start bracketing.
 
 ---
 
@@ -186,23 +222,30 @@ irrationality information.
   by the factor 1.7 (L) or 4 (G) that is missing.
 
 This statement is an explanation (`LLM-audited`), not a theorem; the certified part is the
-table of exponents above.
+table of exponents above. The orbit technique that worked for ζ(2) and ζ(3) was **not** tried
+on the G / L kernels; it would have to recover those same factors.
 
 ---
 
-## 11. Three ways we fooled ourselves
+## 11. Three ways we fooled ourselves (and one more)
 
 1. **A fake record.** A 40-sample midpoint proxy of the orbit window integral gave c₂ = 14.6 and
    μ(ζ(2)) = 3.7, below every published value. It was treated as a bug: the integrand carries
    the weight dx/x², so coarse cells near small x are meaningless. The exact cell arrangement
    gives 19.9342916 and the classical 5.4412425. Everything reported now uses the exact law.
 2. **Representation-dependent denominators.** Starting the Beukers sum at t = 0 instead of at
-   the left end of its zero block inflated c₂ from 2 to 3 on the Apéry ray; Ball's well-poised
-   ζ(3) series proves only 5.77 where the truth is 3. Bounds are reported only for the best
-   *proved* representation.
+   the left end of its zero block inflated c₂ from 2 to 3 on the Apéry ray (and from 3 to 4 for
+   the ζ(3) Barnes bracketing); Ball's well-poised ζ(3) series proves only 5.77 where the truth
+   is 3. Bounds are reported only for the best *proved* representation.
 3. **Finite-n flattery.** True reduced denominators at n = 40 give exponents 1.49 (ζ(2), truth
    2) and 2.61 (ζ(3), truth 3). A "δ > 0" read off from n ≤ 40 for G or L(2, χ₋₃) would be an
    artefact; only asymptotic laws enter μ̂.
+4. **Pattern-matching a group law.** Two exact examples suggested a "gap absorption" rule for
+   ζ(3) kernels; an exact test falsified it on 20 of 20 further instances. The rule was dropped
+   and the transformations were derived from Bailey's formula instead.
+
+Related guard: a too-small or ramified sampling prime now raises `WindowPrimeError` instead of
+being readable as "nothing divisible".
 
 ---
 
@@ -213,17 +256,18 @@ table of exponents above.
 - Catalan: reflection-symmetric double- and triple-pole kernels with one half-integer zero pair.
 - L(2, χ₋₃): cubic thirds-kernels (2 thirds bricks ± integer partner brick, 2 pole bricks) and
   their dual well-poised form.
-- ζ(2): directions outside the classical cone; the Whipple representation inside it.
-- ζ(3): oblique rays of the 2-brick derivative family under a single-kernel law.
+- ζ(2): directions outside the classical cone; the Whipple representation inside it; all
+  directions with entries ≤ 8 (floor 5.9812) and the ±1 neighbourhood of the record direction.
+- ζ(3): small oblique rays (entries ≤ 3); balanced Barnes kernels with l ≤ 8, r ≤ 3 under the
+  Bailey/S5 orbit (floor 6.6878).
 - All four: rank-1 WZ fields (accelerations).
 
 **High-reward next**
 
-- ζ(2): representations beyond ₃F₂(1)/₆F₅(−1) — the very-well-poised ₇F₆(1) family and its larger
-  transformation group. The published 5.0954 (Zudilin 2014) is **not** reproduced here; any new
-  representation can be fed straight into `orbit_law`.
-- ζ(3): the Bailey/Whipple orbit of the ₇F₆(1) kernel to reproduce 5.513891 with the generic
-  window engine, then scan directions.
+- ζ(3): extend the direction search beyond l ≤ 8 and add the remaining transformations of the
+  order-1920 group to the orbit; target: reproduce 5.513891, then look past it.
+- ζ(2): representations beyond ₃F₂(1)/₆F₅(−1) (the ₇F₆(1) family and its larger group); target:
+  reproduce 5.0954. Any new representation can be fed straight into `orbit_law`.
 - G / L(2, χ₋₃): more direction search is unlikely to help; a mechanism that does not pay
   lcm(1..2n)² or lcm(1..3n)² is needed (e.g. arithmetic holonomy bounds applied to the
   generating functions of the trajectories found here).
@@ -236,10 +280,11 @@ table of exponents above.
 
 ```bash
 # from the repository root
-pitower/.venv/bin/pytest pitower/prm_search/test_fable_wz_cmf.py -q      # 23 tests, ~4 s
+pitower/.venv/bin/pytest pitower/prm_search/test_fable_wz_cmf.py -q      # 26 tests, ~6 s
 ```
 
-The tests re-verify the stored report (digests, the Rhin–Viola cells and their interval
-integral, scan verdicts) and include true negatives: a perturbed certificate fails, a perturbed
+The tests re-verify the stored report (digests, the ζ(2) and ζ(3) orbit cells and their interval
+integrals, scan verdicts) and include true negatives: a perturbed certificate fails, a perturbed
 matrix breaks flatness, a wrong constant fails the linear-form check, planted or parity-induced
-third periods trip the gate, and degenerate / mis-declared forms are rejected.
+third periods trip the gate, a corrupted factorial cocycle is rejected, an n = 1 coincidence
+that is not a transformation is detected, and degenerate / mis-declared forms are rejected.

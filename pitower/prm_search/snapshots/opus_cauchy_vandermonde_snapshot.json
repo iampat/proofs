@@ -1,0 +1,62 @@
+{
+  "agent": "claude-opus-5-5 (Lean Cauchy-sphere / Vandermonde / CDT bridge, opus55-r4-cdt-s5-cauchy-004)",
+  "round": 4,
+  "module": "formal_lean/PiTower/Verified/HolonomyCauchyAndVandermonde.lean",
+  "checkpoint": 1,
+  "updated_at": "2026-11-28",
+  "compiles": true,
+  "proved": [
+    "norm_le_of_sphere_bound",
+    "taylor_coeff_norm_le_of_sphere_bound",
+    "schwarz_pow_bound_of_iteratedDeriv_eq_zero",
+    "slope_of_exp_denom",
+    "cauchy_sphere_pullback_overconvergent_vanishing",
+    "cauchy_sphere_holonomy_linear_relation",
+    "cauchy_sphere_holonomy_linear_relation_direct",
+    "X_pow_sub_one_eq_prod_fin",
+    "prod_erase_sub_roots_of_unity",
+    "erase_eq_Ioi_union_Iio",
+    "prod_Ioi_sq_eq_prod_erase",
+    "norm_root_of_unity_pow",
+    "vandermonde_roots_of_unity_norm_sq",
+    "vandermonde_det_scaled_roots_norm_sq",
+    "norm_det_le_factorial_mul_pow",
+    "det_eq_zero_of_int_clear_lt_one",
+    "holonomy_eval_matrix_entry_bound",
+    "holonomy_eval_matrix_det_lt_one",
+    "holonomy_eval_matrix_det_eq_zero",
+    "S5_evaluation_determinant_contradiction",
+    "holonomy_eval_roots_of_unity_det_eq_zero",
+    "cdtRank7Denom",
+    "lcmUpto_pos",
+    "cdtRank7Denom_pos",
+    "cdt_rank7_S6_uniform_denominator",
+    "psiPi_analyticAt",
+    "cdt_overconvergence_psi",
+    "holonomy_irrational_of_cauchy_sphere_pullback",
+    "cdt_pi_holonomy_contradiction_of_pullback_integrality",
+    "CauchySphereRelationWeakOverconvergence",
+    "O3_overconvergence_hypothesis_necessary"
+  ],
+  "in_progress": [],
+  "conditional": {
+    "cdt_pi_holonomy_contradiction_of_pullback_integrality": "restatement (conditional): hypotheses hindep, haux",
+    "holonomy_irrational_of_cauchy_sphere_pullback": "restatement (conditional): hypotheses hindep, haux"
+  },
+  "gates": {
+    "lean_elaboration": "pass, zero warnings (plain lean, LEAN_PATH on main build)",
+    "lake_build": "pass in scratch copy (7363 jobs)",
+    "gate4": "pass (rc=1; positive control rc=0)",
+    "axioms": "31/31 public constants within [propext, Classical.choice, Quot.sound]",
+    "kernel_replay_single_module": "pass, 47/47 constants, about 1.1 s",
+    "gate5": "not run; needs root import first"
+  },
+  "open": [
+    "Siegel lemma / CDT Thm 2.1 auxiliary-function construction (haux)",
+    "linear independence of 1, H, ..., H^6 over C[w] (hindep)",
+    "growth bound prod_{i<6} lcm[1..n/(i+1)] <= C * D^n (PNT strength)",
+    "bridge PowerSeries.coeff (S6) to iteratedDeriv / n! of an analytic H",
+    "Hadamard m^(m/2) determinant bound (only m! is proved)"
+  ],
+  "coordinator_action": "add `import PiTower.Verified.HolonomyCauchyAndVandermonde` to formal_lean/PiTower.lean, then run lake build and Gate 5"
+}

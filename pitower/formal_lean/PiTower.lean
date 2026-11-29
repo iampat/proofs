@@ -38,4 +38,5 @@ import PiTower.Verified.IrrationalityMeasureCertificate
 import PiTower.Verified.DisjunctiveAndNesterenkoTowers
 import PiTower.Verified.OrderedFourPointPredim
 import PiTower.Verified.HolonomyPullbackEngine
+import PiTower.Verified.HolonomyCauchyAndVandermonde
 import PiTower.Verified.FrozenRound4Check

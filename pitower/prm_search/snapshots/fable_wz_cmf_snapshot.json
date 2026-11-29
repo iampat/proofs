@@ -4,9 +4,9 @@
   "round": 4,
   "branch": "t3/wz-cmf-search",
   "track": "III (R4.2a / R4.2b) - Wilf-Zeilberger rational certificates & higher-rank conservative matrix fields",
-  "updated_at": "2026-11-28T21:02:11-07:00",
-  "snapshot_seq": 11,
-  "status": "zeta(3): hidden transformation group detected by exact search; full-group zeta(2) scans finishing",
+  "updated_at": "2026-11-28T21:30:31-07:00",
+  "snapshot_seq": 12,
+  "status": "zeta(3): oblique directions certified far below the diagonal via Bailey-orbit law; zeta(2) full-group scans folded in",
   "breakthrough_claimed": false,
   "plan": [
     "P1 exact core: hypergeometric brick kernels over gmpy2.mpq, exact partial-fraction linear forms (q_n, p_n), 3-term contamination gate",
@@ -82,6 +82,18 @@
       "kind": "lead (zeta(3))",
       "evidence": "exact p/q collision search on 29,603 kernels of the six-parameter derivative family; ray persistence checked exactly; 146-kernel single-law scan with exact window exponents",
       "summary": "zeta(3) six-parameter derivative family (n1,n2;b1,m1;b2,m2): (a) single-kernel scan of all 146 distinct kernels with entries <= 3: the diagonal (Apery, 13.41782) is the best; best oblique ray (2,3;1,2;1,3) reaches only a conditional mu-hat 16.34 - so with a single kernel, oblique directions lose. (b) BUT the family carries hidden transformations: among kernels with entries <= 4, 383 pairs of distinct rational kernels share p/q at n = 1 and 92 stay proportional at n = 2; e.g. (1,2;1,1;1,2) ~ (1,3;0,2;0,2) with multiplier (-1)^n C(2n,n)/C(3n,n), exact for n <= 6. This is the zeta(3) analogue of the tau/sigma/phi/chi group - the ingredient that turned 8.22 into 5.44 for zeta(2). (c) Self-deception guard: a general \"gap absorption\" rule guessed from two examples was tested and falsified on 20 of 20 further instances; the group action is not yet identified, so no orbit law (and no improved zeta(3) bound) is claimed."
+    },
+    {
+      "time": "2026-11-28T21:30:31-07:00",
+      "kind": "certified result (zeta(3), re-derivation level)",
+      "evidence": "mpmath.iv 110 dps; decay from the positive very-well-poised 7F6 series (Laplace) with the Bailey identity re-verified exactly for n <= 6; growth sup bound; orbit prime-window law over 14 exactly verified kernels (exact cells); exact forms n = 1..40; finite-n audit 0 violations; 6341 kernel classes scanned (l <= 8, r <= 3)",
+      "summary": "zeta(3): the hidden transformations are now DERIVED, not guessed: a balanced derivative kernel is a Barnes integral J(L;R;D), Bailey's formula makes it a very-well-poised 7F6(1) symmetric in five parameters, and each kernel gets up to 14 companions with factorial multipliers N(K,j)/N(K',j') (every edge verified exactly on the linear forms). With the orbit law the best direction with l <= 8 is L=(5,6,6,7), R=5, D=(14,15): mu(zeta(3)) <= 6.6878342298197563 (single kernel alone: 9.098; diagonal: 13.4178). The symmetric kernel L=(6,6,7,7), R=2, D=(14,14) gives 7.377956378108955 - the value published by Hata (2000) to all recalled digits, an unplanned benchmark agreement. All three certification claims hold (the decay is rigorous through the positive 7F6 series). Honest placement: above Rhin-Viola 2001 (5.513891) and above the Round 4 baseline 5.4197 - a re-derivation-level result, no record; breakthrough_claimed stays false."
+    },
+    {
+      "time": "2026-11-28T21:30:31-07:00",
+      "kind": "trajectory scan (zeta(2), full group)",
+      "evidence": "exact orbit law over the full order-120 group; 554 canonical directions with entries <= 8; 39 canonical +-1 neighbours of the record direction",
+      "summary": "zeta(2) with the full group: best direction with entries <= 8 is (5,7,7,8,8) with mu <= 5.9812307914100560 (single kernel: 9.889; 60 kernels in the orbit) - already close to the record direction (12,12,14,14,13) at 5.4412425075. Among its 39 canonical +-1 neighbours the record class is strictly best (next: 6.0810 at (12,12,15,15,13))."
     }
   ],
   "best_candidates": {
@@ -92,16 +104,18 @@
         "5.44124250745141106333207190041"
       ],
       "status": "re-derivation (prior: Rhin-Viola 1996); above Round 4 baseline 4.62675",
-      "runner_up": "(5,7,6,7,7): 7.27506272250680",
+      "runner_up": "(5,7,7,8,8): 5.98123079141006 (best with entries <= 8, full group)",
       "classical_1d_ray": "11.8507821910523"
     },
     "zeta3": {
-      "ray": "diagonal of the 3x3 derivative CMF (Apery)",
+      "ray": "balanced Barnes kernel L=(5,6,6,7), R=5, D=(14,15), Bailey-orbit law (14 kernels)",
       "mu_interval": [
-        "13.4178202333537657845801992466",
-        "13.4178202333537657845801992466"
+        "6.68783422981975632105",
+        "6.68783422981975632105"
       ],
-      "status": "re-derivation (prior: Apery 1979); above Round 4 baseline 5.4197; the well-poised 7F6 orbit needed for 5.5139 is not implemented here"
+      "status": "re-derivation level (prior: Hata 2000 7.377956, Rhin-Viola 2001 5.513891); above Round 4 baseline 5.4197",
+      "diagonal_ray": "13.4178202333538",
+      "benchmark_agreement": "L=(6,6,7,7), R=2, D=(14,14) -> 7.377956378108955 (Hata 2000 value)"
     },
     "L3": {
       "ray": "cubic thirds-kernel with staggered pole bricks",
@@ -123,7 +137,7 @@
     "Catalan G: triple-pole well-poised kernel (Zudilin-type): efficiency 0.26",
     "Catalan G: any kernel with the wrong reflection parity (192 rays): 3-term (pi / beta(3)) contamination, gated at -infinity"
   ],
-  "next": "fold full-group zeta(2) scans into report + note; final review. Highest-value follow-up for a successor: extract the zeta(3) group action + factorial cocycle and run orbit_law (target 5.513891).",
+  "next": "frontier note with final numbers; final review",
   "artifacts": [
     "pitower/prm_search/fable_wz_cmf_search.py",
     "pitower/prm_search/test_fable_wz_cmf.py",

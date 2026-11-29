@@ -490,11 +490,17 @@ def test_report_exact_form_digests_are_reproducible() -> None:
     heavy = {
         "zeta2-beukers(12,12,14,14,13)": W.ray_zeta2_beukers(12, 12, 14, 14, 13),
         "zeta2-beukers(5,7,6,7,7)": W.ray_zeta2_beukers(5, 7, 6, 7, 7),
+        "zeta2-beukers(5,7,7,8,8)": W.ray_zeta2_beukers(5, 7, 7, 8, 8),
     }
     for name, ray in heavy.items():
         cand = _candidate(rep, name)
         assert cand["exact_forms"]["n_values"][-1] == 40
         assert _digest(ray, [1, 2, 3]) == cand["sha256_prefix_n_le_3"], name
+    for cand in (c for c in rep["candidates"] if "kernel_slopes" in c):
+        ks = cand["kernel_slopes"]
+        ray = W.zeta3_kernel_bricks((tuple(ks["L"]), ks["R"], tuple(ks["D"])))[0]
+        assert cand["exact_forms"]["n_values"][-1] == 40
+        assert _digest(ray, [1, 2, 3]) == cand["sha256_prefix_n_le_3"]
 
 
 def test_report_rhin_viola_bound_is_reverifiable_from_stored_cells() -> None:
@@ -537,6 +543,19 @@ def test_report_scan_verdicts() -> None:
     rv = scans["zeta2_rv_neighbourhood"]["top"]
     assert abs(rv[0]["mu_orbit"] - 5.441242507) < 1e-8
     assert all(r["mu_orbit"] > 5.4412 for r in rv)  # no neighbour beats the RV direction
+    # the same two scans with the full order-120 group
+    box8 = scans["zeta2_box_entries_le_8_full_group"]
+    assert box8["rows"] == 554 and box8["top"][0]["direction"] == [5, 7, 7, 8, 8]
+    assert abs(box8["top"][0]["mu_orbit"] - 5.981230791) < 1e-8 and box8["top"][0]["representations"] == 60
+    rvf = scans["zeta2_rv_neighbourhood_full_group"]["top"]
+    assert len(rvf) == 39 and abs(rvf[0]["mu_orbit"] - 5.441242507451) < 1e-10
+    assert all(r["mu_orbit"] > 6.0 for r in rvf[1:])  # every other +-1 neighbour is strictly worse
+    # zeta(3): the orbit law is what makes oblique directions win; nothing reaches the baseline
+    z3 = scans["zeta3_barnes_orbit"]
+    assert z3["complete"] and z3["rows"] > 6000
+    assert z3["top"][0]["kernel"] == [[5, 6, 6, 7], 5, [14, 15]] and abs(z3["top"][0]["mu_orbit"] - 6.687834) < 1e-5
+    assert all(r["mu_orbit"] > 5.52 for r in z3["top"])
+    assert min(r["mu_single"] for r in scans["zeta3_barnes_single_kernel"]["top"]) > z3["top"][0]["mu_orbit"] + 1
 
 
 def test_rank_one_wz_fields_are_accelerations_not_certificates() -> None:
@@ -610,3 +629,42 @@ def test_zeta3_barnes_orbit_and_positive_series() -> None:
     apery = W.certified_zeta3_decay(((1, 1, 1, 1), 0, (2, 2)), 60)
     with mp.workdps(40):
         assert abs(mp.mpf(apery.a) - 4 * mp.log(1 + mp.sqrt(2))) < mp.mpf(10) ** (-30)
+
+
+def test_report_zeta3_oblique_candidates_are_reverifiable() -> None:
+    """Stored zeta(3) orbit candidates: orbit, cells, interval integral and exponents recomputed."""
+    rep = _load_report()
+    cands = [c for c in rep["candidates"] if "kernel_slopes" in c]
+    assert len(cands) >= 2
+    best = min(cands, key=lambda c: float(c["mu_interval"][0]))
+    assert best["kernel_slopes"] == {"L": [5, 6, 6, 7], "R": 5, "D": [14, 15]}
+    for cand in cands:
+        ks = cand["kernel_slopes"]
+        kernel = (tuple(ks["L"]), ks["R"], tuple(ks["D"]))
+        assert sum(ks["D"]) == sum(ks["L"]) + ks["R"]  # balanced: a genuine Barnes integral
+        reps = W.zeta3_orbit(kernel, verify_ns=(1, 2))  # every identity re-verified exactly
+        assert len(reps) == cand["orbit_representations"]
+        enc = cand["orbit_cells_encoding"]
+        breaks = [Fraction(v) for v in enc["breaks"]]
+        cells = list(zip(breaks[:-1], breaks[1:], enc["values"]))
+        c2 = W.certified_step_integral(cells, enc["x_max"], 110)
+        assert abs(float(mp.mpf(c2.a)) - _mid(cand["c2_orbit_interval"])) < 1e-12
+        base = W.zeta3_kernel_bricks(kernel)[0]
+        c0 = W.certified_zeta3_decay(kernel, 110)  # positive 7F6 series (Laplace), rigorous
+        c1 = W.certified_growth_bound(base, 110)
+        mu = W.mu_interval(c0, c1, c2)
+        assert abs(float(mp.mpf(mu.a)) - _mid(cand["mu_interval"])) < 1e-12
+        assert cand["remainder_rate_proved"] and cand["denominator_law_proved"] and cand["exponents_enclosed"]
+        assert cand["orbit_bound_finite_n_audit"]["violations"] == 0
+        # spot re-derivation of stored cells from the orbit of kernels
+        for idx in (len(cells) // 5, len(cells) // 2, (4 * len(cells)) // 5):
+            lo, hi, v = cells[idx]
+            p = int(W.gmpy2.next_prime(max(2003, int(8 / (hi - lo)) + 1)))
+            assert W._reps_cell_worker((tuple(reps), lo, hi, p))[2] == v
+        # the orbit matters and the result stays above the classical record and the baseline
+        assert _mid(cand["c2_single_representation_interval"]) > _mid(cand["c2_orbit_interval"]) + 1
+        assert float(cand["mu_interval"][0]) > 5.513891 > float(rep["baselines"]["zeta(3)"]["bound"])
+    assert abs(float(best["mu_interval"][0]) - 6.68783422981975) < 1e-12
+    # the symmetric kernel ((6,6,7,7),2,(14,14)) lands on the value 7.377956... (cf. Hata 2000)
+    other = next(c for c in cands if c is not best)
+    assert abs(float(other["mu_interval"][0]) - 7.377956378108955) < 1e-12
