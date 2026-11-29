@@ -48,4 +48,7 @@ import PiTower.Verified.ChebyshevSubThreeLcm
 import PiTower.Verified.HolonomyTaylorAndHankelBridge
 import PiTower.Verified.LaurentCellAndNoGrid
 import PiTower.Verified.BeukersZetaTwoIrrationality
+import PiTower.Verified.FunctionalTowerAndModularDenom
+import PiTower.Verified.PsdGramAndChebyshevHankel
+import PiTower.Verified.BeukersZetaThreeIrrationality
 import PiTower.Verified.FrozenRound4Check
