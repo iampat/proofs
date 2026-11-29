@@ -1,27 +1,40 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T19:25:00-07:00",
-  "milestone": 1,
+  "updated_at": "2026-11-28T19:27:30-07:00",
+  "milestone": 2,
   "active_explorers": 13,
   "discoveries": [
     {
       "time": "2026-11-28T19:22:18-07:00",
       "agent": "lean-ordered-r4",
       "target": "O3WitnessesRound4",
-      "summary": "Proved and compiled all 3 Round 4 O3 hypothesis-necessity witnesses in PiTower/Verified/O3WitnessesRound4.lean."
+      "summary": "Proved all 3 Round 4 O3 hypothesis-necessity witnesses in O3WitnessesRound4.lean."
     },
     {
       "time": "2026-11-28T19:22:52-07:00",
       "agent": "lean-holonomy-r4",
       "target": "R4_3a",
-      "summary": "Proved Silver R4.3a (first formalization) in PiTower/Verified/RamanujanDifferentialRing.lean: unique Ramanujan (P,Q,R) derivation, Jacobi eigenvalue D(Delta) = P*Delta, and D-invariance of Ideal.span {Delta}."
+      "summary": "Proved Silver R4.3a in RamanujanDifferentialRing.lean: unique Ramanujan (P,Q,R) derivation & D(Delta) = P*Delta."
+    },
+    {
+      "time": "2026-11-28T19:25:19-07:00",
+      "agent": "lean-ordered-r4",
+      "target": "R4_1c",
+      "summary": "Proved Gold R4.1c in OrderedExpBarrier.lean: Shepherdson integer-part discreteness, archimedean iff Z = Int, and ordered tower separation."
+    },
+    {
+      "time": "2026-11-28T19:25:38-07:00",
+      "agent": "lean-holonomy-r4",
+      "target": "R4_3b",
+      "summary": "Proved Gold R4.3b in HolonomyDimensionBound.lean: Borel-Dwork overconvergent cutoff max N_0 (floor(log M / log R) + 1) and holonomy subspace dimension bound."
     }
   ],
   "pruned_paths": [
     "Unordered algebraic exponential-field grids (closed by Round 3 T4.1/T4.2)",
+    "Pure real ordered exponential arguments without e^(i*pi) = -1 (delta = 4 - 4 = 0 at real super-roots t_N in (3,4))",
     "1D SZZB pi contour tuning (closed at Q=3714)",
     "Direct brute-force floor computation (closed at 2.213e18 bits)"
   ],
-  "current_trajectory_guidance": "Milestone 1 landed R4.3a and O3WitnessesRound4 in 3 minutes! Pivoting Track I to R4.3b (HolonomyDimensionBound.lean) + Nesterenko PowerSeries zero-order bounds (claude-opus-5-5 ultrathink), while scaling Track III CMF/hypergeometric search to 4 uncorrelated engines (including fresh claude-fable-5-2 max WZ-CMF search) and probing effective abc / S-unit / ordered-integer-part tower obstructions."
+  "current_trajectory_guidance": "Double-Lock Synthesis: Round 3 closed (e^{i*pi}=-1 without <), and real super-roots t_N in (3,4) close (< and Z without e^{i*pi}=-1) even under Real Schanuel! Re-deploying @lean-ordered-r4 on RealSuperRootBarrier.lean and @lean-holonomy-r4 on BorelDworkRationality.lean (Hankel determinants), while 11 sibling Claude + Gemini explorers run CMF/WZ period search, abc/p-adic reductions, Eisenstein q-series, and R4.1a-b."
 }

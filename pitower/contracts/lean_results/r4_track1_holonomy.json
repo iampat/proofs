@@ -1,0 +1,33 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T02:25:28.831535+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/{RamanujanDifferentialRing,HolonomyDimensionBound}.lean",
+  "notes": "Round 4 Track I Silver (R4.3a) & Gold (R4.3b) unconditional Lean 4 formalizations: (1) RamanujanDifferentialRing.lean defines the unique Q-derivation ramanujanDeriv on Q[P, Q, R] via MvPolynomial.mkDerivation, proves Jacobi's eigenvalue identity D(Delta) = P * Delta for Delta = Q^3 - R^2, Delta != 0, D-invariance and non-triviality of Ideal.span {Delta} (1, P not in Ideal.span {Delta}), and exact PiTower.RamanujanDifferentialRing.r4_3a : PiTower.FrozenRound4.T_R4_3a; (2) HolonomyDimensionBound.lean proves the Cauchy-estimate Borel-Dwork overconvergent integrality cutoff B = max N_0 (floor(log M / log R) + 1), explicit Taylor polynomiality, the finite-dimensional holonomy subspace bound Module.finrank C V <= B, exact PiTower.HolonomyDimensionBound.r4_3b : PiTower.FrozenRound4.T_R4_3b, and the O3 integrality-necessity witness PiTower.HolonomyDimensionBound.r4_3b_integrality_needed : PiTower.FrozenRound4.W_R4_3b_integrality_needed (via Complex.exp). Verified via lake build, Gate 4 forbidden-token grep (rc=1), #print axioms [propext, Classical.choice, Quot.sound], and Lean.Kernel.Environment.replay + Kernel.isDefEq.",
+  "result_id": "r4_track1_holonomy",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.RamanujanDifferentialRing.ramanujanDeriv_P",
+    "PiTower.RamanujanDifferentialRing.ramanujanDeriv_Q",
+    "PiTower.RamanujanDifferentialRing.ramanujanDeriv_R",
+    "PiTower.RamanujanDifferentialRing.ramanujanDeriv_unique",
+    "PiTower.RamanujanDifferentialRing.ramanujanDeriv_delta",
+    "PiTower.RamanujanDifferentialRing.delta_ne_zero",
+    "PiTower.RamanujanDifferentialRing.delta_ideal_invariant",
+    "PiTower.RamanujanDifferentialRing.iterate_ramanujanDeriv_delta_mem",
+    "PiTower.RamanujanDifferentialRing.one_notMem_delta_ideal",
+    "PiTower.RamanujanDifferentialRing.P_notMem_delta_ideal",
+    "PiTower.RamanujanDifferentialRing.r4_3a",
+    "PiTower.HolonomyDimensionBound.lt_pow_of_floor_log_div_add_one_le",
+    "PiTower.HolonomyDimensionBound.iteratedDeriv_eq_zero_of_cauchy_and_int",
+    "PiTower.HolonomyDimensionBound.iteratedDeriv_eq_zero_of_overconvergent_int",
+    "PiTower.HolonomyDimensionBound.r4_3b",
+    "PiTower.HolonomyDimensionBound.entire_eq_taylor_poly_of_vanish",
+    "PiTower.HolonomyDimensionBound.holonomy_subspace_finrank_le",
+    "PiTower.HolonomyDimensionBound.r4_3b_integrality_needed"
+  ],
+  "zero_sorry_verified": true
+}

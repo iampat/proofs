@@ -1,0 +1,27 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T02:25:05.614903+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/{O3WitnessesRound4,OrderedExpBarrier}.lean",
+  "notes": "Round 4 Track IV Gold (R4.1c, first formalization) + all 3 Round 4 O3 hypothesis-necessity witnesses: (1) O3WitnessesRound4.lean proves o3_W_R4_1a_ail_needed (constant homomorphism E = 1 on C with Q-independent ![1, I]), o3_W_R4_1b_nonint (r = 2, q = 4 with 2^2 = 4), and o3_W_R4_3b_integrality_needed (f = Complex.exp, R = 2, M = Real.exp 2); (2) OrderedExpBarrier.lean proves exact PiTower.FrozenRound4.T_R4_1c (r4_1c) together with reusable lemmas: Z contains Z-casts, unit gap (0, 1) cap Z = empty, the Archimedean-Integer-Part Dichotomy (archimedean iff Z = range Int.cast, and non-archimedean iff Z contains a nonstandard integer), positivity of ordered exponentials, and height-4 tower separation b < w2 < w3 < w4 with consecutive Z-exclusion. Both modules pass lake build, Gate 4 forbidden-token grep, and #print axioms ([propext, Classical.choice, Quot.sound] only).",
+  "result_id": "r4_track4_ordered",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.O3WitnessesRound4.o3_W_R4_1a_ail_needed",
+    "PiTower.O3WitnessesRound4.o3_W_R4_1b_nonint",
+    "PiTower.O3WitnessesRound4.o3_W_R4_3b_integrality_needed",
+    "PiTower.OrderedExpBarrier.intCast_mem_subring",
+    "PiTower.OrderedExpBarrier.one_le_of_mem_of_pos",
+    "PiTower.OrderedExpBarrier.exists_int_bracket_of_archimedean",
+    "PiTower.OrderedExpBarrier.archimedean_iff_integerPart_eq_intCast",
+    "PiTower.OrderedExpBarrier.nonarchimedean_iff_exists_nonstandard_integer",
+    "PiTower.OrderedExpBarrier.lt_exp_mul",
+    "PiTower.OrderedExpBarrier.exp_pos_of_ordered",
+    "PiTower.OrderedExpBarrier.ordered_tower_separation_and_consecutive_exclusion",
+    "PiTower.OrderedExpBarrier.r4_1c"
+  ],
+  "zero_sorry_verified": true
+}
