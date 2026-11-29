@@ -1,8 +1,8 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T19:27:30-07:00",
-  "milestone": 2,
+  "updated_at": "2026-11-28T19:31:00-07:00",
+  "milestone": 3,
   "active_explorers": 13,
   "discoveries": [
     {
@@ -28,13 +28,46 @@
       "agent": "lean-holonomy-r4",
       "target": "R4_3b",
       "summary": "Proved Gold R4.3b in HolonomyDimensionBound.lean: Borel-Dwork overconvergent cutoff max N_0 (floor(log M / log R) + 1) and holonomy subspace dimension bound."
+    },
+    {
+      "time": "2026-11-28T19:27:38-07:00",
+      "agent": "argon-mahler-tower-r4",
+      "target": "mahler_functional_probe",
+      "summary": "Falsified unpinned Mahler & p-adic valuation filters against 23 O3 decoys (0.205s); proved p in {3,5} 22/7 branch disconnection and 23/23 decoy rejection for Order-Pinned Euler-Holonomy Envelope."
+    },
+    {
+      "time": "2026-11-28T19:27:57-07:00",
+      "agent": "opus-lean-kr-barrier",
+      "target": "R4_1a",
+      "summary": "Proved Bronze R4.1a in AbstractExpImplications.lean: (AIL) => (Baker) & (4E) & (6E) over any char-0 alg-closed exp field (4/5 frozen Round 4 Lean targets done)."
+    },
+    {
+      "time": "2026-11-28T19:29:20-07:00",
+      "agent": "opus-holonomy-audit",
+      "target": "holonomy_blueprint",
+      "summary": "Verified arXiv:2510.04156 §3.3 closed-form uniformizers (phi*H = -2v/sin v), sharpened Thm 2.1 cap to H_k - k/(2(k+1)) (d=1 rank k=6, R~6.76), and confirmed arXiv:2609.04176 (Sun Catalan claim) is refuted by Wachs 2609.22339 (prime-2 2*log(2)*B^2 error)."
+    },
+    {
+      "time": "2026-11-28T19:30:42-07:00",
+      "agent": "argon-mahler-tower-r4",
+      "target": "MAHLER_HOLONOMY_TOWER_STUDY",
+      "summary": "Completed full p-adic valuation table for 22/7 across p in {2,3,5,7,11}, height-4 bit complexity (2.517e15 bits), and 6/6 pytest suite."
+    },
+    {
+      "time": "2026-11-28T19:30:59-07:00",
+      "agent": "cmf-prm-r4",
+      "target": "cmf_cocycle + prm_beam",
+      "summary": "Verified 5D rank-2 3F2(1) symbolic CMF conservativity (0.81s) and PRMStepScorer (<5s) with dual mpmath.iv Poincare-Perron root enclosure and -inf super-root decoy rejection."
     }
   ],
   "pruned_paths": [
     "Unordered algebraic exponential-field grids (closed by Round 3 T4.1/T4.2)",
     "Pure real ordered exponential arguments without e^(i*pi) = -1 (delta = 4 - 4 = 0 at real super-roots t_N in (3,4))",
+    "Unpinned Mahler equations (R_arch = 0) and standalone p-adic exp_p valuation filters (broken by ultra-near-pi super-roots within 1.15e-156)",
+    "arXiv:2609.04176 Sun Catalan claim (refuted by Wachs arXiv:2609.22339 prime-2 2*log(2)*B^2 term; G irrationality remains OPEN)",
+    "Direct arithmetic holonomy on pi^pi or ^4 pi without G-function/Apery-limit algebraic ODE",
     "1D SZZB pi contour tuning (closed at Q=3714)",
     "Direct brute-force floor computation (closed at 2.213e18 bits)"
   ],
-  "current_trajectory_guidance": "Double-Lock Synthesis: Round 3 closed (e^{i*pi}=-1 without <), and real super-roots t_N in (3,4) close (< and Z without e^{i*pi}=-1) even under Real Schanuel! Re-deploying @lean-ordered-r4 on RealSuperRootBarrier.lean and @lean-holonomy-r4 on BorelDworkRationality.lean (Hankel determinants), while 11 sibling Claude + Gemini explorers run CMF/WZ period search, abc/p-adic reductions, Eisenstein q-series, and R4.1a-b."
+  "current_trajectory_guidance": "1) Catalan CMF scouts: track 2-adic denominator growth explicitly (Wachs prime-2 obstruction explains why naive G series fail where L(2,chi_-3) succeeds). 2) Holonomy Lean track: instantiate BorelDwork / R4.3b at sharpened rank k=6 (dim 7, tau_6 = H_6 - 3/7 = 283/140). 3) Barrier track: focus strictly on the coupled Double-Lock (< + Z + e^(i*pi)=-1) and finish R4.1b RationalTowerBarrier.lean (5/5 frozen targets)."
 }
