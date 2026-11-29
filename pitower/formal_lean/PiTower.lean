@@ -46,4 +46,5 @@ import PiTower.Verified.HolonomyMonodromyIndependence
 import PiTower.Verified.SiegelAndSubharmonicBounds
 import PiTower.Verified.ChebyshevSubThreeLcm
 import PiTower.Verified.HolonomyTaylorAndHankelBridge
+import PiTower.Verified.LaurentCellAndNoGrid
 import PiTower.Verified.FrozenRound4Check
