@@ -37,16 +37,19 @@ Clean-room Lean 4 module building on `HolonomyPullbackEngine` (`S4-Pullback`),
    - `cdt_rank7_S6_uniform_denominator`: one denominator `∏_{i<6} lcm[1..⌊n/(i+1)⌋]` clears the
      `n`-th coefficient of every `Bser^j`, `j ≤ 6` (from `S6`).
    - `holonomy_irrational_of_cauchy_sphere_pullback`: for any real `c` and analytic `H`,
-     linear independence of `1, H, …, H^6` over `ℂ[w]` plus, for each representation
-     `c = p/q`, an auxiliary combination with the Cauchy-sphere pullback data (Siegel / CDT
-     Thm 2.1 output) gives `Irrational c`.
-   - `cdt_pi_holonomy_contradiction_of_pullback_integrality`: the specialisation at CDT's
-     uniformizer `ψ = psiPi` (`ψ 0 = 0`, `ψ' 0 = 1`), effective radius `7²`, denominator rate
-     `exp(τ₆)` with `τ₆ = 283/140`; overconvergence `exp(τ₆) < 8 < 49` is discharged from
+     linear independence of `1, H, …, H^6` over `ℂ[w]` plus, for every denominator `q`, an
+     auxiliary combination with the Cauchy-sphere pullback data (Siegel / CDT Thm 2.1 output)
+     whose Taylor coefficients are `d n`-integral whenever `c = p/q`, gives `Irrational c`.
+     Only that integrality clause depends on `c = p/q`.
+   - `cdt_pi_holonomy_contradiction_of_pullback_integrality`: a parameter instantiation at CDT's
+     uniformizer `ψ = psiPi` (`ψ 0 = 0`, `ψ' 0 = 1`), radius `7²`, denominator rate `exp(τ₆)`
+     with `τ₆ = 283/140`; overconvergence `exp(τ₆) < 8 < 49` is discharged from
      `CalegariDimitrovTangPi`. The independence and auxiliary-function hypotheses are explicit
-     `Prop` parameters (not proved here).
-   - O3: `O3_overconvergence_hypothesis_necessary` shows the linear-relation theorem is false
-     once `D < ‖φ' 0‖ · R` is weakened to `≤` (witness `F w = w`, `φ = id`, `R = D = 1`).
+     `Prop` parameters (not proved here), and these parameters are not validated against CDT
+     Thm 2.1 (see the docstring).
+   - O3: `O3_overconvergence_hypothesis_necessary` (`<` weakened to `≤`, degenerate cutoff at
+     `R = D = 1`) and `O3_overconvergence_hypothesis_necessary_strict` (hypothesis dropped,
+     `R = 1/2`, `D = 1`) show the linear-relation theorem fails without strict overconvergence.
 -/
 
 namespace PiTower.HolonomyCauchyAndVandermonde
@@ -473,7 +476,16 @@ theorem cdt_overconvergence_psi :
 
 /-! ## Section 5: CDT §3.3 Conditional Assembly -/
 
-/-- Conditional holonomy irrationality bridge for a general real `c` (tag: `restatement (conditional)`). The explicit hypotheses are (i) `hindep`: `1, H, …, H^6` are linearly independent over `ℂ[w]` on `U`, and (ii) `haux`: for each representation `c = p / q` there is a nonzero auxiliary combination `∑ P_j H^j` with integral `d n`-cleared Taylor coefficients, `d n ≤ C * D ^ n`, jet vanishing below the cutoff, and a pullback extension bounded on the sphere. The proof runs `cauchy_sphere_holonomy_linear_relation` and contradicts (i). -/
+/-- Conditional holonomy irrationality bridge for a general real `c` (tag:
+`restatement (conditional)`, zero unconditional credit). Explicit hypotheses:
+(i) `hindep`: `1, H, …, H^6` are linearly independent over `ℂ[w]` on `U`;
+(ii) `haux`: for every denominator `q ≥ 1` there is a nonzero auxiliary combination
+`∑ P_j H^j` whose jets vanish below the cutoff, with denominators `d n ≤ C * D ^ n` and a
+`DiffContOnCl` pullback extension bounded by `M` on the sphere. Only the integrality of the
+`d n`-cleared Taylor coefficients is conditional on `c = p / q`, so `haux` is an analytic claim
+that is not vacuous for irrational `c`. Integrality is on the Taylor coefficients of
+`∑ P_j H^j` at `0`, not of the pullback. The proof runs `cauchy_sphere_holonomy_linear_relation`
+and contradicts (i). -/
 theorem holonomy_irrational_of_cauchy_sphere_pullback {c : ℝ} {U : Set ℂ} {H φ Φ : ℂ → ℂ}
     {R D : ℝ}
     (hHU : AnalyticOnNhd ℂ H U) (hU_conn : IsPreconnected U) (h0U : (0 : ℂ) ∈ U)
@@ -482,7 +494,7 @@ theorem holonomy_irrational_of_cauchy_sphere_pullback {c : ℝ} {U : Set ℂ} {H
     (hR : 0 < R) (hD : 0 < D) (hDR : D < ‖deriv φ 0‖ * R)
     (hindep : ∀ P : Fin 7 → ℂ[X],
       (∀ w ∈ U, ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ) = 0) → ∀ j, P j = 0)
-    (haux : ∀ (p : ℤ) (q : ℕ), 0 < q → c = (p : ℝ) / (q : ℝ) →
+    (haux : ∀ q : ℕ, 0 < q →
       ∃ (P : Fin 7 → ℂ[X]) (G : ℂ → ℂ) (d : ℕ → ℕ) (C M : ℝ) (K₀ : ℕ),
         (∃ j, P j ≠ 0) ∧ 0 < C ∧ 0 < M ∧
         denomCutoff (‖deriv φ 0‖ * R) D C (M / ‖Φ 0‖) 0 ≤ K₀ ∧
@@ -492,18 +504,19 @@ theorem holonomy_irrational_of_cauchy_sphere_pullback {c : ℝ} {U : Set ℂ} {H
         (∀ z ∈ Metric.sphere (0 : ℂ) R, ‖G z‖ ≤ M) ∧
         (∀ n : ℕ, K₀ ≤ n → 1 ≤ d n) ∧
         (∀ n : ℕ, K₀ ≤ n → (d n : ℝ) ≤ C * D ^ n) ∧
-        (∀ n : ℕ, ∃ a : ℤ,
+        (∀ n : ℕ, n < K₀ → iteratedDeriv n
+            (fun w : ℂ => ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ)) 0 = 0) ∧
+        (∀ p : ℤ, c = (p : ℝ) / (q : ℝ) → ∀ n : ℕ, ∃ a : ℤ,
           (d n : ℂ) * (iteratedDeriv n
             (fun w : ℂ => ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ)) 0 /
-              (n.factorial : ℂ)) = (a : ℂ)) ∧
-        (∀ n : ℕ, n < K₀ → iteratedDeriv n
-            (fun w : ℂ => ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ)) 0 = 0)) :
+              (n.factorial : ℂ)) = (a : ℂ))) :
     Irrational c := by
   rintro ⟨x, hx⟩
   have hq : 0 < x.den := x.den_pos
   have hc : c = (x.num : ℝ) / (x.den : ℝ) := by rw [← hx, Rat.cast_def]
   obtain ⟨P, G, d, C, M, K₀, hPne, hC, hM, hK₀, hG_eq, hG_diff, hG_sphere, hd_pos, hd_growth,
-    hF_int, hjet⟩ := haux x.num x.den hq hc
+    hjet, hF_int⟩ := haux x.den hq
+  have hF_int := hF_int x.num hc
   have hfU : ∀ j : Fin 7, AnalyticOnNhd ℂ (fun w => H w ^ (j : ℕ)) U := fun j => hHU.pow _
   have hrel := cauchy_sphere_holonomy_linear_relation (f := fun j w => H w ^ (j : ℕ)) hfU
     hU_conn h0U hφ hΦ hφ0 hΦ0 hdφ0 hR hD hDR hC hM hK₀ hG_eq hG_diff hG_sphere hd_pos hd_growth
@@ -511,13 +524,24 @@ theorem holonomy_irrational_of_cauchy_sphere_pullback {c : ℝ} {U : Set ℂ} {H
   obtain ⟨j, hj⟩ := hPne
   exact hj (hindep P hrel j)
 
-/-- CDT §3.3 specialisation at `c = π` (tag: `restatement (conditional)`): uniformizer `ψ = psiPi`, effective radius `7^2`, denominator rate `exp(τ₆)`, `τ₆ = 283/140`. Overconvergence `exp(τ₆) < 49` comes from `CalegariDimitrovTangPi`; `hindep` and `haux` stay explicit hypotheses. Mathlib's irrationality of `π` is not used. -/
+/-- Parameter instantiation of `holonomy_irrational_of_cauchy_sphere_pullback` at `c = π`
+(tag: `restatement (conditional)`, zero unconditional credit): uniformizer `ψ = psiPi`
+(`ψ 0 = 0`, `ψ' 0 = 1`), radius `7^2` on the `z`-disc, denominator rate `exp(τ₆)`,
+`τ₆ = 283/140`, following the `(R = 7, R_eff = 7^2, D = 8)` convention of
+`CalegariDimitrovTangPi.cdt_pi_rank7_witness_collapse`. Overconvergence `exp(τ₆) < 49` is
+discharged from `CalegariDimitrovTangPi`; `hindep` and `haux` stay explicit hypotheses, and
+Mathlib's irrationality of `π` is not used.
+
+Caveat: these parameters are NOT validated against CDT Thm 2.1. A rough count suggests that a
+single auxiliary function cannot meet `haux` here: on `|z| = 49`, `|ψ z|` reaches about
+`e^98 / 4`, so degree-`L` coefficients force `M ≈ e^(97 L)` and a cutoff `K₀ ≈ 52 L`, while
+seven degree-`L` polynomials give only `7 (L + 1)` unknowns. -/
 theorem cdt_pi_holonomy_contradiction_of_pullback_integrality {U : Set ℂ} {H Φ : ℂ → ℂ}
     (hHU : AnalyticOnNhd ℂ H U) (hU_conn : IsPreconnected U) (h0U : (0 : ℂ) ∈ U)
     (hΦ : AnalyticAt ℂ Φ 0) (hΦ0 : Φ 0 ≠ 0)
     (hindep : ∀ P : Fin 7 → ℂ[X],
       (∀ w ∈ U, ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ) = 0) → ∀ j, P j = 0)
-    (haux : ∀ (p : ℤ) (q : ℕ), 0 < q → Real.pi = (p : ℝ) / (q : ℝ) →
+    (haux : ∀ q : ℕ, 0 < q →
       ∃ (P : Fin 7 → ℂ[X]) (G : ℂ → ℂ) (d : ℕ → ℕ) (C M : ℝ) (K₀ : ℕ),
         (∃ j, P j ≠ 0) ∧ 0 < C ∧ 0 < M ∧
         denomCutoff ((7 : ℝ) ^ (2 : ℕ)) (Real.exp (PiTower.CalegariDimitrovTangPi.sharpenedCap 6))
@@ -531,12 +555,12 @@ theorem cdt_pi_holonomy_contradiction_of_pullback_integrality {U : Set ℂ} {H �
         (∀ n : ℕ, K₀ ≤ n → 1 ≤ d n) ∧
         (∀ n : ℕ, K₀ ≤ n → (d n : ℝ) ≤
           C * Real.exp (PiTower.CalegariDimitrovTangPi.sharpenedCap 6) ^ n) ∧
-        (∀ n : ℕ, ∃ a : ℤ,
+        (∀ n : ℕ, n < K₀ → iteratedDeriv n
+            (fun w : ℂ => ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ)) 0 = 0) ∧
+        (∀ p : ℤ, Real.pi = (p : ℝ) / (q : ℝ) → ∀ n : ℕ, ∃ a : ℤ,
           (d n : ℂ) * (iteratedDeriv n
             (fun w : ℂ => ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ)) 0 /
-              (n.factorial : ℂ)) = (a : ℂ)) ∧
-        (∀ n : ℕ, n < K₀ → iteratedDeriv n
-            (fun w : ℂ => ∑ j : Fin 7, (P j).eval w * H w ^ (j : ℕ)) 0 = 0)) :
+              (n.factorial : ℂ)) = (a : ℂ))) :
     Irrational Real.pi := by
   have hReff : ‖deriv PiTower.CalegariDimitrovTangPi.psiPi 0‖ * (7 : ℝ) ^ (2 : ℕ) =
       (7 : ℝ) ^ (2 : ℕ) := by
@@ -546,8 +570,8 @@ theorem cdt_pi_holonomy_contradiction_of_pullback_integrality {U : Set ℂ} {H �
     psiPi_analyticAt PiTower.CalegariDimitrovTangPi.psiPi_zero
     (by rw [PiTower.CalegariDimitrovTangPi.deriv_psiPi_zero]; exact one_ne_zero)
     hΦ hΦ0 (by positivity) (Real.exp_pos _) cdt_overconvergence_psi hindep ?_
-  intro p q hq hpi
-  obtain ⟨P, G, d, C, M, K₀, hPne, hC, hM, hK₀, hrest⟩ := haux p q hq hpi
+  intro q hq
+  obtain ⟨P, G, d, C, M, K₀, hPne, hC, hM, hK₀, hrest⟩ := haux q hq
   exact ⟨P, G, d, C, M, K₀, hPne, hC, hM, by rwa [hReff], hrest⟩
 
 /-! ## Section 6: O3 Hypothesis-Necessity Witness for Overconvergence -/
@@ -572,7 +596,7 @@ def CauchySphereRelationWeakOverconvergence : Prop :=
       iteratedDeriv n (fun w : ℂ => ∑ j : Fin m, (P j).eval w * f j w) 0 = 0) →
     ∀ w ∈ U, ∑ j : Fin m, (P j).eval w * f j w = 0
 
-/-- O3 hypothesis-necessity witness: the weakened statement is false (take `m = 1`, `P = 1`, `f w = w`, `φ = id`, `Φ = 1`, `d = 1`, `R = D = C = M = 1`, `K₀ = 1`; every other hypothesis holds but `f 1 = 1 ≠ 0`). So strict overconvergence cannot be dropped. -/
+/-- O3 hypothesis-necessity witness: the weakened statement is false (take `m = 1`, `P = 1`, `f w = w`, `φ = id`, `Φ = 1`, `d = 1`, `R = D = C = M = 1`, `K₀ = 1`; every other hypothesis holds but `f 1 = 1 ≠ 0`). Strict `<` cannot be relaxed to `≤`. At this point `‖φ' 0‖ * R = D = 1`, so `denomCutoff` divides by `log 1 = 0` and the cutoff hypothesis holds through Lean's `x / 0 = 0`; see `O3_overconvergence_hypothesis_necessary_strict` for a witness with a genuine division. -/
 theorem O3_overconvergence_hypothesis_necessary : ¬ CauchySphereRelationWeakOverconvergence := by
   intro h
   have hid : (fun w : ℂ => ∑ _j : Fin 1, (1 : ℂ[X]).eval w * w) =
@@ -594,6 +618,71 @@ theorem O3_overconvergence_hypothesis_necessary : ¬ CauchySphereRelationWeakOve
         simp
       exact this.diffContOnCl)
     (by intro z hz; simpa using (le_of_eq (by simpa using hz : ‖z‖ = 1)))
+    (fun _ _ => le_rfl) (fun n _ => by simp)
+    (by
+      intro n
+      refine ⟨if 1 = n then 1 else 0, ?_⟩
+      have hfac : (n.factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+      rw [hid, iteratedDeriv_polynomial_eval_zero, Polynomial.coeff_X]
+      split_ifs <;> simp [hfac])
+    (by
+      intro n hn
+      have hn0 : n = 0 := by omega
+      subst hn0
+      simp)
+  have := key 1 (Set.mem_univ _)
+  simp at this
+
+/-- The statement of `cauchy_sphere_holonomy_linear_relation` with the overconvergence hypothesis `D < ‖φ' 0‖ * R` removed. -/
+def CauchySphereRelationWithoutOverconvergence : Prop :=
+  ∀ (m K₀ : ℕ) (P : Fin m → ℂ[X]) (f : Fin m → ℂ → ℂ) (φ Φ G_ext : ℂ → ℂ) (d : ℕ → ℕ)
+    (R D C M : ℝ) (U : Set ℂ),
+    (∀ j : Fin m, AnalyticOnNhd ℂ (f j) U) → IsPreconnected U → (0 : ℂ) ∈ U →
+    AnalyticAt ℂ φ 0 → AnalyticAt ℂ Φ 0 → φ 0 = 0 → Φ 0 ≠ 0 → deriv φ 0 ≠ 0 →
+    0 < R → 0 < D → 0 < C → 0 < M →
+    denomCutoff (‖deriv φ 0‖ * R) D C (M / ‖Φ 0‖) 0 ≤ K₀ →
+    G_ext =ᶠ[nhds (0 : ℂ)] (fun z : ℂ => Φ z * ∑ j : Fin m, (P j).eval (φ z) * f j (φ z)) →
+    DiffContOnCl ℂ G_ext (Metric.ball (0 : ℂ) R) →
+    (∀ z ∈ Metric.sphere (0 : ℂ) R, ‖G_ext z‖ ≤ M) →
+    (∀ n : ℕ, K₀ ≤ n → 1 ≤ d n) →
+    (∀ n : ℕ, K₀ ≤ n → (d n : ℝ) ≤ C * D ^ n) →
+    (∀ n : ℕ, ∃ z : ℤ,
+      (d n : ℂ) * (iteratedDeriv n (fun w : ℂ => ∑ j : Fin m, (P j).eval w * f j w) 0 /
+        (n.factorial : ℂ)) = (z : ℂ)) →
+    (∀ n : ℕ, n < K₀ →
+      iteratedDeriv n (fun w : ℂ => ∑ j : Fin m, (P j).eval w * f j w) 0 = 0) →
+    ∀ w ∈ U, ∑ j : Fin m, (P j).eval w * f j w = 0
+
+/-- O3 hypothesis-necessity witness away from the degenerate point: with the overconvergence
+hypothesis dropped, the statement is false at `R = 1/2`, `D = 1` (so `D = 2 * ‖φ' 0‖ * R`), with
+`m = 1`, `P = 1`, `f w = w`, `φ = id`, `Φ = 1`, `d = 1`, `C = M = 1`, `K₀ = 1`. Here the cutoff
+divides by `log (1/2) ≠ 0`. -/
+theorem O3_overconvergence_hypothesis_necessary_strict :
+    ¬ CauchySphereRelationWithoutOverconvergence := by
+  intro h
+  have hid : (fun w : ℂ => ∑ _j : Fin 1, (1 : ℂ[X]).eval w * w) =
+      fun w : ℂ => (Polynomial.X : ℂ[X]).eval w := by
+    funext w; simp
+  have hderiv : deriv (fun z : ℂ => z) 0 = 1 := by simp
+  have hcut : denomCutoff (‖deriv (fun z : ℂ => z) 0‖ * (1 / 2)) 1 1 (1 / ‖(1 : ℂ)‖) 0 ≤ 1 := by
+    rw [hderiv]; unfold denomCutoff; simp
+  have key := h 1 1 (fun _ => 1) (fun _ w => w) (fun z => z) (fun _ => 1)
+    (fun z : ℂ => (fun _ : ℂ => (1 : ℂ)) z *
+      ∑ j : Fin 1, ((fun _ : Fin 1 => (1 : ℂ[X])) j).eval ((fun z : ℂ => z) z) *
+        (fun (_ : Fin 1) (w : ℂ) => w) j ((fun z : ℂ => z) z))
+    (fun _ => 1) (1 / 2) 1 1 1 Set.univ
+    (fun _ => analyticOnNhd_id) isPreconnected_univ (Set.mem_univ _)
+    analyticAt_id analyticAt_const rfl one_ne_zero (by rw [hderiv]; exact one_ne_zero)
+    (by norm_num) one_pos one_pos one_pos hcut Filter.EventuallyEq.rfl
+    (by
+      have : Differentiable ℂ (fun z : ℂ => (1 : ℂ) * ∑ _j : Fin 1, (1 : ℂ[X]).eval z * z) := by
+        simp
+      exact this.diffContOnCl)
+    (by
+      intro z hz
+      have hz' : ‖z‖ = 1 / 2 := by simpa using hz
+      simp only [Finset.univ_unique, Finset.sum_singleton, Polynomial.eval_one, one_mul]
+      rw [hz']; norm_num)
     (fun _ _ => le_rfl) (fun n _ => by simp)
     (by
       intro n

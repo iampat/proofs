@@ -2,7 +2,7 @@
   "agent": "claude-opus-5-5 (Lean Cauchy-sphere / Vandermonde / CDT bridge, opus55-r4-cdt-s5-cauchy-004)",
   "round": 4,
   "module": "formal_lean/PiTower/Verified/HolonomyCauchyAndVandermonde.lean",
-  "checkpoint": 1,
+  "checkpoint": 2,
   "updated_at": "2026-11-28",
   "compiles": true,
   "proved": [
@@ -36,27 +36,29 @@
     "holonomy_irrational_of_cauchy_sphere_pullback",
     "cdt_pi_holonomy_contradiction_of_pullback_integrality",
     "CauchySphereRelationWeakOverconvergence",
-    "O3_overconvergence_hypothesis_necessary"
+    "O3_overconvergence_hypothesis_necessary",
+    "CauchySphereRelationWithoutOverconvergence",
+    "O3_overconvergence_hypothesis_necessary_strict"
   ],
   "in_progress": [],
   "conditional": {
-    "cdt_pi_holonomy_contradiction_of_pullback_integrality": "restatement (conditional): hypotheses hindep, haux",
-    "holonomy_irrational_of_cauchy_sphere_pullback": "restatement (conditional): hypotheses hindep, haux"
+    "holonomy_irrational_of_cauchy_sphere_pullback": "restatement (conditional): hypotheses hindep, haux (only integrality depends on c = p/q)",
+    "cdt_pi_holonomy_contradiction_of_pullback_integrality": "restatement (conditional): parameter instantiation (psi, 7^2, exp(tau_6)) not validated against CDT Thm 2.1; rough count says a single auxiliary function cannot meet haux here"
   },
   "gates": {
     "lean_elaboration": "pass, zero warnings (plain lean, LEAN_PATH on main build)",
-    "lake_build": "pass in scratch copy (7363 jobs)",
+    "lake_build": "pass in scratch copy with root import added (7582 jobs)",
     "gate4": "pass (rc=1; positive control rc=0)",
-    "axioms": "31/31 public constants within [propext, Classical.choice, Quot.sound]",
-    "kernel_replay_single_module": "pass, 47/47 constants, about 1.1 s",
-    "gate5": "not run; needs root import first"
+    "axioms": "33/33 public constants within [propext, Classical.choice, Quot.sound]",
+    "kernel_replay_single_module": "pass, 50/50 constants, under 1 s",
+    "gate5": "not run in tree; needs root import first"
   },
   "open": [
-    "Siegel lemma / CDT Thm 2.1 auxiliary-function construction (haux)",
+    "Siegel lemma / CDT Thm 2.1 auxiliary-function construction (haux), and correct (phi, R, D) parameters for pi",
     "linear independence of 1, H, ..., H^6 over C[w] (hindep)",
     "growth bound prod_{i<6} lcm[1..n/(i+1)] <= C * D^n (PNT strength)",
     "bridge PowerSeries.coeff (S6) to iteratedDeriv / n! of an analytic H",
-    "Hadamard m^(m/2) determinant bound (only m! is proved)"
+    "Hadamard m^(m/2) determinant bound and jet-determinant criterion (only m! and evaluation determinants are proved)"
   ],
   "coordinator_action": "add `import PiTower.Verified.HolonomyCauchyAndVandermonde` to formal_lean/PiTower.lean, then run lake build and Gate 5"
 }
