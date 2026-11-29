@@ -2,10 +2,10 @@
   "round": 5,
   "branch": "pitower/round-5",
   "base_main_sha": "98083fe",
-  "updated_at": "2026-11-29T04:13:00-07:00",
-  "milestone": 27,
-  "verified_lean_modules_repo": 71,
-  "audited_kernel_declarations": 5709,
+  "updated_at": "2026-11-29T04:17:00-07:00",
+  "milestone": 28,
+  "verified_lean_modules_repo": 72,
+  "audited_kernel_declarations": 5751,
   "pytest_checks_green": 468,
   "hourly_advisory_cycle": 6,
   "hourly_advisory_doc": "pitower/curriculum_memory/HOURLY_TOP10_GUIDELINES.md",
@@ -13,17 +13,16 @@
   "what_we_have_summary": {
     "round4_pr5_merged_to_main_green": true,
     "pr6_github_actions_gates_1_to_6_green_on_70_modules": true,
-    "r5_12b_hanson_constant_free_lcm_204_consts_landed": "71st Verified/ module (5,709 total kernel decls!): 100% PNT-free C=1 global lcmUpto n <= 3^n & lcmUpto n * 50^n <= 149^n (2.98^n for ALL n), cdtRank7Denom n <= 15^n & 14.6^n, Chebyshev chebAlt30 n | lcmUpto n, and O3 witnesses up to 2.82^113",
-    "cycle6_hourly_claude_gemini_top10_published": "Cycle #6 (T+5h) independent Claude Opus 5.5 & Gemini 4 Hydrogen Top-10 guidelines published and broadcast to all active provers",
-    "r5_11b_asymmetric_gelfond_and_barrier_lw_51_consts_landed": "70th Verified/ module: bilinear delta*tau Gelfond criterion + SatisfiesLW & SatisfiesLWOverQBar on T4.2/R4.1b + 4D Zilber Schanuel over QBar on T4.2",
-    "r5_9c_pi_tower_trdeg_two_144_consts_landed": "69th Verified/ module: unconditional exists k in {1..6}, AlgebraicIndependent Q ![pi, pi^(pi^k)] and 2 <= trdeg Q(pi, pi^pi, ..., pi^(pi^6))"
+    "r5_12a_barrier_schanuel_defect_euler_gs_42_consts_landed": "72nd Verified/ module (5,751 total kernel decls!): proves both T4.2 (^4 pi_K = N) and R4.1b (^4_lam r = N) satisfy SatisfiesSchanuelDefect K E 1 for ALL tuple sizes n while strictly failing defect 0 + uniform O2 family forall beta in QBar \\ iQ, Transcendental Q (exp(pi * beta))",
+    "r5_12b_hanson_constant_free_lcm_204_consts_landed": "71st Verified/ module: 100% PNT-free C=1 global lcmUpto n <= 3^n & lcmUpto n * 50^n <= 149^n (2.98^n for ALL n), cdtRank7Denom n <= 15^n & 14.6^n, Chebyshev chebAlt30 n | lcmUpto n, and O3 witnesses up to 2.82^113",
+    "cycle6_hourly_claude_gemini_top10_published": "Cycle #6 (T+5h) independent Claude Opus 5.5 & Gemini 4 Hydrogen Top-10 guidelines published and broadcast to all active provers"
   },
   "what_is_missing_right_now": {
     "active_wave9_and_wave10_threads": [
-      "R5.12a (claude-opus-5-5 ultrathink): BarrierSchanuelDefectAndEulerGs.lean (72nd Verified/ module — SatisfiesSchanuelDefect K E 1 for ALL n on T4.2 & R4.1b + O2 exp(pi*beta) family)",
       "R5.12c (claude-fable-5-2 max): CoupledPiTowerTrdegTwo.lean (73rd Verified/ module — (d=3, l=2, T>0) 2 <= trdeg Q(pi, log pi, pi^pi, pi^{pi^2}, pi^{pi^3}) + 2 <= trdeg Q(log 2, 2^{cbrt 2}, 2^{cbrt 4}))",
       "R5.12d (gemini-4-argon high): LaurentAnisotropicCeiling.lean (74th Verified/ module) + Gate-5 Rule C4 + ComparatorChallenge Round 5 sync",
-      "R5.13a (gemini-4-neon xhigh): ZudilinZzTwoTwoThreeIntegrality.lean (75th Verified/ module — ZZ(2,2,3) exact I_n = a_n + b_n pi, 2^(floor(5n/2)-2) & uniform prime-window exclusion toward mu(pi) < 7.11)"
+      "R5.13a (gemini-4-neon xhigh): ZudilinZzTwoTwoThreeIntegrality.lean (75th Verified/ module — ZZ(2,2,3) exact I_n = a_n + b_n pi, 2^(floor(5n/2)-2) & uniform prime-window exclusion toward mu(pi) < 7.11)",
+      "R5.13b (claude-opus-5-5 ultrathink): HeightUniformBarrierAndNivenExp.lean (76th Verified/ module — O2 forall h >= 2 defect-1 Schanuel barrier + C1+C3+C3b-clean Niven Irrational (exp q))"
     ],
     "deeper_open_mathematical_gaps": [
       "Stage 2 of ZZ(2,2,3) (~LiouvilleWith (711/100) Real.pi) & unconditional haux-free rank-2 CDT §4 Koebe holonomy for pi",

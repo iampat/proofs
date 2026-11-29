@@ -326,7 +326,9 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.HansonConstantFreeLcm.lcmUpto_le_three_pow,
    `PiTower.HansonConstantFreeLcm.lcmUpto_mul_50_pow_le_149_pow,
    `PiTower.HansonConstantFreeLcm.cdtRank7Denom_le_pow15,
-   `PiTower.HansonConstantFreeLcm.chebAlt30_dvd_lcmUpto]
+   `PiTower.HansonConstantFreeLcm.chebAlt30_dvd_lcmUpto,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.t4_2_barrier_schanuel_defect_one,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
