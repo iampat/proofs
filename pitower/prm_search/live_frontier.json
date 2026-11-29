@@ -2,27 +2,30 @@
   "round": 6,
   "branch": "pitower/round-6",
   "base_main_sha": "bd0b563",
-  "updated_at": "2026-11-29T15:05:00-07:00",
-  "milestone": 10,
-  "verified_lean_modules_repo": 110,
-  "audited_kernel_declarations": 12638,
+  "updated_at": "2026-11-29T16:04:00-07:00",
+  "milestone": 11,
+  "status": "PARKED",
+  "verified_lean_modules_repo": 112,
+  "audited_kernel_declarations": 12874,
   "pytest_checks_green": 519,
-  "comparator_challenge_theorems": 176,
+  "comparator_challenge_theorems": 179,
   "classical_side_tracks_parked": true,
   "moonshot_only_mode": true,
   "what_we_have_summary": {
-    "r6_5ec_lean_module_110_landed": "GaGm3BigradedHilbertAndDescent.lean + r6_gagm3_bigraded_hilbert_and_descent.json (2,044 lines, 226 kernel constants — REACHING 110 VERIFIED MODULES & 12,638 KERNEL DECLARATIONS!! Proves the complete unconditional multiplicity estimate on Ga x Gm (x0x3_zero_estimate_of_bounds, gaGm3ZeroEstimateOnScale_x0x3_slice, x0x3_weighted_grid_bound_onScale), 2-var multiplicity Bezout, 4-var Hermite jet lower bound, exact codim-2 Koszul count, unconditional N^32 rank bound, and 2N^38 minor-rank reduction five_exponentials_of_jetRankOnScale!)",
-    "r6_5eb_lean_module_109_landed": "GaGm3TranslationAndStabilizer.lean + r6_gagm3_translation_and_stabilizer.json (1,052 lines, 169 kernel constants: Ga x Gm^3 translation automorphisms, u_eq_zero_of_mem_principal_stabilizer_posX0, >= S pairwise coprime translates, torus12_injective_on_int_grid, and rank-1 torus-stabilizer exponent proportionality support_diff_proportional_of_torus_stabilizer)",
-    "r6_5ea_lean_module_108_landed": "GaGm3IrreducibleWeightedReduction.lean + r6_gagm3_irreducible_weighted_reduction.json (1,724 lines, 179 kernel constants: UFD torus stripping P = u * P_torus * P_posX0, 2 * gridJetSum P_torus < T * S^2 on scale, and weighted single-irreducible reduction five_exponentials_of_posX0_irreducible_weighted)",
-    "r6_m2f_lean_module_107_landed": "MoonshotFiveHalvesTowerNonIntegrality.lean (Lean 4 C++ kernel proof of Round 3's 3,407-digit O4 milestone ^4(5/2) notin Z + ^4(16/7), ^4(7/3), ^4(12/5) with zero native_decide)"
+    "round6_parked": "ROUND6_DISCOVERY_REPORT.md + ROUND6_PARK_MEMO.md completed: all known algebraic-group, Galois, ordered-field, holonomy, and Kronecker/tangent mechanisms (including Diaz-Roy Structural Rank) proven insufficient in Lean 4 (Locks 1, 1B, 1C, 2, 3, 4A, 4B, 4C). Project formally PARKED per CLAUDE.md §4.1 (with in-flight R6.5E-F slated as optional Round 6.1 amendment).",
+    "r6_5ed_lean_module_112_landed": "GaGm3RankOneStabilizerClosure.lean + r6_gagm3_rank_one_stabilizer_closure.json (2,424 lines, 192 kernel constants: gauge-twisted liftRankOne pullback and unconditional closure of ALL (X0, X3) and rank-1 / nontrivial-lattice-stabilizer irreducible factors!)",
+    "r6_5ee_lean_module_111_landed": "GaGm3MultiHomogeneousChowAndElimination.lean + r6_gagm3_multihomogeneous_chow_and_elimination.json (672 lines, 44 kernel constants: all-codim translation eigenvectors, prime_contains_x0Free_prime, lattice_stabilizer_dichotomy, and X0-Sylvester elimination)",
+    "r6_5ec_lean_module_110_landed": "GaGm3BigradedHilbertAndDescent.lean (unconditional Ga x Gm multiplicity estimate, 2-var Bezout, 4D Koszul-Hermite, and 2N^38 minor-rank reduction)",
+    "r6_m2f_lean_module_107_landed": "MoonshotFiveHalvesTowerNonIntegrality.lean (Lean 4 C++ kernel proof of Round 3's 3,407-digit O4 milestone ^4(5/2) notin Z with zero native_decide)"
   },
   "what_is_missing_right_now": {
-    "active_moonshot_agents": [],
-    "open_moonshot_breakthroughs": [
-      "Codimension 2->4 multi-homogeneous descent on Ga x Gm^3 (deg_0 Q >= 1, deg_1 Q + deg_2 Q >= 1, zero torus stabilizer) to close T_R5_five_exponentials unconditionally",
-      "Unconditional pi^pi notin Q or 2^(2^sqrt(2)) notin Q (T_R5_4c)",
-      "Unconditional irrationality of fourth super-root t_2 (^4 t_2 = 2) & ^4(22/7) notin Z (T_R5_4a-b)",
-      "Primary target ^4 pi notin Z (T_R5_4d)"
+    "pending_round_6_1_amendment": [
+      "fable52-r6-5ef-codim3-slices-018 (GaGm3CodimThreeAndJetRankBounds.lean — slated as Round 6.1 amendment upon completion)"
+    ],
+    "parked_open_problems_awaiting_external_reentry_triggers": [
+      "Primary target ^4 pi notin Z (T_R5_4d — requires Rank >= 5 zero-defect ComplexSchanuel)",
+      "Unconditional pi^pi notin Q or 2^(2^sqrt(2)) notin Q & ^4(22/7) notin Z (requires Rank >= 3 zero-defect RealSchanuel / ComplexSchanuel)",
+      "Zero-stabilizer codimension 2->4 multi-homogeneous intersection step of T_R5_five_exponentials (library formalization awaiting Mathlib primary decomposition / multi-projective degree theory)"
     ]
   }
 }

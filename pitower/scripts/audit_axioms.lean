@@ -653,7 +653,18 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.GaGm3BigradedHilbertAndDescent.finrank_solution_space_add_le_onScale,
    `PiTower.GaGm3BigradedHilbertAndDescent.x0x3_weighted_grid_bound_onScale,
    `PiTower.GaGm3BigradedHilbertAndDescent.exists_large_solution_space_zero_zero,
-   `PiTower.GaGm3BigradedHilbertAndDescent.exists_large_solution_space_tau_zero]
+   `PiTower.GaGm3BigradedHilbertAndDescent.exists_large_solution_space_tau_zero,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.exists_translate_eigenvector_of_stable,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.exists_x0Free_eigenvector_of_u_ne_zero,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.prime_contains_x0Free_prime,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.lattice_stabilizer_dichotomy,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.elimX0_dW_of_isRelPrime,
+   `PiTower.GaGm3RankOneStabilizerClosure.x0x3_weighted_gridJetSum_le_onScale,
+   `PiTower.GaGm3RankOneStabilizerClosure.dW_liftRankOne,
+   `PiTower.GaGm3RankOneStabilizerClosure.jetOrder_liftRankOne,
+   `PiTower.GaGm3RankOneStabilizerClosure.irreducible_of_irreducible_liftRankOne,
+   `PiTower.GaGm3RankOneStabilizerClosure.nontrivial_stabilizer_weighted_gridJetSum_le_onScale,
+   `PiTower.GaGm3RankOneStabilizerClosure.eq_zero_onScale_of_zero_stabilizer_irreducible]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -998,7 +1009,18 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.GaGm3BigradedHilbertAndDescent.finrank_solution_space_add_le_onScale,
    `PiTower.GaGm3BigradedHilbertAndDescent.x0x3_weighted_grid_bound_onScale,
    `PiTower.GaGm3BigradedHilbertAndDescent.exists_large_solution_space_zero_zero,
-   `PiTower.GaGm3BigradedHilbertAndDescent.exists_large_solution_space_tau_zero]
+   `PiTower.GaGm3BigradedHilbertAndDescent.exists_large_solution_space_tau_zero,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.exists_translate_eigenvector_of_stable,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.exists_x0Free_eigenvector_of_u_ne_zero,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.prime_contains_x0Free_prime,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.lattice_stabilizer_dichotomy,
+   `PiTower.GaGm3MultiHomogeneousChowAndElimination.elimX0_dW_of_isRelPrime,
+   `PiTower.GaGm3RankOneStabilizerClosure.x0x3_weighted_gridJetSum_le_onScale,
+   `PiTower.GaGm3RankOneStabilizerClosure.dW_liftRankOne,
+   `PiTower.GaGm3RankOneStabilizerClosure.jetOrder_liftRankOne,
+   `PiTower.GaGm3RankOneStabilizerClosure.irreducible_of_irreducible_liftRankOne,
+   `PiTower.GaGm3RankOneStabilizerClosure.nontrivial_stabilizer_weighted_gridJetSum_le_onScale,
+   `PiTower.GaGm3RankOneStabilizerClosure.eq_zero_onScale_of_zero_stabilizer_irreducible]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

@@ -177,7 +177,10 @@
     "PiTower.GaGm3BigradedHilbertAndDescent.sum_choose_succ_mul",
     "PiTower.GaGm3BigradedHilbertAndDescent.two_var_bound_superadditive",
     "PiTower.GaGm3BigradedHilbertAndDescent.x0x3_scale_arith",
-    "PiTower.GaGm3BigradedHilbertAndDescent.scale_rank_gt"
+    "PiTower.GaGm3BigradedHilbertAndDescent.scale_rank_gt",
+    "PiTower.GaGm3MultiHomogeneousChowAndElimination.scale_eliminant_bound_exceeds_grid",
+    "PiTower.GaGm3RankOneStabilizerClosure.exists_primitive_int_dir",
+    "PiTower.GaGm3RankOneStabilizerClosure.exists_int_smul_of_primitive"
   ],
   "definition_names": [],
   "permitted_axioms": [

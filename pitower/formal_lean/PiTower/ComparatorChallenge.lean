@@ -896,3 +896,24 @@ theorem scale_rank_gt {N : ℕ} (hN : 2 ≤ N) :
     (N ^ 18 + 1) * (N ^ 7 + 1) ^ 2 < 2 * ((N ^ 18 + N ^ 19) * N ^ 19) := sorry
 
 end PiTower.GaGm3BigradedHilbertAndDescent
+
+namespace PiTower.GaGm3MultiHomogeneousChowAndElimination
+
+theorem scale_eliminant_bound_exceeds_grid {N : ℕ} (hN : 1 ≤ N) :
+    (N ^ 11) ^ 2 < (5 / 2 : ℝ) * ((2 * N ^ 25 : ℕ) + 1 : ℝ) ^ 2 := sorry
+
+end PiTower.GaGm3MultiHomogeneousChowAndElimination
+
+namespace PiTower.GaGm3RankOneStabilizerClosure
+
+theorem exists_primitive_int_dir {w : Fin 3 → ℤ} (hw : w ≠ 0) :
+    ∃ (g : ℕ) (v : Fin 3 → ℤ), 0 < g ∧ v ≠ 0 ∧
+      w = (g : ℤ) • v ∧
+      (∀ d : ℕ, d ∣ (v 0).natAbs → d ∣ (v 1).natAbs → d ∣ (v 2).natAbs → d = 1) := sorry
+
+theorem exists_int_smul_of_primitive {v u : Fin 3 → ℤ}
+    (hprim : ∀ d : ℕ, d ∣ (v 0).natAbs → d ∣ (v 1).natAbs → d ∣ (v 2).natAbs → d = 1)
+    {r r' : ℤ} (hr : r ≠ 0) (heq : r • u = r' • v) :
+    ∃ c : ℤ, u = c • v := sorry
+
+end PiTower.GaGm3RankOneStabilizerClosure
