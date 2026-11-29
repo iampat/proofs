@@ -2,10 +2,10 @@
   "round": 5,
   "branch": "pitower/round-5",
   "base_main_sha": "98083fe",
-  "updated_at": "2026-11-29T01:47:00-07:00",
-  "milestone": 17,
-  "verified_lean_modules_repo": 58,
-  "audited_kernel_declarations": 4019,
+  "updated_at": "2026-11-29T01:55:00-07:00",
+  "milestone": 18,
+  "verified_lean_modules_repo": 59,
+  "audited_kernel_declarations": 4119,
   "pytest_checks_green": 460,
   "hourly_advisory_cycle": 4,
   "hourly_advisory_doc": "pitower/curriculum_memory/HOURLY_TOP10_GUIDELINES.md",
@@ -13,22 +13,23 @@
   "what_we_have_summary": {
     "round4_pr5_merged_to_main_green": true,
     "pr6_github_actions_gates_1_to_6_green_on_57_modules": true,
-    "r5_7f_riemann_zeta3_and_dstep_measure_87_decls_landed": "58th Verified/ module (>4,000 total kernel decls!): Apery's Theorem on Mathlib's riemannZeta 3 (forall q : Q, riemannZeta 3 != q, Irrational (riemannZeta 3).re, not_liouvilleWith 29) + universal d-step recurrence non-collinearity & measure engine (dstep_not_liouvilleWith)",
-    "r5_7c_effective_pi_and_log2_measures_85_decls_landed": "57th Verified/ module: unconditional PNT-free & irrational_pi-free mu(pi) < 43.4 (not_liouvilleWith_434_div_10_pi) + Irrational (Real.log 2) & mu(log 2) < 5.3",
+    "r5_7d_iterated_exp_growth_wall_84_decls_landed": "59th Verified/ module (4,119 total kernel decls!): upgrades Wall 3 of ^4 pi notin Z to Lean kernel (towerU entire jet ring, algIndep_towerU, 2*pi*i*k period-point true negative, super-root indistinguishability, and S log log S vs S log S Schwarz gain cap)",
+    "r5_7f_riemann_zeta3_and_dstep_measure_87_decls_landed": "58th Verified/ module: Apery's Theorem on Mathlib's riemannZeta 3 + universal d-step recurrence non-collinearity & measure engine",
+    "r5_7c_effective_pi_and_log2_measures_85_decls_landed": "57th Verified/ module: unconditional PNT-free & irrational_pi-free mu(pi) < 43.4 + Irrational (Real.log 2) & mu(log 2) < 5.3",
     "r5_7b_sylvester_resultant_and_gelfond_95_decls_landed": "56th Verified/ module: Hadamard Sylvester resultant + Gel'fond's full 1949 criterion for arbitrary nonzero Z[X] polynomials",
-    "r5_7a_pi_hankel_holonomy_irrationality_93_decls_landed": "55th Verified/ module: unconditional PiMomentIntegrality + holonomy_hankel_not_rat_pi : Irrational Real.pi (0 irrational_pi, 0 hasSum_zeta_two, 0 PNT)"
+    "r5_7a_pi_hankel_holonomy_irrationality_93_decls_landed": "55th Verified/ module: unconditional PiMomentIntegrality + holonomy_hankel_not_rat_pi : Irrational Real.pi"
   },
   "what_is_missing_right_now": {
-    "active_wave5b_threads": [
-      "R5.7d (claude-opus-5-5 ultrathink): IteratedExpGrowthWall.lean (59th Verified/ module)",
+    "active_wave6_threads": [
       "R5.7e (claude-fable-5-2 max): ZudilinNonInjectiveAndLogThree.lean (60th Verified/ module)",
-      "Cycle #4 (T+3h) Claude Opus 5.5 + Gemini 4 Hydrogen independent Top-10 advisory"
+      "R5.8a (gemini-4-neon xhigh): TijdemanZeroEstimate.lean (61st Verified/ module — Newton-ODE Hockey-Stick Tijdeman zero estimate)",
+      "R5.8b (claude-opus-5-5 ultrathink): WeakPntClassicalMeasures.lean (62nd Verified/ module — mu(zeta(3)) < 13.5, mu(pi^2) < 12, mu(pi) < 24, mu(log 2) < 4.7)",
+      "R5.8c (gemini-4-argon high): Mechanical BFS transitive constant-closure auditor in pitower/scripts/audit_axioms.lean"
     ],
     "deeper_open_mathematical_gaps": [
-      "Tijdeman 1971 exponential-polynomial zero estimate + 2x3 coupled pi-tower trdeg >= 2",
-      "Window-free SZZB(2,1,2) mu(pi) < 22 atop dstep_not_liouvilleWith",
-      "Primary open problem ^4 pi notin Z: bounded by Three-Lock anatomy",
-      "Catalan G irrationality: blocked on 1D level-4/8/16 modular curves (-0.6407 < 0)"
+      "Coupled & pure pi-tower trdeg >= 2 + Waldschmidt Five Exponentials (unlocked once TijdemanZeroEstimate.lean lands)",
+      "Window-free SZZB(2,1,2) PNT-free mu(pi) < 22",
+      "Primary open problem ^4 pi notin Z: all three locks now have kernel-verified foundations"
     ]
   }
 }
