@@ -1,0 +1,551 @@
+{
+  "breakthrough_claimed": false,
+  "created_at": "2026-11-29T02:49:23.562592+00:00",
+  "creative_telescoping_3f2_loci": [
+    {
+      "c0_decay_interval": [
+        "2.97699087088361762",
+        "2.97699087088361762"
+      ],
+      "c1_growth_interval": [
+        "1.83506902572178147",
+        "1.83506902572178147"
+      ],
+      "hypergeometric_template": "3F2(1/2, 1/2, 1; 3/2, 3/2; -1)",
+      "if_coboundary_absorbs_radix_s2": {
+        "c2": 2.0,
+        "mu_hat": 4.925388803534305,
+        "sigma": 3.8350690257217814,
+        "tau": 0.9769908708836175
+      },
+      "radix_denominator_log_q": 0.0,
+      "target_family": "catalan_G",
+      "with_radix_penalty_s2_plus_logq": {
+        "c2": 2.0,
+        "mu_hat": 4.925388803534305,
+        "sigma": 3.8350690257217814,
+        "tau": 0.9769908708836175
+      },
+      "z": "-1"
+    },
+    {
+      "c0_decay_interval": [
+        "2.70574176393430857",
+        "2.70574176393430857"
+      ],
+      "c1_growth_interval": [
+        "4.74583232311478097",
+        "4.74583232311478097"
+      ],
+      "hypergeometric_template": "3F2(a1, a2, 1; b1, b2; 1/4) [Pfaff image of -1/3]",
+      "if_coboundary_absorbs_radix_s2": {
+        "c2": 2.0,
+        "mu_hat": 10.558499536018239,
+        "sigma": 6.745832323114781,
+        "tau": 0.7057417639343084
+      },
+      "radix_denominator_log_q": 1.3862943611198906,
+      "target_family": "catalan_G_or_L2_shifted",
+      "with_radix_penalty_s2_plus_logq": {
+        "c2": 3.386294361119891,
+        "mu_hat": null,
+        "sigma": 8.132126684234672,
+        "tau": -0.6805525971855824
+      },
+      "z": "1/4"
+    },
+    {
+      "c0_decay_interval": [
+        "2.8497685661775531",
+        "2.8497685661775531"
+      ],
+      "c1_growth_interval": [
+        "3.7659498966508864",
+        "3.7659498966508864"
+      ],
+      "hypergeometric_template": "3F2(a1, a2, 1; b1, b2; -1/3) [x/(1-x)^2 at cube root]",
+      "if_coboundary_absorbs_radix_s2": {
+        "c2": 2.0,
+        "mu_hat": 7.785317939668451,
+        "sigma": 5.765949896650886,
+        "tau": 0.8497685661775529
+      },
+      "radix_denominator_log_q": 1.0986122886681098,
+      "target_family": "L(2, chi_-3)_cubed_map",
+      "with_radix_penalty_s2_plus_logq": {
+        "c2": 3.09861228866811,
+        "mu_hat": null,
+        "sigma": 6.864562185318997,
+        "tau": -0.24884372249055708
+      },
+      "z": "-1/3"
+    },
+    {
+      "c0_decay_interval": [
+        "2.80290774302449102",
+        "2.80290774302449102"
+      ],
+      "c1_growth_interval": [
+        "5.61922847270010909",
+        "5.61922847270010909"
+      ],
+      "hypergeometric_template": "3F2(a1, a2, 1; b1, b2; -1/8) [quadratic/Pfaff locus]",
+      "if_coboundary_absorbs_radix_s2": {
+        "c2": 2.0,
+        "mu_hat": 10.4895441461295,
+        "sigma": 7.619228472700109,
+        "tau": 0.8029077430244911
+      },
+      "radix_denominator_log_q": 2.0794415416798357,
+      "target_family": "catalan_G_or_L2_quad",
+      "with_radix_penalty_s2_plus_logq": {
+        "c2": 4.079441541679836,
+        "mu_hat": null,
+        "sigma": 9.698670014379946,
+        "tau": -1.276533798655345
+      },
+      "z": "-1/8"
+    },
+    {
+      "c0_decay_interval": [
+        "2.78176348244996245",
+        "2.78176348244996245"
+      ],
+      "c1_growth_interval": [
+        "8.0007392953190768",
+        "8.0007392953190768"
+      ],
+      "hypergeometric_template": "3F2(a1, a2, 1; b1, b2; -1/27) [cubic modular locus]",
+      "if_coboundary_absorbs_radix_s2": {
+        "c2": 2.0,
+        "mu_hat": 13.792538305802976,
+        "sigma": 10.000739295319077,
+        "tau": 0.7817634824499624
+      },
+      "radix_denominator_log_q": 3.295836866004329,
+      "target_family": "L(2, chi_-3)_cubic_modular",
+      "with_radix_penalty_s2_plus_logq": {
+        "c2": 5.295836866004329,
+        "mu_hat": null,
+        "sigma": 13.296576161323406,
+        "tau": -2.5140733835543667
+      },
+      "z": "-1/27"
+    },
+    {
+      "c0_decay_interval": [
+        "2.53288868852024223",
+        "2.53288868852024223"
+      ],
+      "c1_growth_interval": [
+        "2.87587507784347589",
+        "2.87587507784347589"
+      ],
+      "hypergeometric_template": "(1/3)*[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;3/2,3/2;3/4)]",
+      "if_coboundary_absorbs_radix_s2": {
+        "c2": 2.0,
+        "mu_hat": 10.149894120258212,
+        "sigma": 4.875875077843476,
+        "tau": 0.5328886885202424
+      },
+      "radix_denominator_log_q": 1.3862943611198906,
+      "target_family": "L(2, chi_-3)_dual_3F2",
+      "with_radix_penalty_s2_plus_logq": {
+        "c2": 3.386294361119891,
+        "mu_hat": null,
+        "sigma": 6.262169438963367,
+        "tau": -0.8534056725996484
+      },
+      "z": "3/4"
+    }
+  ],
+  "deliverable_id": "R4.2b",
+  "dual_3f2_l2_z_3_4_probe": {
+    "identity": "L(2, chi_-3) = (1/3) * [3F2(1,1,1/2; 3/2,3/2; 3/4) + 3F2(1/2,1/2,1/2; 3/2,3/2; 3/4)]",
+    "max_identity_residual": 1.3411810271469733e-109,
+    "obstruction_explanation": "Scalar Type-(n,n) Pad\u00e9 on F_1(z)+F_2(z) mixes distinct branch cuts [1, inf) and [4, inf), causing super-exponential Hankel coefficient growth (sigma/n ~ 5.6); Hermite-Pad\u00e9 / CMF search must treat F_1 and F_2 in a coupled block cocycle rather than a collapsed scalar sum.",
+    "parasitic_cancellation": "+/- (1/9)*pi*sqrt(3)*ln(3) cancels between S_1 and S_2",
+    "scalar_pade_at_3_over_4": [
+      {
+        "n": 2,
+        "sigma": 14.302830605887463,
+        "tau": -10.954926424555417,
+        "v2_over_n": 2.0,
+        "v3_over_n": 0.5
+      },
+      {
+        "n": 4,
+        "sigma": 23.341194858117113,
+        "tau": -20.569526225968346,
+        "v2_over_n": 2.0,
+        "v3_over_n": 0.5
+      },
+      {
+        "n": 6,
+        "sigma": 34.64799136935247,
+        "tau": -32.0681717420266,
+        "v2_over_n": 2.0,
+        "v3_over_n": 0.3333333333333333
+      },
+      {
+        "n": 10,
+        "sigma": 56.93047059258021,
+        "tau": -54.50388183012112,
+        "v2_over_n": 2.0,
+        "v3_over_n": 0.0
+      }
+    ]
+  },
+  "families": [
+    {
+      "asymptotic_c2_breakdown": {
+        "c2_odd_primes": 4.0,
+        "c2_three_adic": 0.0,
+        "c2_total": 6.772588722239782,
+        "c2_two_adic": 2.772588722239781
+      },
+      "asymptotic_mu_hat": null,
+      "asymptotic_sigma": 9.1786478475378,
+      "asymptotic_tau": -4.366529596941764,
+      "c0_certified_interval": [
+        "2.4060591252980172375",
+        "2.4060591252980172375"
+      ],
+      "c1_certified_interval": [
+        "2.4060591252980172375",
+        "2.4060591252980172375"
+      ],
+      "cmf_beam_guidance": "Characteristic polynomial lambda^2 - 11*lambda - 1 = 0 matches Ap\u00e9ry zeta(2) decay c0 = 5*ln(phi) = 2.406059, but half-integer shifts force BOTH odd-prime lcm(1..2n)^2 (c2_odd=4) AND 2-adic blowup v_2(D_n)/n -> 4 (c2_2 = 4*ln(2) = 2.772589), echoing Wachs's prime-2 refutation of Sun. CMF coboundary twists on G MUST cancel 2-adic factors in (2n+2)^2 before odd-prime tuning.",
+      "description": "Zudilin (2003) canonical 2nd-order Ap\u00e9ry-like difference equation (2n+1)^2(2n+2)^2(20n^2-8n+1)w_{n+1} - q_6(n)w_n - (2n-1)^2(2n)^2(20(n+1)^2-8(n+1)+1)w_{n-1} = 0.",
+      "family_id": "G_zudilin_2003_apery_recurrence",
+      "max_exact_n": 60,
+      "nonvanishing_verified": false,
+      "parasitic_periods_eliminated": [
+        "pi",
+        "ln(2)"
+      ],
+      "snapshots": [
+        {
+          "c0_empirical": 2.9652264263381434,
+          "c1_empirical": 1.7288669841441229,
+          "c2_coprime6_part": 1.4221392245957654,
+          "c2_three_part": 0.8788898309344878,
+          "c2_total": 4.657729469434067,
+          "c2_two_part": 2.356700413903814,
+          "mu_hat_empirical": null,
+          "n": 5,
+          "sigma_empirical": 6.38659645357819,
+          "tau_empirical": -1.692503043095924,
+          "v2_over_n": 3.4,
+          "v3_over_n": 0.8
+        },
+        {
+          "c0_empirical": 2.7519223627383393,
+          "c1_empirical": 1.9990198676204236,
+          "c2_coprime6_part": 2.8591690029943955,
+          "c2_three_part": 0.4394449154672439,
+          "c2_total": 5.863258486533438,
+          "c2_two_part": 2.5646445680717975,
+          "mu_hat_empirical": null,
+          "n": 10,
+          "sigma_empirical": 7.862278354153862,
+          "tau_empirical": -3.1113361237950983,
+          "v2_over_n": 3.7,
+          "v3_over_n": 0.4
+        },
+        {
+          "c0_empirical": 2.612878717458427,
+          "c1_empirical": 2.168101253872105,
+          "c2_coprime6_part": 2.9452978090451074,
+          "c2_three_part": 0.3295836866004329,
+          "c2_total": 5.94349814080133,
+          "c2_two_part": 2.6686166451557893,
+          "mu_hat_empirical": null,
+          "n": 20,
+          "sigma_empirical": 8.111599394673435,
+          "tau_empirical": -3.3306194233429025,
+          "v2_over_n": 3.85,
+          "v3_over_n": 0.3
+        },
+        {
+          "c0_empirical": 2.5572823665475584,
+          "c1_empirical": 2.233953865671234,
+          "c2_coprime6_part": 3.2193476710628133,
+          "c2_three_part": 0.21972245773362195,
+          "c2_total": 6.049924508905563,
+          "c2_two_part": 2.610854380109127,
+          "mu_hat_empirical": null,
+          "n": 30,
+          "sigma_empirical": 8.283878374576798,
+          "tau_empirical": -3.4926421423580045,
+          "v2_over_n": 3.7666666666666666,
+          "v3_over_n": 0.2
+        },
+        {
+          "c0_empirical": 2.5266039711882926,
+          "c1_empirical": 2.269806457294074,
+          "c2_coprime6_part": 3.551841798038275,
+          "c2_three_part": 0.16479184330021646,
+          "c2_total": 6.4372363250362765,
+          "c2_two_part": 2.720602683697785,
+          "mu_hat_empirical": null,
+          "n": 40,
+          "sigma_empirical": 8.707042782330351,
+          "tau_empirical": -3.910632353847984,
+          "v2_over_n": 3.925,
+          "v3_over_n": 0.15
+        },
+        {
+          "c0_empirical": 1.907374329984496,
+          "c1_empirical": 2.308478489138804,
+          "c2_coprime6_part": 3.6277797677266523,
+          "c2_three_part": 0.1464816384890813,
+          "c2_total": 6.465982957390187,
+          "c2_two_part": 2.6917215511744543,
+          "mu_hat_empirical": null,
+          "n": 60,
+          "sigma_empirical": 8.774461446528992,
+          "tau_empirical": -4.558608627405691,
+          "v2_over_n": 3.8833333333333333,
+          "v3_over_n": 0.13333333333333333
+        }
+      ],
+      "target_constant": "catalan_G"
+    },
+    {
+      "asymptotic_c2_breakdown": {
+        "c2_coprime6": 0.0,
+        "c2_three_adic": 0.0,
+        "c2_total": 2.178462567474114,
+        "c2_two_adic": 2.178462567474114
+      },
+      "asymptotic_mu_hat": null,
+      "asymptotic_sigma": 9.325680501710199,
+      "asymptotic_tau": -7.9280539718598355,
+      "c0_certified_interval": null,
+      "c1_certified_interval": null,
+      "cmf_beam_guidance": "1D well-poised reflection kills pi cleanly, confirming how 2-term G forms arise along symmetric hypergeometric diagonals, while exposing uncancelled 2-adic + odd-prime denominator slope > c0.",
+      "description": "Well-poised parity-switched rational sum sum_{t>=0} (-1)^t R_n(t) with R_n(-t-n-1) = (-1)^n R_n(t), annihilating Leibniz pi identically without multi-step elimination.",
+      "family_id": "G_well_poised_parity_series",
+      "max_exact_n": 14,
+      "nonvanishing_verified": true,
+      "parasitic_periods_eliminated": [
+        "pi (exact reflection symmetry)"
+      ],
+      "snapshots": [
+        {
+          "c0_empirical": -1.1620015388151996,
+          "c1_empirical": 2.435686613381374,
+          "c2_coprime6_part": 0.0,
+          "c2_three_part": 0.0,
+          "c2_total": 0.6931471805599453,
+          "c2_two_part": 0.6931471805599453,
+          "mu_hat_empirical": null,
+          "n": 2,
+          "sigma_empirical": 3.1288337939413196,
+          "tau_empirical": -1.855148719375145,
+          "v2_over_n": 1.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "c0_empirical": -2.8830436961806964,
+          "c1_empirical": 4.2356579671703445,
+          "c2_coprime6_part": 0.0,
+          "c2_three_part": 0.0,
+          "c2_total": 1.3862943611198906,
+          "c2_two_part": 1.3862943611198906,
+          "mu_hat_empirical": null,
+          "n": 4,
+          "sigma_empirical": 5.621952328290235,
+          "tau_empirical": -4.269338057300587,
+          "v2_over_n": 2.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "c0_empirical": -4.497250658850014,
+          "c1_empirical": 5.882360215087065,
+          "c2_coprime6_part": 0.0,
+          "c2_three_part": 0.0,
+          "c2_total": 1.9061547465398496,
+          "c2_two_part": 1.9061547465398496,
+          "mu_hat_empirical": null,
+          "n": 8,
+          "sigma_empirical": 7.788514961626914,
+          "tau_empirical": -6.403405405389863,
+          "v2_over_n": 2.75,
+          "v3_over_n": 0.0
+        },
+        {
+          "c0_empirical": -5.408538947845088,
+          "c1_empirical": 6.803453532858136,
+          "c2_coprime6_part": 0.0,
+          "c2_three_part": 0.0,
+          "c2_total": 2.137203806726498,
+          "c2_two_part": 2.137203806726498,
+          "mu_hat_empirical": null,
+          "n": 12,
+          "sigma_empirical": 8.940657339584634,
+          "tau_empirical": -7.545742754571586,
+          "v2_over_n": 3.0833333333333335,
+          "v3_over_n": 0.0
+        },
+        {
+          "c0_empirical": -5.749591404385722,
+          "c1_empirical": 7.147217934236085,
+          "c2_coprime6_part": 0.0,
+          "c2_three_part": 0.0,
+          "c2_total": 2.178462567474114,
+          "c2_two_part": 2.178462567474114,
+          "mu_hat_empirical": null,
+          "n": 14,
+          "sigma_empirical": 9.325680501710199,
+          "tau_empirical": -7.9280539718598355,
+          "v2_over_n": 3.142857142857143,
+          "v3_over_n": 0.0
+        }
+      ],
+      "target_constant": "catalan_G"
+    },
+    {
+      "asymptotic_c2_breakdown": {
+        "c2_coprime6": 3.775194060106808,
+        "c2_three_adic": 3.06041994700402,
+        "c2_total": 7.033656058699384,
+        "c2_two_adic": 0.19804205158855578
+      },
+      "asymptotic_mu_hat": null,
+      "asymptotic_sigma": 10.935771112429883,
+      "asymptotic_tau": -3.8487042602071004,
+      "c0_certified_interval": null,
+      "c1_certified_interval": null,
+      "cmf_beam_guidance": "Odd reflection t -> -t-n-1 swaps 1/3 <-> 2/3, annihilating BOTH pi/sqrt(3) and ln(3) in 1 step! Unlike Catalan G (where v_2(D_n)/n -> 4 linearly), here 2-adic valuation is strictly sublinear/bounded from lcm(1..3n)^2 while coprime-to-3 primes up to 3n+1 in 3(i-j)+1 dominate c2. Multi-axis CMF coboundaries coupling mod-3 shifts with integer-factorial cancellation directly target this lcm.",
+      "description": "Odd-reflected mod-3 well-poised rational series R_n(t) = (2t+n+1)*prod_{k=0}^{2n-1}(t-k)(t+n+1+k) / prod_{j=0}^n ((t+j+1/3)(t+j+2/3))^2 producing pure 2-term forms in (1, L(2, chi_-3)).",
+      "family_id": "L2_well_poised_mod3_pure",
+      "max_exact_n": 14,
+      "nonvanishing_verified": true,
+      "parasitic_periods_eliminated": [
+        "pi*sqrt(3) (odd reflection)",
+        "ln(3) (zero residue at infinity)",
+        "zeta(2)"
+      ],
+      "snapshots": [
+        {
+          "c0_empirical": 3.795901642050214,
+          "c1_empirical": 3.770104195434913,
+          "c2_coprime6_part": 0.8047189562170501,
+          "c2_three_part": 1.6479184330021646,
+          "c2_total": 3.492358160059133,
+          "c2_two_part": 1.0397207708399179,
+          "mu_hat_empirical": 24.925607981618377,
+          "n": 2,
+          "sigma_empirical": 7.262462355494046,
+          "tau_empirical": 0.30354348199108117,
+          "v2_over_n": 1.5,
+          "v3_over_n": 1.5
+        },
+        {
+          "c0_empirical": 3.6074771306483444,
+          "c1_empirical": 3.7189270341431357,
+          "c2_coprime6_part": 2.7795073270528246,
+          "c2_three_part": 2.1972245773362196,
+          "c2_total": 5.843165880088976,
+          "c2_two_part": 0.8664339756999316,
+          "mu_hat_empirical": null,
+          "n": 4,
+          "sigma_empirical": 9.562092914232112,
+          "tau_empirical": -2.2356887494406315,
+          "v2_over_n": 1.25,
+          "v3_over_n": 2.0
+        },
+        {
+          "c0_empirical": 3.357085660823048,
+          "c1_empirical": 3.8127692006533485,
+          "c2_coprime6_part": 3.501369369853451,
+          "c2_three_part": 2.7465307216702746,
+          "c2_total": 6.854403874513677,
+          "c2_two_part": 0.6065037829899521,
+          "mu_hat_empirical": null,
+          "n": 8,
+          "sigma_empirical": 10.667173075167025,
+          "tau_empirical": -3.497318213690629,
+          "v2_over_n": 0.875,
+          "v3_over_n": 2.5
+        },
+        {
+          "c0_empirical": 3.228400329382181,
+          "c1_empirical": 3.878335612599658,
+          "c2_coprime6_part": 3.5459387242728977,
+          "c2_three_part": 2.9296327697816262,
+          "c2_total": 7.053194144521146,
+          "c2_two_part": 0.5776226504666211,
+          "mu_hat_empirical": null,
+          "n": 12,
+          "sigma_empirical": 10.931529757120803,
+          "tau_empirical": -3.824793815138965,
+          "v2_over_n": 0.8333333333333334,
+          "v3_over_n": 2.6666666666666665
+        },
+        {
+          "c0_empirical": 3.1849517984922833,
+          "c1_empirical": 3.9021150537305,
+          "c2_coprime6_part": 3.775194060106808,
+          "c2_three_part": 3.06041994700402,
+          "c2_total": 7.033656058699384,
+          "c2_two_part": 0.19804205158855578,
+          "mu_hat_empirical": null,
+          "n": 14,
+          "sigma_empirical": 10.935771112429883,
+          "tau_empirical": -3.8487042602071004,
+          "v2_over_n": 0.2857142857142857,
+          "v3_over_n": 2.7857142857142856
+        }
+      ],
+      "target_constant": "L(2, chi_-3)"
+    }
+  ],
+  "jacobi_beukers_minus1_analysis": {
+    "c0_after_pi_elimination_interval": [
+      "1.14192184516183616",
+      "1.14192184516183616"
+    ],
+    "c0_raw_interval": [
+      "2.97699087088361762",
+      "2.97699087088361762"
+    ],
+    "c1_complex_saddle_interval": [
+      "1.83506902572178147",
+      "1.83506902572178147"
+    ],
+    "family_id": "G_jacobi_beukers_2d_z_minus1",
+    "kernel": "x^2(1-x)^2 / (1 + x^2) [from 3F2(1/2,1/2,1; 3/2,3/2; -1)]",
+    "three_term_basis": [
+      "1",
+      "G",
+      "pi"
+    ],
+    "verdict": "Raw 2D integral decays at c0 = 2.976991, but lands in span_Q(1, G, pi); eliminating pi against complex-conjugate saddle growth c1 = 1.835069 drops decay to c0 - c1 = 1.141922 < c2."
+  },
+  "public_baselines_oct_2026": {
+    "L(2, chi_-3)": {
+      "constant": "L(2, chi_-3) = sum_{k>=0} (1/(3k+1)^2 - 1/(3k+2)^2)",
+      "holonomy_reference_bound": "24781",
+      "public_oct_2026_bound": "13.6839",
+      "sources": [
+        "Litsey (Oct 2026, mu <= 13.6839 via rectangular Lowner/polygamma construction)",
+        "Calegari, Dimitrov & Tang (arXiv:2510.04156 Theorem 5.1, Oct 2025, mu <= 24781 via arithmetic holonomy)"
+      ]
+    },
+    "catalan_G": {
+      "constant": "G = sum_{k>=0} (-1)^k / (2k+1)^2 = L(2, chi_-4)",
+      "public_oct_2026_bound": "270",
+      "source": "Litsey (Oct 2026, slitsey/catalan-irrationality-measure)",
+      "sun_wachs_status": "Sun (arXiv:2609.04176) refuted by Wachs (arXiv:2609.22339) due to unaccounted prime-2 contribution (2*log(2) + o(1))*B^2; unconditional irrationality of G remains OPEN."
+    }
+  },
+  "report_id": "r4_catalan_l2_frontier",
+  "schema_version": "4.0",
+  "synthesis_for_cmf_beam": {
+    "L2_chi_minus3_bottleneck_and_opportunity": "Pure mod-3 odd-reflected well-poised series annihilate pi/sqrt(3) and ln(3) in 1 step without Catalan's linear 2^4n denominator factor (3-adic slope vanishes: v_3(D_n)/n = 0!), isolating lcm(1..3n)^2 primes in 3(i-j)+1 <= 3n+1 as the classical barrier. Among 3F2(z) creative-telescoping kernels, z = -1/3 achieves c0 = 2.849769, c1 = 3.765950 (giving tau = +0.849769, mu_hat = 7.7853 if coboundary twists absorb 3^n, whereas unabsorbed 3^n leaves c2 = 2 + ln(3) = 3.098612 > c0 -> tau = -0.248843). Non-fixed-rank holonomy/Lowner determinants bypass this fixed-rank lcm wall to achieve mu <= 24781 (CDT 2025) and 13.6839 (Litsey 2026).",
+    "catalan_G_bottleneck": "Zudilin (2003) achieves c0 = c1 = 5*ln(phi) = 2.4060591253, but half-integer poles (2t+2j+1)^2 induce BOTH odd-prime lcm(1..2n)^2 (c2_odd -> 4) AND 2-adic blowup v_2(D_n)/n -> 4 (c2_2 -> 4*ln(2) = 2.7725887), yielding sigma = 9.178648, tau = -4.366530 < 0. Any viable G trajectory must prioritize 2-adic coboundary cancellation before odd-prime shifts."
+  }
+}

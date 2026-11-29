@@ -1,6 +1,7 @@
 import PiTower.Verified.Defs
 import PiTower.Verified.MinimalHypotheses
 import PiTower.Verified.FrozenRound3
+import PiTower.Verified.FrozenRound4
 
 /-!
 # Lake Comparator Challenge Module (`PiTower.ComparatorChallenge`)
@@ -47,3 +48,17 @@ theorem frozen_T2_2 : T_T2_2 := sorry
 theorem frozen_T4_2 : T_T4_2 := sorry
 
 end PiTower.FrozenRound3
+
+namespace PiTower.FrozenRound4
+
+theorem frozen_R4_1a : T_R4_1a := sorry
+
+theorem frozen_R4_1b : T_R4_1b := sorry
+
+theorem frozen_R4_1c : T_R4_1c := sorry
+
+theorem frozen_R4_3a : T_R4_3a := sorry
+
+theorem frozen_R4_3b : T_R4_3b := sorry
+
+end PiTower.FrozenRound4

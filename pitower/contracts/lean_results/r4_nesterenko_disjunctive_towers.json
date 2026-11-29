@@ -1,0 +1,35 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T03:36:00+00:00",
+  "explicit_hypotheses": [
+    "PiTower.NesterenkoTheoremProp"
+  ],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/DisjunctiveAndNesterenkoTowers.lean",
+  "notes": "Round 4 Pillar 1B Unconditional & Nesterenko-Powered Power-Tower Transcendence Theorems (clean-room Lean 4, leaf Mathlib imports only): (1) 100% UNCONDITIONAL (zero unproven hypotheses): six_exponentials_real (real-valued Six Exponentials bridge from PiTower.SixExponentials.t1_4a), linIndep_one_pi_tet2_of_alg_irrational / linIndep_pi_tet2_of_alg_irrational / linIndep_log_pi_scaled_of_alg_irrational, four_value_pi_tower_transcendence_of_alg_tet2, five_value_pi_tower_transcendence (at least one of tetration pi 2, tetration pi 3, pi^(pi^2), pi^(pi * tetration pi 2), pi^((tetration pi 2)^2) is Transcendental Q via 3-case split: transcendental / rational via ConsecutiveExclusion / algebraic irrational via Six Exponentials), five_value_pi_tower_transcendence_rpow_form (writing exponents as pi^(pi+1) and pi^(2*pi)), linIndep_log_pi_exp_pi_mul_log_pi, and four_value_pi_exp_pi_tower_transcendence (at least one of pi^(e^pi), pi^(e^(2*pi)), pi^(e^(3*pi)), pi^(e^(4*pi)) is Transcendental Q). (2) CONDITIONAL ON explicit PiTower.NesterenkoTheoremProp: nesterenko_implies_linIndep_log_pi_log_gamma_pi (LinearIndependent Q ![log pi, log Gamma(1/4), pi] by clearing denominators, exponentiating, splitting signed exponents, and vanishing MvPolynomial monomials), nesterenko_implies_linIndep_log_pi_pi, nesterenko_implies_log_pi_div_pi_irrational (Irrational (log pi / pi)), nesterenko_implies_log_gamma_div_pi_irrational, nesterenko_implies_linIndep_pi_pi_sq_exp_pi, nesterenko_implies_six_mixed_pi_epi_transcendence ({pi^pi, pi^(pi^2), pi^(e^pi), e^(pi^2), e^(pi^3), e^(pi*e^pi)}), nesterenko_implies_linIndep_pi_exp_pi_exp_pi_sq, nesterenko_implies_five_pure_pi_base_transcendence (pure pi-base 5-value disjunction {pi^pi, pi^(e^pi), pi^(pi*e^pi), pi^(e^(2*pi)), pi^(e^(3*pi))} via (0,2)=(1,1) collapse to pi^(e^(2*pi))), and nesterenko_implies_six_pi_gamma_epi_transcendence. Verified via lake env lean (zero warnings), lake build PiTower.Verified.DisjunctiveAndNesterenkoTowers, Gate 4 grep (rc=1), #print axioms ([propext, Classical.choice, Quot.sound] only), and Lean.Kernel.Environment.replay.",
+  "result_id": "r4_nesterenko_disjunctive_towers",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.DisjunctiveAndNesterenkoTowers.six_exponentials_real",
+    "PiTower.DisjunctiveAndNesterenkoTowers.linIndep_one_pi_tet2_of_alg_irrational",
+    "PiTower.DisjunctiveAndNesterenkoTowers.linIndep_pi_tet2_of_alg_irrational",
+    "PiTower.DisjunctiveAndNesterenkoTowers.linIndep_log_pi_scaled_of_alg_irrational",
+    "PiTower.DisjunctiveAndNesterenkoTowers.four_value_pi_tower_transcendence_of_alg_tet2",
+    "PiTower.DisjunctiveAndNesterenkoTowers.five_value_pi_tower_transcendence",
+    "PiTower.DisjunctiveAndNesterenkoTowers.five_value_pi_tower_transcendence_rpow_form",
+    "PiTower.DisjunctiveAndNesterenkoTowers.linIndep_log_pi_exp_pi_mul_log_pi",
+    "PiTower.DisjunctiveAndNesterenkoTowers.four_value_pi_exp_pi_tower_transcendence",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_linIndep_log_pi_log_gamma_pi",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_linIndep_log_pi_pi",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_log_pi_div_pi_irrational",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_log_gamma_div_pi_irrational",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_linIndep_pi_pi_sq_exp_pi",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_six_mixed_pi_epi_transcendence",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_linIndep_pi_exp_pi_exp_pi_sq",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_five_pure_pi_base_transcendence",
+    "PiTower.DisjunctiveAndNesterenkoTowers.nesterenko_implies_six_pi_gamma_epi_transcendence"
+  ],
+  "zero_sorry_verified": true
+}

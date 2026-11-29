@@ -1,0 +1,2715 @@
+{
+  "agent": "hydrogen-odd-zeta-r4",
+  "any_2026_baseline_beaten": false,
+  "breakthrough_claimed": false,
+  "created_at": "2026-11-29T03:03:44.005529+00:00",
+  "dated_2026_baselines": {
+    "L(2, chi_-3)": {
+      "bound": "13.6839",
+      "source": "Litsey (slitsey/catalan-irrationality-measure, 2026-10)"
+    },
+    "catalan_G": {
+      "bound": "270",
+      "source": "Litsey (slitsey/catalan-irrationality-measure, 2026-10)"
+    },
+    "zeta(2)": {
+      "bound": "4.62675",
+      "source": "Leibtag et al. (arXiv:2610.27799, 2026-10-20)"
+    },
+    "zeta(3)": {
+      "bound": "5.4197",
+      "source": "Leibtag et al. (arXiv:2610.27799, 2026-10-20)"
+    }
+  },
+  "evidence_class": "certified_computation",
+  "milestone1_grids": {
+    "catalan_G": {
+      "half_int_alt_prime_elim": [
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "CatalanHalfIntWP(h0=2,hz=1,pc=0,c=[0, 0])",
+          "max_prime_in_denom": 5,
+          "mu_hat_iv": [
+            "14.099437738475",
+            "14.099437738475"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "4.1279142136409",
+            "4.1279142136409"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.31512148048284",
+            "0.31512148048284"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "CatalanHalfIntWP(h0=2,hz=1,pc=0,c=[0, 0])",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "7.8999971472753",
+            "7.8999971472753"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-2.5690143869786",
+            "-2.5690143869786"
+          ],
+          "v2_over_n": 3.0,
+          "v3_over_n": 1.25
+        },
+        {
+          "eliminated_primes": [],
+          "family": "CatalanHalfIntWP(h0=2,hz=1,pc=0,c=[0, 0])",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": null,
+          "n": 6,
+          "sigma_iv": [
+            "8.6811843928409",
+            "8.6811843928409"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-3.0656316699469",
+            "-3.0656316699469"
+          ],
+          "v2_over_n": 4.0,
+          "v3_over_n": 1.0
+        }
+      ],
+      "mod4_symmetric": [
+        {
+          "eliminated_primes": [
+            2
+          ],
+          "family": "Mod4WellPoised(a=2,zi=1,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 3,
+          "mu_hat_iv": [
+            "5.334355980295",
+            "5.334355980295"
+          ],
+          "n": 1,
+          "sigma_iv": [
+            "5.8348107370626",
+            "5.8348107370626"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "1.3461770938033",
+            "1.3461770938033"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 3.0
+        },
+        {
+          "eliminated_primes": [
+            2
+          ],
+          "family": "Mod4WellPoised(a=4,zi=2,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 11,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "12.809706426914",
+            "12.809706426914"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-3.4624442570283",
+            "-3.4624442570283"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 3.5
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Mod4WellPoised(a=6,zi=3,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": null,
+          "n": 3,
+          "sigma_iv": [
+            "15.131578753642",
+            "15.131578753642"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-5.1213490983065",
+            "-5.1213490983065"
+          ],
+          "v2_over_n": 0.6667,
+          "v3_over_n": 2.6667
+        }
+      ],
+      "pure_3f2_forms": [
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+0,1/2+0;3/2+0,3/2+0;1)",
+          "max_prime_in_denom": 1,
+          "mu_hat_iv": [
+            "1.0",
+            "1.0"
+          ],
+          "n": 1,
+          "sigma_iv": [
+            "0.0",
+            "0.0"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.087776475955337",
+            "0.087776475955337"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+0,1/2+0;3/2+0,3/2+1;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "4.766990661549",
+            "4.766990661549"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "0.34657359027997",
+            "0.34657359027997"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.092002773943023",
+            "0.092002773943023"
+          ],
+          "v2_over_n": 0.5,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+0,1/2+1;3/2+1,3/2+1;1)",
+          "max_prime_in_denom": 1,
+          "mu_hat_iv": [
+            "1.0",
+            "1.0"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "0.0",
+            "0.0"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "1.2382644854354",
+            "1.2382644854354"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+1,1+0,1/2+0;3/2+1,3/2+1;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "0.34657359027997",
+            "0.34657359027997"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-0.077675898375387",
+            "-0.077675898375387"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 0.0
+        }
+      ],
+      "zudilin_2003_asymptotic": {
+        "c0_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c1_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c2_iv": [
+          "6.77258872223978124",
+          "6.77258872223978124"
+        ],
+        "eliminates_irrationality": false,
+        "family": "Zudilin (2003) Ap\u00e9ry-like Catalan Recursion (r1=1/2, r2=1/2)",
+        "mu_hat_iv": null,
+        "parameters": {
+          "asymptotic_v2_slope": 4,
+          "char_poly_normalized": [
+            "1",
+            "11",
+            "-1"
+          ],
+          "odd_denom_growth": 4,
+          "v2_slope_observed_max_n": 3.6666666666666665
+        },
+        "sigma_iv": [
+          "9.17864784753779848",
+          "9.17864784753779848"
+        ],
+        "target": "catalan_G",
+        "tau_iv": [
+          "-4.366529596941764",
+          "-4.366529596941764"
+        ]
+      },
+      "zudilin_2003_n10_n20_n30": [
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin2003CatalanRecursion",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": null,
+          "n": 10,
+          "sigma_iv": [
+            "8.0008447196921",
+            "8.0008447196921"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-2.9613377331348",
+            "-2.9613377331348"
+          ],
+          "v2_over_n": 3.4,
+          "v3_over_n": 0.4
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin2003CatalanRecursion",
+          "max_prime_in_denom": 41,
+          "mu_hat_iv": null,
+          "n": 20,
+          "sigma_iv": [
+            "8.4064422523758",
+            "8.4064422523758"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-3.4811200196738",
+            "-3.4811200196738"
+          ],
+          "v2_over_n": 3.7,
+          "v3_over_n": 0.3
+        },
+        {
+          "eliminated_primes": [
+            11
+          ],
+          "family": "Zudilin2003CatalanRecursion",
+          "max_prime_in_denom": 61,
+          "mu_hat_iv": null,
+          "n": 30,
+          "sigma_iv": [
+            "8.4455391634703",
+            "8.4455391634703"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-3.5580669765801",
+            "-3.5580669765801"
+          ],
+          "v2_over_n": 3.6667,
+          "v3_over_n": 0.2
+        }
+      ]
+    },
+    "l2_chi_m3": {
+      "beukers_x3_forms": [
+        {
+          "eliminated_primes": [],
+          "family": "Mod3Beukers1MinusX3PowN(r=(1/3,1/3))",
+          "max_prime_in_denom": 3,
+          "mu_hat_iv": null,
+          "n": 1,
+          "sigma_iv": [
+            "3.1780538303479",
+            "3.1780538303479"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-1.7494185977556",
+            "-1.7494185977556"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 1.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3Beukers1MinusX3PowN(r=(1/3,1/3))",
+          "max_prime_in_denom": 5,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "3.891612008168",
+            "3.891612008168"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-2.4922339163099",
+            "-2.4922339163099"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Mod3Beukers1MinusX3PowN(r=(1/3,1/3))",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": null,
+          "n": 3,
+          "sigma_iv": [
+            "4.5848286187088",
+            "4.5848286187088"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-3.1873817265804",
+            "-3.1873817265804"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 0.3333
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Mod3Beukers1MinusX3PowN(r=(1/3,1/3))",
+          "max_prime_in_denom": 11,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "5.3531193206632",
+            "5.3531193206632"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-3.9553096050367",
+            "-3.9553096050367"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 0.25
+        }
+      ],
+      "chi_m3_twisted": [
+        {
+          "eliminated_primes": [],
+          "family": "ChiMinus3WP(a=2,zi=2,zm=0,cb=0)",
+          "max_prime_in_denom": 5,
+          "mu_hat_iv": null,
+          "n": 1,
+          "sigma_iv": [
+            "11.420810176062",
+            "11.420810176062"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-3.9849026950862",
+            "-3.9849026950862"
+          ],
+          "v2_over_n": 3.0,
+          "v3_over_n": 4.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "ChiMinus3WP(a=4,zi=4,zm=0,cb=0)",
+          "max_prime_in_denom": 11,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "13.801571957437",
+            "13.801571957437"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-6.1039786066848",
+            "-6.1039786066848"
+          ],
+          "v2_over_n": 2.5,
+          "v3_over_n": 4.5
+        },
+        {
+          "eliminated_primes": [
+            5
+          ],
+          "family": "ChiMinus3WP(a=8,zi=8,zm=0,cb=0)",
+          "max_prime_in_denom": 23,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "15.898079057018",
+            "15.898079057018"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-7.9870983239265",
+            "-7.9870983239265"
+          ],
+          "v2_over_n": 1.75,
+          "v3_over_n": 3.75
+        }
+      ],
+      "jacobi_x3_grid": [
+        {
+          "eliminated_primes": [
+            2
+          ],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 3,
+          "mu_hat_iv": [
+            "3.0985925699691",
+            "3.0985925699691"
+          ],
+          "n": 1,
+          "sigma_iv": [
+            "3.9318256327243",
+            "3.9318256327243"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "1.8735535849068",
+            "1.8735535849068"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 3.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 3,
+          "mu_hat_iv": [
+            "50.808863475503",
+            "50.808863475503"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "5.1899850739398",
+            "5.1899850739398"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "0.10419802243615",
+            "0.10419802243615"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 2.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "7.2913699189441",
+            "7.2913699189441"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-2.4545737615754",
+            "-2.4545737615754"
+          ],
+          "v2_over_n": 0.25,
+          "v3_over_n": 2.75
+        },
+        {
+          "eliminated_primes": [
+            17
+          ],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": null,
+          "n": 8,
+          "sigma_iv": [
+            "8.1355439617911",
+            "8.1355439617911"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-3.7412957570316",
+            "-3.7412957570316"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 2.375
+        }
+      ],
+      "mod3_symmetric": [
+        {
+          "eliminated_primes": [],
+          "family": "Mod3WellPoised(a=2,zi=1,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "3.4105805397117",
+            "3.4105805397117"
+          ],
+          "n": 1,
+          "sigma_iv": [
+            "4.8828019225864",
+            "4.8828019225864"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "2.0255709536137",
+            "2.0255709536137"
+          ],
+          "v2_over_n": 4.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=4,zi=2,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": [
+            "13.020075220535",
+            "13.020075220535"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "8.462160742785",
+            "8.462160742785"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "0.70400231175992",
+            "0.70400231175992"
+          ],
+          "v2_over_n": 5.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=6,zi=3,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "31.266047131392",
+            "31.266047131392"
+          ],
+          "n": 3,
+          "sigma_iv": [
+            "9.5652118602336",
+            "9.5652118602336"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "0.31603769790977",
+            "0.31603769790977"
+          ],
+          "v2_over_n": 6.0,
+          "v3_over_n": 0.0
+        }
+      ],
+      "third_shifted_zeilberger_13": {
+        "c0_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c1_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c2_iv": [
+          "9.29583686600432907",
+          "9.29583686600432907"
+        ],
+        "eliminates_irrationality": false,
+        "family": "ThirdShiftedBeukersZeilberger(r1=1/3,r2=1/3)",
+        "mu_hat_iv": null,
+        "parameters": {
+          "char_poly_normalized": [
+            "1",
+            "11",
+            "-1"
+          ],
+          "n0_paired_L2_form": "-27*L(2, chi_-3) + 45/2",
+          "r1": "1/3",
+          "r2": "1/3"
+        },
+        "sigma_iv": [
+          "11.7018959913023463",
+          "11.7018959913023463"
+        ],
+        "target": "L(2, chi_-3)",
+        "tau_iv": [
+          "-6.88977774070631184",
+          "-6.88977774070631184"
+        ]
+      },
+      "third_shifted_zeilberger_23": {
+        "c0_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c1_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c2_iv": [
+          "9.29583686600432907",
+          "9.29583686600432907"
+        ],
+        "eliminates_irrationality": false,
+        "family": "ThirdShiftedBeukersZeilberger(r1=2/3,r2=2/3)",
+        "mu_hat_iv": null,
+        "parameters": {
+          "char_poly_normalized": [
+            "1",
+            "11",
+            "-1"
+          ],
+          "n0_paired_L2_form": "-27*L(2, chi_-3) + 45/2",
+          "r1": "2/3",
+          "r2": "2/3"
+        },
+        "sigma_iv": [
+          "11.7018959913023463",
+          "11.7018959913023463"
+        ],
+        "target": "L(2, chi_-3)",
+        "tau_iv": [
+          "-6.88977774070631184",
+          "-6.88977774070631184"
+        ]
+      }
+    },
+    "zeta3": {
+      "apery_asymptotic": {
+        "c0_iv": [
+          "3.5254943480781721",
+          "3.5254943480781721"
+        ],
+        "c1_iv": [
+          "3.5254943480781721",
+          "3.5254943480781721"
+        ],
+        "c2_iv": [
+          "3.0",
+          "3.0"
+        ],
+        "eliminates_irrationality": true,
+        "family": "Apery (1978) / Derivative G_n'(t) [1,1;0..1,0..1]",
+        "mu_hat_iv": [
+          "13.4178202333537658",
+          "13.4178202333537658"
+        ],
+        "parameters": {
+          "char_poly": [
+            1,
+            -34,
+            1
+          ],
+          "den_blocks": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "z": [
+            1,
+            1
+          ]
+        },
+        "sigma_iv": [
+          "6.5254943480781721",
+          "6.5254943480781721"
+        ],
+        "target": "zeta(3)",
+        "tau_iv": [
+          "0.525494348078172101",
+          "0.525494348078172101"
+        ]
+      },
+      "apery_n12": {
+        "eliminated_primes": [],
+        "family": "Zeta3Derivative(1,1;0..1,0..1)",
+        "max_prime_in_denom": 11,
+        "mu_hat_iv": [
+          "4.7797973368372",
+          "4.7797973368372"
+        ],
+        "n": 12,
+        "sigma_iv": [
+          "5.4939789227594",
+          "5.4939789227594"
+        ],
+        "target": "zeta(3)",
+        "tau_iv": [
+          "1.4535115068779",
+          "1.4535115068779"
+        ],
+        "v2_over_n": 0.5833,
+        "v3_over_n": 0.4167
+      },
+      "derivative_grid_n10": [
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(1,1;0..1,0..1)",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": [
+            "3.997943948514",
+            "3.997943948514"
+          ],
+          "n": 10,
+          "sigma_iv": [
+            "5.1949588352937",
+            "5.1949588352937"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "1.732840548226",
+            "1.732840548226"
+          ],
+          "v2_over_n": 0.7,
+          "v3_over_n": 0.5
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(2,1;0..2,1..2)",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": [
+            "18.449024003597",
+            "18.449024003597"
+          ],
+          "n": 10,
+          "sigma_iv": [
+            "10.569132976903",
+            "10.569132976903"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "0.60571485114147",
+            "0.60571485114147"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 0.5
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(2,2;0..3,1..2)",
+          "max_prime_in_denom": 29,
+          "mu_hat_iv": [
+            "13.172113084186",
+            "13.172113084186"
+          ],
+          "n": 10,
+          "sigma_iv": [
+            "13.801053636676",
+            "13.801053636676"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "1.1338256177234",
+            "1.1338256177234"
+          ],
+          "v2_over_n": 0.7,
+          "v3_over_n": 0.8
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(3,2;0..3,1..3)",
+          "max_prime_in_denom": 29,
+          "mu_hat_iv": [
+            "7.7745785463861",
+            "7.7745785463861"
+          ],
+          "n": 10,
+          "sigma_iv": [
+            "16.222381595323",
+            "16.222381595323"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "2.3945964290247",
+            "2.3945964290247"
+          ],
+          "v2_over_n": 0.7,
+          "v3_over_n": 0.9
+        }
+      ],
+      "rv01_wp_grid": [
+        {
+          "c0_iv": [
+            "3.5254943480781721",
+            "3.5254943480781721"
+          ],
+          "c1_iv": [
+            "3.5254943480781721",
+            "3.5254943480781721"
+          ],
+          "c2_iv": [
+            "3.0",
+            "3.0"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "13.4178202333537658",
+            "13.4178202333537658"
+          ],
+          "parameters": {
+            "omega1_segments_count": 0,
+            "omega2_segments_count": 0,
+            "params_8": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "top3_M_N_Q": [
+              1,
+              1,
+              1
+            ]
+          },
+          "sigma_iv": [
+            "6.5254943480781721",
+            "6.5254943480781721"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "0.525494348078172101",
+            "0.525494348078172101"
+          ]
+        },
+        {
+          "c0_iv": [
+            "11.7119480544754183",
+            "11.7119480544754183"
+          ],
+          "c1_iv": [
+            "11.7119480544754183",
+            "11.7119480544754183"
+          ],
+          "c2_iv": [
+            "9.67596867011395016",
+            "9.67596867011395016"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "11.5049770586440054",
+            "11.5049770586440054"
+          ],
+          "parameters": {
+            "omega1_segments_count": 1,
+            "omega2_segments_count": 0,
+            "params_8": [
+              4,
+              4,
+              5,
+              4,
+              3,
+              3,
+              2,
+              3
+            ],
+            "top3_M_N_Q": [
+              5,
+              5,
+              4
+            ]
+          },
+          "sigma_iv": [
+            "21.3879167245893685",
+            "21.3879167245893685"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "2.03597938436146813",
+            "2.03597938436146813"
+          ]
+        },
+        {
+          "c0_iv": [
+            "47.1547207963856439",
+            "47.1547207963856439"
+          ],
+          "c1_iv": [
+            "48.469409645013074",
+            "48.469409645013074"
+          ],
+          "c2_iv": [
+            "29.812314696470831",
+            "29.812314696470831"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "5.51389062685300801",
+            "5.51389062685300801"
+          ],
+          "parameters": {
+            "omega1_segments_count": 5,
+            "omega2_segments_count": 17,
+            "params_8": [
+              16,
+              17,
+              19,
+              15,
+              12,
+              11,
+              9,
+              13
+            ],
+            "top3_M_N_Q": [
+              19,
+              18,
+              17
+            ]
+          },
+          "sigma_iv": [
+            "78.2817243414839049",
+            "78.2817243414839049"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "17.342406099914813",
+            "17.342406099914813"
+          ]
+        }
+      ],
+      "wp_7f6_grid_n8": [
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(6;2,2,2,2)",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "18.821482408472",
+            "18.821482408472"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "9.9824735848545",
+            "9.9824735848545"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "0.56013710622127",
+            "0.56013710622127"
+          ],
+          "v2_over_n": 3.375,
+          "v3_over_n": 1.25
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(4;1,1,1,1)",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "12.073265551833",
+            "12.073265551833"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "7.5493875349412",
+            "7.5493875349412"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "0.68176704510548",
+            "0.68176704510548"
+          ],
+          "v2_over_n": 2.875,
+          "v3_over_n": 1.875
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(4;1,1,1,1)",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "107.22843199597",
+            "107.22843199597"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "8.5627910935967",
+            "8.5627910935967"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "0.080607337722182",
+            "0.080607337722182"
+          ],
+          "v2_over_n": 4.25,
+          "v3_over_n": 2.25
+        }
+      ]
+    }
+  },
+  "milestone2_optimization": {
+    "catalan_G": {
+      "catalan_3f2_pure_G_count": 19,
+      "catalan_3f2_pure_G_top": [
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+0,1/2+1;3/2+1,3/2+1;1)",
+          "max_prime_in_denom": 1,
+          "mu_hat_iv": [
+            "1.0",
+            "1.0"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "0.0",
+            "0.0"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "1.2382644854354",
+            "1.2382644854354"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+0,1/2+0;3/2+1,3/2+1;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "3.5538349602812",
+            "3.5538349602812"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "0.89587973461403",
+            "0.89587973461403"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.35079781918069",
+            "0.35079781918069"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+1,1/2+1;3/2+1,3/2+2;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "3.5538349602812",
+            "3.5538349602812"
+          ],
+          "n": 3,
+          "sigma_iv": [
+            "0.59725315640935",
+            "0.59725315640935"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.23386521278712",
+            "0.23386521278712"
+          ],
+          "v2_over_n": 0.6667,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+0,1/2+1;3/2+1,3/2+2;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "5.3254675849503",
+            "5.3254675849503"
+          ],
+          "n": 3,
+          "sigma_iv": [
+            "0.96345725263205",
+            "0.96345725263205"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.22274060172922",
+            "0.22274060172922"
+          ],
+          "v2_over_n": 0.3333,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+1,1/2+2;3/2+2,3/2+2;1)",
+          "max_prime_in_denom": 3,
+          "mu_hat_iv": [
+            "5.3254675849503",
+            "5.3254675849503"
+          ],
+          "n": 3,
+          "sigma_iv": [
+            "0.96345725263205",
+            "0.96345725263205"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.22274060172922",
+            "0.22274060172922"
+          ],
+          "v2_over_n": 0.3333,
+          "v3_over_n": 0.3333
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+0,1/2+0;3/2+0,3/2+1;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "4.766990661549",
+            "4.766990661549"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "0.34657359027997",
+            "0.34657359027997"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.092002773943023",
+            "0.092002773943023"
+          ],
+          "v2_over_n": 0.5,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+1,1/2+0;3/2+0,3/2+1;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "4.766990661549",
+            "4.766990661549"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "0.34657359027997",
+            "0.34657359027997"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.092002773943023",
+            "0.092002773943023"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Catalan3F2(1+0,1+1,1/2+1;3/2+1,3/2+1;1)",
+          "max_prime_in_denom": 2,
+          "mu_hat_iv": [
+            "4.766990661549",
+            "4.766990661549"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "0.34657359027997",
+            "0.34657359027997"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.092002773943023",
+            "0.092002773943023"
+          ],
+          "v2_over_n": 0.5,
+          "v3_over_n": 0.0
+        }
+      ],
+      "catalan_3f2_symmetric_tested": 44,
+      "half_int_alt_top": [
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "CatalanHalfIntWP(h0=2,hz=1,pc=0,c=[0, 0])",
+          "max_prime_in_denom": 5,
+          "mu_hat_iv": [
+            "14.099437738475",
+            "14.099437738475"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "4.1279142136409",
+            "4.1279142136409"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "0.31512148048284",
+            "0.31512148048284"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            2
+          ],
+          "family": "CatalanHalfIntWP(h0=4,hz=0,pc=0,c=[1, 1])",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "5.2944272728886",
+            "5.2944272728886"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-0.73227162730178",
+            "-0.73227162730178"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 2.5
+        },
+        {
+          "eliminated_primes": [
+            2
+          ],
+          "family": "CatalanHalfIntWP(h0=2,hz=0,pc=0,c=[0, 0])",
+          "max_prime_in_denom": 5,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "3.0546237913822",
+            "3.0546237913822"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-1.7140086230764",
+            "-1.7140086230764"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 1.5
+        },
+        {
+          "eliminated_primes": [],
+          "family": "CatalanHalfIntWP(h0=2,hz=1,pc=0,c=[0, 0])",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "7.8999971472753",
+            "7.8999971472753"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-2.5690143869786",
+            "-2.5690143869786"
+          ],
+          "v2_over_n": 3.0,
+          "v3_over_n": 1.25
+        },
+        {
+          "eliminated_primes": [],
+          "family": "CatalanHalfIntWP(h0=4,hz=1,pc=0,c=[1, 1])",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "9.5424120503709",
+            "9.5424120503709"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-2.7519558836547",
+            "-2.7519558836547"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 2.5
+        },
+        {
+          "eliminated_primes": [],
+          "family": "CatalanHalfIntWP(h0=4,hz=0,pc=0,c=[1, 1])",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "7.7785842519287",
+            "7.7785842519287"
+          ],
+          "target": "catalan_G",
+          "tau_iv": [
+            "-2.8057326106475",
+            "-2.8057326106475"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 2.0
+        }
+      ],
+      "rv96_shifted_zeilberger_n25": [
+        {
+          "c0_asym_iv": [
+            "2.4060591252980172375",
+            "2.4060591252980172375"
+          ],
+          "c1_asym_iv": [
+            "2.4060591252980172375",
+            "2.4060591252980172375"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "11",
+            "-1"
+          ],
+          "max_n_form": {
+            "eliminated_primes": [],
+            "family": "RV96ShiftedCatalan(1,1,1,1,1)",
+            "max_prime_in_denom": 47,
+            "mu_hat_iv": null,
+            "n": 25,
+            "sigma_iv": [
+              "8.5791317993364",
+              "8.5791317993364"
+            ],
+            "target": "catalan_G",
+            "tau_iv": [
+              "-3.6765329560019",
+              "-3.6765329560019"
+            ],
+            "v2_over_n": 3.68,
+            "v3_over_n": 0.24
+          },
+          "tuple": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "c0_asym_iv": [
+            "3.084578393450155106",
+            "3.084578393450155106"
+          ],
+          "c1_asym_iv": [
+            "3.084578393450155106",
+            "3.084578393450155106"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "349/16",
+            "-1"
+          ],
+          "max_n_form": {
+            "eliminated_primes": [],
+            "family": "RV96ShiftedCatalan(2,1,2,1,1)",
+            "max_prime_in_denom": 101,
+            "mu_hat_iv": null,
+            "n": 25,
+            "sigma_iv": [
+              "12.064315194537",
+              "12.064315194537"
+            ],
+            "target": "catalan_G",
+            "tau_iv": [
+              "-5.7985602440354",
+              "-5.7985602440354"
+            ],
+            "v2_over_n": 3.68,
+            "v3_over_n": 0.32
+          },
+          "tuple": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "c0_asym_iv": [
+            "3.6892496188921762076",
+            "3.6892496188921762076"
+          ],
+          "c1_asym_iv": [
+            "4.2124977626567240441",
+            "4.2124977626567240441"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "135/2",
+            "-27/16"
+          ],
+          "max_n_form": {
+            "eliminated_primes": [
+              19
+            ],
+            "family": "RV96ShiftedCatalan(1,2,1,2,1)",
+            "max_prime_in_denom": 101,
+            "mu_hat_iv": null,
+            "n": 25,
+            "sigma_iv": [
+              "14.289548953148",
+              "14.289548953148"
+            ],
+            "target": "catalan_G",
+            "tau_iv": [
+              "-6.2935059286988",
+              "-6.2935059286988"
+            ],
+            "v2_over_n": 5.68,
+            "v3_over_n": 0.32
+          },
+          "tuple": [
+            1,
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "c0_asym_iv": [
+            "3.5254943480781721009",
+            "3.5254943480781721009"
+          ],
+          "c1_asym_iv": [
+            "3.5254943480781721009",
+            "3.5254943480781721009"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "-34",
+            "1"
+          ],
+          "max_n_form": {
+            "eliminated_primes": [
+              37
+            ],
+            "family": "RV96ShiftedCatalan(2,1,1,2,1)",
+            "max_prime_in_denom": 101,
+            "mu_hat_iv": null,
+            "n": 25,
+            "sigma_iv": [
+              "13.973987019281",
+              "13.973987019281"
+            ],
+            "target": "catalan_G",
+            "tau_iv": [
+              "-6.8108527356146",
+              "-6.8108527356146"
+            ],
+            "v2_over_n": 5.68,
+            "v3_over_n": 0.32
+          },
+          "tuple": [
+            2,
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "l2_chi_m3": {
+      "chi_m3_twisted_best": [
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "ChiMinus3WP(a=4,zi=0,zm=0,cb=2)",
+          "max_prime_in_denom": 5,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "2.995732273554",
+            "2.995732273554"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-0.62936757240428",
+            "-0.62936757240428"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "ChiMinus3WP(a=8,zi=0,zm=0,cb=4)",
+          "max_prime_in_denom": 11,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "4.0163424379838",
+            "4.0163424379838"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-2.4958542138437",
+            "-2.4958542138437"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 0.0
+        }
+      ],
+      "jacobi_x3_scaling": [
+        {
+          "eliminated_primes": [
+            2
+          ],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 3,
+          "mu_hat_iv": [
+            "3.0985925699691",
+            "3.0985925699691"
+          ],
+          "n": 1,
+          "sigma_iv": [
+            "3.9318256327243",
+            "3.9318256327243"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "1.8735535849068",
+            "1.8735535849068"
+          ],
+          "v2_over_n": 0.0,
+          "v3_over_n": 3.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 3,
+          "mu_hat_iv": [
+            "50.808863475503",
+            "50.808863475503"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "5.1899850739398",
+            "5.1899850739398"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "0.10419802243615",
+            "0.10419802243615"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 2.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "7.2913699189441",
+            "7.2913699189441"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-2.4545737615754",
+            "-2.4545737615754"
+          ],
+          "v2_over_n": 0.25,
+          "v3_over_n": 2.75
+        },
+        {
+          "eliminated_primes": [
+            17
+          ],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": null,
+          "n": 8,
+          "sigma_iv": [
+            "8.1355439617911",
+            "8.1355439617911"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-3.7412957570316",
+            "-3.7412957570316"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 2.375
+        },
+        {
+          "eliminated_primes": [
+            23,
+            29
+          ],
+          "family": "L2JacobiX3(alpha=1/3)",
+          "max_prime_in_denom": 31,
+          "mu_hat_iv": null,
+          "n": 12,
+          "sigma_iv": [
+            "9.8787832871938",
+            "9.8787832871938"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-5.6907763814056",
+            "-5.6907763814056"
+          ],
+          "v2_over_n": 0.6667,
+          "v3_over_n": 2.9167
+        }
+      ],
+      "mod3_well_poised_best_by_n": [
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=3,zi=1,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 7,
+          "mu_hat_iv": [
+            "4.0269047632792",
+            "4.0269047632792"
+          ],
+          "n": 1,
+          "sigma_iv": [
+            "8.1547875727685",
+            "8.1547875727685"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "2.6941011397841",
+            "2.6941011397841"
+          ],
+          "v2_over_n": 7.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=6,zi=4,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "6.4722271659167",
+            "6.4722271659167"
+          ],
+          "n": 2,
+          "sigma_iv": [
+            "13.848572447191",
+            "13.848572447191"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "2.5307013081338",
+            "2.5307013081338"
+          ],
+          "v2_over_n": 8.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=6,zi=4,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "6.4722271659167",
+            "6.4722271659167"
+          ],
+          "n": 3,
+          "sigma_iv": [
+            "9.2323816314605",
+            "9.2323816314605"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "1.6871342054225",
+            "1.6871342054225"
+          ],
+          "v2_over_n": 5.3333,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=8,zi=4,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 19,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "10.927918485713",
+            "10.927918485713"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-0.6949797035957",
+            "-0.6949797035957"
+          ],
+          "v2_over_n": 5.5,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=10,zi=5,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 23,
+          "mu_hat_iv": null,
+          "n": 5,
+          "sigma_iv": [
+            "11.238668032618",
+            "11.238668032618"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-0.79646870720565",
+            "-0.79646870720565"
+          ],
+          "v2_over_n": 6.2,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "Mod3WellPoised(a=12,zi=8,zf=0,c=[0, 0])",
+          "max_prime_in_denom": 31,
+          "mu_hat_iv": null,
+          "n": 6,
+          "sigma_iv": [
+            "12.782947575446",
+            "12.782947575446"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-1.0702397913122",
+            "-1.0702397913122"
+          ],
+          "v2_over_n": 5.3333,
+          "v3_over_n": 0.0
+        }
+      ],
+      "poly_x3_pure_l2_grid": [
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "PolyX3(0,1,0,1)",
+          "max_prime_in_denom": 5,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "3.891612008168",
+            "3.891612008168"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-2.4922339163099",
+            "-2.4922339163099"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "PolyX3(0,1,0,1)",
+          "max_prime_in_denom": 11,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "5.3531193206632",
+            "5.3531193206632"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-3.9553096050367",
+            "-3.9553096050367"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 0.25
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "PolyX3(1,1,1,1)",
+          "max_prime_in_denom": 11,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "8.9285646105816",
+            "8.9285646105816"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-3.8104158255334",
+            "-3.8104158255334"
+          ],
+          "v2_over_n": 3.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "PolyX3(1,1,1,1)",
+          "max_prime_in_denom": 23,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "11.43874085925",
+            "11.43874085925"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-6.705296681981",
+            "-6.705296681981"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 0.25
+        },
+        {
+          "eliminated_primes": [],
+          "family": "PolyX3(0,2,0,2)",
+          "max_prime_in_denom": 11,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "10.706238641326",
+            "10.706238641326"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-7.9106192100735",
+            "-7.9106192100735"
+          ],
+          "v2_over_n": 3.0,
+          "v3_over_n": 0.5
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "PolyX3(0,2,0,2)",
+          "max_prime_in_denom": 23,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "11.790615001442",
+            "11.790615001442"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-8.9934159188938",
+            "-8.9934159188938"
+          ],
+          "v2_over_n": 2.0,
+          "v3_over_n": 0.0
+        },
+        {
+          "eliminated_primes": [],
+          "family": "PolyX3(1,2,1,2)",
+          "max_prime_in_denom": 17,
+          "mu_hat_iv": null,
+          "n": 2,
+          "sigma_iv": [
+            "15.824593448876",
+            "15.824593448876"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-8.5039970782959",
+            "-8.5039970782959"
+          ],
+          "v2_over_n": 4.0,
+          "v3_over_n": 0.5
+        },
+        {
+          "eliminated_primes": [
+            3
+          ],
+          "family": "PolyX3(1,2,1,2)",
+          "max_prime_in_denom": 31,
+          "mu_hat_iv": null,
+          "n": 4,
+          "sigma_iv": [
+            "16.342549065175",
+            "16.342549065175"
+          ],
+          "target": "L(2, chi_-3)",
+          "tau_iv": [
+            "-9.2999098936062",
+            "-9.2999098936062"
+          ],
+          "v2_over_n": 2.5,
+          "v3_over_n": 0.0
+        }
+      ],
+      "rv96_third_shifted_zeilberger_families": [
+        {
+          "c0_asym_iv": [
+            "2.4060591252980172375",
+            "2.4060591252980172375"
+          ],
+          "c1_asym_iv": [
+            "2.4060591252980172375",
+            "2.4060591252980172375"
+          ],
+          "c2_n25_iv": [
+            "6.8460935258297199312",
+            "6.8460935258297199312"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "11",
+            "-1"
+          ],
+          "n_unroll": 25,
+          "tau_n25_iv": [
+            "-4.4400344005317026937",
+            "-4.4400344005317026937"
+          ],
+          "tuple": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "v2_over_n_n25": 0.32,
+          "v3_over_n_n25": 2.72
+        },
+        {
+          "c0_asym_iv": [
+            "3.084578393450155106",
+            "3.084578393450155106"
+          ],
+          "c1_asym_iv": [
+            "3.084578393450155106",
+            "3.084578393450155106"
+          ],
+          "c2_n25_iv": [
+            "10.935541974822180674",
+            "10.935541974822180674"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "349/16",
+            "-1"
+          ],
+          "n_unroll": 25,
+          "tau_n25_iv": [
+            "-7.8509635813720255676",
+            "-7.8509635813720255676"
+          ],
+          "tuple": [
+            2,
+            1,
+            2,
+            1,
+            1
+          ],
+          "v2_over_n_n25": 0.24,
+          "v3_over_n_n25": 2.72
+        },
+        {
+          "c0_asym_iv": [
+            "3.6892496188921762076",
+            "3.6892496188921762076"
+          ],
+          "c1_asym_iv": [
+            "4.2124977626567240441",
+            "4.2124977626567240441"
+          ],
+          "c2_n25_iv": [
+            "12.487456295428067756",
+            "12.487456295428067756"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "135/2",
+            "-27/16"
+          ],
+          "n_unroll": 25,
+          "tau_n25_iv": [
+            "-8.7982066765358915483",
+            "-8.7982066765358915483"
+          ],
+          "tuple": [
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "v2_over_n_n25": 0.04,
+          "v3_over_n_n25": 4.16
+        },
+        {
+          "c0_asym_iv": [
+            "3.5254943480781721009",
+            "3.5254943480781721009"
+          ],
+          "c1_asym_iv": [
+            "3.5254943480781721009",
+            "3.5254943480781721009"
+          ],
+          "c2_n25_iv": [
+            "12.799858161195120752",
+            "12.799858161195120752"
+          ],
+          "char_poly_normalized": [
+            "1",
+            "-34",
+            "1"
+          ],
+          "n_unroll": 25,
+          "tau_n25_iv": [
+            "-9.2743638131169486507",
+            "-9.2743638131169486507"
+          ],
+          "tuple": [
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "v2_over_n_n25": 0.24,
+          "v3_over_n_n25": 4.16
+        }
+      ]
+    },
+    "zeta3": {
+      "derivative_n16_positive_count": 41,
+      "derivative_n16_top": [
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(1,1;0..1,0..1)",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "4.2601465794984",
+            "4.2601465794984"
+          ],
+          "n": 16,
+          "sigma_iv": [
+            "5.3358668728052",
+            "5.3358668728052"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "1.6366953885939",
+            "1.6366953885939"
+          ],
+          "v2_over_n": 0.625,
+          "v3_over_n": 0.3125
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(3,3;0..3,0..3)",
+          "max_prime_in_denom": 47,
+          "mu_hat_iv": [
+            "7.8610177201378",
+            "7.8610177201378"
+          ],
+          "n": 16,
+          "sigma_iv": [
+            "18.392202143435",
+            "18.392202143435"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "2.6806813352853",
+            "2.6806813352853"
+          ],
+          "v2_over_n": 0.8125,
+          "v3_over_n": 0.5
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(2,2;0..2,0..2)",
+          "max_prime_in_denom": 31,
+          "mu_hat_iv": [
+            "8.4912696132912",
+            "8.4912696132912"
+          ],
+          "n": 16,
+          "sigma_iv": [
+            "12.370934998015",
+            "12.370934998015"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "1.6513802915418",
+            "1.6513802915418"
+          ],
+          "v2_over_n": 0.8125,
+          "v3_over_n": 0.5
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(2,3;1..3,1..4)",
+          "max_prime_in_denom": 61,
+          "mu_hat_iv": [
+            "8.8845791536998",
+            "8.8845791536998"
+          ],
+          "n": 16,
+          "sigma_iv": [
+            "17.853306985221",
+            "17.853306985221"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "2.2643322664652",
+            "2.2643322664652"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 0.375
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zeta3Derivative(2,3;1..4,1..3)",
+          "max_prime_in_denom": 61,
+          "mu_hat_iv": [
+            "8.8845791536998",
+            "8.8845791536998"
+          ],
+          "n": 16,
+          "sigma_iv": [
+            "17.853306985221",
+            "17.853306985221"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "2.2643322664652",
+            "2.2643322664652"
+          ],
+          "v2_over_n": 1.0,
+          "v3_over_n": 0.375
+        }
+      ],
+      "derivative_prime_elim_witnesses": [
+        {
+          "eliminated_primes": [
+            11,
+            23,
+            37,
+            41,
+            43,
+            47
+          ],
+          "family": "Zeta3Derivative(3,3;0..2,0..4)",
+          "max_prime_in_denom": 61,
+          "mu_hat_iv": [
+            "8.8845791536998",
+            "8.8845791536998"
+          ],
+          "n": 16,
+          "sigma_iv": [
+            "17.853306985221",
+            "17.853306985221"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "2.2643322664652",
+            "2.2643322664652"
+          ],
+          "v2_over_n": 1.25,
+          "v3_over_n": 0.375
+        },
+        {
+          "eliminated_primes": [
+            11,
+            23,
+            37,
+            41,
+            43,
+            47
+          ],
+          "family": "Zeta3Derivative(3,3;0..4,0..2)",
+          "max_prime_in_denom": 61,
+          "mu_hat_iv": [
+            "8.8845791536998",
+            "8.8845791536998"
+          ],
+          "n": 16,
+          "sigma_iv": [
+            "17.853306985221",
+            "17.853306985221"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "2.2643322664652",
+            "2.2643322664652"
+          ],
+          "v2_over_n": 1.25,
+          "v3_over_n": 0.375
+        }
+      ],
+      "rv01_candidates_evaluated": 1342,
+      "rv01_positive_tau_count": 749,
+      "rv01_top_distinct_rays": [
+        {
+          "c0_iv": [
+            "94.3094415927712879",
+            "94.3094415927712879"
+          ],
+          "c1_iv": [
+            "96.9388192900261479",
+            "96.9388192900261479"
+          ],
+          "c2_iv": [
+            "59.624629392941662",
+            "59.624629392941662"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "5.51389062685300801",
+            "5.51389062685300801"
+          ],
+          "parameters": {
+            "omega1_segments_count": 10,
+            "omega2_segments_count": 34,
+            "params_8": [
+              32,
+              34,
+              38,
+              30,
+              24,
+              22,
+              18,
+              26
+            ],
+            "top3_M_N_Q": [
+              38,
+              36,
+              34
+            ]
+          },
+          "sigma_iv": [
+            "156.56344868296781",
+            "156.56344868296781"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "34.6848121998296259",
+            "34.6848121998296259"
+          ]
+        },
+        {
+          "c0_iv": [
+            "47.3554671218911745",
+            "47.3554671218911745"
+          ],
+          "c1_iv": [
+            "48.2686633195075434",
+            "48.2686633195075434"
+          ],
+          "c2_iv": [
+            "30.1037268122456217",
+            "30.1037268122456217"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "5.54286864542788682",
+            "5.54286864542788682"
+          ],
+          "parameters": {
+            "omega1_segments_count": 9,
+            "omega2_segments_count": 17,
+            "params_8": [
+              16,
+              15,
+              11,
+              12,
+              9,
+              16,
+              14,
+              19
+            ],
+            "top3_M_N_Q": [
+              19,
+              18,
+              17
+            ]
+          },
+          "sigma_iv": [
+            "78.3723901317531651",
+            "78.3723901317531651"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "17.2517403096455528",
+            "17.2517403096455528"
+          ]
+        },
+        {
+          "c0_iv": [
+            "51.4518843784624117",
+            "51.4518843784624117"
+          ],
+          "c1_iv": [
+            "51.436641988907246",
+            "51.436641988907246"
+          ],
+          "c2_iv": [
+            "33.0131105202241455",
+            "33.0131105202241455"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "5.58000912416418931",
+            "5.58000912416418931"
+          ],
+          "parameters": {
+            "omega1_segments_count": 10,
+            "omega2_segments_count": 14,
+            "params_8": [
+              18,
+              17,
+              19,
+              16,
+              12,
+              13,
+              11,
+              14
+            ],
+            "top3_M_N_Q": [
+              20,
+              19,
+              18
+            ]
+          },
+          "sigma_iv": [
+            "84.4497525091313915",
+            "84.4497525091313915"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "18.4387738582382662",
+            "18.4387738582382662"
+          ]
+        },
+        {
+          "c0_iv": [
+            "95.4752538571552106",
+            "95.4752538571552106"
+          ],
+          "c1_iv": [
+            "98.566795773800905",
+            "98.566795773800905"
+          ],
+          "c2_iv": [
+            "63.336225970500321",
+            "63.336225970500321"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "6.03758303814560389",
+            "6.03758303814560389"
+          ],
+          "parameters": {
+            "omega1_segments_count": 32,
+            "omega2_segments_count": 55,
+            "params_8": [
+              30,
+              36,
+              37,
+              30,
+              26,
+              21,
+              19,
+              27
+            ],
+            "top3_M_N_Q": [
+              37,
+              36,
+              34
+            ]
+          },
+          "sigma_iv": [
+            "161.903021744301226",
+            "161.903021744301226"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "32.1390278866548896",
+            "32.1390278866548896"
+          ]
+        },
+        {
+          "c0_iv": [
+            "50.0355942745269273",
+            "50.0355942745269273"
+          ],
+          "c1_iv": [
+            "50.7285994176814215",
+            "50.7285994176814215"
+          ],
+          "c2_iv": [
+            "33.397932739358422",
+            "33.397932739358422"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "6.05639160763152373",
+            "6.05639160763152373"
+          ],
+          "parameters": {
+            "omega1_segments_count": 14,
+            "omega2_segments_count": 19,
+            "params_8": [
+              14,
+              18,
+              17,
+              16,
+              14,
+              12,
+              11,
+              14
+            ],
+            "top3_M_N_Q": [
+              18,
+              17,
+              17
+            ]
+          },
+          "sigma_iv": [
+            "84.1265321570398435",
+            "84.1265321570398435"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "16.6376615351685053",
+            "16.6376615351685053"
+          ]
+        },
+        {
+          "c0_iv": [
+            "91.3021103615859905",
+            "91.3021103615859905"
+          ],
+          "c1_iv": [
+            "93.3194316435139537",
+            "93.3194316435139537"
+          ],
+          "c2_iv": [
+            "60.8834016881574969",
+            "60.8834016881574969"
+          ],
+          "eliminates_irrationality": true,
+          "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+          "mu_hat_iv": [
+            "6.0693418641525536",
+            "6.0693418641525536"
+          ],
+          "parameters": {
+            "omega1_segments_count": 26,
+            "omega2_segments_count": 43,
+            "params_8": [
+              31,
+              34,
+              36,
+              30,
+              21,
+              23,
+              16,
+              27
+            ],
+            "top3_M_N_Q": [
+              38,
+              36,
+              34
+            ]
+          },
+          "sigma_iv": [
+            "154.202833331671451",
+            "154.202833331671451"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "30.4187086734284936",
+            "30.4187086734284936"
+          ]
+        }
+      ],
+      "wp_7f6_n8_positive_count": 51,
+      "wp_7f6_n8_top": [
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(6;2,2,2,2)",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "10.021524296267",
+            "10.021524296267"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "8.925060538139",
+            "8.925060538139"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "0.98930737700633",
+            "0.98930737700633"
+          ],
+          "v2_over_n": 1.5,
+          "v3_over_n": 1.125
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(10;2,3,3,4)",
+          "max_prime_in_denom": 37,
+          "mu_hat_iv": [
+            "10.954186757507",
+            "10.954186757507"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "17.525726084864",
+            "17.525726084864"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "1.7606386650971",
+            "1.7606386650971"
+          ],
+          "v2_over_n": 6.375,
+          "v3_over_n": 3.25
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(10;2,3,3,4)",
+          "max_prime_in_denom": 37,
+          "mu_hat_iv": [
+            "11.178074501911",
+            "11.178074501911"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "17.05974486905",
+            "17.05974486905"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "1.6761269399086",
+            "1.6761269399086"
+          ],
+          "v2_over_n": 5.125,
+          "v3_over_n": 3.125
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(10;2,3,3,4)",
+          "max_prime_in_denom": 37,
+          "mu_hat_iv": [
+            "11.249361745843",
+            "11.249361745843"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "17.370705522778",
+            "17.370705522778"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "1.6948085113517",
+            "1.6948085113517"
+          ],
+          "v2_over_n": 5.25,
+          "v3_over_n": 3.25
+        },
+        {
+          "eliminated_primes": [],
+          "family": "Zudilin7F6(4;1,1,1,1)",
+          "max_prime_in_denom": 13,
+          "mu_hat_iv": [
+            "12.073265551833",
+            "12.073265551833"
+          ],
+          "n": 8,
+          "sigma_iv": [
+            "7.5493875349412",
+            "7.5493875349412"
+          ],
+          "target": "zeta(3)",
+          "tau_iv": [
+            "0.68176704510548",
+            "0.68176704510548"
+          ],
+          "v2_over_n": 2.875,
+          "v3_over_n": 1.875
+        }
+      ]
+    }
+  },
+  "novelty_tag": "numerical",
+  "status": "certified_honest_frontier",
+  "summary_findings": {
+    "catalan_2adic_barrier_notes": "Zudilin 2003 (1,1,1,1,1) achieves c0=2.406059 with v2/n->4 (tau=-4.3665); higher shifted RV96 rays (1,2,1,2,1) and (2,1,1,2,1) boost c0 up to 3.6893 while cancelling pi identically, yet raise v2/n->6 and odd-prime LCM so tau drops to -6.29/-6.81.",
+    "catalan_asymptotic_tau_positive": false,
+    "l2_chi_m3_asymptotic_tau_positive": false,
+    "l2_chi_m3_prime_barrier_notes": "Mod3WellPoised(d=3) eliminates prime 3 completely (v3/n=0 identically across n=1..6), giving finite tau>0 for n<=3 before transitioning to tau<0 at n>=4 (v2/n~5.0..6.0 + d_{3n}^2); 3rd-shifted RV96 Zeilberger families keep d_{3(a+b)n}^2 > c0.",
+    "zeta3_beats_2026_baseline": false,
+    "zeta3_rv01_best_ray": {
+      "c0_iv": [
+        "94.3094415927712879",
+        "94.3094415927712879"
+      ],
+      "c1_iv": [
+        "96.9388192900261479",
+        "96.9388192900261479"
+      ],
+      "c2_iv": [
+        "59.624629392941662",
+        "59.624629392941662"
+      ],
+      "eliminates_irrationality": true,
+      "family": "RV01 / Zudilin Whipple-Dual Well-Poised zeta(3)",
+      "mu_hat_iv": [
+        "5.51389062685300801",
+        "5.51389062685300801"
+      ],
+      "parameters": {
+        "omega1_segments_count": 10,
+        "omega2_segments_count": 34,
+        "params_8": [
+          32,
+          34,
+          38,
+          30,
+          24,
+          22,
+          18,
+          26
+        ],
+        "top3_M_N_Q": [
+          38,
+          36,
+          34
+        ]
+      },
+      "sigma_iv": [
+        "156.56344868296781",
+        "156.56344868296781"
+      ],
+      "target": "zeta(3)",
+      "tau_iv": [
+        "34.6848121998296259",
+        "34.6848121998296259"
+      ]
+    }
+  }
+}

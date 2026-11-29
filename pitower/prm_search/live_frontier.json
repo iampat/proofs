@@ -1,0 +1,27 @@
+{
+  "round": 4,
+  "branch": "pitower/round-4",
+  "updated_at": "2026-11-28T21:35:00-07:00",
+  "milestone": 14,
+  "frozen_lean_targets_completed": "5/5",
+  "verified_lean_modules_round4": 19,
+  "total_verified_lean_modules_repo": 42,
+  "proved_theorems_round4": 310,
+  "what_we_have_summary": {
+    "lean_all_19_modules_wired_and_built": true,
+    "holonomy_cauchy_schwarz_vandermonde_module_proved": true,
+    "wz_cmf_zeta3_oblique_6_68783_and_zeta2_5_44124_certified": true,
+    "cdt_thm_2_6_functional_reproduces_24781_22_0724_19_7439": true
+  },
+  "what_is_missing_right_now": {
+    "in_flight_deliverables": [
+      "fable52-r4-double-lock-laurent-004 (max): double_lock_laurent_probe.py + DOUBLE_LOCK_LAURENT_TRANSCENDENCE.md (rank-4 coupled i*pi + tower Laurent determinants & Waldschmidt subgroup trdeg bounds)",
+      "fable52-r4-big-conformal-holonomy-003 (max) + @hydrogen-conformal-r4 (1,564 lines written): conformal/strip/Koebe-4^(1/d) holonomy optimizers for pi, L(2, chi_-3), and Catalan G"
+    ],
+    "deeper_open_mathematical_gaps": [
+      "Primary open problem ^4 pi notin Z: closing the analytic zero-estimate/multiplicity gap in the coupled Double-Lock (i*pi + real tower) determinant beyond Waldschmidt subgroup thresholds",
+      "Discharging hindep and haux (continuous boundary-integral Poisson-Jensen / subharmonic Fekete-Szego S5 + PNT lcm growth) in Lean 4",
+      "Catalan G irrationality: multi-cut modular/elliptic uniformization beyond rank-3 hypergeometric CMFs (c0/c2 <= 0.261 < 1)"
+    ]
+  }
+}

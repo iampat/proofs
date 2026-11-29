@@ -1,0 +1,23 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T02:53:26.512353+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/RationalTowerDiophantineGap.lean",
+  "notes": "Round 4 Wave 5 Unconditional Rational-Tower Diophantine Gap (first formalization in Lean 4, cross-model synergy with External Claude Fable 5.2 Diophantine Checkpoint #1): (1) pow_ne_pow_mul_pow: p^a != q^a * N^b for all a >= 0, b >= 1 whenever 2 <= q, Coprime p q, 2 <= N; (2) rational_pow_int_linear_form_gap: N-independent unconditional lower bound 1 / ((p^a + 1) * log(p/q)) <= |b * x - a| whenever (p/q)^x = N (2 <= q < p, Coprime p q, 2 <= N, b >= 1), plus irrationality corollary rational_pow_irrational_of_int; (3) tet4_rational_not_int_of_superexp_approx: contrapositive ruling out ALL integers z in Z (using one_lt_tetration: 1 < tetration (p/q) 4 forces any integer value to satisfy N >= 2) from a single super-exponential rational approximation to tetration (p/q) 3, instantiated for r = 22/7 (implying PiTower.FrozenRound4.T_R4_4b), r = 5/2, and r = 3/2. Verified via lake env lean (zero warnings), lake build, Gate 4 grep (rc=1), #print axioms [propext, Classical.choice, Quot.sound], and Lean.Kernel.Environment.replay.",
+  "result_id": "r4_rational_diophantine_gap",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.RationalTowerDiophantineGap.pow_ne_pow_mul_pow",
+    "PiTower.RationalTowerDiophantineGap.rational_pow_int_linear_form_gap",
+    "PiTower.RationalTowerDiophantineGap.rational_pow_irrational_of_int",
+    "PiTower.RationalTowerDiophantineGap.one_lt_tetration",
+    "PiTower.RationalTowerDiophantineGap.tet4_rational_not_int_of_superexp_approx",
+    "PiTower.RationalTowerDiophantineGap.tet4_22_div_7_not_int_of_superexp_approx",
+    "PiTower.RationalTowerDiophantineGap.tet4_5_div_2_not_int_of_superexp_approx",
+    "PiTower.RationalTowerDiophantineGap.tet4_3_div_2_not_int_of_superexp_approx"
+  ],
+  "zero_sorry_verified": true
+}

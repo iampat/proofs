@@ -1,0 +1,155 @@
+{
+  "agent": "fable52-r4-wz-cmf-3d",
+  "model": "claude-fable-5-2 (effort: max)",
+  "round": 4,
+  "branch": "t3/wz-cmf-search",
+  "track": "III (R4.2a / R4.2b) - Wilf-Zeilberger rational certificates & higher-rank conservative matrix fields",
+  "updated_at": "2026-11-28T21:42:25-07:00",
+  "snapshot_seq": 13,
+  "status": "final: review gaps closed (exact-law G/L scans incl. triple poles with correct parity; zeta(3) best certified once at 5.7160; scans reproducible from the module); Gate 1 green (142 tests)",
+  "breakthrough_claimed": false,
+  "plan": [
+    "P1 exact core: hypergeometric brick kernels over gmpy2.mpq, exact partial-fraction linear forms (q_n, p_n), 3-term contamination gate",
+    "P2 WZ layer: Gosper/Zeilberger rational certificates by exact linear algebra; contiguity matrices M_i(x); exact flatness check M_i(x) M_j(x+e_i) = M_j(x) M_i(x+e_j)",
+    "P3 anchors: Apery zeta(2) -> 11.85078..., Apery zeta(3) -> 13.41782... from generators alone (dual method: exact forms + certified characteristic roots)",
+    "P4 breadth-first trajectory scans: zeta(2)/zeta(3) oblique directions, then L(2,chi_-3) cubic kernels, then Catalan G well-poised kernels",
+    "P5 certification: mpmath.iv (>=100 dps, precision scaled per n) + exact mpq forms n<=40 + p-adic prime-window denominators; pytest, JSON report, frontier note"
+  ],
+  "certification_policy": "A bound is called certified only if (a) exponents are interval-enclosed, (b) the remainder is proved to follow the small root, (c) the denominator law is proved for all n. Otherwise it is labelled conditional/numerical. Baselines are taken from purposes_round4.md Part I and are not independently re-verified here.",
+  "discoveries": [
+    {
+      "time": "2026-11-28T19:52:35-07:00",
+      "kind": "anchor",
+      "evidence": "exact gmpy2.mpq partial fractions",
+      "summary": "Exact core online: brick kernels + partial-fraction linear forms reproduce the Apery zeta(2) forms (q_n = 1,3,19,147,1251,11253; e.g. 3*zeta(2)-5, 19*zeta(2)-125/4) and Apery zeta(3) forms (2*(5*zeta(3)-6), 2*(73*zeta(3)-351/4)) from the kernel alone, with zero unresolved periods. 30-row Hurwitz/digamma period table (zeta2, zeta3, G, L(2,chi_-3), pi, log2, log3, pi/sqrt3) verified numerically to 40 digits; rigorous mpmath.iv enclosures of zeta(3), G, L(2,chi_-3) from exact series with explicit tail bounds agree with mpmath built-ins (width 1e-131 at 120 dps)."
+    },
+    {
+      "time": "2026-11-28T19:56:51-07:00",
+      "kind": "engine",
+      "evidence": "exact mpq; polynomial identities re-verified on > degree many points",
+      "summary": "Gosper-Zeilberger WZ certificates by exact linear algebra generate contiguity matrices on the parameter lattice. (i) 2D zeta(2) field R=[(t-n)_n/n!][m!/(t)_{m+1}]^2: 2x2 matrices, flatness M_m(x+e_n)M_n(x)=M_n(x+e_m)M_m(x) holds exactly at 30/30 lattice points, e.g. -4 l(3,4)+5 l(4,4)+5 l(5,4)=0 with certificate polynomial w=-6; the exact cocycle walk along the Apery diagonal to n=40 and along oblique rays (1,2),(3,2) reproduces the directly computed partial-fraction forms exactly. (ii) 2D zeta(3) derivative-sum field R=[(t-n)_n/n!]^2[m!/(t)_{m+1}]^2 is NOT rank 2: the engine proves no 3-term contiguity exists and finds a genuine 3x3 conservative matrix field (flat at 20/20 points) whose forms are 2-term (1, zeta(3)) exactly on n<=m and pick up zeta(2) for n>m (third-period gate)."
+    },
+    {
+      "time": "2026-11-28T20:04:22-07:00",
+      "kind": "anchor",
+      "evidence": "dual method: Laplace saddle vs WZ-recurrence characteristic roots; exact window law",
+      "summary": "Apery zeta(2) ray reproduced from the kernel alone: WZ recurrence -36 l_5 + 465 l_6 + 49 l_7 = 0 (certificate verified), characteristic roots 0.0901699437494742 and -11.0901699437494733 = -+phi^(-+5), Laplace decay = sup-growth = 5 log(phi) = 2.40605912529801723749 (two independent methods agree), prime-window denominator law gives exactly c2 = 2 (d_n^2; zero violations against exact v_p(q_n), v_p(p_n) for every admissible prime, n = 2..40), hence mu <= 11.850782191052342696 (Apery/Beukers 1979 value). Ball well-poised series reproduces 2x Apery zeta(3) forms (146 zeta(3) - 351/2, 66002 zeta(3) - 11424695/144) with a 2nd-order WZ recurrence."
+    },
+    {
+      "time": "2026-11-28T20:14:47-07:00",
+      "kind": "frontier",
+      "evidence": "exact 2-term forms (gate), WZ-recurrence roots cross-checked against fitted slopes, prime-window proxy (midpoint rule)",
+      "summary": "First clean-room kernels for the two loose-baseline targets. L(2,chi_-3) cubic kernel R=[(t-n+1/3)_n/n!][(t-n+2/3)_n/n!][n!/(t)_{n+1}]^2 summed over the cosets 1/3, 2/3 gives exact 2-term forms (22 L - 103/6, (890/3) L - 83443/360, ...), a 3rd-order WZ recurrence with characteristic roots (1+sqrt2)^(+-4) and 1, remainder decay exp(-3.5255 n) - but denominators cost exp(6.74 n) (3-adic part 3^(3n) plus window-reduced lcm^2 of (3m+1),(3m+2)): efficiency c0/c2 = 0.52 < 1, no irrationality certificate. Catalan well-poised double-pole kernels (pi-term killed by reflection, only on even n; odd n give pure pi forms such as (5/2) pi - 8) reach efficiency 0.20-0.22. Structural reason: decay scales with the number n of poles while the harmonic denominators scale with 3n (L) or 2n (G)."
+    },
+    {
+      "time": "2026-11-28T20:18:41-07:00",
+      "kind": "benchmark (O4, parameter-only)",
+      "evidence": "exact cell arrangement of the limiting window function (1428 cells, 30 kernels in the Thomae/RV orbit), Laplace saddle exponents; finite-n bound checked against exact v_p(q_n), v_p(p_n): 0 violations in 1799 (kernel,n,prime) cases, bound attained in 98% of them",
+      "summary": "Rhin-Viola (1996) zeta(2) direction (h,i,j,k,l) = (12,12,14,14,13) reproduced with NO Rhin-Viola-specific formula: the three generators tau, sigma and phi (Thomae 3F2(1) transformation, derived here and verified exactly on the engine linear forms) generate a 60-element orbit = 30 distinct kernels with the same sum up to factorial ratios; maximising the generic prime-window valuation bound over the orbit gives c2 = 19.934291597128 (single representation only: 23.767744 -> mu 8.2209), c0 = 31.2717885712077, c1 = 30.4182818922548, hence mu = 5.441242507451402, equal to the classical value 5.44124250745141 to 15 digits. A coarse 40-sample proxy of the same integral had suggested mu = 3.7 (below every record); it was treated as a bug, falsified, and traced to midpoint sampling of the 1/x^2-weighted window integral - recorded as a self-deception guard."
+    },
+    {
+      "time": "2026-11-28T20:21:24-07:00",
+      "kind": "frontier (negative)",
+      "evidence": "676 scored rays (264 Catalan, 412 L(2,chi_-3)); exact 2-term gate; WZ-recurrence roots; window-law proxy; finite-n denominator audit 0 violations / 2342 prime checks across 8 families incl. ramified primes 2, 3",
+      "summary": "No trajectory in the scanned WZ-CMF families gives an irrationality certificate for Catalan G or L(2,chi_-3): the decisive ratio efficiency = (remainder decay c0)/(provable denominator exponent c2) must exceed 1 and tops out at 0.599 for L(2,chi_-3) (cubic thirds-kernel with staggered pole bricks: c0 = 5.895, c2 = 9.837) and at 0.26 for G. Structural findings: (a) the triple-pole well-poised Catalan kernel (2t+N)[(t-N+1/2)_N (t+N+1/2)_N/N!^2][N!/(t)_{N+1}]^3 has a 2nd-order WZ recurrence with characteristic roots +-phi^(+-5), i.e. lambda^2 - 11 lambda - 1 - an independent clean-room re-derivation of the Apery-like Catalan recurrence (prior: Zudilin 2003) - with forms (649/8) G - 10699/144, ...; (b) for L(2,chi_-3) the cubic kernel (zeros at thirds, integer poles, 3rd-order recurrence) and a dual well-poised kernel (poles at thirds, sum over integers, 2nd-order recurrence, positive terms) give PROPORTIONAL linear forms (ratio 27/8 at n=1, 243/70 at n=2): two representations of one rank-2 CMF; (c) 192 Catalan candidates were gated at -infinity for carrying pi or beta(3) (wrong reflection parity) - the third-period gate is doing real work."
+    },
+    {
+      "time": "2026-11-28T20:32:16-07:00",
+      "kind": "trajectory scan (zeta(2))",
+      "evidence": "exact orbit prime-window law on the full breakpoint arrangement (no sampling proxy), Laplace exponents; 348 canonical directions with entries <= 7 plus the +-1 neighbourhood of the Rhin-Viola direction",
+      "summary": "zeta(2), 5-axis Beukers CMF: the classical 1D ray (1,1,1,1,1) gives mu = 11.8508; oblique directions do much better - best with entries <= 7 is (5,7,6,7,7) with mu = 7.275063 (88 of 348 canonical directions converge; the orbit law is essential: e.g. (5,6,6,7,7) improves from 16.46 single-representation to 7.2889), and the record direction (12,12,14,14,13) gives 5.441242507. In its +-1 neighbourhood (21 directions scored so far) every non-equivalent neighbour is worse (next best 6.2953 at (11,11,14,14,13)): local optimality of the Rhin-Viola direction is reproduced by the engine. Whipple transformation to a very-well-poised 6F5(-1) alternating kernel (triple poles, derived here: I = i! j! l!/((h+l-j)!(k+l-i)!) * sum (-1)^t Rwp(t)) is verified exactly on all convergent instances, but adds no p-adic information inside the classical cone: 0 improvements in 1912 (direction, n, prime) checks and the orbit law of the RV direction is unchanged (c2 = 19.9342916)."
+    },
+    {
+      "time": "2026-11-28T20:44:23-07:00",
+      "kind": "certification",
+      "evidence": "mpmath.iv at 110 dps (Krawczyk-certified saddles, interval window integral with digamma enclosures), exact gmpy2.mpq linear forms n = 1..40 with SHA-256 digests, per-n remainder precision up to 1114 dps",
+      "summary": "Certified intervals now in pitower/contracts/irrationality/r4_fable_wz_cmf.json: zeta(2) classical ray mu <= 11.850782191052342695952876051; zeta(2) best direction with entries <= 7, (5,7,6,7,7): mu <= 7.27506272250680388254158368523; zeta(2) direction (12,12,14,14,13): mu <= 5.44124250745141106333207190041 (orbit law over 30 kernels, 1428 exact cells; all 40 neighbours within +-1 are equal-by-symmetry or worse); zeta(3) diagonal of the 3x3 derivative field: mu <= 13.4178202333537657845801992466 (decay via Ball positive series, forms identical for n <= 40). Every finite bound is a re-derivation and sits ABOVE the Round 4 baselines (4.62675, 5.4197); breakthrough_claimed = false. Catalan G and L(2,chi_-3): exact window laws confirm tau < 0 (efficiencies 0.261 and 0.599); the exact integer-normalised remainders grow (log|D_n l_n|/n = +2.74 at n = 40 for L(2,chi_-3), +7.8 at n = 20 for G). zeta(3) oblique derivative rays (exact law): all worse than the diagonal. Extra structural facts: the Beukers cone is the complete non-degenerate domain (562/562 out-of-cone points have vanishing zeta(2)-coefficient); cubic and dual L(2,chi_-3) kernels give proportional forms for all n <= 40."
+    },
+    {
+      "time": "2026-11-28T20:47:22-07:00",
+      "kind": "frontier note + rank-1 fields",
+      "evidence": "exact first-order WZ relations; certified error enclosures",
+      "summary": "WZ_CMF_FRONTIER_FABLE.md written (O5 ledger, certification table, three ways we fooled ourselves, pruning + next frontier). Rank-1 WZ fields: pure-pole kernels [n!/(t+a)_{n+1}]^2 satisfy first-order WZ relations with boundary terms for all four constants (q_n = binom(2n,n)-type; e.g. 54 L(2,chi_-3) - 15561/400) - these are the 4^-n Markov-WZ accelerations; p_n/q_n converges geometrically but q_n*xi - p_n does not decay, so they carry no irrationality information (scored, gated as non-certificates)."
+    },
+    {
+      "time": "2026-11-28T20:54:37-07:00",
+      "kind": "engine-discovered symmetry",
+      "evidence": "exact search over all 5-tuples with the same multiset of the ten integers at the generic point (6,9,13,11,8); 320 orbit identities verified exactly (0 failures); finite-n audit 0 violations / 163 checks",
+      "summary": "The zeta(2) scan showed two neighbours of the Rhin-Viola direction with exactly its mu although they were not in the <tau, sigma, phi> orbit. Exact search explains it: all 120 parameter vectors sharing the multiset of ten integers satisfy the factorial-normalised invariance, but tau, sigma, phi generate only an index-2 subgroup (60). The engine extracted the simplest missing element chi: (h,i,j,k,l) -> (h, i, k+l-i, i+j-l, l); with it the group has order 120 (60 distinct kernels for the record direction). Effect on the record direction: none (c2 = 19.9342915971283, mu = 5.44124250745141 with 30 or 60 kernels), consistent with the classical analysis; the box scans are being re-run with the full group."
+    },
+    {
+      "time": "2026-11-28T21:02:11-07:00",
+      "kind": "lead (zeta(3))",
+      "evidence": "exact p/q collision search on 29,603 kernels of the six-parameter derivative family; ray persistence checked exactly; 146-kernel single-law scan with exact window exponents",
+      "summary": "zeta(3) six-parameter derivative family (n1,n2;b1,m1;b2,m2): (a) single-kernel scan of all 146 distinct kernels with entries <= 3: the diagonal (Apery, 13.41782) is the best; best oblique ray (2,3;1,2;1,3) reaches only a conditional mu-hat 16.34 - so with a single kernel, oblique directions lose. (b) BUT the family carries hidden transformations: among kernels with entries <= 4, 383 pairs of distinct rational kernels share p/q at n = 1 and 92 stay proportional at n = 2; e.g. (1,2;1,1;1,2) ~ (1,3;0,2;0,2) with multiplier (-1)^n C(2n,n)/C(3n,n), exact for n <= 6. This is the zeta(3) analogue of the tau/sigma/phi/chi group - the ingredient that turned 8.22 into 5.44 for zeta(2). (c) Self-deception guard: a general \"gap absorption\" rule guessed from two examples was tested and falsified on 20 of 20 further instances; the group action is not yet identified, so no orbit law (and no improved zeta(3) bound) is claimed."
+    },
+    {
+      "time": "2026-11-28T21:30:31-07:00",
+      "kind": "certified result (zeta(3), re-derivation level)",
+      "evidence": "mpmath.iv 110 dps; decay from the positive very-well-poised 7F6 series (Laplace) with the Bailey identity re-verified exactly for n <= 6; growth sup bound; orbit prime-window law over 14 exactly verified kernels (exact cells); exact forms n = 1..40; finite-n audit 0 violations; 6341 kernel classes scanned (l <= 8, r <= 3)",
+      "summary": "zeta(3): the hidden transformations are now DERIVED, not guessed: a balanced derivative kernel is a Barnes integral J(L;R;D), Bailey's formula makes it a very-well-poised 7F6(1) symmetric in five parameters, and each kernel gets up to 14 companions with factorial multipliers N(K,j)/N(K',j') (every edge verified exactly on the linear forms). With the orbit law the best direction with l <= 8 is L=(5,6,6,7), R=5, D=(14,15): mu(zeta(3)) <= 6.6878342298197563 (single kernel alone: 9.098; diagonal: 13.4178). The symmetric kernel L=(6,6,7,7), R=2, D=(14,14) gives 7.377956378108955 - the value published by Hata (2000) to all recalled digits, an unplanned benchmark agreement. All three certification claims hold (the decay is rigorous through the positive 7F6 series). Honest placement: above Rhin-Viola 2001 (5.513891) and above the Round 4 baseline 5.4197 - a re-derivation-level result, no record; breakthrough_claimed stays false."
+    },
+    {
+      "time": "2026-11-28T21:30:31-07:00",
+      "kind": "trajectory scan (zeta(2), full group)",
+      "evidence": "exact orbit law over the full order-120 group; 554 canonical directions with entries <= 8; 39 canonical +-1 neighbours of the record direction",
+      "summary": "zeta(2) with the full group: best direction with entries <= 8 is (5,7,7,8,8) with mu <= 5.9812307914100560 (single kernel: 9.889; 60 kernels in the orbit) - already close to the record direction (12,12,14,14,13) at 5.4412425075. Among its 39 canonical +-1 neighbours the record class is strictly best (next: 6.0810 at (12,12,15,15,13))."
+    },
+    {
+      "time": "2026-11-28T21:42:25-07:00",
+      "kind": "review fixes + final certified numbers",
+      "evidence": "exact-law re-scoring of 222 Catalan and 412 L(2,chi_-3) kernels; full certification of the best zeta(3) class (20 kernels, 1212 exact cells, exact forms n = 1..40 at up to 1480 dps); whole pitower suite 142 passed in one process",
+      "summary": "(1) Catalan scan redone with the correct reflection parity: 72 double-pole + 150 triple-pole kernels (with the antisymmetric factor 2t + C n), all scored with the EXACT window law - 0 converge, max efficiency 0.300 (the earlier pass without that factor produced 192 pi/beta(3)-contaminated kernels, all gated). (2) L(2,chi_-3): 392 gate-ok kernels re-scored with the exact law - 0 converge, max efficiency 0.599. No scan table uses the midpoint proxy any more. (3) zeta(3): a bounded local search at larger scale found the class L=(7,8,9,10), R=7, D=(20,21) (20 kernels in its Bailey orbit); certified in full: mu(zeta(3)) <= 5.7160198407240281. The bound improves with scale, as expected on the way to Rhin-Viola 5.513891, which is NOT reproduced; scaling was stopped here by decision, and anything below 5.513891 from this engine is to be treated as a bug until falsified. Dependencies of the zeta(3) number that are not machine-checked for all n: Bailey's formula with its factorial cocycles (verified exactly for n <= 6) and the valuation lemma (audited, unrefereed)."
+    }
+  ],
+  "best_candidates": {
+    "zeta2": {
+      "ray": "Beukers direction (12,12,14,14,13), orbit prime-window law",
+      "mu_interval": [
+        "5.44124250745141106333207190041",
+        "5.44124250745141106333207190041"
+      ],
+      "status": "re-derivation (prior: Rhin-Viola 1996); above Round 4 baseline 4.62675",
+      "runner_up": "(5,7,7,8,8): 5.98123079141006 (best with entries <= 8, full group)",
+      "classical_1d_ray": "11.8507821910523"
+    },
+    "zeta3": {
+      "ray": "balanced Barnes kernel L=(7,8,9,10), R=7, D=(20,21), Bailey-orbit law (20 kernels)",
+      "mu_interval": [
+        "5.7160198407240280923242983375",
+        "5.7160198407240280923242983375"
+      ],
+      "status": "re-derivation level: above Rhin-Viola 2001 (5.513891) and above Round 4 baseline 5.4197",
+      "scan_floor_L_le_8": "6.68783422981975632 at L=(5,6,6,7), R=5, D=(14,15)",
+      "diagonal_ray": "13.4178202333538",
+      "benchmark_agreement": "L=(6,6,7,7), R=2, D=(14,14) -> 7.377956378108955 (value of Hata 2000)"
+    },
+    "L3": {
+      "ray": "cubic thirds-kernel with staggered pole bricks",
+      "efficiency_c0_over_c2": 0.5992931572,
+      "mu_interval": null,
+      "status": "no certificate (tau = -3.94 < 0) among 392 gate-ok kernels scored with the exact law; baseline 13.6839 not approached"
+    },
+    "G": {
+      "ray": "triple-pole symmetric kernel C=4, b=(0,0,1), zero pair (-2,2), factor 2t+Cn",
+      "efficiency_c0_over_c2": 0.3000985855,
+      "mu_interval": null,
+      "status": "no certificate (tau = -15.5 < 0) among 222 kernels scored with the exact law; baseline 270 not approached"
+    }
+  },
+  "pruned_paths": [
+    "Catalan G: reflection-symmetric kernels with one half-integer zero pair (+ optional integer pair): 72 double-pole (max efficiency 0.228) and 150 triple-pole with the antisymmetric factor (max 0.300), exact law",
+    "Catalan G: kernels with the wrong reflection parity: 3-term (pi / beta(3)) forms, gated at -infinity",
+    "L(2,chi_-3): cubic thirds-kernels (412 rays, 392 scored, exact law): max efficiency 0.599; dual well-poised kernels: proportional forms",
+    "zeta(2): directions outside the classical cone (zeta(2)-coefficient vanishes); Whipple 6F5(-1) inside it (no extra p-adic information); entries <= 8 (floor 5.9812)",
+    "zeta(3): small oblique rays (entries <= 3); kernel classes with L <= 8, R <= 3 under the Bailey orbit (floor 6.6878)",
+    "all four constants: rank-1 WZ fields (series accelerations, no decay of the integer remainder)"
+  ],
+  "next": "handoff: (a) zeta(3): complete scan beyond L <= 8 + remaining order-1920 transformations, target reproduce 5.513891; (b) zeta(2): 7F6-type representations, target reproduce 5.0954; (c) G / L(2,chi_-3): needs a mechanism beyond 2-term hypergeometric trajectories",
+  "artifacts": [
+    "pitower/prm_search/fable_wz_cmf_search.py",
+    "pitower/prm_search/test_fable_wz_cmf.py",
+    "pitower/contracts/irrationality/r4_fable_wz_cmf.json",
+    "pitower/curriculum_memory/WZ_CMF_FRONTIER_FABLE.md"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T02:58:00+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/CauchyRiemannAndDim3.lean",
+  "notes": "Round 4 Wave 2 Bonus Track IV (clean-room formalization of ORDERED_EXP_BARRIER_STUDY.md section 4 Remark 4.3 and section 5 Lemma 5.1): (1) Unconditional Dimension-3 Lemma (dim_span_superroot_ge_three + not_linear_tower_of_transcendental + dim_span_superroot_in_three_four_ge_three): for every non-integer real t > 1 (and in particular every unique fourth super-root t_N in (3, 4)), 3 <= Module.finrank Q (Submodule.span Q {1, t, tetration t 2, tetration t 3}). Case t in Q \\ Z uses GelfondSchneiderCorollaries.t1_1a (t^t algebraic irrational) + PiTower.gelfond_schneider_real (t^(t^t) transcendental) to get Q-linear independence of ![1, t^t, t^(t^t)]. Case t not in Q reduces finrank <= 2 to t^t = a + b*t and t^(t^t) = c + d*t, proves t transcendental by Gelfond-Schneider, clears fractional powers to an exact identity in Polynomial Q, and rules out all (a, b) purely algebraically via root evaluation at 0 and -a/b and natDegree comparison. (2) Anisotropic Smooth Involutive Countermodel & Exact Cauchy-Riemann Obstruction (anisoExp, anisoExpUnitHom, anisoExpAddHom, anisoExp_add, anisoExp_star, anisoExp_ofReal, anisoExp_I_mul, hasDerivAt_anisoExp_iff, anisotropic_cauchy_riemann_barrier): for every integer N strictly between tetration 3 4 and tetration 4 4, with unique super-root t in (3, 4) (RealSuperRootBarrier.existsUnique_superroot_in_three_four), E = anisoExp (pi / t) satisfies E(z + w) = E(z) * E(w), E(star z) = star (E z), E|_R = Real.exp, minimal positive Euler half-period E(I * t) = -1 (with E(I * y) != -1 for 0 < y < t), height-4 tower E(w_3 * log t) = N, and HasDerivAt E 1 0 <-> t = Real.pi <-> tetration Real.pi 4 = N. Passes lake build, Gate 4 forbidden-token grep (rc=1), and #print axioms ([propext, Classical.choice, Quot.sound] only).",
+  "result_id": "r4_cauchy_riemann_dim3",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.CauchyRiemannAndDim3.not_linear_tower_of_transcendental",
+    "PiTower.CauchyRiemannAndDim3.dim_span_superroot_ge_three",
+    "PiTower.CauchyRiemannAndDim3.dim_span_superroot_in_three_four_ge_three",
+    "PiTower.CauchyRiemannAndDim3.anisoExp",
+    "PiTower.CauchyRiemannAndDim3.anisoExp_zero",
+    "PiTower.CauchyRiemannAndDim3.anisoExp_ne_zero",
+    "PiTower.CauchyRiemannAndDim3.anisoExp_add",
+    "PiTower.CauchyRiemannAndDim3.anisoExpUnitHom",
+    "PiTower.CauchyRiemannAndDim3.anisoExpAddHom",
+    "PiTower.CauchyRiemannAndDim3.anisoExp_star",
+    "PiTower.CauchyRiemannAndDim3.anisoExp_ofReal",
+    "PiTower.CauchyRiemannAndDim3.anisoExp_I_mul",
+    "PiTower.CauchyRiemannAndDim3.hasDerivAt_anisoExp_iff",
+    "PiTower.CauchyRiemannAndDim3.anisotropic_cauchy_riemann_barrier"
+  ],
+  "zero_sorry_verified": true
+}

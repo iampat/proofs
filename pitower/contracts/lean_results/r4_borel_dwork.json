@@ -1,0 +1,32 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T02:34:22.179758+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/BorelDworkRationality.lean",
+  "notes": "Round 4 Wave 2 Track I Arithmetic Holonomy & Borel-Dwork Rationality library (first formalization in Lean 4): (1) Overconvergent denominator-slope polynomiality (overconvergent_poly_of_exp_denominators on Metric.ball 0 R under DiffContOnCl and overconvergent_entire_poly_of_exp_denominators on C) for arbitrary integer denominators 1 <= d n <= C * D^n with 1 <= D < R and explicit cutoff denomCutoff R D C M N_0 = max N_0 (floor(log(C*M)/log(R/D)) + 1); (2) Calegari-Dimitrov-Tang / Andre-Bombieri multi-series jet-vanishing linear-dependence engine (holonomy_linear_dependence_of_jet_vanishing, holonomy_linear_dependence_entire_of_jet_vanishing, and holonomy_poly_relation_of_exp_denom_jet_vanishing); (3) Borel-Dwork meromorphic rationality theorem (borel_dwork_meromorphic_rationality) via iteratedDeriv_mul + polynomial iterated derivative identity; (4) Exact Kronecker-Hankel rationality iff characterization (poly_mul_eq_poly_of_hankel and poly_mul_eq_poly_iff_hankel_kernel); (5) Andre-Bost overconvergent disk holonomy subspace finrank bound (andre_bost_disk_finrank_le). Verified via lake build, Gate 4 forbidden-token grep (rc=1), #print axioms [propext, Classical.choice, Quot.sound], and Lean.Kernel.Environment.replay.",
+  "result_id": "r4_borel_dwork",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.BorelDworkRationality.denom_mul_lt_pow",
+    "PiTower.BorelDworkRationality.iteratedDeriv_eq_zero_of_cauchy_and_denom_int",
+    "PiTower.BorelDworkRationality.iteratedDeriv_eq_zero_of_disk_exp_denominators",
+    "PiTower.BorelDworkRationality.disk_eq_taylorTruncPoly_of_vanish",
+    "PiTower.BorelDworkRationality.overconvergent_poly_of_exp_denominators",
+    "PiTower.BorelDworkRationality.overconvergent_entire_poly_of_exp_denominators",
+    "PiTower.BorelDworkRationality.eq_zero_on_ball_of_jet_vanishing",
+    "PiTower.BorelDworkRationality.eq_zero_of_entire_jet_vanishing",
+    "PiTower.BorelDworkRationality.holonomy_linear_dependence_of_jet_vanishing",
+    "PiTower.BorelDworkRationality.holonomy_linear_dependence_entire_of_jet_vanishing",
+    "PiTower.BorelDworkRationality.holonomy_poly_relation_of_exp_denom_jet_vanishing",
+    "PiTower.BorelDworkRationality.iteratedDeriv_polynomial_eval_zero",
+    "PiTower.BorelDworkRationality.iteratedDeriv_poly_mul_zero",
+    "PiTower.BorelDworkRationality.borel_dwork_meromorphic_rationality",
+    "PiTower.BorelDworkRationality.poly_mul_eq_poly_of_hankel",
+    "PiTower.BorelDworkRationality.poly_mul_eq_poly_iff_hankel_kernel",
+    "PiTower.BorelDworkRationality.andre_bost_disk_finrank_le"
+  ],
+  "zero_sorry_verified": true
+}

@@ -26,5 +26,6 @@ testpaths = [
     "diophantine_lab",
     "irrationality_lab",
     "compute_frontier",
+    "prm_search",
 ]
 addopts = "-v"
