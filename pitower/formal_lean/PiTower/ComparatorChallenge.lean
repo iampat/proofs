@@ -371,3 +371,16 @@ theorem cbrt_pi_tower_exists_algebraicIndependent :
       AlgebraicIndependent ℚ ![Real.pi, u] := sorry
 
 end PiTower.CoupledPiTowerTrdegTwo
+
+namespace PiTower.HeightUniformBarrierAndNivenExp
+
+theorem niven_irrational_exp_one : Irrational (Real.exp 1) := sorry
+
+theorem niven_irrational_exp_rat {q : ℚ} (hq : q ≠ 0) : Irrational (Real.exp q) := sorry
+
+theorem niven_irrational_log_pos_nat {m : ℕ} (hm : 2 ≤ m) : Irrational (Real.log m) := sorry
+
+theorem niven_irrational_log_rat {q : ℚ} (hq : 0 < q) (hq1 : q ≠ 1) :
+    Irrational (Real.log q) := sorry
+
+end PiTower.HeightUniformBarrierAndNivenExp

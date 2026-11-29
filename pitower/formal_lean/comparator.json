@@ -71,7 +71,11 @@
     "PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_algebraicIndependent_disjunction",
     "PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_exists_transcendental",
     "PiTower.CoupledPiTowerTrdegTwo.cbrt_two_tower_exists_algebraicIndependent",
-    "PiTower.CoupledPiTowerTrdegTwo.cbrt_pi_tower_exists_algebraicIndependent"
+    "PiTower.CoupledPiTowerTrdegTwo.cbrt_pi_tower_exists_algebraicIndependent",
+    "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_one",
+    "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat",
+    "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat",
+    "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat"
   ],
   "definition_names": [],
   "permitted_axioms": [
