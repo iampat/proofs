@@ -1,9 +1,9 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T19:31:00-07:00",
-  "milestone": 3,
-  "active_explorers": 13,
+  "updated_at": "2026-11-28T19:38:00-07:00",
+  "milestone": 4,
+  "active_explorers": 14,
   "discoveries": [
     {
       "time": "2026-11-28T19:22:18-07:00",
@@ -30,44 +30,51 @@
       "summary": "Proved Gold R4.3b in HolonomyDimensionBound.lean: Borel-Dwork overconvergent cutoff max N_0 (floor(log M / log R) + 1) and holonomy subspace dimension bound."
     },
     {
-      "time": "2026-11-28T19:27:38-07:00",
-      "agent": "argon-mahler-tower-r4",
-      "target": "mahler_functional_probe",
-      "summary": "Falsified unpinned Mahler & p-adic valuation filters against 23 O3 decoys (0.205s); proved p in {3,5} 22/7 branch disconnection and 23/23 decoy rejection for Order-Pinned Euler-Holonomy Envelope."
-    },
-    {
       "time": "2026-11-28T19:27:57-07:00",
       "agent": "opus-lean-kr-barrier",
       "target": "R4_1a",
-      "summary": "Proved Bronze R4.1a in AbstractExpImplications.lean: (AIL) => (Baker) & (4E) & (6E) over any char-0 alg-closed exp field (4/5 frozen Round 4 Lean targets done)."
-    },
-    {
-      "time": "2026-11-28T19:29:20-07:00",
-      "agent": "opus-holonomy-audit",
-      "target": "holonomy_blueprint",
-      "summary": "Verified arXiv:2510.04156 §3.3 closed-form uniformizers (phi*H = -2v/sin v), sharpened Thm 2.1 cap to H_k - k/(2(k+1)) (d=1 rank k=6, R~6.76), and confirmed arXiv:2609.04176 (Sun Catalan claim) is refuted by Wachs 2609.22339 (prime-2 2*log(2)*B^2 error)."
-    },
-    {
-      "time": "2026-11-28T19:30:42-07:00",
-      "agent": "argon-mahler-tower-r4",
-      "target": "MAHLER_HOLONOMY_TOWER_STUDY",
-      "summary": "Completed full p-adic valuation table for 22/7 across p in {2,3,5,7,11}, height-4 bit complexity (2.517e15 bits), and 6/6 pytest suite."
+      "summary": "Proved Bronze R4.1a in AbstractExpImplications.lean: (AIL) => (Baker) & (4E) & (6E) over any char-0 alg-closed exp field."
     },
     {
       "time": "2026-11-28T19:30:59-07:00",
       "agent": "cmf-prm-r4",
       "target": "cmf_cocycle + prm_beam",
-      "summary": "Verified 5D rank-2 3F2(1) symbolic CMF conservativity (0.81s) and PRMStepScorer (<5s) with dual mpmath.iv Poincare-Perron root enclosure and -inf super-root decoy rejection."
+      "summary": "Verified 5D rank-2 3F2(1) symbolic CMF conservativity (0.81s) and PRMStepScorer (<5s) with dual mpmath.iv Poincare-Perron root enclosure."
+    },
+    {
+      "time": "2026-11-28T19:34:34-07:00",
+      "agent": "lean-holonomy-r4",
+      "target": "BorelDworkRationality",
+      "summary": "Proved 102-declaration BorelDworkRationality.lean: overconvergent denominator-slope polynomiality, CDT multi-series jet-vanishing engine, Borel-Dwork meromorphic rationality, Kronecker-Hankel iff criterion, and Andre-Bost disk dimension bound."
+    },
+    {
+      "time": "2026-11-28T19:36:20-07:00",
+      "agent": "opus-ordered-barrier",
+      "target": "ordered_field_probe",
+      "summary": "Proved Th(R,+,*,<,exp,Z) u {3<c<4, ^4c in Z} satisfiable (delta=0 on all 1,119 subspaces) AND discovered Q3 Standard-Part Dichotomy: st(varpi)=t_N is forced, so |E(ix)-1-ix|<=x^2 forces st(pi_R)=pi and collapses any ordered barrier model iff ^4 pi in Z!"
+    },
+    {
+      "time": "2026-11-28T19:37:09-07:00",
+      "agent": "argon-mahler-tower-r4",
+      "target": "double_lock_coupling_probe",
+      "summary": "Constructed Order-6 Gabrielov-Khovanskii Pfaffian chain on [2,4] (B_Khov = 9.866e13) and proved Single-Point Pila-Wilkie Non-Effectiveness ([Q(1,N):Q]=1) + Complex Jensen Phase-Wrapping Barrier (rho_phase = 2.019e-20)."
+    },
+    {
+      "time": "2026-11-28T19:37:12-07:00",
+      "agent": "opus-holonomy-audit",
+      "target": "HOLONOMY_TRANSCENDENCE_BLUEPRINT",
+      "summary": "Completed 30/30 pytest CDT §3.3 blueprint (S1-S6 Lean subgoals) and proved Arithmetic Holonomy cannot reach ^4 pi or pi^pi (non-D-finiteness + transcendental exponent outside G/E-function methods)."
     }
   ],
   "pruned_paths": [
     "Unordered algebraic exponential-field grids (closed by Round 3 T4.1/T4.2)",
-    "Pure real ordered exponential arguments without e^(i*pi) = -1 (delta = 4 - 4 = 0 at real super-roots t_N in (3,4))",
-    "Unpinned Mahler equations (R_arch = 0) and standalone p-adic exp_p valuation filters (broken by ultra-near-pi super-roots within 1.15e-156)",
-    "arXiv:2609.04176 Sun Catalan claim (refuted by Wachs arXiv:2609.22339 prime-2 2*log(2)*B^2 term; G irrationality remains OPEN)",
-    "Direct arithmetic holonomy on pi^pi or ^4 pi without G-function/Apery-limit algebraic ODE",
-    "1D SZZB pi contour tuning (closed at Q=3714)",
-    "Direct brute-force floor computation (closed at 2.213e18 bits)"
+    "Th(R,+,*,<,exp,Z) u {3<c<4, ^4c in Z} without pi-pinning (satisfiable via c = t_N, delta = 0 across all 1,119 subspaces)",
+    "Arithmetic holonomy -> R4.4c/d (pi^pi or ^4 pi): non-D-finite growth > (n!)^s rho^n and transcendental exponent outside Fischler-Rivoal G-ring",
+    "Single-point Pila-Wilkie on R_{an,exp} curves y = ^4(2 arcsin u) at rational (1, N) (interpolation constant C >= 1 and trivial Galois orbit [Q(1,N):Q] = 1)",
+    "Macroscopic complex Jensen / Rouche contours around pi (phase wraps at rho_phase = 2.019e-20; Rouche encloses super-roots unless rho < 10^-6.663e17)",
+    "Unpinned Mahler equations (R_arch = 0) and standalone p-adic exp_p valuation filters",
+    "arXiv:2609.04176 Sun Catalan claim (Wachs arXiv:2609.22339 prime-2 (2 log 2)B^2 gap)",
+    "1D SZZB pi contour tuning (closed at Q=3714) & direct brute-force floor computation (2.213e18 bits)"
   ],
-  "current_trajectory_guidance": "1) Catalan CMF scouts: track 2-adic denominator growth explicitly (Wachs prime-2 obstruction explains why naive G series fail where L(2,chi_-3) succeeds). 2) Holonomy Lean track: instantiate BorelDwork / R4.3b at sharpened rank k=6 (dim 7, tau_6 = H_6 - 3/7 = 283/140). 3) Barrier track: focus strictly on the coupled Double-Lock (< + Z + e^(i*pi)=-1) and finish R4.1b RationalTowerBarrier.lean (5/5 frozen targets)."
+  "current_trajectory_guidance": "1) Holonomy track: formalize CDT §3.3 concrete Lean theorems (CalegariDimitrovTangPi.lean + ArcsinDenominatorType.lean) on top of BorelDworkRationality.lean; prune all holonomy attempts on pi^pi / ^4 pi. 2) Ordered Barrier track: formalize Q3 Standard-Part Collapse Theorem (|E(ix)-1-ix|<=x^2 + < + Z_R collapses barrier iff ^4 pi in Z). 3) CMF/Zeta/Catalan track: push 2D/3D/5D coboundary beam search & prime-2 denominator tracking to sharpen L(2,chi_-3), G, and odd-zeta trajectories."
 }
