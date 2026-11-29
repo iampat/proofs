@@ -186,6 +186,49 @@ private def collectTransitiveConstsAux (env : Environment) (root : Name)
 private def collectTransitiveConsts (env : Environment) (root : Name) : Std.HashSet Name :=
   collectTransitiveConstsAux env root {}
 
+/-- Statement/type-only transitive constant-closure walker (`collectTypeTransitiveConstsAux`).
+    Starts strictly from `(env.find? root) |>.map (·.type.getUsedConstants)` (NEVER traversing
+    `root`'s proof `.thmInfo v => v.value`) and for every constant `c` reached from `.type`,
+    walks `.type` and `.value?` on `.defnInfo` / `.inductInfo` / `.ctorInfo` / `.opaqueInfo` /
+    `.axiomInfo` / `.recInfo` (catching wrapper `def` laundering) while never traversing
+    `.thmInfo` proof terms (so `by_cases` on a conjecture inside a proof is never falsely flagged). -/
+private def collectTypeTransitiveConstsAux (env : Environment) (root : Name)
+    (alreadyClean : Std.HashSet Name := {}) : Std.HashSet Name := Id.run do
+  let mut visited : Std.HashSet Name := {}
+  let mut worklist : Array Name :=
+    ((env.find? root).map (·.type.getUsedConstants)).getD #[]
+  while _ : worklist.size > 0 do
+    let c := worklist.back!
+    worklist := worklist.pop
+    if !visited.contains c && !alreadyClean.contains c then
+      visited := visited.insert c
+      if let some cinfo := env.find? c then
+        worklist := cinfo.type.getUsedConstants.foldl Array.push worklist
+        match cinfo with
+        | .defnInfo v =>
+          for dep in (cinfo.value?.map Expr.getUsedConstants).getD (v.value.getUsedConstants) do
+            worklist := worklist.push dep
+        | .opaqueInfo v =>
+          worklist := v.value.getUsedConstants.foldl Array.push worklist
+        | .inductInfo v =>
+          for ctor in v.ctors do
+            worklist := worklist.push ctor
+        | .ctorInfo _ | .axiomInfo _ | .quotInfo _ =>
+          for dep in (cinfo.value?.map Expr.getUsedConstants).getD #[] do
+            worklist := worklist.push dep
+        | .recInfo v =>
+          for rule in v.rules do
+            worklist := rule.rhs.getUsedConstants.foldl Array.push worklist
+        | .thmInfo _ =>
+          -- Do NOT traverse `.thmInfo` proof bodies (`v.value`).
+          pure ()
+  return visited
+
+/-- Statement/type-only transitive constant-closure walker (`collectTypeTransitiveConsts`) from
+    `root`'s `.type` across all reachable statement/definition types and definition values. -/
+private def collectTypeTransitiveConsts (env : Environment) (root : Name) : Std.HashSet Name :=
+  collectTypeTransitiveConstsAux env root {}
+
 /-! ### Clean-Room Transitive Constant-Closure Ban Rules (`C1`, `C2`, `C3`) -/
 
 private def c1BannedConstPrefixes : List Name :=
@@ -328,7 +371,9 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.HansonConstantFreeLcm.cdtRank7Denom_le_pow15,
    `PiTower.HansonConstantFreeLcm.chebAlt30_dvd_lcmUpto,
    `PiTower.BarrierSchanuelDefectAndEulerGs.t4_2_barrier_schanuel_defect_one,
-   `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul]
+   `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul,
+   `PiTower.LaurentAnisotropicCeiling.free_tower_height_matrix_det_ne_zero,
+   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -365,8 +410,114 @@ private def logMandatoryRoots : List Name :=
 private def logStagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
 
+private def c4BannedConstPrefixes : List Name :=
+  [`PiTower.SchanuelConjecture,
+   `PiTower.SchanuelImpliesTet4.SchanuelProp,
+   `PiTower.SchanuelImpliesTet4.SchanuelConjecture,
+   `PiTower.SchanuelAt,
+   `PiTower.MinimalHypotheses.SchanuelAt,
+   `PiTower.FrozenRound3.SchanuelAt,
+   `PiTower.SchanuelAtPiTower,
+   `PiTower.ConditionalReductions.SchanuelAtPiTower,
+   `PiTower.TowerSchanuelUpTo4,
+   `PiTower.ConditionalReductions.TowerSchanuelUpTo4,
+   `PiTower.CoupledComplexTowerRank4.Schanuel4Prop,
+   `PiTower.RealSuperRootBarrier.RealSchanuel,
+   `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement,
+   `PiTower.FourExponentialsConjecture,
+   `PiTower.ObstructionTheory.FourExponentialsConjecture,
+   `PiTower.NesterenkoTheoremProp,
+   `PiTower.NesterenkoModular.NesterenkoTheoremProp,
+   `PiTower.NesterenkoModularTowerLift,
+   `PiTower.NesterenkoModular.NesterenkoModularTowerLift,
+   `PiTower.HolonomyCauchyAndVandermonde.CauchySphereRelationWeakOverconvergence,
+   `PiTower.HolonomyCauchyAndVandermonde.CauchySphereRelationWithoutOverconvergence,
+   `PiTower.HadamardDeterminantBound.HadamardEvalDetWeakThreshold]
+
+/-- Rule C4 (`UnconditionalTypeFreeOfConjectures`): bans named open conjecture `Prop` constants
+    from the `.type` transitive closure of all unconditional mandatory and staged roots. -/
+private def isBannedC4 (_env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c4BannedConstPrefixes declName
+
+private def c4MandatoryRoots : List Name :=
+  [`PiTower.ChebyshevSubThreeLcm.lcmUpto_mul_50_pow_le,
+   `PiTower.ChebyshevSubThreeLcm.chebyshev_sub_three_master_package,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_irrational_zeta_two,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_zeta_two_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_sq_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_pi_sq_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_irrational_zeta_three,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_zeta_three_irrationality_measure_lt_29,
+   `PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_pi_irrationality_measure_lt_44,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_434_div_10_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_44_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouville_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_irrational_log_two,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_irrational_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_not_liouvilleWith_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.tendsto_arPntFreeExponent_atTop,
+   `PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_piTowerSet,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_field_piTowerSet,
+   `PiTower.BarrierModelsSatisfyAil.t4_2_barrier_full_transcendence_suite,
+   `PiTower.AsymmetricGelfondAndBarrierLw.gelfond_criterion_asymmetric,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_le_three_pow,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_mul_50_pow_le_149_pow,
+   `PiTower.HansonConstantFreeLcm.cdtRank7Denom_le_pow15,
+   `PiTower.HansonConstantFreeLcm.chebAlt30_dvd_lcmUpto,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.t4_2_barrier_schanuel_defect_one,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul,
+   `PiTower.LaurentAnisotropicCeiling.free_tower_height_matrix_det_ne_zero,
+   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep]
+
+private def c4StagedRoots : List Name :=
+  [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
+   `PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
 private def failAudit (msg : String) : IO α :=
   throw (IO.userError s!"[GATE 5 FAIL] {msg}")
+
+/-- Verify statement/type-only clean-room ban rule `ruleName` (Rule `C4`) across `mandatoryRoots`
+    and `stagedRoots` using `collectTypeTransitiveConstsAux`. -/
+private def verifyTypeCleanRoomRule (env : Environment) (ruleName : String)
+    (isBanned : Environment → Name → Bool)
+    (mandatoryRoots : List Name) (stagedRoots : List Name) : IO Unit := do
+  let mut typeClean : Std.HashSet Name := {}
+  for root in mandatoryRoots do
+    if (env.find? root).isNone then
+      failAudit s!"{ruleName}: mandatory root declaration `{root}` not found in PiTower environment"
+    let deltaClosure := collectTypeTransitiveConstsAux env root typeClean
+    for c in deltaClosure do
+      if isBanned env c then
+        let defMod := (getDefiningModule? env c).getD .anonymous
+        failAudit s!"{ruleName} VIOLATION: mandatory root `{root}` statement type transitively depends on banned conjecture `{c}` (defined in `{defMod}`)"
+    for c in deltaClosure do
+      typeClean := typeClean.insert c
+  for root in stagedRoots do
+    if env.contains root then
+      let deltaClosure := collectTypeTransitiveConstsAux env root typeClean
+      for c in deltaClosure do
+        if isBanned env c then
+          let defMod := (getDefiningModule? env c).getD .anonymous
+          failAudit s!"{ruleName} VIOLATION: staged root `{root}` statement type transitively depends on banned conjecture `{c}` (defined in `{defMod}`)"
+      for c in deltaClosure do
+        typeClean := typeClean.insert c
 
 /-- True when `declName` is clean under all clean-room rules (`C1`, `C2`, `C3`, `C3b`, and `Lindemann`).
     Any constant whose transitive closure is `isUniversallyCleanConst` can never reach a banned
@@ -469,6 +620,19 @@ private def runClosurePositiveControls (env : Environment)
         caughtWeakPnt := true
     if !caughtWeakPnt then
       failAudit s!"Positive-control self-check FAILED: `{weakPntRoot}` did NOT trigger the C3 `WeakPNT` module detector"
+
+  -- Positive Control 4: `PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials`
+  -- MUST trigger the `Rule C4` conditional-type detector (`PiTower.FiveExponentialsTheorem.FiveExponentialsStatement`).
+  let fiveExpRoot := `PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials
+  if (env.find? fiveExpRoot).isNone then
+    failAudit s!"Positive-control root `{fiveExpRoot}` missing from environment"
+  let fiveExpTypeClosure := collectTypeTransitiveConsts env fiveExpRoot
+  let mut caughtFiveExp := false
+  for c in fiveExpTypeClosure do
+    if c == `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement && isBannedC4 env c then
+      caughtFiveExp := true
+  if !caughtFiveExp then
+    failAudit s!"Positive-control self-check FAILED: `collectTypeTransitiveConsts env {fiveExpRoot}` did NOT detect `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement`"
 
 def runAudit : IO Unit := do
   Lean.initSearchPath (← Lean.findSysroot)
@@ -835,13 +999,16 @@ def runAudit : IO Unit := do
             | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
           | _ => failAudit s!"{wThmName} in O3WitnessesRound4.lean must be a `theorem`"
 
-  -- Mechanical Transitive Constant-Closure Clean-Room Rules (`C1`, `C2`, `C3`) & Positive Controls
+  -- Mechanical Transitive Constant-Closure Clean-Room Rules (`C1`, `C2`, `C3`, `C4`) & Positive Controls
   let mut uClean : Std.HashSet Name := {}
   uClean ← verifyCleanRoomRule env "Rule C2 (HolonomyAndZetaNoFourierPiSq)" isBannedC2 c2MandatoryRoots c2StagedRoots uClean
   uClean ← verifyCleanRoomRule env "Rule C3b (NoShortcutHermiteLindemannLog)"
     isBannedHermiteLindemannLog logMandatoryRoots logStagedRoots uClean
   uClean ← verifyCleanRoomRule env "Rule C1 (NoShortcutPi)" isBannedC1 c1MandatoryRoots c1StagedRoots uClean
   uClean ← verifyCleanRoomRule env "Rule C3 (PntFree)" isBannedC3 c3MandatoryRoots c3StagedRoots uClean
+  verifyTypeCleanRoomRule env "Rule C4 (UnconditionalTypeFreeOfConjectures)" isBannedC4
+    (c4MandatoryRoots ++ c1MandatoryRoots ++ c2MandatoryRoots ++ c3MandatoryRoots ++ logMandatoryRoots)
+    (c4StagedRoots ++ c1StagedRoots ++ c2StagedRoots ++ c3StagedRoots ++ logStagedRoots)
   runClosurePositiveControls env uClean
 
   let sortedProved := verifiedProvedIds.qsort (· < ·)

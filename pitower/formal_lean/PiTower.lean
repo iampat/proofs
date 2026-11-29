@@ -67,6 +67,7 @@ import PiTower.Verified.PiTowerTrdegTwo
 import PiTower.Verified.AsymmetricGelfondAndBarrierLw
 import PiTower.Verified.HansonConstantFreeLcm
 import PiTower.Verified.BarrierSchanuelDefectAndEulerGs
+import PiTower.Verified.LaurentAnisotropicCeiling
 import PiTower.Verified.WeakPntClassicalMeasures
 import PiTower.Verified.WeakPntSzzbAndPrimeWindow
 import PiTower.Verified.FrozenRound4Check

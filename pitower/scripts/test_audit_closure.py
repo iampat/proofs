@@ -176,12 +176,18 @@ def test_rule_c3_pnt_free_and_hermite_log_ban_configuration(audit_lean_source: s
 
 
 def test_all_mandatory_roots_exist_in_verified_lean_files(audit_lean_source: str) -> None:
-    """Verify every mandatory root across C1, C2, C3, and C3b corresponds to a real theorem in Verified/."""
+    """Verify every mandatory root across C1, C2, C3, C3b, and C4 corresponds to a real theorem in Verified/."""
     all_mandatory = set()
-    for list_name in ("c1MandatoryRoots", "c2MandatoryRoots", "c3MandatoryRoots", "logMandatoryRoots"):
+    for list_name in (
+        "c1MandatoryRoots",
+        "c2MandatoryRoots",
+        "c3MandatoryRoots",
+        "logMandatoryRoots",
+        "c4MandatoryRoots",
+    ):
         all_mandatory.update(_extract_lean_name_list(audit_lean_source, list_name))
 
-    assert len(all_mandatory) >= 15
+    assert len(all_mandatory) >= 20
     for full_name in sorted(all_mandatory):
         parts = full_name.split(".")
         assert len(parts) == 3 and parts[0] == "PiTower", f"Unexpected root format: {full_name}"
@@ -195,16 +201,58 @@ def test_all_mandatory_roots_exist_in_verified_lean_files(audit_lean_source: str
         )
 
 
+def test_rule_c4_unconditional_type_free_of_conjectures_configuration(audit_lean_source: str) -> None:
+    """Verify Rule C4 type-only walker, banned open conjectures, mandatory roots, and Positive Control #4."""
+    assert "private def collectTypeTransitiveConsts " in audit_lean_source
+    assert "private def collectTypeTransitiveConstsAux " in audit_lean_source
+    assert "((env.find? root).map (·.type.getUsedConstants)).getD #[]" in audit_lean_source
+    assert "private def verifyTypeCleanRoomRule " in audit_lean_source
+
+    c4_consts = set(_extract_lean_name_list(audit_lean_source, "c4BannedConstPrefixes"))
+    c4_mandatory = set(_extract_lean_name_list(audit_lean_source, "c4MandatoryRoots"))
+    c4_staged = set(_extract_lean_name_list(audit_lean_source, "c4StagedRoots"))
+
+    for req_conjecture in (
+        "PiTower.SchanuelConjecture",
+        "PiTower.SchanuelImpliesTet4.SchanuelProp",
+        "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement",
+        "PiTower.FourExponentialsConjecture",
+        "PiTower.CoupledComplexTowerRank4.Schanuel4Prop",
+        "PiTower.RealSuperRootBarrier.RealSchanuel",
+        "PiTower.NesterenkoTheoremProp",
+    ):
+        assert req_conjecture in c4_consts, f"C4 missing banned conjecture `{req_conjecture}`"
+
+    for list_name in ("c1MandatoryRoots", "c2MandatoryRoots", "c3MandatoryRoots", "logMandatoryRoots"):
+        for r in _extract_lean_name_list(audit_lean_source, list_name):
+            assert r in c4_mandatory, f"C4 missing mandatory root `{r}` from `{list_name}`"
+
+    for extra_root in (
+        "PiTower.PiTowerTrdegTwo.two_le_trdeg_piTowerSet",
+        "PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent",
+        "PiTower.BarrierModelsSatisfyAil.t4_2_barrier_full_transcendence_suite",
+        "PiTower.AsymmetricGelfondAndBarrierLw.gelfond_criterion_asymmetric",
+    ):
+        assert extra_root in c4_mandatory, f"C4 missing required mandatory root `{extra_root}`"
+
+    assert "PiTower.LaurentAnisotropicCeiling.free_tower_height_matrix_det_ne_zero" in (
+        c4_mandatory | c4_staged
+    )
+
+
 def test_positive_controls_present_and_wired_in_run_audit(audit_lean_source: str) -> None:
-    """Verify internal positive controls for C1 (`Lindemann`) and C2 (`hasSum_zeta_two`) are wired in `runAudit`."""
+    """Verify internal positive controls for C1, C2, C3, and C4 are wired in `runAudit`."""
     assert "private def runClosurePositiveControls (env : Environment)" in audit_lean_source
     assert "private def isUniversallyCleanConst (env : Environment)" in audit_lean_source
     assert "let mut ruleEqualsUniv : Bool := true" in audit_lean_source
     assert "`PiTower.transcendental_pi" in audit_lean_source
     assert "`PiTower.PiTranscendental.transcendental_pi" in audit_lean_source
     assert "`PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers" in audit_lean_source
+    assert "`PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials" in audit_lean_source
+    assert "`PiTower.FiveExponentialsTheorem.FiveExponentialsStatement" in audit_lean_source
     assert "isBannedLindemannMod env c && isBannedC1 env c" in audit_lean_source
     assert "isBannedC2 env c" in audit_lean_source
+    assert "isBannedC4 env c" in audit_lean_source
 
     # Verify all rules and positive controls execute before `[GATE 5 PASS]`
     pass_idx = audit_lean_source.index('IO.println s!"[GATE 5 PASS]')
@@ -213,6 +261,7 @@ def test_positive_controls_present_and_wired_in_run_audit(audit_lean_source: str
         'verifyCleanRoomRule env "Rule C2 (HolonomyAndZetaNoFourierPiSq)"',
         'verifyCleanRoomRule env "Rule C3 (PntFree)"',
         'verifyCleanRoomRule env "Rule C3b (NoShortcutHermiteLindemannLog)"',
+        'verifyTypeCleanRoomRule env "Rule C4 (UnconditionalTypeFreeOfConjectures)"',
         "runClosurePositiveControls env",
     ):
         call_idx = audit_lean_source.index(call_snippet)
@@ -242,6 +291,7 @@ def test_gate5_stdout_contract_compatibility_with_gate6(audit_lean_source: str) 
 class MockConstInfo:
     name: str
     defining_module: str
+    kind: str = "thm"  # "thm", "defn", "induct", "ctor", "opaque", "axiom"
     type_consts: list[str] = field(default_factory=list)
     value_consts: list[str] | None = None
     induct_ctors: list[str] = field(default_factory=list)
@@ -273,6 +323,66 @@ class MockLeanEnv:
                     worklist.extend(cinfo.induct_ctors)
                     worklist.extend(cinfo.rec_rule_consts)
         return visited
+
+    def collect_type_transitive_consts_aux(
+        self, root: str, already_clean: set[str] | None = None
+    ) -> set[str]:
+        """Reference model of `collectTypeTransitiveConstsAux`:
+        Starts strictly from `root`'s `.type` and traverses `.type` + `.value` on `defn`/`opaque`/`induct`/etc.,
+        while NEVER traversing `.thmInfo` proof values (`value_consts` when `kind == "thm"`).
+        """
+        clean = already_clean or set()
+        visited: set[str] = set()
+        root_info = self.decls.get(root)
+        worklist: list[str] = list(root_info.type_consts) if root_info is not None else []
+        while worklist:
+            c = worklist.pop()
+            if c not in visited and c not in clean:
+                visited.add(c)
+                cinfo = self.decls.get(c)
+                if cinfo is not None:
+                    worklist.extend(cinfo.type_consts)
+                    if cinfo.kind != "thm" and cinfo.value_consts is not None:
+                        worklist.extend(cinfo.value_consts)
+                    worklist.extend(cinfo.induct_ctors)
+                    worklist.extend(cinfo.rec_rule_consts)
+        return visited
+
+    def verify_type_clean_room_rule(
+        self,
+        rule_name: str,
+        is_banned_fn,
+        mandatory_roots: list[str],
+        staged_roots: list[str],
+    ) -> None:
+        type_clean: set[str] = set()
+        for root in mandatory_roots:
+            if not self.contains(root):
+                raise RuntimeError(
+                    f"[GATE 5 FAIL] {rule_name}: mandatory root declaration `{root}` not found"
+                )
+            delta = self.collect_type_transitive_consts_aux(root, type_clean)
+            for c in delta:
+                if is_banned_fn(self, c):
+                    cinfo = self.decls.get(c)
+                    mod = cinfo.defining_module if cinfo else ""
+                    raise RuntimeError(
+                        f"[GATE 5 FAIL] {rule_name} VIOLATION: mandatory root `{root}` "
+                        f"statement type transitively depends on banned conjecture `{c}` (defined in `{mod}`)"
+                    )
+            type_clean.update(delta)
+        for root in staged_roots:
+            if self.contains(root):
+                delta = self.collect_type_transitive_consts_aux(root, type_clean)
+                for c in delta:
+                    if is_banned_fn(self, c):
+                        cinfo = self.decls.get(c)
+                        mod = cinfo.defining_module if cinfo else ""
+                        raise RuntimeError(
+                            f"[GATE 5 FAIL] {rule_name} VIOLATION: staged root `{root}` "
+                            f"statement type transitively depends on banned conjecture `{c}` (defined in `{mod}`)"
+                        )
+                type_clean.update(delta)
 
     def verify_clean_room_rule(
         self,
@@ -428,3 +538,120 @@ def test_closure_walker_catches_both_type_and_value_and_memoization_is_exact() -
             ["PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi"],
             ["PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi"],
         )
+
+
+def test_rule_c4_catches_direct_and_wrapper_def_laundering_but_allows_by_cases_in_proof() -> None:
+    """Verify Rule C4 detects conditional `Prop`s directly in `.type` OR laundered through a wrapper
+    `def MyHyp : Prop := FiveExponentialsStatement`, while NEVER falsely flagging an unconditional
+    theorem whose proof uses `by_cases h : FiveExponentialsStatement`.
+    """
+    banned_c4 = {
+        "PiTower.SchanuelConjecture",
+        "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement",
+        "PiTower.FourExponentialsConjecture",
+    }
+
+    def is_banned_c4(_e: MockLeanEnv, c: str) -> bool:
+        return c in banned_c4
+
+    env = MockLeanEnv(
+        [
+            MockConstInfo(
+                name="PiTower.FiveExponentialsTheorem.FiveExponentialsStatement",
+                defining_module="PiTower.Verified.FiveExponentialsTheorem",
+                kind="defn",
+                type_consts=["Prop"],
+                value_consts=["LinearIndependent", "Transcendental", "Complex.exp"],
+            ),
+            # Positive Control #4: conditional theorem directly assuming `FiveExponentialsStatement` in `.type`
+            MockConstInfo(
+                name="PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials",
+                defining_module="PiTower.Verified.FiveExponentialsTheorem",
+                kind="thm",
+                type_consts=[
+                    "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement",
+                    "Transcendental",
+                    "Real.pi",
+                ],
+                value_consts=["irrational_pi"],
+            ),
+            # Wrapper `def` attempting to launder `FiveExponentialsStatement` inside `.value`
+            MockConstInfo(
+                name="PiTower.FakeModule.MyLaunderedHyp",
+                defining_module="PiTower.Verified.FakeModule",
+                kind="defn",
+                type_consts=["Prop"],
+                value_consts=["PiTower.FiveExponentialsTheorem.FiveExponentialsStatement"],
+            ),
+            # Theorem whose `.type` uses `MyLaunderedHyp`
+            MockConstInfo(
+                name="PiTower.FakeModule.thm_with_laundered_def_hyp",
+                defining_module="PiTower.Verified.FakeModule",
+                kind="thm",
+                type_consts=["PiTower.FakeModule.MyLaunderedHyp", "Transcendental", "Real.pi"],
+                value_consts=[],
+            ),
+            # Helper theorem whose proof uses `by_cases h : FiveExponentialsStatement`
+            MockConstInfo(
+                name="PiTower.FakeModule.helper_thm_using_by_cases",
+                defining_module="PiTower.Verified.FakeModule",
+                kind="thm",
+                type_consts=["Irrational", "Real.pi"],
+                value_consts=["Classical.em", "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement"],
+            ),
+            # Unconditional theorem whose proof uses `by_cases h : FiveExponentialsStatement` and calls `helper_thm_using_by_cases`
+            MockConstInfo(
+                name="PiTower.FakeModule.unconditional_thm_with_by_cases_in_proof",
+                defining_module="PiTower.Verified.FakeModule",
+                kind="thm",
+                type_consts=["Irrational", "Real.pi"],
+                value_consts=[
+                    "Classical.byCases",
+                    "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement",
+                    "PiTower.FakeModule.helper_thm_using_by_cases",
+                ],
+            ),
+        ]
+    )
+
+    # 1. Direct conditional hypothesis in `.type` MUST be caught (Positive Control #4)
+    pc4_closure = env.collect_type_transitive_consts_aux(
+        "PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials"
+    )
+    assert "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement" in pc4_closure
+    with pytest.raises(RuntimeError, match="Rule C4 VIOLATION.*FiveExponentialsStatement"):
+        env.verify_type_clean_room_rule(
+            "Rule C4",
+            is_banned_c4,
+            ["PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials"],
+            [],
+        )
+
+    # 2. Wrapper-`def` laundering (`def MyLaunderedHyp : Prop := FiveExponentialsStatement`) MUST be caught
+    laundered_closure = env.collect_type_transitive_consts_aux(
+        "PiTower.FakeModule.thm_with_laundered_def_hyp"
+    )
+    assert "PiTower.FakeModule.MyLaunderedHyp" in laundered_closure
+    assert "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement" in laundered_closure
+    with pytest.raises(RuntimeError, match="Rule C4 VIOLATION.*FiveExponentialsStatement"):
+        env.verify_type_clean_room_rule(
+            "Rule C4",
+            is_banned_c4,
+            ["PiTower.FakeModule.thm_with_laundered_def_hyp"],
+            [],
+        )
+
+    # 3. `by_cases h : FiveExponentialsStatement` inside `.thmInfo` proof terms MUST NOT be falsely flagged
+    uncond_type_closure = env.collect_type_transitive_consts_aux(
+        "PiTower.FakeModule.unconditional_thm_with_by_cases_in_proof"
+    )
+    assert "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement" not in uncond_type_closure
+    env.verify_type_clean_room_rule(
+        "Rule C4",
+        is_banned_c4,
+        [
+            "PiTower.FakeModule.helper_thm_using_by_cases",
+            "PiTower.FakeModule.unconditional_thm_with_by_cases_in_proof",
+        ],
+        [],
+    )
