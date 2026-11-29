@@ -37,4 +37,5 @@ import PiTower.Verified.RationalTowerDiophantineGap
 import PiTower.Verified.IrrationalityMeasureCertificate
 import PiTower.Verified.DisjunctiveAndNesterenkoTowers
 import PiTower.Verified.OrderedFourPointPredim
+import PiTower.Verified.HolonomyPullbackEngine
 import PiTower.Verified.FrozenRound4Check

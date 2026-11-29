@@ -40,13 +40,42 @@ import mpmath as mp
 from gmpy2 import mpq, mpz
 
 __all__ = [
+    # kernels and exact linear forms
     "Kernel",
     "Coset",
     "SumSpec",
     "LinearForm",
     "linear_form",
-    "iv_constant",
     "NAMED_CONSTANT_TABLE",
+    "iv_constant",
+    # WZ certificates and conservative matrix fields
+    "WZCertificate",
+    "find_wz_relation",
+    "verify_wz_certificate",
+    "HyperCMF",
+    "cmf_zeta2_beukers",
+    "cmf_zeta2_2d",
+    "cmf_zeta3_2d",
+    "cmf_L3_cubic",
+    "cmf_G_symmetric",
+    # trajectories, exponents, denominators
+    "Ray",
+    "two_term_form",
+    "remainder_iv",
+    "score_ray",
+    "window_valuations",
+    "validate_window_bound",
+    "certified_window_exponent",
+    "certified_laplace_exponent",
+    "certified_growth_bound",
+    "mu_interval",
+    # transformation orbits
+    "Representation",
+    "beukers_generators",
+    "beukers_orbit",
+    "beukers_representations",
+    "orbit_bound",
+    "orbit_law",
 ]
 
 
@@ -147,8 +176,7 @@ class Kernel:
         t = _q(t)
         num = mpz(1)
         den = mpz(1)
-        # accumulate numerators/denominators as integers after clearing rational parts
-        val = mpq(1)
+        # accumulate numerator / denominator as integers and reduce once at the end
         for c, e in self.factors:
             v = t + c
             if v == 0:
@@ -161,8 +189,7 @@ class Kernel:
             else:
                 num *= v.denominator ** (-e)
                 den *= v.numerator ** (-e)
-        val = mpq(num, den)
-        return self.scale * val
+        return self.scale * mpq(num, den)
 
     def laurent(self, c: mpq, order: int) -> list[mpq]:
         """Laurent coefficients ``[C_order, ..., C_1]`` of ``R`` at the pole ``t = -c``.
@@ -391,13 +418,15 @@ def linear_form(kernel: Kernel, spec: SumSpec) -> LinearForm:
     """Exact partial-fraction evaluation of the kernel sum described by ``spec``."""
     if spec.deriv not in (0, 1):
         raise ValueError("only deriv in {0, 1} is supported")
-    if kernel.degree - spec.deriv > -2 and all(c.sigma == 1 for c in spec.cosets):
-        # sums of weight-balanced coset combinations may still converge at degree -1;
-        # they are handled by the gamma/zeta(1) cancellation check below.
-        if kernel.degree - spec.deriv > -1:
-            raise ValueError("kernel sum diverges (degree too large)")
-    if any(c.sigma == -1 for c in spec.cosets) and kernel.degree - spec.deriv > -1:
-        raise ValueError("alternating kernel sum diverges (degree too large)")
+    degree = kernel.degree - spec.deriv  # decay order of the summand at infinity
+    if any(c.sigma == -1 for c in spec.cosets):
+        if degree > -1:
+            raise ValueError("alternating kernel sum diverges (degree too large)")
+    elif degree > -1:
+        raise ValueError("kernel sum diverges (degree too large)")
+    # degree == -1 without alternation converges only for weight-balanced coset combinations
+    # (e.g. the character sum over 1/3, 2/3); that case is decided exactly by the zeta(1)
+    # cancellation check below.
     prim: dict[PrimKey, mpq] = {}
     rational = mpq(0)
     div_check = mpq(0)  # total coefficient of the formal divergent zeta(1, .) sums
@@ -2112,10 +2141,14 @@ def quick_score(ray: Ray, fit_ns: tuple[int, int, int] = (8, 12, 16), samples: i
 #   tau   : I(h,i,j,k,l) = I(i,j,k,l,h)
 #   sigma : I(h,i,j,k,l) = I(k,j,i,h,l)
 #   phi   : I(x) / (h! i! j! k! l!) is invariant under x -> (l+h-j, j, i, k+l-i, i+j-l)
+#   chi   : I(x) / (h! i! j! k! l!) is invariant under x -> (h, i, k+l-i, i+j-l, l)
 #
-# (phi is Thomae's 3F2(1) transformation written on the parameters).  Every element g of
-# the generated group gives another kernel with the same value up to an explicit ratio of
-# factorials, hence for every admissible prime
+# (phi is Thomae's 3F2(1) transformation written on the parameters; chi was found by the
+# engine itself: an exact search over all 5-tuples with the same multiset of the ten
+# integers showed 120 invariant tuples where tau, sigma, phi generate only 60 - an index-2
+# subgroup - and chi is the simplest element of the missing coset).  Together they generate
+# the full group of order 120.  Every element g gives another kernel with the same value
+# up to an explicit ratio of factorials, hence for every admissible prime
 #
 #   v_p(q), v_p(p)  >=  max_g [ nu_p(kernel_g) + sum_i floor(x_i/p) - sum_i floor((g x)_i/p) ].
 
@@ -2132,11 +2165,12 @@ def beukers_generators() -> dict[str, Callable[[Sequence[int]], Vec5]]:
         "tau": lambda x: (x[1], x[2], x[3], x[4], x[0]),
         "sigma": lambda x: (x[3], x[2], x[1], x[0], x[4]),
         "phi": lambda x: (x[4] + x[0] - x[2], x[2], x[1], x[3] + x[4] - x[1], x[1] + x[2] - x[4]),
+        "chi": lambda x: (x[0], x[1], x[3] + x[4] - x[1], x[1] + x[2] - x[4], x[4]),
     }
 
 
 def beukers_orbit(x: Sequence[int]) -> list[Vec5]:
-    """Orbit of a parameter vector under the group generated by tau, sigma, phi."""
+    """Orbit of a parameter vector under the group generated by tau, sigma, phi, chi."""
     gens = list(beukers_generators().values())
     seen = {tuple(x)}
     frontier = [tuple(x)]
@@ -2817,3 +2851,25 @@ def acceleration_report(target: str, n_max: int = 30) -> dict:
         "log_true_denominator_over_n": float(mp.log(mp.mpf(int(den)) / int(g))) / n_max,
         "verdict": "series acceleration: geometric convergence of p_n/q_n, but the remainder q_n*xi - p_n itself does not decay exponentially, so no irrationality certificate",
     }
+
+
+def ray_zeta3_deriv6(n1: int, n2: int, b1: int, m1: int, b2: int, m2: int, name: str | None = None) -> Ray:
+    """Six-parameter derivative family for zeta(3).
+
+    ``R = [(t-N1)_{N1}/N1!] [(t-N2)_{N2}/N2!] [M1!/(t+B1)_{M1+1}] [M2!/(t+B2)_{M2+1}]`` summed as
+    ``sum_{t>=1} -R'(t)``; needs ``N1 + N2 <= M1 + M2`` and overlapping pole bricks.  The
+    engine finds genuine transformations inside this family: distinct kernels whose forms
+    are proportional along whole rays with factorial multipliers, e.g.
+    ``(1,2;1,1;1,2) ~ (1,3;0,2;0,2)`` with multiplier ``(-1)^n C(2n,n)/C(3n,n)`` (exact for
+    n <= 6).  The general action of this group on the six parameters is NOT yet identified
+    (a guessed "gap absorption" rule was falsified on 20 of 20 further instances).
+    """
+    if n1 + n2 > m1 + m2:
+        raise ValueError("need n1 + n2 <= m1 + m2")
+    return Ray(
+        name or f"zeta3-deriv6({n1},{n2};{b1},{m1};{b2},{m2})",
+        "zeta3",
+        (num_brick(0, -n1, 0, n1), num_brick(0, -n2, 0, n2), den_brick(0, b1, 0, m1), den_brick(0, b2, 0, m2)),
+        kind="deriv",
+        start=(mpq(1), mpq(0)),
+    )

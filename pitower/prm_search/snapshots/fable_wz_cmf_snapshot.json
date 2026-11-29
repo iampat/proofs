@@ -4,9 +4,9 @@
   "round": 4,
   "branch": "t3/wz-cmf-search",
   "track": "III (R4.2a / R4.2b) - Wilf-Zeilberger rational certificates & higher-rank conservative matrix fields",
-  "updated_at": "2026-11-28T20:47:22-07:00",
-  "snapshot_seq": 9,
-  "status": "frontier note landed; larger zeta(2) direction scan (entries <= 9) running",
+  "updated_at": "2026-11-28T21:02:11-07:00",
+  "snapshot_seq": 11,
+  "status": "zeta(3): hidden transformation group detected by exact search; full-group zeta(2) scans finishing",
   "breakthrough_claimed": false,
   "plan": [
     "P1 exact core: hypergeometric brick kernels over gmpy2.mpq, exact partial-fraction linear forms (q_n, p_n), 3-term contamination gate",
@@ -70,6 +70,18 @@
       "kind": "frontier note + rank-1 fields",
       "evidence": "exact first-order WZ relations; certified error enclosures",
       "summary": "WZ_CMF_FRONTIER_FABLE.md written (O5 ledger, certification table, three ways we fooled ourselves, pruning + next frontier). Rank-1 WZ fields: pure-pole kernels [n!/(t+a)_{n+1}]^2 satisfy first-order WZ relations with boundary terms for all four constants (q_n = binom(2n,n)-type; e.g. 54 L(2,chi_-3) - 15561/400) - these are the 4^-n Markov-WZ accelerations; p_n/q_n converges geometrically but q_n*xi - p_n does not decay, so they carry no irrationality information (scored, gated as non-certificates)."
+    },
+    {
+      "time": "2026-11-28T20:54:37-07:00",
+      "kind": "engine-discovered symmetry",
+      "evidence": "exact search over all 5-tuples with the same multiset of the ten integers at the generic point (6,9,13,11,8); 320 orbit identities verified exactly (0 failures); finite-n audit 0 violations / 163 checks",
+      "summary": "The zeta(2) scan showed two neighbours of the Rhin-Viola direction with exactly its mu although they were not in the <tau, sigma, phi> orbit. Exact search explains it: all 120 parameter vectors sharing the multiset of ten integers satisfy the factorial-normalised invariance, but tau, sigma, phi generate only an index-2 subgroup (60). The engine extracted the simplest missing element chi: (h,i,j,k,l) -> (h, i, k+l-i, i+j-l, l); with it the group has order 120 (60 distinct kernels for the record direction). Effect on the record direction: none (c2 = 19.9342915971283, mu = 5.44124250745141 with 30 or 60 kernels), consistent with the classical analysis; the box scans are being re-run with the full group."
+    },
+    {
+      "time": "2026-11-28T21:02:11-07:00",
+      "kind": "lead (zeta(3))",
+      "evidence": "exact p/q collision search on 29,603 kernels of the six-parameter derivative family; ray persistence checked exactly; 146-kernel single-law scan with exact window exponents",
+      "summary": "zeta(3) six-parameter derivative family (n1,n2;b1,m1;b2,m2): (a) single-kernel scan of all 146 distinct kernels with entries <= 3: the diagonal (Apery, 13.41782) is the best; best oblique ray (2,3;1,2;1,3) reaches only a conditional mu-hat 16.34 - so with a single kernel, oblique directions lose. (b) BUT the family carries hidden transformations: among kernels with entries <= 4, 383 pairs of distinct rational kernels share p/q at n = 1 and 92 stay proportional at n = 2; e.g. (1,2;1,1;1,2) ~ (1,3;0,2;0,2) with multiplier (-1)^n C(2n,n)/C(3n,n), exact for n <= 6. This is the zeta(3) analogue of the tau/sigma/phi/chi group - the ingredient that turned 8.22 into 5.44 for zeta(2). (c) Self-deception guard: a general \"gap absorption\" rule guessed from two examples was tested and falsified on 20 of 20 further instances; the group action is not yet identified, so no orbit law (and no improved zeta(3) bound) is claimed."
     }
   ],
   "best_candidates": {
@@ -111,7 +123,7 @@
     "Catalan G: triple-pole well-poised kernel (Zudilin-type): efficiency 0.26",
     "Catalan G: any kernel with the wrong reflection parity (192 rays): 3-term (pi / beta(3)) contamination, gated at -infinity"
   ],
-  "next": "fold the entries <= 9 zeta(2) scan into the report; final review",
+  "next": "fold full-group zeta(2) scans into report + note; final review. Highest-value follow-up for a successor: extract the zeta(3) group action + factorial cocycle and run orbit_law (target 5.513891).",
   "artifacts": [
     "pitower/prm_search/fable_wz_cmf_search.py",
     "pitower/prm_search/test_fable_wz_cmf.py",

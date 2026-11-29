@@ -9,7 +9,7 @@
  "agent": "fable52-r4-wz-cmf-3d",
  "model": "claude-fable-5-2 (effort: max)",
  "branch": "t3/wz-cmf-search",
- "created_at": "2026-11-28T20:42:27-07:00",
+ "created_at": "2026-11-28T20:54:18-07:00",
  "precision_dps": 110,
  "breakthrough_claimed": false,
  "baselines": {
@@ -34,7 +34,7 @@
  "candidates": [
   {
    "target": "zeta2",
-   "family": "Beukers / Rhin-Viola 3F2(1) kernel, 5-axis CMF",
+   "family": "Beukers / Rhin-Viola 3F2(1) kernel, 5-axis CMF; orbit under the full order-120 group <tau, sigma, phi, chi>",
    "direction": [
     1,
     1,
@@ -447,7 +447,7 @@
   },
   {
    "target": "zeta2",
-   "family": "Beukers / Rhin-Viola 3F2(1) kernel, 5-axis CMF",
+   "family": "Beukers / Rhin-Viola 3F2(1) kernel, 5-axis CMF; orbit under the full order-120 group <tau, sigma, phi, chi>",
    "direction": [
     5,
     7,
@@ -1628,7 +1628,7 @@
   },
   {
    "target": "zeta2",
-   "family": "Beukers / Rhin-Viola 3F2(1) kernel, 5-axis CMF",
+   "family": "Beukers / Rhin-Viola 3F2(1) kernel, 5-axis CMF; orbit under the full order-120 group <tau, sigma, phi, chi>",
    "direction": [
     12,
     12,
@@ -1654,7 +1654,7 @@
     "23.7677441309081531748277565695",
     "23.7677441309081531748277565695"
    ],
-   "orbit_representations": 30,
+   "orbit_representations": 60,
    "orbit_cells": 1428,
    "orbit_periodic_ok": true,
    "mu_interval": [
@@ -7009,6 +7009,7 @@
      "cells": 282
     }
    ],
+   "group": "index-2 subgroup <tau, sigma, phi> (60 elements); values are valid upper bounds",
    "method": "Laplace exponents + exact orbit window law (no proxy); one direction per tau/sigma/phi orbit, entries 1..7, gcd 1, all ten Rhin-Viola integers > 0"
   },
   "zeta2_rv_neighbourhood": {
@@ -7698,6 +7699,7 @@
      "cells": 1110
     }
    ],
+   "group": "index-2 subgroup <tau, sigma, phi> (60 elements); values are valid upper bounds",
    "method": "exact orbit window law; +-1 perturbations in one or two coordinates of (12,12,14,14,13)"
   },
   "zeta3_derivative_family": {
@@ -8063,6 +8065,19 @@
    "rv_direction_c2_with_whipple": "19.934291597128",
    "rv_direction_c2_without": "19.934291597128"
   },
+  "transformation_group_completed_by_exact_search": {
+   "generators": {
+    "tau": "(i,j,k,l,h)",
+    "sigma": "(k,j,i,h,l)",
+    "phi": "(l+h-j, j, i, k+l-i, i+j-l)",
+    "chi": "(h, i, k+l-i, i+j-l, l)"
+   },
+   "order": 120,
+   "subgroup_tau_sigma_phi": 60,
+   "how_found": "for the generic point (6,9,13,11,8) all 120 five-tuples with the same multiset of ten integers satisfy the factorial-normalised invariance exactly, but only 60 lie in the <tau,sigma,phi> orbit; chi is the simplest element of the other coset",
+   "effect_on_rv_direction": "none (c2 = 19.9342915971283 with 30 or with 60 kernels)",
+   "identity_checks": "320 orbit identities verified exactly, 0 failures"
+  },
   "catalan_recurrence_rederived": {
    "kernel": "(2t+N) [(t-N+1/2)_N (t+N+1/2)_N / N!^2] [N!/(t)_{N+1}]^3, sum_k (-1)^k R(k+1/2), N even",
    "characteristic_polynomial_per_N": "lambda^2 - 11 lambda - 1",
@@ -8079,7 +8094,7 @@
    "contiguity matrices M_i(x) on the parameter lattice with boundary coordinate; exact flatness M_j(x+e_i) M_i(x) = M_i(x+e_j) M_j(x)",
    "asymptotics: Laplace saddle (Krawczyk-certified roots, mpmath.iv 110 dps) and WZ-recurrence characteristic roots (Neville extrapolation of exact coefficients)",
    "p-adic prime-window law: exact valuation lower bound per prime (Section 8 lemma), exact limiting window function on its breakpoint arrangement, interval integral (PNT / digamma)",
-   "transformation orbits: maximum of the window bound over all kernels with the same sum (tau, sigma, Thomae phi, Whipple)"
+   "transformation orbits: maximum of the window bound over all kernels with the same sum (tau, sigma, Thomae phi, the engine-discovered chi: full group of order 120; Whipple 6F5(-1))"
   ],
   "denominator_lemma": "for p not dividing the offset modulus and p^2 > extent: v_p(q_n), v_p(p_n) >= min over poles kappa of [E_p(kappa) - max((o-1) w + (1+deriv) u, (o+deriv) u)], E_p = exact valuation of the leading Laurent coefficient, w = 1 iff p divides some factor value at kappa, u = 1 iff p divides an element of the harmonic range of kappa",
   "denominator_lemma_audit": "never violated against exact v_p(q_n), v_p(p_n): 0 violations in > 4000 (kernel, n, prime) checks over 8 kernel families incl. ramified primes 2 and 3; attained in 79-100% of cases"

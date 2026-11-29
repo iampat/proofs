@@ -1,28 +1,27 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T20:54:30-07:00",
-  "milestone": 11,
+  "updated_at": "2026-11-28T21:06:00-07:00",
+  "milestone": 12,
   "frozen_lean_targets_completed": "5/5",
-  "verified_lean_modules_round4": 17,
-  "total_verified_lean_modules_repo": 40,
-  "proved_theorems_round4": 266,
+  "verified_lean_modules_round4": 18,
+  "total_verified_lean_modules_repo": 41,
+  "proved_theorems_round4": 285,
   "what_we_have_summary": {
-    "lean_all_17_modules_wired_and_built": true,
+    "lean_all_18_modules_wired_and_built": true,
     "pillar_1a_ordered_four_point_predim_proved": true,
     "pillar_1b_disjunctive_and_nesterenko_towers_proved": true,
-    "fable_wz_cmf_complete_suite_and_certified_json_integrated": true,
-    "fable_diophantine_suite_completed_and_verified": true,
-    "gate5_topological_kernel_replay_23s": true
+    "pillar_2_holonomy_pullback_s2_s3_s4_proved": true,
+    "fable_wz_cmf_order_120_group_and_zeta3_hidden_transform_integrated": true,
+    "fable_diophantine_suite_completed_and_verified": true
   },
   "what_is_missing_right_now": {
     "in_flight_think_bigger_deliverables": [
-      "Pillar 2 (@neon-cdt-s3-s4, 1,773 lines in progress): HolonomyPullbackEngine.lean (CDT subgoals S3 + S4)",
       "Pillar 3 (fable52-r4-big-conformal-holonomy-003): conformal_holonomy_optimizer.py (slit-avoiding conformal maps inside CDT §5 holonomy inequality)"
     ],
     "deeper_open_mathematical_gaps": [
       "Primary open problem ^4 pi notin Z: requires a coupled real-order + complex-periodic (Double-Lock / T_trig) transcendence mechanism beyond uncoupled real-closed ELA + SC_<=4",
-      "CDT 2025 Subgoal S5 in Lean 4: complex-analytic Poisson-Jensen + Fekete-Szego Vandermonde potential bound (once S1-S4, S6 are all in Verified/)",
+      "CDT 2025 Subgoal S5 in Lean 4: complex-analytic Poisson-Jensen + Fekete-Szego Vandermonde potential bound (S1, S2, S3, S4-Pullback, S6 are now ALL formalized in Verified/)",
       "Catalan G irrationality: hypergeometric WZ-CMFs top out at c0/c2 = 0.261 < 1 and Sun 2026 Wachs residual stays >= +0.37*B^2 > 0; requires multi-cut holonomy"
     ]
   }
