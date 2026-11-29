@@ -549,3 +549,28 @@ theorem o3_fiveExp_torsion_obstruction :
       Complex.exp (Complex.I * (Real.pi : ℂ)) ≠ 1 := sorry
 
 end PiTower.FiveExpReductionAndObstruction
+
+namespace PiTower.CdtKoebeArcsineAndPadeNormality
+
+theorem dotProduct_mulVec_eq_sum_sq_of_gram {R : Type*} [CommRing R] {L : ℕ}
+    (M : Matrix (Fin L) (Fin L) R) (V : Fin L → Fin L → R) (d : Fin L → R)
+    (hM : ∀ i j : Fin L, M i j = ∑ k : Fin L, d k * V i k * V j k) (v : Fin L → R) :
+    dotProduct v (Matrix.mulVec M v) = ∑ k : Fin L, d k * (∑ i : Fin L, V i k * v i) ^ 2 := sorry
+
+end PiTower.CdtKoebeArcsineAndPadeNormality
+
+namespace PiTower.HataZetaTwoPrimeWindowMeasure
+
+theorem beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq :
+    ¬ LiouvilleWith ((41 : ℝ) / 2) (Real.pi ^ 2) := sorry
+
+theorem beukers_pntFree_not_liouvilleWith_41_pi :
+    ¬ LiouvilleWith (41 : ℝ) Real.pi := sorry
+
+theorem rv_not_liouvilleWith_28_div_5_pi_sq :
+    ¬ LiouvilleWith ((28 : ℝ) / 5) (Real.pi ^ 2) := sorry
+
+theorem rv_not_liouvilleWith_56_div_5_pi :
+    ¬ LiouvilleWith ((56 : ℝ) / 5) Real.pi := sorry
+
+end PiTower.HataZetaTwoPrimeWindowMeasure

@@ -4,6 +4,32 @@
 
 ---
 
+## Round 5 Live Update #41 (`T+586m` — `2026-11-29T08:17:00-07:00` — **`92` `Verified/` Modules & `9,040` Kernel-Replayed Declarations (`+50` Modules & `+6,769` Decls in Round 5 — CROSSING `9,000` KERNEL DECLARATIONS & `+50` ROUND-5 MODULES!!), `112` `lake comparator` Theorems, `493` Pytest Checks, `CdtKoebeArcsineAndPadeNormality.lean` + `HataZetaTwoPrimeWindowMeasure.lean` (`μ(ζ(2)) < 28/5 = 5.6`) + Cycle #10 (`T+9h`) Live & `2` Claude + `2` Gemini 4 Wave-14 Provers Running!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #41 — `92` `Verified/` Modules (`+50` in Round 5!), `9,040` Kernel-Replayed Declarations (`+6,769` in Round 5 — Past `9,000`!!), `493` Pytest Checks Across 9 Suites, `112` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
+
+1. **NEW — `91st` `PiTower/Verified/` Module (`CdtKoebeArcsineAndPadeNormality.lean` + `r5_cdt_koebe_arcsine_and_pade_normality.json`, `1,475` Lines / `100` Source Decls / `160` Kernel Constants, `gemini-4-argon` `high`, `0` `C1/C2/C3/C3b/C4` Hits):**
+   - **Exact Chebyshev Hankel Closed Form & `∀ L` Schur–Hilbert Positivity:** Proves `(hankelMat koebeQuadCoeff 0 L).det = (1/2)^((L-1)*(L-2)/2)`, `0 < (hankelMat koebeQuadLogCoeff 1 L).det`, and `splitTaylorMat_koebe_det_ne_zero` (`0` `haux`!) for **ALL `L : ℕ`**!
+   - **Exact `2d + 1` Padé Normality & `O3` Period-4 Vanishing:** Proves `koebe_pade_vanishing_order_le` (`ord₀(P₀ + P₁ · koebeQuadLogSeries) ≤ 2d + 1`) and `o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff` (`(hankelMat koebeQuadCoeff 1 L).det = 0 ↔ L % 4 = 2`).
+2. **NEW — `92nd` `PiTower/Verified/` Module (`HataZetaTwoPrimeWindowMeasure.lean` + `r5_hata_zeta_two_prime_window_measure.json`, `3,533` Lines / `178` Source Decls / `517` Kernel Constants, `gemini-4-neon` `xhigh`, `0` `C1/C2/C3b/C4` Hits — Pushing Total Kernel Declarations Past `9,000` to `9,040`!!):**
+   - **Part 1 (100% PNT-Free, `C1`+`C2`+`C3`+`C4`-Clean):** Sharpens PNT-free `μ(ζ(2))` & `μ(π²)` from `< 22` to **`< 41/2 = 20.5`** (`beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo`, `beukers_pntFree_not_liouvilleWith_41_pi`).
+   - **Part 2 (`S_5` Rhin–Viola `(6, 8, 7, 8, 5)` 22-Window Engine, `C1`+`C2`+`C4`-Clean):** Proves all 6 `S_5` generators, `s5_prime_pow_dvd_cleared_pair`, `rvBaseMatrix_det_ne_zero`, and **`rv_not_liouvilleWith_28_div_5_zetaTwo : ¬ LiouvilleWith (28/5) zetaTwo` (`μ(ζ(2)) < 5.6`, slashing Lean's `WeakPNT` record `11.86 → 5.6`!)**, plus `O3` `o3_hata_86778_asymptotic_exceeds_8` (`8.137 > 8` ceiling catch!).
+3. **NEW — Cycle #10 (`T+9h`) Independent Claude Opus 5.5 (`ultrathink`) & Gemini 4 Hydrogen (`xhigh`) Top-10 Guidelines Published & Steered (`HOURLY_TOP10_GUIDELINES.md`)!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`2` Claude + `2` Gemini 4 Parallel Wave-13/14 Worktree Provers Actively Running!)
+
+1. **In-Flight Engineering Deliverables (`4` Active Parallel Worktree Provers: `2` Claude + `2` Gemini 4):**
+   - **`R5.16a` (`claude-fable-5-2` `max`, running):** `ZeroEstimateGaGm3TwoVar.lean` (**93rd `Verified/` module**) — 2-variable `𝔾_a × 𝔾_m³` directional-derivative (`∂/∂z₁ - ∂/∂z₂`) zero estimate toward pre-registered **`T_R5_five_exponentials`**!
+   - **`R5.17c` (`claude-opus-5-5` `ultrathink`, running):** `OrderedExpBarrierTheoremB.lean` (**94th `Verified/` module**) — **Unconditional Lock 2 Stage 2** (`OrderedGenericTowerGermProp` & `ordered_theoremB_base_step_unconditional`) via `Mathlib.Analysis.Real.Hyperreal`!
+   - **`R5.18a` (`gemini-4-argon` `high`, running):** `RamanujanHomogeneousInvariantPrimes.lean` (**95th `Verified/` module**) — Nesterenko 1996 Lemma 3.2 (`Δ ∈ 𝔭` for all nonzero weighted-homogeneous `D`-invariant primes) + `O3` `⟨Q, R⟩` & infinite cuspidal first-integral family `(u - t)² / t`!
+   - **`R5.18b` (`gemini-4-neon` `xhigh`, running):** `RukhadzeZudilinLogTwoSharpMeasure.lean` (**96th `Verified/` module**) — Rukhadze `(7, 7, 6)` uniform Lucas sieve **`¬ LiouvilleWith (39/10) (Real.log 2)` (`μ(log 2) < 3.9`, `0` `HermiteLindemann`)**!
+2. **Deeper Open Mathematical Gaps:**
+   - **Stage-2 bigraded `ℙ¹ × ℙ³` zero-estimate closure of `T_R5_five_exponentials` (`7 / 7` pre-registered Wave-11 targets!), `0`-`haux` CDT Rank-2 Shidlovskii–Jensen measure (`< 564/25` / `< 1509/100`), Mahler `AlgebraicIndependent ℚ ![E2s, E4s, E6s]` & Nesterenko `O(D³)` multiplicity, ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #40 (`T+563m` — `2026-11-29T07:53:00-07:00` — **`90` `Verified/` Modules & `8,363` Kernel-Replayed Declarations (`+48` Modules & `+6,092` Decls in Round 5 — CROSSING `90` `Verified/` MODULES!!), `107` `lake comparator` Theorems, `493` Pytest Checks, `FiveExpReductionAndObstruction.lean` Landed + `91st` Module `CdtKoebeArcsineAndPadeNormality.lean` Completed!!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #40 — `90` `Verified/` Modules (`+48` in Round 5!) + `91st` Completed & Wiring Next, `8,363` Kernel-Replayed Declarations (`+6,092` in Round 5!), `493` Pytest Checks Across 9 Suites, `107` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)

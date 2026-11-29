@@ -108,7 +108,12 @@
     "PiTower.RamanujanDarbouxUniqueness.ode_at_one_forces_zero",
     "PiTower.FiveExpReductionAndObstruction.transcendental_exp_of_dependent",
     "PiTower.FiveExpReductionAndObstruction.fiveExp_dependent_case",
-    "PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction"
+    "PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction",
+    "PiTower.CdtKoebeArcsineAndPadeNormality.dotProduct_mulVec_eq_sum_sq_of_gram",
+    "PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq",
+    "PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi",
+    "PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq",
+    "PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -304,7 +304,18 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
    `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
    `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
-   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -363,7 +374,18 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
    `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
    `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
-   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -481,7 +503,15 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.FiveExpReductionAndObstruction.finrank_ker_fiveExpCharForm_le_one,
    `PiTower.FiveExpReductionAndObstruction.o3_charKernel_can_be_nonzero,
    `PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction,
-   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero]
+   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -666,7 +696,18 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.FiveExpReductionAndObstruction.finrank_ker_fiveExpCharForm_le_one,
    `PiTower.FiveExpReductionAndObstruction.o3_charKernel_can_be_nonzero,
    `PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction,
-   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero]
+   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
