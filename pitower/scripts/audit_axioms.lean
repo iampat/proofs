@@ -576,7 +576,17 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.MoonshotGaloisEquivariantBarrier.prod_gammaConj_eq_one,
    `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_galois_conjugate_torus_defect_one,
    `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_22_div_7_seven_branch_defect_one,
-   `PiTower.MoonshotGaloisEquivariantBarrier.o3_galois_torus_without_top_rung_zero_defect]
+   `PiTower.MoonshotGaloisEquivariantBarrier.o3_galois_torus_without_top_rung_zero_defect,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.gelfond_schneider_pair_of_isAlgebraic_div,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.transcendental_div_of_exp_pair_algebraic,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_gm2_no_algebraic_tangent_derivation,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_ga_gm2_no_algebraic_point_and_tangent,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_one_pi_tangent_unconditional,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_i_pi_log_two_instance,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerPolyMat4_det,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerExpMat4_tendsto,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.oneVar_twoSqrt2_grid_det_eq_zero,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kronecker_order_drop_six_to_four_pi_grid]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -840,7 +850,17 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.MoonshotGaloisEquivariantBarrier.prod_gammaConj_eq_one,
    `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_galois_conjugate_torus_defect_one,
    `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_22_div_7_seven_branch_defect_one,
-   `PiTower.MoonshotGaloisEquivariantBarrier.o3_galois_torus_without_top_rung_zero_defect]
+   `PiTower.MoonshotGaloisEquivariantBarrier.o3_galois_torus_without_top_rung_zero_defect,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.gelfond_schneider_pair_of_isAlgebraic_div,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.transcendental_div_of_exp_pair_algebraic,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_gm2_no_algebraic_tangent_derivation,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_ga_gm2_no_algebraic_point_and_tangent,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_one_pi_tangent_unconditional,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_i_pi_log_two_instance,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerPolyMat4_det,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerExpMat4_tendsto,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.oneVar_twoSqrt2_grid_det_eq_zero,
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kronecker_order_drop_six_to_four_pi_grid]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

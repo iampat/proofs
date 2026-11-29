@@ -136,7 +136,11 @@
     "PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_four_div_three_four_not_int",
     "PiTower.MoonshotSuperRootDichotomyAndBounds.tetration_three_div_two_four_not_int",
     "PiTower.MoonshotGaloisEquivariantBarrier.beta_pow_eq_rat_pow_of_exp",
-    "PiTower.MoonshotGaloisEquivariantBarrier.exists_prime_log"
+    "PiTower.MoonshotGaloisEquivariantBarrier.exists_prime_log",
+    "PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.gelfond_schneider_pair_of_isAlgebraic_div",
+    "PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.transcendental_div_of_exp_pair_algebraic",
+    "PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_gm2_no_algebraic_tangent_derivation",
+    "PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.lock4b_ga_gm2_no_algebraic_point_and_tangent"
   ],
   "definition_names": [],
   "permitted_axioms": [

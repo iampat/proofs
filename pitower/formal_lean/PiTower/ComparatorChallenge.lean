@@ -699,3 +699,30 @@ theorem exists_prime_log {K : Type*} [Field K] [CharZero K] {E : K → Kˣ}
     ∃ ℓ_q : K, ((E ℓ_q : Kˣ) : K) = (q : K) := sorry
 
 end PiTower.MoonshotGaloisEquivariantBarrier
+
+namespace PiTower.MoonshotDerivativeObstructionAndKroneckerDrop
+
+theorem gelfond_schneider_pair_of_isAlgebraic_div {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) (hβ : IsAlgebraic ℚ (x₂ / x₁)) {y : ℂ}
+    (hy : y ≠ 0) :
+    Transcendental ℚ (Complex.exp (x₁ * y)) ∨ Transcendental ℚ (Complex.exp (x₂ * y)) := sorry
+
+theorem transcendental_div_of_exp_pair_algebraic {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) {y : ℂ} (hy : y ≠ 0)
+    (h₁ : IsAlgebraic ℚ (Complex.exp (x₁ * y))) (h₂ : IsAlgebraic ℚ (Complex.exp (x₂ * y))) :
+    Transcendental ℚ (x₂ / x₁) := sorry
+
+theorem lock4b_gm2_no_algebraic_tangent_derivation {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) {y : ℂ} (hy : y ≠ 0)
+    (h₁ : IsAlgebraic ℚ (Complex.exp (x₁ * y))) (h₂ : IsAlgebraic ℚ (Complex.exp (x₂ * y))) :
+    (∀ γ₁ γ₂ : ℂ, IsAlgebraic ℚ γ₁ → IsAlgebraic ℚ γ₂ → γ₁ * x₂ = γ₂ * x₁ →
+      γ₁ = 0 ∧ γ₂ = 0) ∧
+    (∀ γ : ℂ, γ ≠ 0 → ∀ t : ℕ, 1 ≤ t →
+      Transcendental ℚ ((γ * x₁) ^ t) ∨ Transcendental ℚ ((γ * x₂) ^ t)) := sorry
+
+theorem lock4b_ga_gm2_no_algebraic_point_and_tangent {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) :
+    ¬ ∃ y : ℂ, y ≠ 0 ∧ (IsAlgebraic ℚ x₁ ∨ IsAlgebraic ℚ x₂) ∧ IsAlgebraic ℚ y ∧
+      IsAlgebraic ℚ (Complex.exp (x₁ * y)) ∧ IsAlgebraic ℚ (Complex.exp (x₂ * y)) := sorry
+
+end PiTower.MoonshotDerivativeObstructionAndKroneckerDrop
