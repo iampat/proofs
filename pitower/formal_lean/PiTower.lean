@@ -52,4 +52,5 @@ import PiTower.Verified.FunctionalTowerAndModularDenom
 import PiTower.Verified.PsdGramAndChebyshevHankel
 import PiTower.Verified.BeukersZetaThreeIrrationality
 import PiTower.Verified.PiHankelHolonomyIrrationality
+import PiTower.Verified.SylvesterResultantAndGelfond
 import PiTower.Verified.FrozenRound4Check
