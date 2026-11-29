@@ -1,0 +1,31 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T02:39:18.342792+00:00",
+  "explicit_hypotheses": [
+    "PiTower.FrozenRound3.SchanuelAt (explicitly passed in superroot_schanuel_transcendental on 5 sub-tuples of y; wrapped as RealSchanuel in superroot_real_schanuel_transcendental and existsUnique_transcendental_superroot_in_three_four; existsUnique_superroot_in_three_four and all monotonicity/continuity/trdeg lemmas are completely unconditional)"
+  ],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/RealSuperRootBarrier.lean",
+  "notes": "Round 4 Wave 2 Track IV (Double-Lock Real Super-Root Schanuel Barrier, first formalization): (1) Unconditionally proves StrictMonoOn and ContinuousOn for tetration on [1, inf) / (0, inf) and [3, 4], giving exact uniqueness existsUnique_superroot_in_three_four for every integer N strictly between tetration 3 4 and tetration 4 4. (2) Proves superroot_schanuel_transcendental: for every non-integer real t > 1 with tetration t 4 = N (N >= 2), assuming SchanuelAt on the 5 sub-tuples of y = ![log t, t*log t, tet2*log t, tet3*log t] (![y 0, y 1], ![y 0, y 1, y 2], y, ![y 0, y 2, y 3], ![y 0, y 1, y 3] \u2014 note the two skipped-coordinate 3-tuples are mathematically necessary to rule out t in Q\\Z and t^t in span_Q(1, t) where longer tuples become Q-linearly dependent), we obtain LinearIndependent Q y, exact transcendence degree trdeg_Q(Q(y, exp o y)) = 4 (exact Zilber predimension delta = 4 - 4 = 0), AlgebraicIndependent Q ![log t, t, tet2, tet3], and Transcendental Q t. (3) Combines both in existsUnique_transcendental_superroot_in_three_four under RealSchanuel. Passes lake build, Gate 4 grep, #print axioms ([propext, Classical.choice, Quot.sound]), and C++ kernel replay.",
+  "result_id": "r4_real_superroot_barrier",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.RealSuperRootBarrier.tetration_r4_eq_r3",
+    "PiTower.RealSuperRootBarrier.tetration_strictMonoOn_Ici_one",
+    "PiTower.RealSuperRootBarrier.continuousOn_tetration_Ioi_zero",
+    "PiTower.RealSuperRootBarrier.tetration_four_strictMonoOn_three_four",
+    "PiTower.RealSuperRootBarrier.tetration_four_continuousOn_three_four",
+    "PiTower.RealSuperRootBarrier.three_lt_tetration_three_four",
+    "PiTower.RealSuperRootBarrier.existsUnique_superroot_in_three_four",
+    "PiTower.RealSuperRootBarrier.algIndep_of_card_le_trdeg_adjoin_real",
+    "PiTower.RealSuperRootBarrier.trdeg_adjoin_insert_le_of_isAlgebraic_adjoin",
+    "PiTower.RealSuperRootBarrier.isAlgebraic_adjoin_mono",
+    "PiTower.RealSuperRootBarrier.linearIndependent_mul_right_of_ne_zero",
+    "PiTower.RealSuperRootBarrier.superroot_schanuel_transcendental",
+    "PiTower.RealSuperRootBarrier.superroot_real_schanuel_transcendental",
+    "PiTower.RealSuperRootBarrier.existsUnique_transcendental_superroot_in_three_four"
+  ],
+  "zero_sorry_verified": true
+}

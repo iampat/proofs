@@ -64,6 +64,24 @@
       "agent": "opus-holonomy-audit",
       "target": "HOLONOMY_TRANSCENDENCE_BLUEPRINT",
       "summary": "Completed 30/30 pytest CDT §3.3 blueprint (S1-S6 Lean subgoals) and proved Arithmetic Holonomy cannot reach ^4 pi or pi^pi (non-D-finiteness + transcendental exponent outside G/E-function methods)."
+    },
+    {
+      "time": "2026-11-28T19:38:09-07:00",
+      "agent": "opus-cmf-search",
+      "target": "claude_cmf_search",
+      "summary": "Verified 2D CMF (f,fbar) flatness; shifted (0,1/2) hits Mobius(G) [-13,14,-4,4] with 2-adic tau < 0; 1/3 and 1/6 shifts hit 250-digit mixed (L(2,chi_-3), pi^2) periods."
+    },
+    {
+      "time": "2026-11-28T19:39:10-07:00",
+      "agent": "lean-holonomy-r4",
+      "target": "CalegariDimitrovTangPi",
+      "summary": "Proved 161-declaration CalegariDimitrovTangPi.lean (29 theorems): CDT §3.3 pullbacks, monodromy, cdtMatrixCap = H_k - k/(2(k+1)), exp(283/140) < 8 < exp(49/20), and rank-7 holonomy collapse."
+    },
+    {
+      "time": "2026-11-28T19:39:29-07:00",
+      "agent": "lean-ordered-r4",
+      "target": "RealSuperRootBarrier",
+      "summary": "Proved 98-declaration RealSuperRootBarrier.lean: unique super-roots t_N in (3,4) and RealSchanuel => algebraic independence of (log t, t, ^2 t, ^3 t) with delta = 0."
     }
   ],
   "pruned_paths": [

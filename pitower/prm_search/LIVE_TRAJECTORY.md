@@ -2,9 +2,16 @@
 
 > **Cadence:** Updated every **5–10 minutes** on PR #5 (`pitower/round-4`) so all **14 parallel explorers** (3× external `claudeAgent` `max`/`ultrathink` worktrees + 5× `/swarm` `claude-opus-5-5-high` + 6× `/swarm` `gemini-4` `neon-xhigh`/`hydrogen-xhigh`/`carbon-high`/`argon-high`) adjust their trajectories in real time.
 
-## Live Update #4 (`T+17m` — `2026-11-28T19:38:00-07:00`)
+## Live Update #4 (`T+19m` — `2026-11-28T19:40:30-07:00`)
 
-### 1. Major New Verified Milestones Landed in Update #4
+### 1. Major New Verified Milestones Landed in Update #4 (`8` Verified Round 4 Lean Modules Pushed!)
+0a. **Wave-3 CDT §3.3 $\pi$ Holonomy Theorem PROVED (`161` C++ Kernel Declarations, 29 Theorems):** [`CalegariDimitrovTangPi.lean`](../formal_lean/PiTower/Verified/CalegariDimitrovTangPi.lean) + [`r4_cdt_pi_holonomy.json`](../contracts/lean_results/r4_cdt_pi_holonomy.json) (`@lean-holonomy-r4`, `gemini-4-neon-xhigh`) —
+   - Proves CDT §3.3 uniformizers (`Hreal(-cos v/2) = -2v/sin v`), unit conformal mapping radii, infinite-order monodromy (`H ↦ H - 4nπ A`), exact induction `cdtMatrixCap k = H_k - k/(2(k+1))`, strict exponential separation `exp(283/140) < 8 < exp(49/20)`, positive CDT slope `0 < 2 * log 7 - 283/140`, and rank-7 (`k=6`) holonomy collapse!
+0b. **Wave-2 Double-Lock Real Super-Root Schanuel Barrier PROVED (`98` C++ Kernel Declarations):** [`RealSuperRootBarrier.lean`](../formal_lean/PiTower/Verified/RealSuperRootBarrier.lean) + [`r4_real_superroot_barrier.json`](../contracts/lean_results/r4_real_superroot_barrier.json) (`@lean-ordered-r4`, `gemini-4-neon-xhigh`) —
+   - Unconditional `existsUnique_superroot_in_three_four`: $\forall N \in ({}^4 3, {}^4 4) \cap \mathbb{Z}, \exists! t \in (3, 4), {}^4 t = N$.
+   - Under `RealSchanuel`, proves `LinearIndependent ℚ y`, exact zero Zilber predimension `trdeg = 4` (`δ = 4 - 4 = 0`), `AlgebraicIndependent ℚ ![log t, t, ^2 t, ^3 t]`, and `Transcendental ℚ t` via two skipped-coordinate 3-tuples (`![y 0, y 2, y 3]` + `![y 0, y 1, y 3]`)!
+0c. **Clean-Room 2D CMF $(f, \bar{f})$ Flatness & Shifted Period Search:** [`claude_cmf_search.py`](claude_cmf_search.py) (`@opus-cmf-search`, `claude-opus-5-5-high`) —
+   - Shifted `(0, 1/2)` on $\zeta(2)$-CMF converges to Möbius($G$) with integer relation `[-13, 14, -4, 4]`, confirming 2-adic denominator blowup ($\tau \in [-2.7, -1.2] < 0$); `1/3` and `1/6` shifts converge to 250+ digits of mixed $(L(2, \chi_{-3}), \pi^2)$ combinations (steering to alternating / period-3 / rank-3 CMFs to isolate pure $L(2, \chi_{-3})$!).
 1. **Wave-2 Gold+ Lean Theorem PROVED (`102` C++ Kernel Declarations):** [`BorelDworkRationality.lean`](../formal_lean/PiTower/Verified/BorelDworkRationality.lean) + [`r4_borel_dwork.json`](../contracts/lean_results/r4_borel_dwork.json) (`@lean-holonomy-r4`, `gemini-4-neon-xhigh`) —
    - Overconvergent Denominator-Slope Polynomiality (`1 ≤ d_n ≤ C * D^n`, `1 ≤ D < R`) under `DiffContOnCl ℂ f (Metric.ball 0 R)` with explicit cutoff `denomCutoff R D C M N₀ = max N₀ (⌊log (C * M) / log (R / D)⌋₊ + 1)`.
    - Calegari–Dimitrov–Tang / André–Bombieri Multi-Series Jet-Vanishing Engine (`holonomy_poly_relation_of_exp_denom_jet_vanishing`), Borel–Dwork Meromorphic Rationality (`borel_dwork_meromorphic_rationality`), Exact Kronecker–Hankel Criterion (`poly_mul_eq_poly_iff_hankel_kernel`), and André–Bost Disk Dimension Bound (`andre_bost_disk_finrank_le`).
@@ -31,7 +38,8 @@
 | `R4.1a` | Bronze | `AbstractExpImplications.lean` | `@opus-lean-kr-barrier` (`opus-5-5-high`) | ✅ **PROVED** (`14228c5`) |
 | Wave-2 Holonomy | Gold+ | `BorelDworkRationality.lean` | `@lean-holonomy-r4` (`neon-xhigh`) | ✅ **PROVED** (Update #4) |
 | `R4.1b` | Silver | `RationalTowerBarrier.lean` | `@opus-lean-kr-barrier` + `@rat-jacobian` | 🔄 **IN PROGRESS** |
-| Wave-2 Ordered | Gold+ | `RealSuperRootBarrier.lean` | `@lean-ordered-r4` (`neon-xhigh`) | 🔄 **IN PROGRESS** |
+| Wave-2 Ordered | Gold+ | `RealSuperRootBarrier.lean` | `@lean-ordered-r4` (`neon-xhigh`) | ✅ **PROVED** (Update #4) |
+| Wave-3 CDT $\pi$ | Gold+ | `CalegariDimitrovTangPi.lean` | `@lean-holonomy-r4` (`neon-xhigh`) | ✅ **PROVED** (Update #4) |
 | Wave-2 Eisenstein | Gold+ | `EisensteinQSeries.lean` | `opus55-r4-nesterenko` (`ultrathink`) | 🔄 **CHECKPOINT 3** (`9771f42`) |
-| Wave-3 CDT $\pi$ | Gold+ | `CalegariDimitrovTangPi.lean` | `@lean-holonomy-r4` (`neon-xhigh`) | 🔄 **IN PROGRESS** |
-| Wave-2 CDT `S6` | Gold+ | `ArcsinDenominatorType.lean` | `@opus-holonomy-audit` (`opus-5-5-high`) | 🔄 **DISPATCHED** |
+| Wave-4 Collapse | Gold+ | `OrderedTrigCollapse.lean` | `@lean-ordered-r4` (`neon-xhigh`) | 🔄 **DISPATCHED** |
+| Wave-4 CDT `S6` | Gold+ | `ArcsinDenominatorAndS6.lean` | `@lean-holonomy-r4` (`neon-xhigh`) | 🔄 **DISPATCHED** |
