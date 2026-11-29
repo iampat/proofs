@@ -95,7 +95,13 @@
     "PiTower.EulerGeometricCubicGrid.log_alg_exists_algIndep_pow",
     "PiTower.EulerGeometricCubicGrid.euler_geometric_exists_algIndep_Icc_two_four",
     "PiTower.EulerGeometricCubicGrid.alternating_real_imag_pi_exists_algIndep",
-    "PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow"
+    "PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow",
+    "PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I",
+    "PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I_re_im",
+    "PiTower.CdtKoebeRankTwoHankel.o3_complex_log_one_sub_I_re",
+    "PiTower.IteratedExpGrowthWallClosure.prod_abs_sub_fin_eq_factorial",
+    "PiTower.IteratedExpGrowthWallClosure.sum_inv_factorial_mul_sub_factorial",
+    "PiTower.IteratedExpGrowthWallClosure.exists_eval_norm_ge_lagrange"
   ],
   "definition_names": [],
   "permitted_axioms": [

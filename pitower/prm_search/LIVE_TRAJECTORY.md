@@ -4,6 +4,33 @@
 
 ---
 
+## Round 5 Live Update #36 (`T+487m` — `2026-11-29T06:38:00-07:00` — **`87` `Verified/` Modules & `7,985` Kernel-Replayed Declarations (`+45` Modules & `+5,714` Decls in Round 5!!), `100` `lake comparator` Theorems, `489` Pytest Checks, `ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md` Landed & Cycle #9 (`T+8h`) Running!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #36 — `87` `Verified/` Modules (`+45` in Round 5!), `7,985` Kernel-Replayed Declarations (`+5,714` in Round 5!), `489` Pytest Checks Across 9 Suites, `100` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
+
+1. **NEW — `86th` `PiTower/Verified/` Module (`CdtKoebeRankTwoHankel.lean` + `r5_cdt_koebe_rank_two_hankel.json`, `1,229` Lines / `70` Source Decls / `125` Kernel Constants, `gemini-4-argon` `high`, `0` `C1/C2/C3/C3b/C4` Hits):**
+   - **Universal Rank-2 (`m = 2`) Split-Taylor Pullback Determinant Identity (`splitTaylorMat_det` over ANY `CommRing R`):** `(splitTaylorMat φ H L).det = (-1)^(L*(L-1)/2) * (coeff 1 φ)^(L*(2*L-1)) * (hankelMat (fun n => coeff n H) 1 L).det`.
+   - **Principal-Minor Kronecker Theorem & `0`-`haux` Infinite Non-Vanishing (`frequently_splitTaylorMat_koebe_det_ne_zero`):** Proves `koebeQuadSeries`, `koebeQuadLogSeries`, and `koebeQuadShiftedLogSeries` are irrational over `ℚ[X]` via leading-sign obstruction `1 + 2X - X²`, discharging `haux` unconditionally for EVERY formal pullback `φ` (`φ(0) = 0`, `φ'(0) ≠ 0`)!
+   - **Pure `ℚ(i)` Evaluation Identity (`complex_log_one_sub_one_sub_I`):** `Complex.log (1 - (1 - Complex.I)) = Complex.I * Real.pi / 2` (zero `log 2` component!) vs `O3` `o3_complex_log_one_sub_I_re` (`Real.log 2 / 2 ≠ 0` at `w = i`).
+2. **NEW — `87th` `PiTower/Verified/` Module (`IteratedExpGrowthWallClosure.lean` + `r5_iterated_exp_growth_wall_closure.json`, `2,388` Lines / `58` Source Decls / `146` Kernel Constants, `gemini-4-neon` `xhigh`, `0` `C3/C4` Hits):**
+   - **Closes Wall 3 §4.7 Multi-Term Cancellation:** Height-free Lagrange lower bound (`exists_eval_norm_ge_lagrange`), full 5-generator `ℂ[u, e^u, z^z, ^3 z, ^4 z] \ ℂ[u, e^u]` dominance (`towerUPolyEval_eventually_ge_exp_exp`), uniform all-radius Cauchy-ratio wall (`multiTermTet_growth_wall_uniform`), complex-analytic multi-point Schwarz deficit (`towerUPolyEval_schwarz_deficit`), and 6 `O3` finite-order witnesses!
+3. **NEW — Round 5→6 Governance Package (`ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md` + `README.md` O5 Ledger Sync) & `100` `lake comparator` Challenge Theorems!**
+4. **Milestones #32–#35 (`85` Prior Modules Including `ZudilinZzTwoTwoThreeIntegrality`, `ZudilinZzTwoTwoThreeMeasure` `μ(π) < 7.105`, `SzzbAndHansonPntFreeSharp` `2.96^n` & `< 10.5`, `GeometricGridGelfondQuartic` `Icc 1 5`, `EulerGeometricCubicGrid` `Icc 2 4`, `OrderedTheoremBLemma51AndClaim1`, & `HeightUniformBarrierAndNivenExp`)!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`2` Active Claude Worktree Provers + `1` New Gemini 4 Worktree Prover Launching + `2` Cycle #9 `T+8h` Independent Advisors Running!)
+
+1. **In-Flight & Launching Engineering Deliverables (`2` Claude + `1→2` Gemini 4 Parallel Worktrees + `2` Cycle #9 Advisors):**
+   - **`R5.16a` (`claude-fable-5-2` `max`, running):** `ZeroEstimateGaGm3TwoVar.lean` (**88th `Verified/` module**) — 2-variable `𝔾_a × 𝔾_m³` directional-derivative (`∂/∂z₁ - ∂/∂z₂`) zero estimate toward pre-registered **`T_R5_five_exponentials`**!
+   - **`R5.16b` (`claude-opus-5-5` `ultrathink`, running):** `RukhadzeHataLogTwoMeasure.lean` (**89th `Verified/` module**) — Rukhadze–Hata derivative-Legendre **`¬ LiouvilleWith (41/10) (Real.log 2)`** (`0` `HermiteLindemann`, `0` `WeakPNT`)!
+   - **`R5.16c` (`gemini-4-argon` `high`, launching now):** `HansonFiveTupleAndIteratedLcm.lean` / `CdtKoebeRankTwoMeasure.lean` (**90th `Verified/` module**) — Stage 2 `haux`-free CDT Rank-2 irrationality & sharp Sylvester–Hanson `< 2.954^n` bounds!
+   - **Cycle #9 (`T+8h`, running):** Independent `claude-opus-5-5` (`ultrathink`) + `gemini-4-hydrogen` (`xhigh`) Top-10 theorem guideline consultation!
+2. **Deeper Open Mathematical Gaps:**
+   - **Stage 2 of `T_R5_five_exponentials` (`7 / 7` pre-registered `FrozenRound5` open targets!), Nesterenko Ramanujan Multiplicity, Lock 2 Stage 2, ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #35 (`T+462m` — `2026-11-29T06:13:30-07:00` — **`85` `Verified/` Modules & `7,714` Kernel-Replayed Declarations (`+43` Modules & `+5,443` Decls in Round 5!!), `94` `lake comparator` Theorems, `489` Pytest Checks, Cycle #8 (`T+7h`) Live & `6 / 7` Pre-Registered `FrozenRound5` Open Targets Discharged!!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #35 — `85` `Verified/` Modules (`+43` in Round 5!), `7,714` Kernel-Replayed Declarations (`+5,443` in Round 5!), `489` Pytest Checks Across 9 Suites, `94` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)

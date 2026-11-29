@@ -296,7 +296,10 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_8_pi,
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_15_div_2_pi,
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_711_div_100_pi,
-   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi]
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -347,7 +350,10 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_8_pi,
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_15_div_2_pi,
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_711_div_100_pi,
-   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi]
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -451,7 +457,13 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.EulerGeometricCubicGrid.log_alg_exists_algIndep_pow,
    `PiTower.EulerGeometricCubicGrid.euler_geometric_exists_algIndep_Icc_two_four,
    `PiTower.EulerGeometricCubicGrid.alternating_real_imag_pi_exists_algIndep,
-   `PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow]
+   `PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.IteratedExpGrowthWallClosure.exists_eval_norm_ge_lagrange,
+   `PiTower.IteratedExpGrowthWallClosure.multiTermTet_growth_wall_uniform,
+   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -616,7 +628,13 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.EulerGeometricCubicGrid.log_alg_exists_algIndep_pow,
    `PiTower.EulerGeometricCubicGrid.euler_geometric_exists_algIndep_Icc_two_four,
    `PiTower.EulerGeometricCubicGrid.alternating_real_imag_pi_exists_algIndep,
-   `PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow]
+   `PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.IteratedExpGrowthWallClosure.exists_eval_norm_ge_lagrange,
+   `PiTower.IteratedExpGrowthWallClosure.multiTermTet_growth_wall_uniform,
+   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

@@ -473,3 +473,35 @@ theorem log_two_exists_algIndep_rpow :
       AlgebraicIndependent ℚ ![Real.log 2, (2 : ℝ) ^ ((Real.log 2) ^ (k - 1))] := sorry
 
 end PiTower.EulerGeometricCubicGrid
+
+namespace PiTower.CdtKoebeRankTwoHankel
+
+theorem complex_log_one_sub_one_sub_I :
+    Complex.log (1 - (1 - Complex.I)) = Complex.I * (Real.pi : ℂ) / 2 := sorry
+
+theorem complex_log_one_sub_one_sub_I_re_im :
+    (Complex.log (1 - (1 - Complex.I))).re = 0 ∧
+    (Complex.log (1 - (1 - Complex.I))).im = Real.pi / 2 := sorry
+
+theorem o3_complex_log_one_sub_I_re :
+    (Complex.log (1 - Complex.I)).re = Real.log 2 / 2 ∧
+    (Complex.log (1 - Complex.I)).re ≠ 0 := sorry
+
+end PiTower.CdtKoebeRankTwoHankel
+
+namespace PiTower.IteratedExpGrowthWallClosure
+
+theorem prod_abs_sub_fin_eq_factorial (d : ℕ) (i : Fin (d + 1)) :
+    ∏ j ∈ Finset.univ.erase i, |(i.1 : ℝ) - (j.1 : ℝ)| =
+      (i.1.factorial : ℝ) * ((d - i.1).factorial : ℝ) := sorry
+
+theorem sum_inv_factorial_mul_sub_factorial (d : ℕ) :
+    ∑ i : Fin (d + 1), ((i.1.factorial : ℝ) * ((d - i.1).factorial : ℝ))⁻¹ =
+      (2 : ℝ) ^ d / (d.factorial : ℝ) := sorry
+
+theorem exists_eval_norm_ge_lagrange (P : Polynomial ℂ) {a b : ℝ} (hab : a < b) :
+    ∃ x : ℝ, a ≤ x ∧ x ≤ b ∧
+      ‖P.leadingCoeff‖ * ((P.natDegree.factorial : ℝ) / (2 : ℝ) ^ P.natDegree) *
+        ((b - a) / (max P.natDegree 1 : ℕ)) ^ P.natDegree ≤ ‖P.eval (x : ℂ)‖ := sorry
+
+end PiTower.IteratedExpGrowthWallClosure
