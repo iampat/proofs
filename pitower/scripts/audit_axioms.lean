@@ -299,7 +299,9 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi,
    `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
    `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
-   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I]
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -353,7 +355,9 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi,
    `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
    `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
-   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I]
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -505,7 +509,9 @@ private def logMandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
-   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
 
 private def logStagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -634,7 +640,9 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
    `PiTower.IteratedExpGrowthWallClosure.exists_eval_norm_ge_lagrange,
    `PiTower.IteratedExpGrowthWallClosure.multiTermTet_growth_wall_uniform,
-   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit]
+   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

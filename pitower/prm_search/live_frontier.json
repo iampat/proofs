@@ -2,12 +2,12 @@
   "round": 5,
   "branch": "pitower/round-5",
   "base_main_sha": "98083fe",
-  "updated_at": "2026-11-29T07:06:30-07:00",
-  "milestone": 37,
-  "verified_lean_modules_repo": 87,
-  "audited_kernel_declarations": 7985,
+  "updated_at": "2026-11-29T07:11:30-07:00",
+  "milestone": 38,
+  "verified_lean_modules_repo": 88,
+  "audited_kernel_declarations": 8139,
   "pytest_checks_green": 489,
-  "comparator_challenge_theorems": 100,
+  "comparator_challenge_theorems": 103,
   "round5_freeze_tag": "freeze/pitower-round-5",
   "round5_frozen_targets_proved": "13/18 (7/7 canonical + 6/7 pre-registered Wave-11 open targets proved!)",
   "hourly_advisory_cycle": 9,
@@ -16,20 +16,20 @@
   "what_we_have_summary": {
     "round4_pr5_merged_to_main_green": true,
     "pr6_github_actions_gates_1_to_6_green_on_87_modules_7882be9": true,
-    "cycle_9_hourly_top10_guidelines_published": "Cycle #9 (T+8h) independent Claude Opus 5.5 (ultrathink) + Gemini 4 Hydrogen (xhigh) Top-10 rankings recorded in HOURLY_TOP10_GUIDELINES.md and steered to all active provers as guidelines (not an order)",
-    "r5_15c_cdt_koebe_rank_two_hankel_125_consts_landed": "86th Verified/ module: universal rank-2 splitTaylorMat_det, principal-minor Kronecker theorem, 0-haux frequently_splitTaylorMat_koebe_det_ne_zero, & log(1-(1-i)) = i*pi/2",
-    "r5_15d_iterated_exp_growth_wall_closure_146_consts_landed": "87th Verified/ module: Wall 3 Section 4.7 multi-term Lagrange lower bound, 5-generator infinite-order Cauchy-ratio & Schwarz-deficit walls",
-    "round5_discovery_report_and_purposes_round6_landed": "ROUND5_DISCOVERY_REPORT.md + purposes_round6.md authored & R6.1a 3-value family precision verified"
+    "r5_16b_rukhadze_hata_log_two_measure_154_consts_landed": "88th Verified/ module (pushing kernel declarations past 8,000 to 8,139!): Rukhadze-Hata (5,5,4) Lucas 10-window mu(log 2) < 41/10 & < 81/20 = 4.05 (0 C1/C2/C3b/C4 hits!)",
+    "cycle_9_hourly_top10_guidelines_published": "Cycle #9 (T+8h) independent Claude Opus 5.5 + Gemini 4 Hydrogen Top-10 rankings live in HOURLY_TOP10_GUIDELINES.md",
+    "r5_15c_cdt_koebe_rank_two_hankel_125_consts_landed": "86th Verified/ module: universal rank-2 splitTaylorMat_det, Kronecker theorem, & 0-haux frequently_splitTaylorMat_koebe_det_ne_zero",
+    "r5_15d_iterated_exp_growth_wall_closure_146_consts_landed": "87th Verified/ module: Wall 3 Section 4.7 multi-term Lagrange lower bound & 5-generator infinite-order walls"
   },
   "what_is_missing_right_now": {
     "active_wave13_worktree_provers": [
-      "R5.16a (claude-fable-5-2 max, running): ZeroEstimateGaGm3TwoVar.lean (88th Verified/ module — FiveExponentials Stage 1 toward T_R5_five_exponentials)",
-      "R5.16b (claude-opus-5-5 ultrathink, running): RukhadzeHataLogTwoMeasure.lean (89th Verified/ module — mu(log 2) < 41/10)",
-      "R5.16c (gemini-4-neon xhigh, running): HataZetaTwoPrimeWindowMeasure.lean (90th Verified/ module — PNT-free < 41/2 & Hata (8,6,7,7,8) < 8 / < 7.6 zeta(2) measures)",
-      "R5.16d (gemini-4-argon high, running): RamanujanDarbouxUniqueness.lean (91st Verified/ module — Nesterenko Lemma 3.1 Darboux & height-1 prime ideal uniqueness on Q[P,Q,R])"
+      "R5.16a (claude-fable-5-2 max, running): ZeroEstimateGaGm3TwoVar.lean (89th Verified/ module — FiveExponentials Stage 1)",
+      "R5.17a (claude-opus-5-5 ultrathink, running): FiveExpReductionAndObstruction.lean (90th Verified/ module — Normalized FiveExp reduction, torsion algebra & 2^pi v 2^(pi^2) corollaries)",
+      "R5.16c (gemini-4-neon xhigh, running): HataZetaTwoPrimeWindowMeasure.lean (91st Verified/ module — PNT-free < 41/2 & Hata (8,6,7,7,8) < 8 / < 7.6 zeta(2) measures)",
+      "R5.16d (gemini-4-argon high, running): RamanujanDarbouxUniqueness.lean (92nd Verified/ module — Nesterenko Lemma 3.1 Darboux & height-1 prime ideal uniqueness on Q[P,Q,R])"
     ],
     "deeper_open_mathematical_gaps": [
-      "Stage 2 of T_R5_five_exponentials (7/7 pre-registered Wave-11 targets!) & 0-haux CDT Rank-2 Siegel-Jensen measure",
+      "Final Stage-2 M(s) glue discharging T_R5_five_exponentials (7/7 pre-registered Wave-11 targets!) & 0-haux CDT Rank-2 Siegel-Jensen measure",
       "Lock 2 Hyperreal Stage 2 (OrderedExpBarrierTheoremB) & Nesterenko O(D^4) modular multiplicity",
       "Primary open problem ^4 pi notin Z (T_R5_4d) & Catalan G notin Q"
     ]

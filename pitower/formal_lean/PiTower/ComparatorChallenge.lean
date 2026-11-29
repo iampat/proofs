@@ -505,3 +505,17 @@ theorem exists_eval_norm_ge_lagrange (P : Polynomial ℂ) {a b : ℝ} (hab : a <
         ((b - a) / (max P.natDegree 1 : ℕ)) ^ P.natDegree ≤ ‖P.eval (x : ℂ)‖ := sorry
 
 end PiTower.IteratedExpGrowthWallClosure
+
+namespace PiTower.RukhadzeHataLogTwoMeasure
+
+theorem not_liouvilleWith_41_div_10_log_two :
+    ¬ LiouvilleWith ((41 : ℝ) / 10) (Real.log 2) := sorry
+
+theorem not_liouvilleWith_81_div_20_log_two :
+    ¬ LiouvilleWith ((81 : ℝ) / 20) (Real.log 2) := sorry
+
+theorem o3_log_three_scheme_diverges (Λ : ℝ) (hΛ : 3 ≤ Λ) :
+    1 < (2 : ℝ) ^ 6 * Real.exp Λ *
+      ((2 : ℝ) ^ 4 * (393 / 1000 : ℝ) ^ 5 * (607 / 1000 : ℝ) ^ 5 / (1 + 2 * (393 / 1000 : ℝ)) ^ 4) := sorry
+
+end PiTower.RukhadzeHataLogTwoMeasure
