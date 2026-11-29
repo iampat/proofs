@@ -167,7 +167,17 @@
     "PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_twelve_div_five_four_not_int",
     "PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_five_div_two_four_not_int",
     "PiTower.MoonshotFiveHalvesTowerNonIntegrality.frozen_tetration_five_div_two_four_not_int",
-    "PiTower.MoonshotFiveHalvesTowerNonIntegrality.o3_tetration_three_four_is_int"
+    "PiTower.MoonshotFiveHalvesTowerNonIntegrality.o3_tetration_three_four_is_int",
+    "PiTower.GaGm3IrreducibleWeightedReduction.multiset_sum_map_le_sum_map",
+    "PiTower.GaGm3IrreducibleWeightedReduction.exists_lt_of_multiset_sum_lt",
+    "PiTower.GaGm3IrreducibleWeightedReduction.scale_T_quarter_bound",
+    "PiTower.GaGm3TranslationAndStabilizer.torus12_injective_on_int_grid",
+    "PiTower.GaGm3TranslationAndStabilizer.o3_torus12_tau_rational",
+    "PiTower.GaGm3TranslationAndStabilizer.o3_torus12_ab_dependent",
+    "PiTower.GaGm3BigradedHilbertAndDescent.sum_choose_succ_mul",
+    "PiTower.GaGm3BigradedHilbertAndDescent.two_var_bound_superadditive",
+    "PiTower.GaGm3BigradedHilbertAndDescent.x0x3_scale_arith",
+    "PiTower.GaGm3BigradedHilbertAndDescent.scale_rank_gt"
   ],
   "definition_names": [],
   "permitted_axioms": [

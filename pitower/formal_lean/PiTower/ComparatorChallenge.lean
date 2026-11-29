@@ -845,3 +845,54 @@ theorem o3_tetration_three_four_is_int :
       ∃ k : ℤ, PiTower.tetration (3 : ℝ) 4 = (k : ℝ) := sorry
 
 end PiTower.MoonshotFiveHalvesTowerNonIntegrality
+
+namespace PiTower.GaGm3IrreducibleWeightedReduction
+
+theorem multiset_sum_map_le_sum_map {α : Type*} (s : Multiset α) {f g : α → ℕ}
+    (h : ∀ x ∈ s, g x ≤ f x) : (s.map g).sum ≤ (s.map f).sum := sorry
+
+theorem exists_lt_of_multiset_sum_lt {α : Type*} {s : Multiset α} {f g : α → ℕ}
+    (h : (s.map f).sum < (s.map g).sum) : ∃ x ∈ s, f x < g x := sorry
+
+theorem scale_T_quarter_bound {N : ℕ} (hN : 2 ≤ N) : 4 * (N ^ 7 + 1) ≤ N ^ 18 := sorry
+
+end PiTower.GaGm3IrreducibleWeightedReduction
+
+namespace PiTower.GaGm3TranslationAndStabilizer
+
+theorem torus12_injective_on_int_grid {a b τ : ℂ} (hab : LinearIndependent ℚ ![a, b])
+    (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ)) :
+    Function.Injective (fun k : ℤ × ℤ =>
+      (Complex.exp (a * ((k.1 : ℂ) + (k.2 : ℂ) * τ)),
+       Complex.exp (b * ((k.1 : ℂ) + (k.2 : ℂ) * τ)))) := sorry
+
+theorem o3_torus12_tau_rational (a b : ℂ) :
+    ¬ Function.Injective (fun k : ℤ × ℤ =>
+      (Complex.exp (a * ((k.1 : ℂ) + (k.2 : ℂ) * 1)),
+       Complex.exp (b * ((k.1 : ℂ) + (k.2 : ℂ) * 1)))) := sorry
+
+theorem o3_torus12_ab_dependent (τ : ℂ) :
+    ¬ Function.Injective (fun k : ℤ × ℤ =>
+      (Complex.exp (2 * Real.pi * Complex.I * ((k.1 : ℂ) + (k.2 : ℂ) * τ)),
+        Complex.exp (4 * Real.pi * Complex.I * ((k.1 : ℂ) + (k.2 : ℂ) * τ)))) := sorry
+
+end PiTower.GaGm3TranslationAndStabilizer
+
+namespace PiTower.GaGm3BigradedHilbertAndDescent
+
+theorem sum_choose_succ_mul {M : Type*} [CommSemiring M] (a b : ℕ → M) (n : ℕ) :
+    ∑ k ∈ Finset.range (n + 1), n.choose k • (a (n - k + 1) * b k) +
+        ∑ k ∈ Finset.range (n + 1), n.choose k • (a (n - k) * b (k + 1)) =
+      ∑ k ∈ Finset.range (n + 1 + 1), (n + 1).choose k • (a (n + 1 - k) * b k) := sorry
+
+theorem two_var_bound_superadditive (S q₀ q₃ a₀ a₃ : ℕ) :
+    (2 * q₀ * q₃ + q₀ + S * q₃) + (2 * a₀ * a₃ + a₀ + S * a₃) ≤
+      2 * (q₀ + a₀) * (q₃ + a₃) + (q₀ + a₀) + S * (q₃ + a₃) := sorry
+
+theorem x0x3_scale_arith {N : ℕ} (hN : 2 ≤ N) :
+    2 * N ^ 18 * N ^ 7 + N ^ 18 + N ^ 11 * N ^ 7 < N ^ 11 * N ^ 18 := sorry
+
+theorem scale_rank_gt {N : ℕ} (hN : 2 ≤ N) :
+    (N ^ 18 + 1) * (N ^ 7 + 1) ^ 2 < 2 * ((N ^ 18 + N ^ 19) * N ^ 19) := sorry
+
+end PiTower.GaGm3BigradedHilbertAndDescent

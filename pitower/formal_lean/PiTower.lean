@@ -105,3 +105,6 @@ import PiTower.Verified.MoonshotRationalTowerGaloisAndBounds
 import PiTower.Verified.MoonshotStructuralRankAndUniversalLock4c
 import PiTower.Verified.MoonshotTrillionDenomAndSuperExpRationals
 import PiTower.Verified.MoonshotFiveHalvesTowerNonIntegrality
+import PiTower.Verified.GaGm3IrreducibleWeightedReduction
+import PiTower.Verified.GaGm3TranslationAndStabilizer
+import PiTower.Verified.GaGm3BigradedHilbertAndDescent
