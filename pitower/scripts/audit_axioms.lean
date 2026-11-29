@@ -322,7 +322,11 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent,
    `PiTower.PiTowerTrdegTwo.two_le_trdeg_piTowerSet,
    `PiTower.PiTowerTrdegTwo.two_le_trdeg_field_piTowerSet,
-   `PiTower.AsymmetricGelfondAndBarrierLw.gelfond_criterion_asymmetric]
+   `PiTower.AsymmetricGelfondAndBarrierLw.gelfond_criterion_asymmetric,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_le_three_pow,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_mul_50_pow_le_149_pow,
+   `PiTower.HansonConstantFreeLcm.cdtRank7Denom_le_pow15,
+   `PiTower.HansonConstantFreeLcm.chebAlt30_dvd_lcmUpto]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
