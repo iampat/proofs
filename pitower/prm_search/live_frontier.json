@@ -1,28 +1,29 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T21:06:00-07:00",
-  "milestone": 12,
+  "updated_at": "2026-11-28T21:26:30-07:00",
+  "milestone": 13,
   "frozen_lean_targets_completed": "5/5",
   "verified_lean_modules_round4": 18,
   "total_verified_lean_modules_repo": 41,
+  "audited_kernel_declarations": 2221,
   "proved_theorems_round4": 285,
   "what_we_have_summary": {
+    "gate5_full_41_module_2221_decl_kernel_replay_passed_under_60s": true,
     "lean_all_18_modules_wired_and_built": true,
-    "pillar_1a_ordered_four_point_predim_proved": true,
-    "pillar_1b_disjunctive_and_nesterenko_towers_proved": true,
-    "pillar_2_holonomy_pullback_s2_s3_s4_proved": true,
-    "fable_wz_cmf_order_120_group_and_zeta3_hidden_transform_integrated": true,
-    "fable_diophantine_suite_completed_and_verified": true
+    "cdt_thm_2_6_functional_reproduces_24781_22_0724_19_7439": true,
+    "wz_cmf_zeta3_bailey_s5_orbit_and_7f6_positive_series_integrated": true
   },
   "what_is_missing_right_now": {
-    "in_flight_think_bigger_deliverables": [
-      "Pillar 3 (fable52-r4-big-conformal-holonomy-003): conformal_holonomy_optimizer.py (slit-avoiding conformal maps inside CDT §5 holonomy inequality)"
+    "in_flight_refreshed_claude_and_swarm_deliverables": [
+      "opus55-r4-cdt-s5-cauchy-004 (ultrathink): HolonomyCauchyAndVandermonde.lean (19th Round 4 Lean module: Cauchy sphere pullback + Schwarz vanishing + roots-of-unity Vandermonde S5 spine)",
+      "fable52-r4-double-lock-laurent-004 (max): double_lock_laurent_probe.py + DOUBLE_LOCK_LAURENT_TRANSCENDENCE.md (rank-4 coupled i*pi + tower Laurent determinants & Waldschmidt subgroup trdeg bounds)",
+      "fable52-r4-big-conformal-holonomy-003 (max) + @hydrogen-conformal-r4: conformal/strip/Koebe-4^(1/d) holonomy optimizers for pi, L(2, chi_-3), and Catalan G"
     ],
     "deeper_open_mathematical_gaps": [
-      "Primary open problem ^4 pi notin Z: requires a coupled real-order + complex-periodic (Double-Lock / T_trig) transcendence mechanism beyond uncoupled real-closed ELA + SC_<=4",
-      "CDT 2025 Subgoal S5 in Lean 4: complex-analytic Poisson-Jensen + Fekete-Szego Vandermonde potential bound (S1, S2, S3, S4-Pullback, S6 are now ALL formalized in Verified/)",
-      "Catalan G irrationality: hypergeometric WZ-CMFs top out at c0/c2 = 0.261 < 1 and Sun 2026 Wachs residual stays >= +0.37*B^2 > 0; requires multi-cut holonomy"
+      "Primary open problem ^4 pi notin Z: closing the analytic zero-estimate/multiplicity gap in the coupled Double-Lock (i*pi + real tower) determinant beyond Waldschmidt subgroup thresholds",
+      "Full continuous boundary-integral Poisson-Jensen / subharmonic Fekete-Szego form of CDT S5 in Lean 4",
+      "Catalan G irrationality: multi-cut modular/elliptic uniformization beyond rank-3 hypergeometric CMFs (c0/c2 <= 0.261 < 1)"
     ]
   }
 }

@@ -49,6 +49,40 @@ instance : MonadEnv (ReaderT Environment Id) where
 private def collectDeclAxioms (env : Environment) (declName : Name) : Array Name :=
   Id.run <| ReaderT.run (Lean.collectAxioms declName) env
 
+/-- Single-pass $O(|V| + |E|)$ axiom reachability walk across all `roots` sharing one `visited` set
+    (mathematically identical to `⋃ d ∈ roots, Lean.collectAxioms d`, avoiding 2,200x re-traversals of Mathlib). -/
+private def collectAxiomsUnion (env : Environment) (roots : Array Name) : Array Name := Id.run do
+  let mut visited : NameSet := {}
+  let mut axioms : Array Name := #[]
+  let mut worklist : Array Name := roots
+  while _ : worklist.size > 0 do
+    let c := worklist.back!
+    worklist := worklist.pop
+    if !visited.contains c then
+      visited := visited.insert c
+      match env.find? c with
+      | some (.axiomInfo _) => axioms := axioms.push c
+      | some (.defnInfo v) =>
+        worklist := v.type.getUsedConstants.foldl Array.push worklist
+        worklist := v.value.getUsedConstants.foldl Array.push worklist
+      | some (.thmInfo v) =>
+        worklist := v.type.getUsedConstants.foldl Array.push worklist
+        worklist := v.value.getUsedConstants.foldl Array.push worklist
+      | some (.opaqueInfo v) =>
+        worklist := v.type.getUsedConstants.foldl Array.push worklist
+        worklist := v.value.getUsedConstants.foldl Array.push worklist
+      | some (.quotInfo _) => pure ()
+      | some (.ctorInfo v) =>
+        worklist := v.type.getUsedConstants.foldl Array.push worklist
+      | some (.recInfo v) =>
+        worklist := v.type.getUsedConstants.foldl Array.push worklist
+      | some (.inductInfo v) =>
+        worklist := v.type.getUsedConstants.foldl Array.push worklist
+        for ctor in v.ctors do
+          worklist := worklist.push ctor
+      | none => pure ()
+  return axioms
+
 private def allowedAxioms : List Name :=
   [``propext, ``Classical.choice, ``Quot.sound]
 
@@ -158,6 +192,7 @@ def runAudit : IO Unit := do
   -- Module-indexed `collectAxioms` + declaration kind/safety audit + gather constants for C++ kernel replay
   let verifiedIdxSet : Std.HashSet ModuleIdx := Std.HashSet.ofArray verifiedModIndices
   let mut auditedCount : Nat := 0
+  let mut verifiedDeclList : Array (Name × Name) := #[]
   let mut badDecls : Array String := #[]
   let mut toReplay : Std.HashMap Name ConstantInfo := {}
   for modIdx in allPiTowerModIndices do
@@ -182,10 +217,15 @@ def runAudit : IO Unit := do
 
       if verifiedIdxSet.contains modIdx then
         auditedCount := auditedCount + 1
-        let axs := collectDeclAxioms env declName
-        for ax in axs do
-          if !allowedAxioms.contains ax then
-            badDecls := badDecls.push s!"{declName} (in {mName}) uses forbidden axiom `{ax}`"
+        verifiedDeclList := verifiedDeclList.push (declName, mName)
+
+  let reachableAxioms := collectAxiomsUnion env (verifiedDeclList.map Prod.fst)
+  if reachableAxioms.any (fun ax => !allowedAxioms.contains ax) then
+    for (declName, mName) in verifiedDeclList do
+      let axs := collectDeclAxioms env declName
+      for ax in axs do
+        if !allowedAxioms.contains ax then
+          badDecls := badDecls.push s!"{declName} (in {mName}) uses forbidden axiom `{ax}`"
 
   if auditedCount == 0 then
     failAudit "Audited declaration count across PiTower.Verified.* is 0"
@@ -204,22 +244,25 @@ def runAudit : IO Unit := do
       match cInfo, baseInfo with
       | .thmInfo cThm, .thmInfo bThm =>
         if cThm.levelParams == bThm.levelParams then
-          match Kernel.isDefEq baseEnv {} cThm.type bThm.type with
-          | .ok true => pure () -- benign realized Mathlib equation lemma already verified in `baseEnv`
-          | _ => failAudit s!"PiTower theorem `{declName}` collides with external declaration of different type"
+          if cThm.type == bThm.type then
+            pure () -- exact syntactic match on benign realized Mathlib equation lemma
+          else
+            match Kernel.isDefEq baseEnv {} cThm.type bThm.type with
+            | .ok true => pure () -- benign realized Mathlib equation lemma already verified in `baseEnv`
+            | _ => failAudit s!"PiTower theorem `{declName}` collides with external declaration of different type"
         else
           failAudit s!"PiTower theorem `{declName}` collides with external declaration of different universe parameters"
       | _, _ =>
         failAudit s!"PiTower declaration `{declName}` collides with an external base-environment declaration"
 
   let mut kEnv := baseEnv.toKernelEnv
+  let mut replayedNames : Std.HashSet Name := {}
   for modIdx in allPiTowerModIndices do
     let mName := modNames[modIdx.toNat]!
-    let curEnv := Environment.ofKernelEnv kEnv
     let mut modReplay : Std.HashMap Name ConstantInfo := {}
     for cInfo in env.header.moduleData[modIdx.toNat]!.constants do
       let declName := cInfo.name
-      if toReplay.contains declName && (curEnv.find? declName).isNone then
+      if toReplay.contains declName && !replayedNames.contains declName && (baseEnv.find? declName).isNone then
         modReplay := modReplay.insert declName cInfo
     if !modReplay.isEmpty then
       kEnv ←
@@ -227,6 +270,8 @@ def runAudit : IO Unit := do
           Lean.Kernel.Environment.replay modReplay kEnv
         catch ex =>
           failAudit s!"C++ Kernel Replay (`Lean.Kernel.Environment.replay`) REJECTED `{mName}`: {ex.toString}"
+      for (n, _) in modReplay do
+        replayedNames := replayedNames.insert n
   let replayedEnv := Environment.ofKernelEnv kEnv
 
   -- Canonical O1 & O3 manifest check when `../contracts/frozen_round3.json` exists

@@ -1394,6 +1394,14 @@ def characteristic_roots(ray: Ray, order: int, dps: int = 60, **kw: object) -> l
 # nu_p depends only on the brick data and is evaluated exactly below; nu_p > 0 is a
 # "prime-window elimination" (p divides the whole form), nu_p < 0 a genuine denominator.
 
+class WindowPrimeError(ArithmeticError):
+    """The sampling prime violates ``p^2 > extent`` (or is ramified): the window law does not apply.
+
+    Deliberately NOT a ``ValueError``: cell evaluators treat ``ValueError`` as "degenerate
+    kernel at n = 0, nothing is divisible", and a too-small prime must fail loudly instead.
+    """
+
+
 def primes_upto(n: int) -> list[int]:
     if n < 2:
         return []
@@ -1577,8 +1585,8 @@ def window_value_at(ray: Ray, x: Fraction, p: int) -> int:
     """``nu_p`` at ``n = round(x p)`` (a sample of the limiting window function)."""
     n = int(round(x * p))
     wd = window_data(ray, n)
-    if p * p <= wd.extent:
-        raise ValueError("sampling prime too small for this x")
+    if p * p <= wd.extent or wd.modulus % p == 0:
+        raise WindowPrimeError("sampling prime too small (or ramified) for this x")
     return window_valuations(wd, [p])[p]
 
 
@@ -1687,7 +1695,7 @@ def window_cells(ray: Ray, x_max: int = 3, p_min: int = 2003, safety: int = 8) -
             try:
                 v = window_value_at(ray, (lo + hi) / 2, p)
             except ValueError:
-                v = 0  # p exceeds every linear factor value
+                v = 0  # degenerate kernel (n = 0 at this x): no factor is divisible by p
             cells.append((lo, hi, v))
         out[res] = cells
     return out
@@ -2195,7 +2203,7 @@ def orbit_value_at(direction: Sequence[int], reps: Sequence[Vec5], x: Fraction, 
         ray = ray_zeta2_beukers(*y)
         wd = window_data(ray, n)
         if p * p <= wd.extent:
-            raise ValueError("sampling prime too small")
+            raise WindowPrimeError("sampling prime too small")
         val = window_valuations(wd, [p])[p] + base - sum((v * n) // p for v in y)
         best = val if best is None else max(best, val)
     return best
@@ -2493,9 +2501,9 @@ def representation_value(rep: Representation, n: int, p: int) -> int:
     """Valuation lower bound for the target form through one representation."""
     wd = window_data(rep.ray, n)
     if p * p <= max(wd.extent, rep.max_argument(n)):
-        raise ValueError("prime too small for the window law")
+        raise WindowPrimeError("prime too small for the window law")
     if wd.modulus % p == 0:
-        raise ValueError("ramified prime")
+        raise WindowPrimeError("ramified prime")
     return window_valuations(wd, [p])[p] + rep.vp_constant(n, p)
 
 
@@ -2510,7 +2518,7 @@ def _reps_cell_worker(args: tuple) -> tuple[Fraction, Fraction, int]:
     try:
         return lo, hi, orbit_bound(reps, n, p)
     except ValueError:
-        return lo, hi, 0
+        return lo, hi, 0  # degenerate kernels at n = 0: no factor is divisible by p
 
 
 def representation_breakpoints(reps: Sequence[Representation], x_max: int) -> list[Fraction]:
@@ -2873,3 +2881,237 @@ def ray_zeta3_deriv6(n1: int, n2: int, b1: int, m1: int, b2: int, m2: int, name:
         kind="deriv",
         start=(mpq(1), mpq(0)),
     )
+
+
+# --------------------------------------------------------------------------------------
+# Section 16: zeta(3) kernels as Barnes integrals and their transformation orbit
+# --------------------------------------------------------------------------------------
+#
+# A balanced derivative kernel is the residue sum of a Barnes integral
+#
+#   J(L; R; D) = (1/2 pi i) int  prod_{i=1}^4 Gamma(L_i + s) Gamma(R - s) Gamma(-s)
+#                                / [Gamma(D_1 + s) Gamma(D_2 + s)] ds,   D_1 + D_2 = sum L_i + R,
+#
+# namely J = -/+ sum_{s >= 0} K'(s) with
+#   K(s) = prod Gamma(L_i + s) / [Gamma(1 + s) Gamma(1 + s - R) Gamma(D_1 + s) Gamma(D_2 + s)].
+#
+# Bailey's formula identifies J with a very-well-poised 7F6(1): with b, c, d = three of the
+# L_i, 1 + a - e - f = the fourth ("special") one, R = 1 + a - b - c - d and
+# D = (1 + a - e, 1 + a - f),
+#
+#   J(K) / N(K, j) = W(a; b, c, d, e, f),     N(K, j) = prod_i Gamma(L_i) prod_{i != j} Gamma(R + L_i),
+#
+# where W is symmetric in (b, c, d, e, f).  Choosing another pair for (e, f) gives another
+# kernel K' with J(K)/N(K, j) = J(K')/N(K', j'); choosing another special index j on the same
+# kernel links different 7F6's.  Along a ray L_i = l_i n + 1, R = r n, D_i = d_i n + 2, so
+# every Gamma value is a factorial (l n)! and the cocycle is a ratio of factorials - exactly
+# what `Representation` / `orbit_law` consume.  Every edge used is re-verified exactly on
+# the engine's linear forms (`zeta3_orbit(..., verify_ns=...)`); nothing is taken on trust.
+
+Zeta3Kernel = tuple[tuple[int, int, int, int], int, tuple[int, int]]
+
+
+def zeta3_kernel_normalise(l: Sequence[int], r: int, d: Sequence[int]) -> Zeta3Kernel:
+    """Canonical slopes ``(sorted L, R >= 0, sorted D)``; ``R < 0`` is undone by ``s -> s + R``."""
+    ll = list(l)
+    dd = list(d)
+    if r < 0:
+        ll = [x + r for x in ll]
+        dd = [x + r for x in dd]
+        r = -r
+    return tuple(sorted(ll)), r, tuple(sorted(dd))
+
+
+def zeta3_kernel_from_deriv6(n1: int, n2: int, b1: int, m1: int, b2: int, m2: int) -> Zeta3Kernel:
+    """Barnes slopes of the balanced derivative kernel ``(n1, n2; b1, m1; b2, m2)``."""
+    if n1 + n2 != m1 + m2:
+        raise ValueError("only balanced kernels (n1 + n2 = m1 + m2) are Barnes integrals of this type")
+    if n1 > n2:
+        n1, n2 = n2, n1
+    return zeta3_kernel_normalise((n1, n1, n1 + b1, n1 + b2), n2 - n1, (n1 + b1 + m1, n1 + b2 + m2))
+
+
+def zeta3_kernel_bricks(kernel: Zeta3Kernel) -> tuple[Ray, tuple, tuple] | None:
+    """One valid brick bracketing of ``K``: ``(ray, num, den)`` with ``R_brick = K num!/den!``.
+
+    ``K`` has double zeros exactly at ``s = -1, ..., -min(L_i) + 1``, so the derivative sum
+    may start at ``s = -min(l) n`` (as close to the poles as possible, which keeps the
+    harmonic ranges and hence the provable denominators minimal).
+    """
+    l, r, d = kernel
+    if min(l) < 0 or r < 0:
+        return None
+    import itertools
+
+    for p, q in itertools.permutations(range(4), 2):
+        rest = [i for i in range(4) if i not in (p, q)]
+        for c, e in (rest, rest[::-1]):
+            m1 = d[0] - l[c]
+            m2 = d[1] - l[e]
+            if m1 < 0 or m2 < 0:
+                continue
+            za, zb = l[p], l[q] + r
+            if za + zb > m1 + m2:
+                continue
+            ray = Ray(
+                f"zeta3-barnes(l={l},r={r},d={d})",
+                "zeta3",
+                (num_brick(1, 0, 0, za), num_brick(1, -r, 0, zb), den_brick(1, l[c], 0, m1), den_brick(1, l[e], 0, m2)),
+                kind="deriv",
+                start=(mpq(0), mpq(-min(l))),
+            )
+            return ray, ((m1, 0), (m2, 0)), ((za, 0), (zb, 0))
+    return None
+
+
+def zeta3_kernel_neighbours(kernel: Zeta3Kernel) -> list[tuple[Zeta3Kernel, list[int], list[int]]]:
+    """Edges ``(K', num, den)`` with ``J(K) = J(K') prod (num n)! / prod (den n)!``."""
+    import itertools
+
+    l, r, d = kernel
+    out = []
+    for j in range(4):
+        three = [l[i] for i in range(4) if i != j]
+        a = r + sum(three)  # slope of a (constant part 2)
+        five = three + [a - d[0], a - d[1]]  # slopes of b, c, d, e, f (constant part 1)
+        if min(five) < 0:
+            continue
+        n_here = list(l) + [r + x for x in three]
+        for pair in itertools.combinations(range(5), 2):
+            others = [five[i] for i in range(5) if i not in pair]
+            l2 = others + [a - five[pair[0]] - five[pair[1]]]
+            r2 = a - sum(others)
+            d2 = [a - five[pair[0]], a - five[pair[1]]]
+            n_there = l2 + [r2 + x for x in others]
+            if min(n_there) < 0:
+                continue  # a Gamma factor of the 7F6 normalisation would be singular
+            out.append((zeta3_kernel_normalise(l2, r2, d2), n_here, n_there))
+    return out
+
+
+def _cancel(num: list[int], den: list[int]) -> tuple[list[int], list[int]]:
+    from collections import Counter
+
+    cn, cd = Counter(num), Counter(den)
+    common = cn & cd
+    return sorted((cn - common).elements()), sorted((cd - common).elements())
+
+
+def zeta3_orbit(kernel: Zeta3Kernel, verify_ns: Sequence[int] = (1, 2), max_size: int = 4000) -> list[Representation]:
+    """All kernels reachable from ``kernel`` by Bailey / S5 edges, as verified representations.
+
+    Each returned representation satisfies ``form(base) = +- C(n) form(rep.ray)`` exactly for
+    every ``n`` in ``verify_ns`` (edges that fail the exact check are discarded, so a wrong
+    formula can never enter an orbit law).
+    """
+    base = zeta3_kernel_bricks(kernel)
+    if base is None:
+        raise ValueError("base kernel has no valid brick bracketing")
+    base_ray, base_num, base_den = base
+    base_forms = {n: two_term_form(base_ray, n) for n in verify_ns}
+    reps: dict[Zeta3Kernel, Representation] = {}
+    cocycle: dict[Zeta3Kernel, tuple[list[int], list[int]]] = {kernel: ([], [])}
+    frontier = [kernel]
+    while frontier and len(cocycle) < max_size:
+        nxt = []
+        for k in frontier:
+            num_k, den_k = cocycle[k]
+            for k2, n_here, n_there in zeta3_kernel_neighbours(k):
+                if k2 in cocycle:
+                    continue
+                cocycle[k2] = _cancel(num_k + n_here, den_k + n_there)
+                nxt.append(k2)
+        frontier = nxt
+    for k, (num, den) in cocycle.items():
+        br = zeta3_kernel_bricks(k)
+        if br is None:
+            continue
+        ray, k_num, k_den = br
+        fnum, fden = _cancel(
+            [s for s, _ in base_num] + [s for s, _ in k_den] + num,
+            [s for s, _ in base_den] + [s for s, _ in k_num] + den,
+        )
+        rep = Representation(ray, tuple((s, 0) for s in fnum), tuple((s, 0) for s in fden), f"barnes{k}")
+        ok = True
+        for n in verify_ns:
+            try:
+                q, p = two_term_form(ray, n)
+            except (ArithmeticError, ValueError, ZeroDivisionError):
+                ok = False
+                break
+            c = rep.constant(n)
+            q0, p0 = base_forms[n]
+            if (q0, p0) != (c * q, c * p) and (q0, p0) != (-c * q, -c * p):
+                ok = False
+                break
+        if ok:
+            reps[k] = rep
+    return list(reps.values())
+
+
+def zeta3_vwp_representation(kernel: Zeta3Kernel, verify_ns: Sequence[int] = (1, 2)) -> Representation | None:
+    """The very-well-poised 7F6(1) *positive* series with the same value as a Barnes kernel.
+
+    With (a; b, c, d, e, f) attached to ``kernel`` and a special index j as in the section
+    header, Bailey's formula reads
+    ``J(K) = N(K, j) / prod_y Gamma(y) * sum_{mu >= 0} T(mu)``,
+    ``T(mu) = (2 mu + a) (mu + 1)_{a-1} prod_{y in {b,c,d,e,f}} 1 / (mu + y)_{a+1-2y}``.
+    All terms are positive, so this representation gives the decay of the forms rigorously
+    (Laplace).  The identity is re-verified exactly on the engine's forms for ``verify_ns``;
+    ``None`` is returned if no special index yields a valid, verified series.
+    """
+    base = zeta3_kernel_bricks(kernel)
+    if base is None:
+        return None
+    base_ray, base_num, base_den = base
+    l, r, d = kernel
+    for j in range(4):
+        three = [l[i] for i in range(4) if i != j]
+        a = r + sum(three)
+        five = three + [a - d[0], a - d[1]]
+        if min(five) < 0 or any(a - 2 * y < 0 for y in five):
+            continue
+        bricks = [num_brick(1, Fraction(a, 2), 1, 0), num_brick(1, 0, 1, a)]
+        for y in five:
+            bricks.append(den_brick(1, y, 0, a - 2 * y))
+        ray = Ray(f"zeta3-vwp(a={a};{sorted(five)})", "zeta3", tuple(bricks), kind="plain", start=(mpq(0), mpq(0)), scale=mpq(2))
+        n_slopes = list(l) + [r + x for x in three]
+        fnum = [(s, 0) for s, _ in base_num] + [(s, 0) for s in n_slopes] + [(a, 1)]
+        fden = [(s, 0) for s, _ in base_den] + [(y, 0) for y in five] + [(a - 2 * y, 0) for y in five]
+        rep = Representation(ray, tuple(fnum), tuple(fden), f"vwp7F6(a={a};{sorted(five)})")
+        ok = True
+        for n in verify_ns:
+            try:
+                q, p = two_term_form(ray, n)
+                q0, p0 = two_term_form(base_ray, n)
+            except (ArithmeticError, ValueError, ZeroDivisionError):
+                ok = False
+                break
+            c = rep.constant(n)
+            if (q0, p0) != (c * q, c * p) and (q0, p0) != (-c * q, -c * p):
+                ok = False
+                break
+        if ok:
+            return rep
+    return None
+
+
+def factorial_ratio_rate(rep: Representation, dps: int = 110) -> "mp.iv.mpf":
+    """``lim (1/n) log C(n)`` for a balanced ratio of factorials (interval enclosure)."""
+    if sum(s for s, _ in rep.fact_num) != sum(s for s, _ in rep.fact_den):
+        raise ValueError("factorial ratio is not balanced: it grows like n log n")
+    mp.iv.dps = dps
+    tot = mp.iv.mpf(0)
+    for sign, group in ((1, rep.fact_num), (-1, rep.fact_den)):
+        for s, _ in group:
+            if s > 0:
+                tot += sign * s * mp.iv.log(mp.iv.mpf(s))
+    return tot
+
+
+def certified_zeta3_decay(kernel: Zeta3Kernel, dps: int = 110) -> "mp.iv.mpf":
+    """Rigorous decay exponent c0 of the forms of a Barnes kernel via its positive 7F6 series."""
+    rep = zeta3_vwp_representation(kernel)
+    if rep is None:
+        raise ValueError("no verified very-well-poised representation for this kernel")
+    return certified_laplace_exponent(rep.ray, dps) - factorial_ratio_rate(rep, dps)

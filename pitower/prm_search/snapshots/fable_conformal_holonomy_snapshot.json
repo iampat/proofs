@@ -1,0 +1,38 @@
+{
+ "agent": "fable52-r4-big-conformal-holonomy-003",
+ "model": "claude-fable-5-2",
+ "round": 4,
+ "checkpoint": 0,
+ "updated_at": "2026-11-28T21:25:00-07:00",
+ "status": "in progress: functional derived and benchmarked; optimizer under construction",
+ "breakthrough_claimed": false,
+ "evidence_class": "numerical (scratch probes; certified enclosures land with the optimizer)",
+ "source": "arXiv:2510.04156 (Calegari-Dimitrov-Tang), Thm 2.1, Prop 2.4, Thm 2.6, Lemma 3.2, Sec 3.3, Sec 5 (read from arXiv HTML, clean-room)",
+ "functional": {
+  "statement": "single place, Thm 2.6: kappa is admissible iff S > alpha*(2E/kappa - E^2/kappa^2), so mu_hol = E / (1 - sqrt(1 - S/alpha))",
+  "S": "sum_v log|phi_v'(0)|_v - tau(b) - I/m  (holonomy slack; S > 0 iff qualitative contradiction)",
+  "alpha": "log(1/rho), rho = radius on which every individual pulled-back coefficient function A_j is meromorphic",
+  "E": "mean eta-degree sum_nu nu*m_nu/m  (= 1-gamma in Prop 2.4; = k/2 for the power system {1,H,...,H^k})"
+ },
+ "benchmarks_reproduced_from_printed_inputs": {
+  "L2_chi_minus3_thm_5_1": {"printed": 24781, "functional": 24780.97, "S": 0.0003777, "Q_inf": 13.9938},
+  "zeta2_5_circle_eq_5_7": {"printed": 22.0724, "functional": 22.0724},
+  "zeta2_5_lune": {"printed": 19.7439, "functional": 19.7439}
+ },
+ "pi_first_findings": {
+  "cdt_disc_map_power_system_exact_tau": {"mu_hol": 121.27, "k": 14, "R": 13.05},
+  "cdt_disc_map_power_system_paper_tau_Hk": {"mu_hol": 246.56, "k": 25, "R": 23.0},
+  "printed_15_086": "NOT reproduced by Thm 2.6 as printed with the power system (E = k/2) and the Lemma 3.2 map; no tuning of E or alpha is attempted"
+ },
+ "brief_formula_checks": {
+  "G_equals_3F2_half_half_1_at_minus1": "confirmed (40 digits)",
+  "half_int_arcsin_x_over_x": "equals (pi/4) ln 2 = 0.5444, NOT G; G = int_0^1 arctan(x)/x dx",
+  "L2_identity_at_3_4": "brief version with lower parameters (3/2, 3/2) confirmed to 1e-40; the (1, 3/2) string in r4_catalan_l2_frontier.json does not satisfy the identity (residual 1.2e-2)",
+  "f_minus_one_third": "3F2(1,1/2,1/2;3/2,3/2;-1/3) = (15/8) L(2,chi_-3) - (1/12) pi sqrt(3) ln 3 confirmed to 1e-40"
+ },
+ "next": [
+  "closed-form strip (parabola) family for the dihedral maps: exact L, I, alpha via the strip Green function",
+  "admissibility gate (single-valued meromorphic pullback) + O3 decoy c = 22/7",
+  "Catalan / L(2,chi_-3) hypergeometric packaging: denominator slope vs conformal-size bound"
+ ]
+}

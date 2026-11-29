@@ -141,7 +141,7 @@
         "2.87587507784347589",
         "2.87587507784347589"
       ],
-      "hypergeometric_template": "(1/3)*[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;1,3/2;3/4)]",
+      "hypergeometric_template": "(1/3)*[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;3/2,3/2;3/4)]",
       "if_coboundary_absorbs_radix_s2": {
         "c2": 2.0,
         "mu_hat": 10.149894120258212,
@@ -161,7 +161,7 @@
   ],
   "deliverable_id": "R4.2b",
   "dual_3f2_l2_z_3_4_probe": {
-    "identity": "L(2, chi_-3) = (1/3) * [3F2(1,1,1/2; 3/2,3/2; 3/4) + 3F2(1/2,1/2,1/2; 1,3/2; 3/4)]",
+    "identity": "L(2, chi_-3) = (1/3) * [3F2(1,1,1/2; 3/2,3/2; 3/4) + 3F2(1/2,1/2,1/2; 3/2,3/2; 3/4)]",
     "max_identity_residual": 1.3411810271469733e-109,
     "obstruction_explanation": "Scalar Type-(n,n) Pad\u00e9 on F_1(z)+F_2(z) mixes distinct branch cuts [1, inf) and [4, inf), causing super-exponential Hankel coefficient growth (sigma/n ~ 5.6); Hermite-Pad\u00e9 / CMF search must treat F_1 and F_2 in a coupled block cocycle rather than a collapsed scalar sum.",
     "parasitic_cancellation": "+/- (1/9)*pi*sqrt(3)*ln(3) cancels between S_1 and S_2",

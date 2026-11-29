@@ -574,3 +574,39 @@ def test_zeta3_derivative_family_has_genuine_hidden_transformations() -> None:
     q1, p1 = W.two_term_form(u, 2)
     q2, p2 = W.two_term_form(v, 2)
     assert q1 * p2 != q2 * p1
+
+
+def test_zeta3_barnes_orbit_and_positive_series() -> None:
+    """Bailey / S5 transformations of zeta(3) kernels: exact identities, audit, rigorous decay."""
+    # the Barnes bracketing reproduces the derivative-family forms exactly
+    k = W.zeta3_kernel_from_deriv6(1, 2, 1, 1, 1, 2)
+    assert k == ((1, 1, 2, 2), 1, (3, 4))
+    ray = W.zeta3_kernel_bricks(k)[0]
+    assert all(W.two_term_form(ray, n) == W.two_term_form(W.ray_zeta3_deriv6(1, 2, 1, 1, 1, 2), n) for n in (1, 2, 3))
+    # a generic kernel: 8 kernels in its orbit, each identity verified exactly for n = 1, 2, 3
+    k = ((3, 4, 5, 6), 1, (9, 10))
+    reps = W.zeta3_orbit(k, verify_ns=(1, 2, 3))
+    assert len(reps) == 8 and len({r.ray.kernel(1).factors for r in reps}) == 8
+    base = W.zeta3_kernel_bricks(k)[0]
+    for n in (1, 2):
+        q, p = W.two_term_form(base, n)
+        ext = max(max(W.window_data(r.ray, n).extent, r.max_argument(n)) for r in reps)
+        primes = [pr for pr in W.primes_upto(ext) if pr * pr > ext]
+        act = W.actual_valuations(q, p, primes)
+        assert all(act[pr] >= W.orbit_bound(reps, n, pr) for pr in primes)
+    # true negative: a corrupted factorial cocycle is rejected by the exact check
+    good = reps[1]
+    bad = W.Representation(good.ray, good.fact_num + ((1, 0),), good.fact_den, "corrupted")
+    q0, p0 = W.two_term_form(base, 2)
+    qb, pb = W.two_term_form(bad.ray, 2)
+    c = bad.constant(2)
+    assert (q0, p0) not in ((c * qb, c * pb), (-c * qb, -c * pb))
+    # the positive very-well-poised 7F6 series gives the decay rigorously (Laplace)
+    vwp = W.zeta3_vwp_representation(k, verify_ns=(1, 2))
+    assert vwp is not None and vwp.ray.kind == "plain"
+    c0 = W.certified_zeta3_decay(k, 60)
+    roots = W.characteristic_roots(base, 3, base=12, levels=5)
+    assert abs(float(mp.mpf(c0.a)) + min(float(mp.log(abs(r))) for r in roots)) < 1e-4  # two methods agree
+    apery = W.certified_zeta3_decay(((1, 1, 1, 1), 0, (2, 2)), 60)
+    with mp.workdps(40):
+        assert abs(mp.mpf(apery.a) - 4 * mp.log(1 + mp.sqrt(2))) < mp.mpf(10) ** (-30)

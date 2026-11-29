@@ -529,7 +529,7 @@ def probe_3f2_creative_telescoping_families(dps: int = 100) -> list[dict[str, An
         ("-1/3", Fraction(-1, 3), "L(2, chi_-3)_cubed_map", "3F2(a1, a2, 1; b1, b2; -1/3) [x/(1-x)^2 at cube root]"),
         ("-1/8", Fraction(-1, 8), "catalan_G_or_L2_quad", "3F2(a1, a2, 1; b1, b2; -1/8) [quadratic/Pfaff locus]"),
         ("-1/27", Fraction(-1, 27), "L(2, chi_-3)_cubic_modular", "3F2(a1, a2, 1; b1, b2; -1/27) [cubic modular locus]"),
-        ("3/4", Fraction(3, 4), "L(2, chi_-3)_dual_3F2", "(1/3)*[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;1,3/2;3/4)]"),
+        ("3/4", Fraction(3, 4), "L(2, chi_-3)_dual_3F2", "(1/3)*[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;3/2,3/2;3/4)]"),
     ]
 
     results: list[dict[str, Any]] = []
@@ -594,7 +594,7 @@ def probe_3f2_creative_telescoping_families(dps: int = 100) -> list[dict[str, An
 
 
 def verify_dual_3f2_l2_identity_and_pade(max_n: int = 10, dps: int = 100) -> dict[str, Any]:
-    """Verify L(2, chi_-3) = (1/3)[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;1,3/2;3/4)] & Type-(n,n) Padé."""
+    """Verify L(2, chi_-3) = (1/3)[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;3/2,3/2;3/4)] & Type-(n,n) Padé."""
     l2_iv = compute_l2_chi_minus3_iv(dps=dps)
     l2_mid = mp.mpf(l2_iv.mid)
     mp.mp.dps = dps + 30
@@ -654,7 +654,7 @@ def verify_dual_3f2_l2_identity_and_pade(max_n: int = 10, dps: int = 100) -> dic
         )
 
     return {
-        "identity": "L(2, chi_-3) = (1/3) * [3F2(1,1,1/2; 3/2,3/2; 3/4) + 3F2(1/2,1/2,1/2; 1,3/2; 3/4)]",
+        "identity": "L(2, chi_-3) = (1/3) * [3F2(1,1,1/2; 3/2,3/2; 3/4) + 3F2(1/2,1/2,1/2; 3/2,3/2; 3/4)]",
         "parasitic_cancellation": "+/- (1/9)*pi*sqrt(3)*ln(3) cancels between S_1 and S_2",
         "max_identity_residual": max(err_s1, err_s2, err_sum),
         "scalar_pade_at_3_over_4": pade_rows,
