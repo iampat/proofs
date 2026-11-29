@@ -75,7 +75,9 @@
     "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_one",
     "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat",
     "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat",
-    "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat"
+    "PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat",
+    "PiTower.ZudilinZzTwoTwoThreeIntegrality.rat_den_dvd_of_exists_int_mul",
+    "PiTower.ZudilinZzTwoTwoThreeIntegrality.zzWindowSet_floor_eq_real"
   ],
   "definition_names": [],
   "permitted_axioms": [

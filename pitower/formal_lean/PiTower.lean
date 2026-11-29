@@ -71,6 +71,7 @@ import PiTower.Verified.LaurentAnisotropicCeiling
 import PiTower.Verified.CoupledPiTowerTrdegTwo
 import PiTower.Verified.CdtKoebeRankTwoPi
 import PiTower.Verified.HeightUniformBarrierAndNivenExp
+import PiTower.Verified.ZudilinZzTwoTwoThreeIntegrality
 import PiTower.Verified.WeakPntClassicalMeasures
 import PiTower.Verified.WeakPntSzzbAndPrimeWindow
 import PiTower.Verified.FrozenRound4Check

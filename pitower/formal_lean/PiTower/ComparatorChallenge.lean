@@ -384,3 +384,14 @@ theorem niven_irrational_log_rat {q : ℚ} (hq : 0 < q) (hq1 : q ≠ 1) :
     Irrational (Real.log q) := sorry
 
 end PiTower.HeightUniformBarrierAndNivenExp
+
+namespace PiTower.ZudilinZzTwoTwoThreeIntegrality
+
+theorem rat_den_dvd_of_exists_int_mul {q : ℚ} {D : ℕ} (h : ∃ A : ℤ, (A : ℚ) = (D : ℚ) * q) :
+    q.den ∣ D := sorry
+
+theorem zzWindowSet_floor_eq_real (k n : ℕ) :
+    ⌊((3 : ℝ) / ((3 * k + 2 : ℕ) : ℝ)) * (n : ℝ)⌋₊ = (3 * n) / (3 * k + 2) ∧
+    ⌊((2 : ℝ) / ((2 * k + 1 : ℕ) : ℝ)) * (n : ℝ)⌋₊ = (2 * n) / (2 * k + 1) := sorry
+
+end PiTower.ZudilinZzTwoTwoThreeIntegrality

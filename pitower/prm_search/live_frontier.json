@@ -2,12 +2,12 @@
   "round": 5,
   "branch": "pitower/round-5",
   "base_main_sha": "98083fe",
-  "updated_at": "2026-11-29T05:21:00-07:00",
-  "milestone": 32,
-  "verified_lean_modules_repo": 79,
-  "audited_kernel_declarations": 6401,
+  "updated_at": "2026-11-29T05:30:30-07:00",
+  "milestone": 33,
+  "verified_lean_modules_repo": 80,
+  "audited_kernel_declarations": 7056,
   "pytest_checks_green": 485,
-  "comparator_challenge_theorems": 74,
+  "comparator_challenge_theorems": 76,
   "round5_freeze_tag": "freeze/pitower-round-5",
   "hourly_advisory_cycle": 7,
   "hourly_advisory_doc": "pitower/curriculum_memory/HOURLY_TOP10_GUIDELINES.md",
@@ -15,19 +15,19 @@
   "what_we_have_summary": {
     "round4_pr5_merged_to_main_green": true,
     "pr6_github_actions_gates_1_to_6_green_on_73_modules_61ca948": true,
-    "r5_13b_height_uniform_barrier_and_niven_213_consts_landed": "79th Verified/ module (6,401 total kernel decls, 74 lake comparator theorems!): O2 forall h >= 2 defect-1 Schanuel barrier (^h pi_K = N) + h=1 O3 impossibility + C1+C3+C3b+C4-clean Niven Irrational(exp q) & Irrational(log q)",
-    "round5_o1_freeze_and_preregistration_landed": "FrozenRound5.lean, O3WitnessesRound5.lean, FrozenRound5Check.lean, frozen_round5.json & freeze/pitower-round-5 (7 proved targets + 4 O3 witnesses + 7 pre-registered Wave-11 open targets + R5_4a-d)",
-    "r5_13c_cdt_koebe_rank_two_pi_97_consts_landed": "75th Verified/ module: exact 2^(n/2) quadratic-pullback integrality + radical/trig Koebe a=i closed forms + PNT-free < 564/25 & (7542/500, 7543/500) = 15.086 enclosures"
+    "r5_13a_zudilin_zz223_stage1_655_consts_landed": "80th Verified/ module (7,056 total kernel decls, 76 lake comparator theorems!): 100% PNT-free & C1+C2+C3+C4-clean ZZ(2,2,3) Stage 1 — zzI_eq, 2^(5n/2-2) 2-adic cancellation, uniform forall k prime-window exclusion (3n/(3k+2), 2n/(2k+1)], exists_zz_cleared_form_multiWindow, & CT zzI_ne_zero_in_block",
+    "r5_13b_height_uniform_barrier_and_niven_213_consts_landed": "79th Verified/ module: O2 forall h >= 2 defect-1 Schanuel barrier (^h pi_K = N) + h=1 O3 impossibility + C1+C3+C3b+C4-clean Niven Irrational(exp q) & Irrational(log q)",
+    "round5_o1_freeze_and_preregistration_landed": "FrozenRound5.lean, O3WitnessesRound5.lean, FrozenRound5Check.lean, frozen_round5.json & freeze/pitower-round-5 (7 proved targets + 4 O3 witnesses + 7 pre-registered Wave-11 open targets + R5_4a-d)"
   },
   "what_is_missing_right_now": {
-    "active_wave10_and_wave11_threads": [
-      "R5.13a (gemini-4-neon xhigh): ZudilinZzTwoTwoThreeIntegrality.lean (80th Verified/ module)",
+    "active_wave11_and_wave12_threads": [
       "R5.14a (claude-fable-5-2 max): GeometricGridGelfondQuartic.lean (81st Verified/ module — pre-registered Icc 1 5 pure-pi, Euler exp(i pi^k) & Gelfond 1949 quartic)",
       "R5.14b (gemini-4-argon high): SzzbAndHansonPntFreeSharp.lean (82nd Verified/ module — pre-registered PNT-free < 10.7, 2.96^n lcm & < 10.5)",
-      "R5.14c (claude-opus-5-5 ultrathink): OrderedTheoremBLemma51AndClaim1.lean (83rd Verified/ module — Lock 2 Lemma 5.1 & Claim 1 kernel pairing)"
+      "R5.14c (claude-opus-5-5 ultrathink): OrderedTheoremBLemma51AndClaim1.lean (83rd Verified/ module — Lock 2 Lemma 5.1 & Claim 1 kernel pairing)",
+      "R5.15a (gemini-4-neon xhigh, launching now): ZudilinZzTwoTwoThreeMeasure.lean (84th Verified/ module — pre-registered T_R5_pi_mu_lt_8 & T_R5_pi_mu_lt_711_div_100)"
     ],
     "deeper_open_mathematical_gaps": [
-      "Stage 2 of ZZ(2,2,3) (T_R5_pi_mu_lt_8 & T_R5_pi_mu_lt_711_div_100) & Stage 2 haux-free CDT Rank-2 Holonomy",
+      "Stage 2 haux-free CDT Rank-2 Split-Taylor Holonomy (CdtKoebeRankTwoMeasure.lean)",
       "2-variable G_a x G_m^3 Laurent (T_R5_five_exponentials) & ROUND5_DISCOVERY_REPORT.md + purposes_round6.md",
       "Primary open problem ^4 pi notin Z (T_R5_4d) & Catalan G notin Q"
     ]

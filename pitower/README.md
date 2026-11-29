@@ -2,9 +2,9 @@
 
 ## Cumulative Rounds 1–5 Verified O5 Claims Ledger
 
-Per [`../CLAUDE.md`](../CLAUDE.md), `PiTower` leads with a machine-audited **O5 Claims Ledger** rather than raw line or theorem counts. Zero `new mathematics` or `Breakthrough` claims are asserted; every `Lean kernel` claim across **79 strictly `sorry`/`axiom`/`native_decide`-free `PiTower/Verified/*.lean` modules (`6,401` audited kernel declarations)** is replayed from scratch through Lean 4's C++ kernel (`scripts/audit_axioms.lean` via `Lean.Kernel.Environment.replay` with clean-room closure rules `C1`–`C4`) and verified by `lake comparator` (`74` challenge theorems) against immutable `O1`-frozen target statements (`FrozenRound3.lean`, `FrozenRound4.lean`, and `FrozenRound5.lean`).
+Per [`../CLAUDE.md`](../CLAUDE.md), `PiTower` leads with a machine-audited **O5 Claims Ledger** rather than raw line or theorem counts. Zero `new mathematics` or `Breakthrough` claims are asserted; every `Lean kernel` claim across **80 strictly `sorry`/`axiom`/`native_decide`-free `PiTower/Verified/*.lean` modules (`7,056` audited kernel declarations)** is replayed from scratch through Lean 4's C++ kernel (`scripts/audit_axioms.lean` via `Lean.Kernel.Environment.replay` with clean-room closure rules `C1`–`C4`) and verified by `lake comparator` (`76` challenge theorems) against immutable `O1`-frozen target statements (`FrozenRound3.lean`, `FrozenRound4.lean`, and `FrozenRound5.lean`).
 
-**Round 5 Live Status (`pitower/round-5`):** **Bronze + Silver + Gold Achieved (`7 / 7` Proved Canonical/Flagship Frozen Targets `R5_1b`, `R5_3a`, `R5_szzb_86`, `R5_pi_trdeg2_six`, `R5_coupled_trdeg2`, `R5_euler_gs_family`, `R5_koebe_mu` + `4 / 4` Proved O3 Witnesses + `7` Pre-Registered Open Wave-11 Targets + `36` New Round 5 Modules)**; primary Breakthrough target `R5.4d` (`T_R5_4d`: ${}^4\pi \notin \mathbb{Z}$) remains **open** unconditionally.
+**Round 5 Live Status (`pitower/round-5`):** **Bronze + Silver + Gold Achieved (`7 / 7` Proved Canonical/Flagship Frozen Targets `R5_1b`, `R5_3a`, `R5_szzb_86`, `R5_pi_trdeg2_six`, `R5_coupled_trdeg2`, `R5_euler_gs_family`, `R5_koebe_mu` + `4 / 4` Proved O3 Witnesses + `7` Pre-Registered Open Wave-11 Targets + `38` New Round 5 Modules)**; primary Breakthrough target `R5.4d` (`T_R5_4d`: ${}^4\pi \notin \mathbb{Z}$) remains **open** unconditionally.
 
 ### Round 5 Targets, Flagships & Pre-Registered Open Frontier (`freeze/pitower-round-5`)
 
@@ -64,7 +64,7 @@ make verify          # Draft mode (Gates 1-5 + Gate 6 --mode draft)
 
 1. `.venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ prm_search/ scripts/ -v`
 2. `.venv/bin/python -m redteam_filter.self_test`
-3. `(cd formal_lean && lake build)` *(`78` `PiTower/Verified/*.lean` modules)*
+3. `(cd formal_lean && lake build)` *(`80` `PiTower/Verified/*.lean` modules)*
 4. Hardened forbidden-token grep across `formal_lean/PiTower/Verified/` (`test "$rc" -eq 1`)
-5. `(cd formal_lean && lake env lean ../scripts/audit_axioms.lean)` *(C++ kernel replay + Rules `C1`–`C4` + `lake comparator` across `70` challenge theorems)*
+5. `(cd formal_lean && lake env lean ../scripts/audit_axioms.lean)` *(C++ kernel replay + Rules `C1`–`C4` + `lake comparator` across `76` challenge theorems)*
 6. `.venv/bin/python scripts/verify_round_integrity.py --mode <draft|final>`

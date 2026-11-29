@@ -283,7 +283,13 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
-   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat]
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -321,7 +327,13 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
    `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
    `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
-   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086]
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -403,7 +415,13 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
-   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat]
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -439,7 +457,13 @@ private def logMandatoryRoots : List Name :=
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
-   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat]
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
 
 private def logStagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -534,7 +558,13 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
    `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
-   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat]
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
