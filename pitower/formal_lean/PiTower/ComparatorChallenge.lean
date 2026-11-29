@@ -312,3 +312,43 @@ theorem asymmetric_threshold_eventually_weaker {K K' : ℝ} (hK' : 0 < K') :
       Real.exp (-K' * (((N : ℝ) + 1) ^ 2) ^ 2) < Real.exp (-K * ((N : ℝ) + 1) * ((N : ℝ) + 1) ^ 2) := sorry
 
 end PiTower.AsymmetricGelfondAndBarrierLw
+
+namespace PiTower.BarrierSchanuelDefectAndEulerGs
+
+theorem transcendental_exp_pi_mul {β : ℂ} (hβ : IsAlgebraic ℚ β)
+    (hβI : ¬ ∃ q : ℚ, β = (q : ℂ) * Complex.I) :
+    Transcendental ℚ (Complex.exp ((Real.pi : ℂ) * β)) := sorry
+
+theorem transcendental_exp_pi_mul_sqrt_two :
+    Transcendental ℚ (Real.exp (Real.pi * Real.sqrt 2)) := sorry
+
+end PiTower.BarrierSchanuelDefectAndEulerGs
+
+namespace PiTower.CoupledPiTowerTrdegTwo
+
+theorem coupled_pi_tower_exists_algebraicIndependent :
+    ∃ u ∈ ({Real.log Real.pi, Real.pi ^ Real.pi, Real.pi ^ (Real.pi ^ 2),
+        Real.pi ^ (Real.pi ^ 3)} : Finset ℝ),
+      AlgebraicIndependent ℚ ![Real.pi, u] := sorry
+
+theorem coupled_pi_tower_algebraicIndependent_disjunction :
+    AlgebraicIndependent ℚ ![Real.pi, Real.log Real.pi] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ Real.pi] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 2)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 3)] := sorry
+
+theorem coupled_pi_tower_exists_transcendental :
+    ∃ u ∈ ({Real.log Real.pi, Real.pi ^ Real.pi, Real.pi ^ (Real.pi ^ 2),
+        Real.pi ^ (Real.pi ^ 3)} : Finset ℝ), Transcendental ℚ u := sorry
+
+theorem cbrt_two_tower_exists_algebraicIndependent :
+    ∃ u ∈ ({(2 : ℝ) ^ ((2 : ℝ) ^ ((1 : ℝ) / 3)), (2 : ℝ) ^ ((4 : ℝ) ^ ((1 : ℝ) / 3))} :
+        Finset ℝ),
+      AlgebraicIndependent ℚ ![Real.log 2, u] := sorry
+
+theorem cbrt_pi_tower_exists_algebraicIndependent :
+    ∃ u ∈ ({Real.log Real.pi, Real.pi ^ ((2 : ℝ) ^ ((1 : ℝ) / 3)),
+        Real.pi ^ ((4 : ℝ) ^ ((1 : ℝ) / 3))} : Finset ℝ),
+      AlgebraicIndependent ℚ ![Real.pi, u] := sorry
+
+end PiTower.CoupledPiTowerTrdegTwo

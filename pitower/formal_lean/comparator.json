@@ -57,7 +57,14 @@
     "PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent",
     "PiTower.PiTowerTrdegTwo.pi_tower_algebraicIndependent_disjunction",
     "PiTower.AsymmetricGelfondAndBarrierLw.isAlgebraic_of_aeval_int_eq_zero",
-    "PiTower.AsymmetricGelfondAndBarrierLw.asymmetric_threshold_eventually_weaker"
+    "PiTower.AsymmetricGelfondAndBarrierLw.asymmetric_threshold_eventually_weaker",
+    "PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul",
+    "PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul_sqrt_two",
+    "PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_exists_algebraicIndependent",
+    "PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_algebraicIndependent_disjunction",
+    "PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_exists_transcendental",
+    "PiTower.CoupledPiTowerTrdegTwo.cbrt_two_tower_exists_algebraicIndependent",
+    "PiTower.CoupledPiTowerTrdegTwo.cbrt_pi_tower_exists_algebraicIndependent"
   ],
   "definition_names": [],
   "permitted_axioms": [

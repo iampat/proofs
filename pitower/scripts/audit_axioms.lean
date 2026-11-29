@@ -373,7 +373,13 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.BarrierSchanuelDefectAndEulerGs.t4_2_barrier_schanuel_defect_one,
    `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul,
    `PiTower.LaurentAnisotropicCeiling.free_tower_height_matrix_det_ne_zero,
-   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep]
+   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep,
+   `PiTower.CoupledPiTowerTrdegTwo.ga2_gm2_trdeg_two_three_two,
+   `PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_exists_algebraicIndependent,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_field_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_log2_cbrt_powers,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -484,7 +490,13 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.BarrierSchanuelDefectAndEulerGs.t4_2_barrier_schanuel_defect_one,
    `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul,
    `PiTower.LaurentAnisotropicCeiling.free_tower_height_matrix_det_ne_zero,
-   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep]
+   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep,
+   `PiTower.CoupledPiTowerTrdegTwo.ga2_gm2_trdeg_two_three_two,
+   `PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_exists_algebraicIndependent,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_field_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_log2_cbrt_powers,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
