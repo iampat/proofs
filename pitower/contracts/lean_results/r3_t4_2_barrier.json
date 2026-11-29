@@ -1,0 +1,18 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T01:57:30+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "PiTower/Verified/ExponentialFieldBarrier.lean",
+  "notes": "Round 3 Phase B Track IV Gold (T4.2, first formalization): Clean-room Lean 4 formalization of the Kirby-Zilber countable ELA-field barrier for height-4 pi-towers (^4 pi_K = N for every integer N >= 2). Proves S1 (finite 5-point configuration in countable alg-closed char-0 Omega with Jacobian rank bound Fact 2.3 and Zilber predimension delta(W) >= 0 on all proper subspaces W < D0), S2 (one-step kernel-preserving free exponential and logarithm extensions), S3 (relative predimension along free chains), S4/t4_2 (full countable ELA-field closure (K, E) with surjective E, cyclic kernel 2*i_K*pi_K*Z, and delta_{Qbar}(V) >= 0 on all finite-dimensional V with not D0 <= V), and both frozen O3 witnesses o3_W_T4_2_N_ge_two and o3_W_T4_2_proper_subspace.",
+  "result_id": "r3_t4_2_barrier",
+  "rung": 9,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.ExponentialFieldBarrier.t4_2",
+    "PiTower.O3Witnesses.o3_W_T4_2_N_ge_two",
+    "PiTower.O3Witnesses.o3_W_T4_2_proper_subspace"
+  ],
+  "zero_sorry_verified": true
+}

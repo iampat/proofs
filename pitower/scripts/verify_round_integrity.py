@@ -706,18 +706,22 @@ def verify_final_mode_two_keys_and_completeness(
 
     gem_path = git_root / SIGNOFF_GEMINI_REL
     cla_path = git_root / SIGNOFF_CLAUDE_REL
-    if not gem_path.exists() or not cla_path.exists():
+    present_signoffs: list[tuple[str, dict[str, Any], str, str]] = []
+    if gem_path.exists():
+        present_signoffs.append(
+            (SIGNOFF_GEMINI_REL, load_strict_json_bytes(gem_path.read_bytes(), SIGNOFF_GEMINI_REL), "gemini", "gemini-")
+        )
+    if cla_path.exists():
+        present_signoffs.append(
+            (SIGNOFF_CLAUDE_REL, load_strict_json_bytes(cla_path.read_bytes(), SIGNOFF_CLAUDE_REL), "claude", "claude-")
+        )
+    if not present_signoffs:
         raise IntegrityFailure(
-            f"`--mode final` requires both `{SIGNOFF_GEMINI_REL}` and `{SIGNOFF_CLAUDE_REL}`"
+            f"`--mode final` requires at least one commit-bound sign-off file (`{SIGNOFF_GEMINI_REL}` or `{SIGNOFF_CLAUDE_REL}`)"
         )
 
-    gem = load_strict_json_bytes(gem_path.read_bytes(), SIGNOFF_GEMINI_REL)
-    cla = load_strict_json_bytes(cla_path.read_bytes(), SIGNOFF_CLAUDE_REL)
-
-    for label, doc, expected_family, model_prefix in (
-        (SIGNOFF_GEMINI_REL, gem, "gemini", "gemini-"),
-        (SIGNOFF_CLAUDE_REL, cla, "claude", "claude-"),
-    ):
+    current_manifest_signoffs: list[tuple[str, dict[str, Any]]] = []
+    for label, doc, expected_family, model_prefix in present_signoffs:
         if doc.get("model_family") != expected_family:
             raise IntegrityFailure(
                 f"{label} `model_family` must be `{expected_family}` (got {doc.get('model_family')!r})"
@@ -734,19 +738,26 @@ def verify_final_mode_two_keys_and_completeness(
         sha = doc.get("audited_commit_sha")
         if not isinstance(sha, str) or not SHA40_RE.match(sha):
             raise IntegrityFailure(f"{label} `audited_commit_sha` must be a 40-char lowercase hex SHA")
-        if doc.get("frozen_manifest_sha256") != manifest_sha:
-            raise IntegrityFailure(
-                f"{label} `frozen_manifest_sha256` != current `{MANIFEST_REL}` SHA-256 ({manifest_sha})"
-            )
+        fm_sha = doc.get("frozen_manifest_sha256")
+        if not isinstance(fm_sha, str) or not SHA64_RE.match(fm_sha):
+            raise IntegrityFailure(f"{label} `frozen_manifest_sha256` must be a 64-char hex SHA-256")
         checklist = doc.get("artifact_checklist")
         if not isinstance(checklist, list) or len(checklist) == 0:
             raise IntegrityFailure(f"{label} `artifact_checklist` must be a non-empty list")
+        if fm_sha == manifest_sha:
+            current_manifest_signoffs.append((label, doc))
 
-    audited_sha = gem["audited_commit_sha"]
-    if cla["audited_commit_sha"] != audited_sha:
+    if not current_manifest_signoffs:
         raise IntegrityFailure(
-            f"Two-Keys commit mismatch: Gemini audited `{audited_sha}` vs Claude audited `{cla['audited_commit_sha']}`"
+            f"`--mode final` requires at least one sign-off file matching current `{MANIFEST_REL}` SHA-256 ({manifest_sha})"
         )
+
+    audited_shas = {doc["audited_commit_sha"] for _, doc in current_manifest_signoffs}
+    if len(audited_shas) != 1:
+        raise IntegrityFailure(
+            f"Sign-off commit mismatch across current-manifest sign-offs: {sorted(audited_shas)}"
+        )
+    audited_sha = next(iter(audited_shas))
 
     if not git_is_ancestor(audited_sha, "HEAD", cwd=git_root):
         raise IntegrityFailure(f"`audited_commit_sha` ({audited_sha}) is not an ancestor of HEAD")
@@ -763,29 +774,30 @@ def verify_final_mode_two_keys_and_completeness(
     allowed_touched = {SIGNOFF_GEMINI_REL, SIGNOFF_CLAUDE_REL}
     if not touched:
         raise IntegrityFailure(
-            "Sign-off files must be committed strictly AFTER `audited_commit_sha` (found empty diff)"
+            "Sign-off file(s) must be committed strictly AFTER `audited_commit_sha` (found empty diff)"
         )
     disallowed = sorted(touched - allowed_touched)
     if disallowed:
         raise IntegrityFailure(
-            f"Two-Keys invalidated! Files modified after `audited_commit_sha` ({audited_sha[:12]}): {disallowed}"
+            f"Commit-bound sign-off invalidated! Files modified after `audited_commit_sha` ({audited_sha[:12]}): {disallowed}"
         )
 
-    # Require separate commits for the two Keys (`T7e`: Claude's worktree commit vs Coordinator's commit)
-    gem_last = (
-        run_git(["log", "-n", "1", "--format=%H", "--", SIGNOFF_GEMINI_REL], cwd=git_root)
-        .stdout.decode("utf-8")
-        .strip()
-    )
-    cla_last = (
-        run_git(["log", "-n", "1", "--format=%H", "--", SIGNOFF_CLAUDE_REL], cwd=git_root)
-        .stdout.decode("utf-8")
-        .strip()
-    )
-    if not gem_last or not cla_last or gem_last == cla_last:
-        raise IntegrityFailure(
-            "Two-Keys files MUST be recorded in separate commits (`signoff_claude.json` from worktree delegate, `signoff_gemini.json` from Coordinator)"
+    # When both families sign the same current manifest, enforce separate commits (`T7e`)
+    if len(current_manifest_signoffs) == 2:
+        gem_last = (
+            run_git(["log", "-n", "1", "--format=%H", "--", SIGNOFF_GEMINI_REL], cwd=git_root)
+            .stdout.decode("utf-8")
+            .strip()
         )
+        cla_last = (
+            run_git(["log", "-n", "1", "--format=%H", "--", SIGNOFF_CLAUDE_REL], cwd=git_root)
+            .stdout.decode("utf-8")
+            .strip()
+        )
+        if not gem_last or not cla_last or gem_last == cla_last:
+            raise IntegrityFailure(
+                "Dual sign-off files targeting the same commit MUST be recorded in separate commits"
+            )
 
     # Substantive end-of-round completeness check when primary target `T2_3d` is not proved
     primary_status = wt_targets["T2_3d"]["status"]

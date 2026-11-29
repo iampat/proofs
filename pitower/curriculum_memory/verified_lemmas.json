@@ -1,5 +1,5 @@
 {
-  "conditional_count": 31,
+  "conditional_count": 32,
   "lemmas": [
     {
       "hypotheses": [],
@@ -1538,10 +1538,372 @@
       "theorem_name": "trdeg_nesterenkoField_le_three",
       "unconditional": true,
       "verified_at": "2026-11-28T15:16:50.600562+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "GelfondSchneiderCorollaries.t1_1a",
+      "module_path": "PiTower/Verified/GelfondSchneiderCorollaries.lean",
+      "rung": 9,
+      "statement_summary": "theorem t1_1a : PiTower.FrozenRound3.T_T1_1a -- \u2200 r : \u211a, 0 < r \u2192 (\u00ac \u2203 m : \u2124, r = m) \u2192 Irrational ((r : \u211d) ^ (r : \u211d))",
+      "theorem_name": "t1_1a",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "GelfondSchneiderCorollaries.t1_1b",
+      "module_path": "PiTower/Verified/GelfondSchneiderCorollaries.lean",
+      "rung": 9,
+      "statement_summary": "theorem t1_1b : PiTower.FrozenRound3.T_T1_1b -- \u2200 r : \u211a, 0 < r \u2192 (\u00ac \u2203 m : \u2124, r = m) \u2192 Transcendental \u211a ((r : \u211d) ^ ((r : \u211d) ^ (r : \u211d)))",
+      "theorem_name": "t1_1b",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "GelfondSchneiderCorollaries.t1_1c",
+      "module_path": "PiTower/Verified/GelfondSchneiderCorollaries.lean",
+      "rung": 9,
+      "statement_summary": "theorem t1_1c : PiTower.FrozenRound3.T_T1_1c -- \u2200 r : \u211a, 0 < r \u2192 \u2200 h \u2208 ({1, 2, 3} : Finset \u2115), (\u2203 N : \u2124, tetration (r : \u211d) h = N) \u2192 \u2203 m : \u2124, r = m",
+      "theorem_name": "t1_1c",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "GelfondSchneiderCorollaries.t1_2",
+      "module_path": "PiTower/Verified/GelfondSchneiderCorollaries.lean",
+      "rung": 9,
+      "statement_summary": "theorem t1_2 : PiTower.FrozenRound3.T_T1_2 -- \u2200 a : \u211d, a \u2260 0 \u2192 IsAlgebraic \u211a a \u2192 IsAlgebraic \u211a (Real.log Real.pi) \u2192 Transcendental \u211a (Real.pi ^ (a * Real.pi))",
+      "theorem_name": "t1_2",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "GelfondSchneiderCorollaries.t1_3",
+      "module_path": "PiTower/Verified/GelfondSchneiderCorollaries.lean",
+      "rung": 9,
+      "statement_summary": "theorem t1_3 : PiTower.FrozenRound3.T_T1_3 -- \u2200 a : \u211d, a \u2260 0 \u2192 IsAlgebraic \u211a a \u2192 Transcendental \u211a (Real.exp (a * Real.pi))",
+      "theorem_name": "t1_3",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_1a_nonint",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_1a_nonint : PiTower.FrozenRound3.W_T1_1a_nonint",
+      "theorem_name": "o3_W_T1_1a_nonint",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_1a_pos",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_1a_pos : PiTower.FrozenRound3.W_T1_1a_pos",
+      "theorem_name": "o3_W_T1_1a_pos",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_1b_nonint",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_1b_nonint : PiTower.FrozenRound3.W_T1_1b_nonint",
+      "theorem_name": "o3_W_T1_1b_nonint",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_1b_pos",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_1b_pos : PiTower.FrozenRound3.W_T1_1b_pos",
+      "theorem_name": "o3_W_T1_1b_pos",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_1c_height",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_1c_height : PiTower.FrozenRound3.W_T1_1c_height",
+      "theorem_name": "o3_W_T1_1c_height",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_1c_pos",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_1c_pos : PiTower.FrozenRound3.W_T1_1c_pos",
+      "theorem_name": "o3_W_T1_1c_pos",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_2_a_alg",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_2_a_alg : PiTower.FrozenRound3.W_T1_2_a_alg",
+      "theorem_name": "o3_W_T1_2_a_alg",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_2_a_ne_zero",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_2_a_ne_zero : PiTower.FrozenRound3.W_T1_2_a_ne_zero",
+      "theorem_name": "o3_W_T1_2_a_ne_zero",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_3_a_alg",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_3_a_alg : PiTower.FrozenRound3.W_T1_3_a_alg",
+      "theorem_name": "o3_W_T1_3_a_alg",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_3_a_ne_zero",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_3_a_ne_zero : PiTower.FrozenRound3.W_T1_3_a_ne_zero",
+      "theorem_name": "o3_W_T1_3_a_ne_zero",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_4a_x_indep",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_4a_x_indep : PiTower.FrozenRound3.W_T1_4a_x_indep",
+      "theorem_name": "o3_W_T1_4a_x_indep",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_4a_y_indep",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_4a_y_indep : PiTower.FrozenRound3.W_T1_4a_y_indep",
+      "theorem_name": "o3_W_T1_4a_y_indep",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T1_4b_a_ne_zero",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T1_4b_a_ne_zero : PiTower.FrozenRound3.W_T1_4b_a_ne_zero",
+      "theorem_name": "o3_W_T1_4b_a_ne_zero",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_1a_i_lt_one",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_1a_i_lt_one : PiTower.FrozenRound3.W_T2_1a_i_lt_one",
+      "theorem_name": "o3_W_T2_1a_i_lt_one",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_1a_i_pos",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_1a_i_pos : PiTower.FrozenRound3.W_T2_1a_i_pos",
+      "theorem_name": "o3_W_T2_1a_i_pos",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_1a_ii_gt_one",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_1a_ii_gt_one : PiTower.FrozenRound3.W_T2_1a_ii_gt_one",
+      "theorem_name": "o3_W_T2_1a_ii_gt_one",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_1a_iii_N_ge_two",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_1a_iii_N_ge_two : PiTower.FrozenRound3.W_T2_1a_iii_N_ge_two",
+      "theorem_name": "o3_W_T2_1a_iii_N_ge_two",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_1a_iii_gt_one",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_1a_iii_gt_one : PiTower.FrozenRound3.W_T2_1a_iii_gt_one",
+      "theorem_name": "o3_W_T2_1a_iii_gt_one",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_1a_iii_nonint",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_1a_iii_nonint : PiTower.FrozenRound3.W_T2_1a_iii_nonint",
+      "theorem_name": "o3_W_T2_1a_iii_nonint",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_2_nonint",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_2_nonint : PiTower.FrozenRound3.W_T2_2_nonint",
+      "theorem_name": "o3_W_T2_2_nonint",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_3a_real_superroot",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_3a_real_superroot : PiTower.FrozenRound3.W_T2_3a_real_superroot",
+      "theorem_name": "o3_W_T2_3a_real_superroot",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "O3Witnesses.o3_W_T2_3d_decoy",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "theorem o3_W_T2_3d_decoy : PiTower.FrozenRound3.W_T2_3d_decoy",
+      "theorem_name": "o3_W_T2_3d_decoy",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "RationalTowers.t2_1a_i",
+      "module_path": "PiTower/Verified/RationalTowers.lean",
+      "rung": 9,
+      "statement_summary": "theorem t2_1a_i : PiTower.FrozenRound3.T_T2_1a_i -- \u2200 r : \u211d, 0 < r \u2192 r < 1 \u2192 0 < tetration r 4 \u2227 tetration r 4 < 1 \u2227 \u00ac \u2203 N : \u2124, tetration r 4 = N",
+      "theorem_name": "t2_1a_i",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "RationalTowers.t2_1a_ii",
+      "module_path": "PiTower/Verified/RationalTowers.lean",
+      "rung": 9,
+      "statement_summary": "theorem t2_1a_ii : PiTower.FrozenRound3.T_T2_1a_ii -- \u2200 r : \u211d, 1 < r \u2192 1 < tetration r 4 \u2227 \u2200 N : \u2124, tetration r 4 = N \u2192 2 \u2264 N",
+      "theorem_name": "t2_1a_ii",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "RationalTowers.t2_1a_iii",
+      "module_path": "PiTower/Verified/RationalTowers.lean",
+      "rung": 9,
+      "statement_summary": "theorem t2_1a_iii : PiTower.FrozenRound3.T_T2_1a_iii -- \u2200 r : \u211a, 1 < r \u2192 r \u2209 \u2124 \u2192 \u2200 N : \u2124, 2 \u2264 N \u2192 LinearIndependent \u211a ![log r, r^r * log r, log N]",
+      "theorem_name": "t2_1a_iii",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [
+        "PiTower.FrozenRound3.SchanuelAt (n := 3) ![Real.log (r : \u211d), (r : \u211d) ^ (r : \u211d) * Real.log (r : \u211d), Real.log (N : \u211d)]"
+      ],
+      "lemma_id": "RationalTowers.t2_2",
+      "module_path": "PiTower/Verified/RationalTowers.lean",
+      "rung": 9,
+      "statement_summary": "theorem t2_2 : PiTower.FrozenRound3.T_T2_2 -- Conditional 3-tuple SchanuelAt ![log r, r^r * log r, log N] \u2192 tetration (r : \u211d) 4 \u2260 N",
+      "theorem_name": "t2_2",
+      "unconditional": false,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SixExponentials.t1_4a",
+      "module_path": "PiTower/Verified/SixExponentials.lean",
+      "rung": 9,
+      "statement_summary": "theorem t1_4a : PiTower.FrozenRound3.T_T1_4a -- Six Exponentials Theorem (1-variable clean-room Lang-Ramachandra)",
+      "theorem_name": "t1_4a",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "SixExponentials.t1_4b",
+      "module_path": "PiTower/Verified/SixExponentials.lean",
+      "rung": 9,
+      "statement_summary": "theorem t1_4b : PiTower.FrozenRound3.T_T1_4b -- \u2200 a : \u211d, a \u2260 0 \u2192 \u2203 k \u2208 {1,2,3,4}, Transcendental \u211a (Real.pi ^ (a * Real.pi ^ k))",
+      "theorem_name": "t1_4b",
+      "unconditional": true,
+      "verified_at": "2026-11-29T01:37:05.371997+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "r3_gold_t4_2_ela_barrier",
+      "module_path": "PiTower/Verified/ExponentialFieldBarrier.lean",
+      "rung": 9,
+      "statement_summary": "Countable ELA-field barrier (K, E) with standard cyclic kernel 2*i_K*pi_K*Z realizing ^4 pi_K = N while preserving Zilber predimension >= 0 over Q-bar on all subspaces not containing D_0.",
+      "theorem_name": "PiTower.ExponentialFieldBarrier.t4_2",
+      "unconditional": true,
+      "verified_at": "2026-11-29T02:01:42.045807+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "r3_o3_W_T4_2_N_ge_two",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "O3 witness: dropping 2 <= N to N = 1 contradicts Q-linear independence of the 5-point configuration under cyclic kernel.",
+      "theorem_name": "PiTower.O3Witnesses.o3_W_T4_2_N_ge_two",
+      "unconditional": true,
+      "verified_at": "2026-11-29T02:01:42.046267+00:00"
+    },
+    {
+      "hypotheses": [],
+      "lemma_id": "r3_o3_W_T4_2_proper_subspace",
+      "module_path": "PiTower/Verified/O3Witnesses.lean",
+      "rung": 9,
+      "statement_summary": "O3 witness: Zilber predimension over Q-bar is strictly negative (trdeg <= 4 < 5) on the full 5-point span D_0 itself.",
+      "theorem_name": "PiTower.O3Witnesses.o3_W_T4_2_proper_subspace",
+      "unconditional": true,
+      "verified_at": "2026-11-29T02:01:42.046272+00:00"
     }
   ],
   "schema_version": "1.0",
-  "total_verified": 147,
-  "unconditional_count": 116,
-  "updated_at": "2026-11-28T15:19:02.811429+00:00"
+  "total_verified": 183,
+  "unconditional_count": 151,
+  "updated_at": "2026-11-29T01:37:05.371997+00:00"
 }

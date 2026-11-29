@@ -12,9 +12,10 @@ import PiTower.Verified.MinimalHypotheses
 import PiTower.Verified.ObstructionTheory
 import PiTower.Verified.NesterenkoModular
 import PiTower.Verified.FrozenRound3
-import PiTower.Verified.FrozenRound3Check
 import PiTower.Verified.SchneiderEngine
 import PiTower.Verified.GelfondSchneiderCorollaries
 import PiTower.Verified.RationalTowers
-import PiTower.Verified.O3Witnesses
 import PiTower.Verified.SixExponentials
+import PiTower.Verified.ExponentialFieldBarrier
+import PiTower.Verified.O3Witnesses
+import PiTower.Verified.FrozenRound3Check

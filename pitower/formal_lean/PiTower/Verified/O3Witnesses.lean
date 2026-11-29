@@ -7,12 +7,13 @@ import PiTower.Verified.Defs
 import PiTower.Verified.PiTranscendental
 import PiTower.Verified.ObstructionTheory
 import PiTower.Verified.GelfondSchneiderCorollaries
+import PiTower.Verified.ExponentialFieldBarrier
 import PiTower.Verified.FrozenRound3
 
 /-!
 # O3 Hypothesis-Necessity & True-Negative Witnesses (`PiTower.Verified.O3Witnesses`)
 
-Proves all 22 frozen O3 witness specifications `PiTower.FrozenRound3.W_<id>_<tag>` with exact
+Proves all 24 frozen O3 witness specifications `PiTower.FrozenRound3.W_<id>_<tag>` with exact
 Gate 5 theorem names `PiTower.O3Witnesses.o3_<wname> : PiTower.FrozenRound3.<wname>`.
 -/
 
@@ -301,5 +302,16 @@ theorem o3_W_T2_3a_real_superroot : PiTower.FrozenRound3.W_T2_3a_real_superroot 
 theorem o3_W_T2_3d_decoy : PiTower.FrozenRound3.W_T2_3d_decoy := by
   obtain ⟨t, N, h3_lt, ht_lt4, hne_pi, htet⟩ := exists_frozen_decoy_in_three_four
   exact ⟨t, h3_lt, ht_lt4, hne_pi, N, htet⟩
+
+/-! ## Track IV O3 Witnesses -/
+
+theorem o3_W_T4_2_N_ge_two : PiTower.FrozenRound3.W_T4_2_N_ge_two := by
+  refine ⟨1, le_rfl, ?_⟩
+  rintro ⟨K, _, _, D₀, E₀, i_K, π_K, y, hy0, hEy4, hy_ind, hker⟩
+  exact PiTower.ExponentialFieldBarrier.w_t4_2_N_ge_two
+    ⟨K, inferInstance, inferInstance, D₀, E₀, i_K, π_K, y, hy0, by simpa using hEy4, hy_ind, hker⟩
+
+theorem o3_W_T4_2_proper_subspace : PiTower.FrozenRound3.W_T4_2_proper_subspace :=
+  PiTower.ExponentialFieldBarrier.w_t4_2_proper_subspace
 
 end PiTower.O3Witnesses

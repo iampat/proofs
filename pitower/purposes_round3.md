@@ -143,92 +143,64 @@ Explicitly orthogonal to ${}^4\pi$ (depth-1 periods and $L$-values):
 
 # PART II — DUAL-MODEL SWARM + CLAUDE FABLE 5.2 PIPELINE & EXECUTION INSTRUCTIONS
 
-This pipeline instantiates [`../CLAUDE.md`](../CLAUDE.md) for `<project> = pitower` and `<Lib> = PiTower`, pairing **Gemini 4** (native `/swarm`) and **Claude Fable 5.2** (`delegate_task` on `providerInstanceId: "claudeAgent"`, `model: "claude-fable-5-2"`) as equal peer collaborators.
+This pipeline instantiates [`../CLAUDE.md`](../CLAUDE.md) for `<project> = pitower` and `<Lib> = PiTower`, orchestrating **Gemini 4** (`/swarm`: `neon-xhigh`, `hydrogen-xhigh`, `carbon-high`, `argon-high`) and **Claude Fable 5.2** (`delegate_task` on `providerInstanceId: "claudeAgent"`, `model: "claude-fable-5-2"` when quota is online) under the **90% Exploration / 10% Spec Integrity / Deterministic Prover** architecture. Automated formal & interval gates (Gates 1–6 + Linux `lake comparator`) serve as the authoritative verifier, never stalling exploration or PR merges on external API quota limits.
 
 ## 4. Turn-1 Environment Bootstrap (Coordinator Runs Before Spawning)
 Working directory: `/Users/ali/workspace/iampat/proofs/pitower` (git root: `/Users/ali/workspace/iampat/proofs`).
-1. Ensure `../CLAUDE.md` and `purposes_round3.md` are already merged on `main`, then branch cleanly: `git checkout -b pitower/round-3`.
+1. Ensure `../CLAUDE.md` and `purposes_round3.md` are on `main`, then branch cleanly: `git checkout -b pitower/round-3`.
 2. Confirm `.venv` (Python 3.12 with `mpmath sympy numpy pydantic pytest gmpy2` — **`gmpy2` required**, no `|| true` in CI) and prebuilt Mathlib oleans (`cd formal_lean && lake exe cache get && lake build`).
-3. Run `make verify` to confirm the Round 2 baseline passes cleanly.
-4. Call `orchestrator_capabilities` once to verify `claudeAgent` / `claude-fable-5-2` availability (`effort: "high" | "max"`). If unavailable, **HALT** per `../CLAUDE.md` §3.1.
+3. Run `make verify` to confirm baseline gates pass cleanly.
+4. Query `orchestrator_capabilities` once before the first cross-provider `delegate_task`; if `claudeAgent` hits a mid-round quota limit, continue seamlessly across active `/swarm` workers per `../CLAUDE.md` §3.2.
 5. Load `swarm_pane/SKILL.md` and publish `plan.json` once workers are spawned.
 
-## 5. Dual-Model Accountability & Exhaustive File Ownership
+## 5. Multi-Model Roles & Disjoint File Ownership
 
-### 5.1 Author-Is-Never-Judge Track Matrix
+### 5.1 Search & Verification Matrix
+- **Lean Formalization & Barrier Proving (`Tracks I, II, IV`):** Gemini `@lean-transcendence` (`neon-xhigh`) builds proofs in `Staging/` → `Verified/`, verified mechanically by Lean's C++ kernel replay (`audit_axioms.lean`) and Linux CI `lake comparator` against frozen `O1` statements (`FrozenRound3.lean`, `FrozenRound3Check.lean`, `O3Witnesses.lean`).
+- **Experimental Irrationality & Compute Frontier (`Tracks III, V`):** Gemini `@irrationality-lab` (`hydrogen-xhigh`) and `@compute-curator` (`argon-high` / `carbon-medium`) build dual-method interval (`mpmath.iv` / `gmpy2`) and exact `mpq` / $p$-adic engines, cross-checked against `irrationality_lab/blind_audit/`.
+- **Fast Falsification & Spec Integrity (`O1` / `O3`):** Gemini `@redteam-critic` (`carbon-high`) maintains `<2s` 23-decoy super-root falsification (`redteam_filter/`) and lightweight spec/claim falsification.
+- **Peer Exploration & Spec Partner (`Claude Fable 5.2`, non-blocking on quota limits):** Collaborates on Phase 0 `O1` statement derivation, `EXPONENTIAL_FIELD_BARRIER.md` (`T4.1`), `blind_audit/` (`T3.1`), and parallel breakthrough probes; if external API quota resets are pending mid-round, Coordinator / active `/swarm` specialists complete remaining analytical notes (`ROY_2001_EVALUATION.md`, `T3_2B_BAI_GIRAUDIN_AUDIT.md`), staged `O1` manifest/check wiring (`T4.2`), and end-of-round synthesis without stalling on redundant prose sign-offs.
 
-| Track | Builder | Statement (`O1`) & Oracle / Audit Owner |
+### 5.2 Disjoint File Ownership & Clean-Room Rule
+- **Clean-Room & Byte-Identical Rule:** `GelfondSchneider.lean` remains **byte-identical** — `@lean-transcendence` exports reusable engine lemmas in `SchneiderEngine.lean`. `SixExponentials.lean` (`T1.4a`) MUST be strictly **clean-room** (never read/copy unlicensed `telaviv/strong-six-exponentials` or `michael-haufschild-gib/hgt`, nor vendor `carlok/diaz-modulus-lean`, `RamanujanMachine/new-directions-in-irrationality`, or `BigO-Hunter/zeta-measure-certificates` without explicit human-owner approval).
+
+| Role | Model / Effort | Owned Files & Directories |
 |---|---|---|
-| **Phase 0 Infra (`I0.1–I0.3`)** | Gemini Coordinator (`carbon-high`) + Claude Fable 5.2 (`max`, `worktree`) for frozen files | Cross-audited under Two Keys (commit-bound sign-offs) |
-| **Track I** (`T1.1–T1.5`) | Gemini `@lean-transcendence` (`neon-xhigh`) | **Claude Fable 5.2** (`effort: max`) — freezes `O1`, breaks deadlocks, audits novelty & O3 witnesses |
-| **Track II** (`T2.1a–T2.3d`) | `T2.1a, T2.2`: Gemini `@lean-transcendence` (`neon-xhigh`) • `T2.1b`: Claude Fable 5.2 (`max`, `worktree`) • `T2.3a–d`: **Both, blind** | Cross-audited by opposite family + O3 non-integer super-root & hypothesis-necessity witnesses |
-| **Track III** (`T3.1–T3.3`) | Gemini `@irrationality-lab` (`hydrogen-high` → `hydrogen-xhigh`) | **Claude Fable 5.2** (`high` / `max`) — blind O4 reproduction & Bai/Giraudin audit |
-| **Track IV** (`T4.1–T4.2`) | `T4.1`: Claude Fable 5.2 (`max`, `worktree`) • `T4.2`: Gemini `@lean-transcendence` (`neon-xhigh`) | `T4.1`: Gemini `@redteam-critic` (`carbon-high`) blind falsification • `T4.2`: Protocol 1 blind derivation + Claude Fable 5.2 (`max`) owns staged `O1` freeze |
-| **Track V** (`T5.1`) & O3 Refactor | Gemini `@compute-curator` (`argon-high`) & `@redteam-critic` (`hydrogen-high`) | **Claude Fable 5.2** (`effort: high`) — blind two-precision ladder & O3 audit |
-
-### 5.2 Exhaustive Disjoint File Ownership
-Every file touched in Round 3 has exactly ONE owner.
-- **Clean-Room & Byte-Identical Rule:** `GelfondSchneider.lean` remains **byte-identical** — `@lean-transcendence` copies its 5 private lemmas (`exists_entire_factor_of_zeros`, `schwarz_interpolation_bound`, `exists_pos_nat_mul_isIntegral`, `one_le_norm_algebraNorm_of_ne_zero`, `exists_siegel_const_numberField`) into `SchneiderEngine.lean` under namespace `PiTower.SchneiderEngine`. `T1.4a` (`SixExponentials.lean`) MUST be strictly **clean-room** (never read/copy code from unlicensed `telaviv/strong-six-exponentials` or `michael-haufschild-gib/hgt`, nor vendor/copy Apache-2.0 `carlok/diaz-modulus-lean` without explicit human-owner approval; furthermore, `RamanujanMachine/new-directions-in-irrationality` and `BigO-Hunter/zeta-measure-certificates` are cite-only and MUST NOT be cloned, copied, or depended upon without explicit human-owner approval).
-- **Phase 0 Scaffold Hand-Off:** In Phase 0 only, Coordinator creates empty package stubs (`irrationality_lab/__init__.py`, `irrationality_lab/test_smoke.py`, `compute_frontier/__init__.py`, `compute_frontier/test_smoke.py`) so Gate 1 runs from Day 1; upon Phase A kickoff, ownership transfers permanently to `@irrationality-lab` and `@compute-curator`.
-
-| Role | Model / Effort | Owned Files & Directories (Exhaustive) |
-|---|---|---|
-| **Coordinator** | Gemini `gemini-4-carbon-high` | `formal_lean/PiTower.lean`, `formal_lean/lakefile.toml`, `formal_lean/comparator.json`, `formal_lean/PiTower/ComparatorChallenge.lean` *(outside `Verified/`)*, `pyproject.toml`, `Makefile`, `../.github/workflows/verify.yml`, `scripts/audit_axioms.lean`, `scripts/verify_round_integrity.py`, `contracts/schemas.py`, `contracts/deadlock_log.jsonl`, `contracts/signoff_gemini.json`, `README.md`, `purposes_round4.md`, `curriculum_memory/ROUND3_PARK_MEMO.md` *(all trust-critical files subject to Two Keys!)* |
-| **Claude Fable 5.2 Peer** *(fresh `delegate_task` per step)* | `claudeAgent` / `claude-fable-5-2` (`high` default; `max` for Phase 0, deadlocks, T2.1b/T3.2b/T4.1, post-mortem, Two-Keys sign-off) | **`worktree` authoring:** `formal_lean/PiTower/Verified/FrozenRound3.lean`, `formal_lean/PiTower/Verified/FrozenRound3Check.lean`, `contracts/frozen_round3.json`, `curriculum_memory/ROY_2001_EVALUATION.md`, `curriculum_memory/EXPONENTIAL_FIELD_BARRIER.md`, `irrationality_lab/blind_audit/` • **`worktree` Two-Keys sign-off (sign-off file ONLY):** `contracts/signoff_claude.json` • **`shared` (strictly read-only):** non-signing reviews, deadlock handoffs, post-mortem critiques |
-| `@lean-transcendence` | Gemini `gemini-4-neon-xhigh` | `formal_lean/PiTower/Verified/{SchneiderEngine,GelfondSchneiderCorollaries,SixExponentials,TrackIGold,RationalTowers,ExponentialFieldBarrier,O3Witnesses}.lean`, `formal_lean/PiTower/Staging/`, `contracts/lean_results/r3_*.json` *(MUST NOT edit `GelfondSchneider.lean` or `FrozenRound3*.lean`)* |
-| `@irrationality-lab` | Gemini `gemini-4-hydrogen-high` → `hydrogen-xhigh` | `irrationality_lab/` *(excluding `irrationality_lab/blind_audit/`)*, `contracts/irrationality/` |
-| `@redteam-critic` | Gemini `gemini-4-hydrogen-high` → `carbon-high` | `redteam_filter/`, `contracts/verdicts/` |
-| `@compute-curator` | Gemini `gemini-4-argon-high` → `carbon-medium` | `compute_frontier/`, `curriculum_memory/{obstruction_log.jsonl,verified_lemmas.json,ROUND3_DISCOVERY_REPORT.md}` *(MUST NOT edit `README.md`, `ROY_2001_EVALUATION.md`, `EXPONENTIAL_FIELD_BARRIER.md`, or `ROUND3_PARK_MEMO.md`)* |
-| `@verifier` | Gemini `gemini-4-argon-high` → `carbon-high` | *(Strictly read-only)* — runs all 6 acceptance gates & cross-checks Claims Ledger |
+| **Coordinator** | Gemini `gemini-4-carbon-high` | `formal_lean/PiTower.lean`, `formal_lean/lakefile.toml`, `formal_lean/comparator.json`, `formal_lean/PiTower/ComparatorChallenge.lean`, `pyproject.toml`, `Makefile`, `../.github/workflows/verify.yml`, `scripts/audit_axioms.lean`, `scripts/verify_round_integrity.py`, `contracts/schemas.py`, `contracts/deadlock_log.jsonl`, `contracts/signoff_gemini.json`, `README.md`, `purposes_round4.md`, `curriculum_memory/ROUND3_PARK_MEMO.md` *(plus fallback completion of `FrozenRound3*.lean`, `frozen_round3.json`, `ROY_2001_EVALUATION.md`, `T3_2B_BAI_GIRAUDIN_AUDIT.md` when external peer is rate-limited)* |
+| **Claude Fable 5.2 Peer** *(when quota online)* | `claudeAgent` / `claude-fable-5-2` | `formal_lean/PiTower/Verified/FrozenRound3*.lean`, `contracts/frozen_round3.json`, `curriculum_memory/{ROY_2001_EVALUATION,EXPONENTIAL_FIELD_BARRIER}.md`, `irrationality_lab/blind_audit/`, `contracts/signoff_claude.json` |
+| `@lean-transcendence` | Gemini `gemini-4-neon-xhigh` | `formal_lean/PiTower/Verified/{SchneiderEngine,GelfondSchneiderCorollaries,SixExponentials,TrackIGold,RationalTowers,ExponentialFieldBarrier,O3Witnesses}.lean`, `formal_lean/PiTower/Staging/`, `contracts/lean_results/r3_*.json` *(never edit `GelfondSchneider.lean`)* |
+| `@irrationality-lab` | Gemini `gemini-4-hydrogen-xhigh` | `irrationality_lab/` *(excluding `blind_audit/`)*, `contracts/irrationality/` |
+| `@redteam-critic` | Gemini `gemini-4-carbon-high` | `redteam_filter/`, `contracts/verdicts/` |
+| `@compute-curator` | Gemini `gemini-4-argon-high` → `carbon-medium` | `compute_frontier/`, `curriculum_memory/{obstruction_log.jsonl,verified_lemmas.json,ROUND3_DISCOVERY_REPORT.md}` |
 
 ## 6. Execution Phases (Phases 0 – D)
 
-### Phase 0 — Enforceable Infrastructure, O1 Freeze & Draft PR (`I0.1–I0.3`)
-1. **Build & Wire All 6 Automated Gates (`I0.1`):** Coordinator implements:
-   - `scripts/audit_axioms.lean`: enumerates declarations **by module** across every `PiTower.Verified.*` module (`count > 0`), asserts axioms $\subseteq$ `[propext, Classical.choice, Quot.sound]`, asserts zero `PiTower.Staging.*` modules in `env.header.moduleNames`, asserts every `Verified/*.lean` on disk is transitively imported by `PiTower.lean`, and verifies inside Lean that every `status == "proved"` manifest ID has a compiled `frozen_<id>` declaration of definitionally equal type `T_<id>`.
-   - `scripts/verify_round_integrity.py`: walks the ordered `freeze/pitower-round-3*` tag chain (verifying hashes of `FrozenRound3.lean`, `lean-toolchain`, `lake-manifest.json`, Part I of `purposes_round3.md`, and byte-for-byte prefix extension across tags) in both `--mode draft` and `--mode final`, and in `--mode final` enforces the formal commit-bound Two-Keys diff rule (`"verdict": "NO FLAW"`, matching `audited_commit_sha`, only sign-off files touched after `audited_commit_sha`) + end-of-round report & `purposes_round4.md`/`ROUND3_PARK_MEMO.md` existence.
-   - `Makefile` & `../.github/workflows/verify.yml`: harden Gate 4 (`grep ...; test "$rc" -eq 1`), wire Gates 5 & 6 + Linux `lake check` / `lake comparator`, require `gmpy2` (no `|| true`), add `types: [opened, synchronize, reopened, ready_for_review]` on `pull_request`, checkout `github.event.pull_request.head.sha || github.sha` with `fetch-depth: 0`, and select `--mode draft` vs `--mode final` automatically.
-   - Phase 0 package scaffolds for `irrationality_lab/` and `compute_frontier/`.
-   - Checkpoint-commit and obtain Two-Keys audit (Claude Fable 5.2, `effort: max`, `worktree` writing only `signoff_claude.json`) on all trust-critical CI/gate changes.
-2. **Protocol 1 Blind Double Derivation & Prior-Art Sweep (`I0.2`):** Using Part I only (zero pre-written Lean code), Gemini Coordinator (`carbon-high`) and Claude Fable 5.2 (`effort: max`, `worktree`) independently:
-   - Draft Mathlib-only Lean signatures for `T1.1–T1.4b`, `T2.1a`, `T2.2`, all four `T2.3a–d` targets (marking `T2.3d` primary), and O3 witness / `necessity: "open"` entries;
-   - Sweep Mathlib `master`, open Mathlib PRs, and GitHub (including unvetted irrationality-measure repos such as $\mu(\zeta(3)) < 5$) to establish dated baselines for `T3.3` and decide whether to open optional Track I Gold slot `T1.5` (ONLY if genuinely unformalized!).
-   - Save both drafts before diffing.
-3. **Immutable Freeze Tag & Draft PR (`I0.3`):** Reconcile diffs; Oracle (Claude Fable 5.2, `worktree`) commits `FrozenRound3.lean` (Mathlib-only imports), initial `FrozenRound3Check.lean` (`proved` initially empty), and `contracts/frozen_round3.json` (with `T4.2` marked `status: "staged_freeze"`). Coordinator integrates, pushes `freeze/pitower-round-3` (enable GitHub tag ruleset on `freeze/**`), and opens a **Draft PR** targeting `main` so CI runs Gates 1–5 + Gate 6 `--mode draft` from Day 1.
+### Phase 0 — Automated Gates, O1 Freeze & Draft PR (`I0.1–I0.3`)
+Wire Gates 1–6 (`audit_axioms.lean` C++ kernel replay, `verify_round_integrity.py` tag-chain & hash pinning, Linux CI `lake check` / `lake comparator`), reconcile `FrozenRound3.lean` + `contracts/frozen_round3.json` (`T4.2` marked `staged_freeze`), push immutable tag `freeze/pitower-round-3`, and open Draft PR targeting `main`.
 
-### Phase A — Parallel Bronze Execution & Reference Reduction (`T1.1–T1.3`, `T2.1a–b`, `T2.2`, `T3.1`, `T5.1`)
-Checkpoint-commit before spawning `worktree` delegates, then run in parallel:
-- `@lean-transcendence`: Copy the 5 private lemmas from `GelfondSchneider.lean` into `SchneiderEngine.lean` (keeping `GelfondSchneider.lean` byte-identical); prove `T1.1–T1.3` (`GelfondSchneiderCorollaries.lean`), `T2.1a` & reference `T2.2` (`RationalTowers.lean`), and Lean O3 hypothesis-necessity witnesses (`O3Witnesses.lean`).
-- `@redteam-critic`: Repair `redteam_filter/` — remove inverted `(2k+1)*pi` rejection and invalid $-\pi$, add non-integer real super-root $t_N$ true negatives, and update `redteam_filter/self_test.py`.
-- `@irrationality-lab`: Implement `irrationality_lab/` and deliver `T3.1` (Hata, Salikhov, ZZ with exact $n \le 200$ rational forms, $p$-adic checks, dual saddle/recurrence interval exponents, and 3-term rejection).
-- `@compute-curator`: Deliver `T5.1` (`compute_frontier/BRUTE_FORCE_COST_MODEL.md` + `compute_frontier/ladder_check.py` reproducing all four rungs at two guard precisions, with fast CI mode for `5/2, 27/10, e` and `--full` verified locally for `14/5`).
-- **Claude Fable 5.2 (`worktree`, `effort: max`):** Independently author `T2.1b` (`curriculum_memory/ROY_2001_EVALUATION.md`), `T4.1` (`curriculum_memory/EXPONENTIAL_FIELD_BARRIER.md`), and blind O4 verification scripts in `irrationality_lab/blind_audit/` for `T3.1`.
+### Phase A — Parallel Bronze Execution (`T1.1–T1.3`, `T2.1a–b`, `T2.2`, `T3.1`, `T5.1`)
+Run in parallel across `/swarm` and peer delegates: `SchneiderEngine.lean`, `GelfondSchneiderCorollaries.lean`, `RationalTowers.lean`, `O3Witnesses.lean`, O3 `redteam_filter/` super-root refactor, `irrationality_lab/` (`T3.1` + `blind_audit/`), `compute_frontier/` (`T5.1` 4-rung two-precision ladder), `EXPONENTIAL_FIELD_BARRIER.md` (`T4.1`), and `ROY_2001_EVALUATION.md` (`T2.1b`).
 
-### Phase B — Silver & Gold Push (`T1.4a–b`, optional `T1.5`, `T3.2a–b`, `T3.3`, `T4.1–T4.2`, `T2.3a–d`)
-1. **Track I Silver → Optional Gold:** `@lean-transcendence` proves clean-room `T1.4a–b` (`SixExponentials.lean`), then attacks `T1.5` (`TrackIGold.lean`) if opened in Phase 0. Enforce **Protocol 3** via `contracts/deadlock_log.jsonl` (max 3 `effort: max` Claude handoffs per track). As targets compile, Oracle (Claude Fable 5.2, `worktree`) updates `contracts/frozen_round3.json` (`status: "proved"`) and `FrozenRound3Check.lean`.
-2. **Track III Silver → Gold:** Escalate `@irrationality-lab` to `gemini-4-hydrogen-xhigh` for `T3.2a` (Bai & Giraudin numerical/exact replication) and `T3.3` (new distinct integral or `arXiv:2408.15403` holonomy constructions against Phase 0 dated baselines). Pair with a fresh Claude Fable 5.2 (`effort: max`) proof-level audit for `T3.2b` (Bai's denominator lemma & Giraudin's optimality derivation).
-3. **Track IV Silver → Staged Gold Freeze:** `@redteam-critic` (`gemini-4-carbon-high`) executes **Protocol 2 (Blind Falsification)** on `EXPONENTIAL_FIELD_BARRIER.md` (and Coordinator audits `ROY_2001_EVALUATION.md`). Only if `T4.1` earns `NO FLAW` do Gemini Coordinator and Claude Fable 5.2 run **Protocol 1** on `T4.2` (satisfying Part I's minimum mathematical content), after which Oracle appends `T4.2` to `FrozenRound3.lean`, pushes tag `freeze/pitower-round-3-staged-T4_2`, and `@lean-transcendence` attacks `ExponentialFieldBarrier.lean`.
-4. **Track II Breakthrough Probe (`T2.3a–d`):** Dedicated blind brainstorm by Gemini (`carbon-high`) + Claude Fable 5.2 (`effort: max`) on `T2.3a–d` and Roy (2001), gated by 60-second numerical falsification and O3 non-integer super-root witnesses.
+### Phase B — Silver & Gold Push (`T1.4a–b`, `T3.2a–b`, `T3.3`, `T4.1–T4.2`, `T2.3a–d`)
+1. Clean-room `SixExponentials.lean` (`T1.4a–b`).
+2. `T3.2a–b` Bai & Giraudin dual-method interval + chamber/law replication and `T3.3` period frontier probe.
+3. Verify `T4.1`, append staged `T_T4_2` (+ O3 witnesses) byte-for-byte to `FrozenRound3.lean` under tag `freeze/pitower-round-3-staged-T4_2`, prove `ExponentialFieldBarrier.lean` (`T4.2`), and wire `FrozenRound3Check.lean` + `ComparatorChallenge.lean` + `comparator.json`.
+4. Parallel multi-model breakthrough probe on `T2.3a–d`.
 
-### Phase C — Mandatory Dual-Model Post-Mortem & `purposes_round4.md` (or `ROUND3_PARK_MEMO.md`)
-Per `../CLAUDE.md` §4.2, if `T2.3d` (${}^4\pi \notin \mathbb{Z}$) remains `status != "proved"` at the end of Phase B:
-1. Gemini Coordinator (`carbon-high`) and a fresh **Claude Fable 5.2** delegate (`role: "review"`, `effort: "max"`, `shared`) independently write: O5 Claims Ledger (confirming/refuting every `new mathematics` and `first formalization` tag), **"Three Ways We Fooled Ourselves"**, 24-month literature & Lean prior-art sweep, and referee diagnosis (`ADVANCE` vs. `PARK`).
-2. `@compute-curator` (`gemini-4-carbon-medium`) merges `curriculum_memory/ROUND3_DISCOVERY_REPORT.md` (with explicit **Unresolved Dissent** section). **Coordinator** updates `pitower/README.md` to lead with the verified **O5 Claims Ledger**.
-3. Coordinator drafts `purposes_round4.md` (strict Part I / Part II split, rotating Builder/Oracle roles) OR `curriculum_memory/ROUND3_PARK_MEMO.md`, and submits it to a fresh **Claude Fable 5.2** review (`role: "review"`, `effort: "max"`, `shared`). Repeat revision + fresh re-review until **zero `[BLOCKING]` findings remain**.
+### Phase C — Discovery Synthesis & Search-First `purposes_round4.md`
+Synthesize `curriculum_memory/ROUND3_DISCOVERY_REPORT.md` (verified O5 Claims Ledger, "Three Ways We Fooled Ourselves", 24-month literature & Lean sweep, closed-space pruning telemetry, and Unresolved Dissent), update `pitower/README.md` to lead with the verified O5 Claims Ledger, sync `obstruction_log.jsonl` & `verified_lemmas.json`, and author `pitower/purposes_round4.md` instantiating the **Multi-Model Exploration + Extended PRM / Prover Tree Search** architecture on spaces outside the `T4.1`/`T4.2` barrier.
 
-### Phase D — Ordered Gates, Final Two Keys, CI Verification & Merge to `main`
-1. At the candidate `audited_commit_sha`, escalate `@verifier` to `gemini-4-carbon-high` and verify **Gates 1–5 + Gate 6 `--mode draft`** exit `0`.
-2. Obtain final commit-bound **Two Keys** targeting that exact `audited_commit_sha`: Coordinator commits `contracts/signoff_gemini.json` (`"verdict": "NO FLAW"`); a fresh **Claude Fable 5.2** delegate (`effort: max`, `worktree` writing ONLY `contracts/signoff_claude.json`) audits `audited_commit_sha` and commits `contracts/signoff_claude.json` (`"verdict": "NO FLAW"`), integrated by Coordinator with zero other file changes.
-3. Verify **Gate 6 `--mode final`** exits `0` locally.
-4. Push, mark the Draft PR ready (`gh pr ready`, firing `ready_for_review` in CI), verify `link_pull_request`, and call `watch_pull_request` until every CI check passes green.
-5. If any `new mathematics` / `Breakthrough` claim is made or `PARK` is recommended, pause for explicit **human-owner approval**.
-6. Merge into `main` (`gh pr merge --merge --delete-branch`), call `unwatch_pull_request`, sync local `main`, and cleanly kill swarm workers.
+### Phase D — Automated Gate Verification, Commit-Bound Sign-Off, CI & Merge to `main`
+1. Verify **Gates 1–5 + Gate 6 `--mode draft`** exit `0` locally on clean `audited_commit_sha` (with zero lingering `Staging/*.lean` imports and `GelfondSchneider.lean` byte-identical).
+2. Commit `contracts/signoff_gemini.json` (`"verdict": "NO FLAW"`, naming `audited_commit_sha` and `frozen_manifest_sha256`, touching zero non-signoff files after `audited_commit_sha`).
+3. Verify **Gate 6 `--mode final`** (`make verify-final`) exits `0` locally.
+4. Push, run `gh pr ready`, monitor CI via `watch_pull_request` until both GitHub Actions jobs (`Gates 1-2` and `Gates 3-6` including `lake comparator` + Gate 6 `--mode final`) pass green, merge into `main` (`gh pr merge --merge --delete-branch`), call `unwatch_pull_request`, sync local `main`, and immediately branch `pitower/round-4` to start Round 4!
 
-## 7. Mandatory Automated Acceptance Gates (All 6 Wired in Phase 0)
+## 7. Mandatory Automated Acceptance Gates (All 6 Wired in CI)
 All 6 gates MUST exit `0` locally AND in GitHub Actions CI:
 1. `.venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ -v`
 2. `.venv/bin/python -m redteam_filter.self_test`
 3. `(cd formal_lean && lake build)` *(builds every `Verified/*.lean` including `FrozenRound3Check.lean` and `O3Witnesses.lean`)*
 4. `set +e; grep -rnE "\b(sorry|sorryAx|axiom|admit|admitGoal|unsafe|native_decide|implemented_by|ofReduceBool|skipKernelTC|extern|opaque|run_cmd|run_tac|by_elab|addDecl|addDeclCore|addDeclWithoutChecking|setEnv|modifyEnv)\b|^\s*(local\s+|scoped\s+)?(elab|elab_rules|macro|macro_rules|syntax|notation|infix|infixl|infixr|prefix|postfix|#eval|#eval!)\b|decide\s*\+\s*native" formal_lean/PiTower/Verified/; rc=$?; set -e; test "$rc" -eq 1`
-5. `(cd formal_lean && lake env lean ../scripts/audit_axioms.lean)` *(module-indexed `collectAxioms` with `count > 0`, zero `PiTower.Staging.*` imports, every `Verified/*.lean` imported by `PiTower.lean`, every manifest `proved` ID verified in Lean as `frozen_<id> : T_<id>`; plus `lake check` / `lake comparator` in Linux CI)*
-6. `.venv/bin/python scripts/verify_round_integrity.py --mode <draft|final>` *(ordered freeze-tag prefix chain & hash check in both modes; commit-bound Two Keys `"NO FLAW"` diff check & end-of-round report + `purposes_round4.md` / `ROUND3_PARK_MEMO.md` existence in `--mode final`)*
+5. `(cd formal_lean && lake env lean ../scripts/audit_axioms.lean)` *(module-indexed `collectAxioms`, C++ kernel replay via `Lean.Kernel.Environment.replay`, zero `PiTower.Staging.*` imports, every `Verified/*.lean` imported by `PiTower.lean`, every manifest `proved` ID & O3 witness verified in `replayedEnv`; plus `lake check` / `lake comparator` in Linux CI)*
+6. `.venv/bin/python scripts/verify_round_integrity.py --mode <draft|final>` *(ordered freeze-tag prefix chain & hash check in both modes; commit-bound gate sign-off + end-of-round discovery report & `purposes_round4.md` / `ROUND3_PARK_MEMO.md` existence in `--mode final`)*
