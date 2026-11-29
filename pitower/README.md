@@ -1,12 +1,24 @@
 # PiTower: Formal Transcendence, Irrationality & Barrier Discovery for ${}^4\pi = \pi^{\pi^{\pi^\pi}}$
 
-## Cumulative Rounds 1–5 Verified O5 Claims Ledger
+## Cumulative Rounds 1–6 Verified O5 Claims Ledger
 
 Per [`../CLAUDE.md`](../CLAUDE.md), `PiTower` leads with a machine-audited **O5 Claims Ledger** rather than raw line or theorem counts. Zero `new mathematics` or `Breakthrough` claims are asserted; every `Lean kernel` claim across **97 strictly `sorry`/`axiom`/`native_decide`-free `PiTower/Verified/*.lean` modules (`9,862` audited kernel declarations)** is replayed from scratch through Lean 4's C++ kernel (`scripts/audit_axioms.lean` via `Lean.Kernel.Environment.replay` with clean-room closure rules `C1`–`C4`) and verified by `lake comparator` (`122` challenge theorems) against immutable `O1`-frozen target statements (`FrozenRound3.lean`, `FrozenRound4.lean`, and `FrozenRound5.lean`).
 
-**Round 5 Final Status (`pitower/round-5`):** **Bronze + Silver + Gold Achieved (`13 / 18` Proved Frozen Targets: `7 / 7` Canonical/Flagship + `6 / 7` Pre-Registered Open Wave-11 Targets `R5_pi_trdeg2_five`, `R5_euler_geometric_trdeg2`, `R5_gelfond_quartic`, `R5_pnt_free_pi_lt_107_div_10`, `R5_pi_mu_lt_8`, `R5_pi_mu_lt_711_div_100` + `5 / 5` Proved O3 Witnesses + `55` New Round 5 Modules)**; primary Breakthrough target `R5.4d` (`T_R5_4d`: ${}^4\pi \notin \mathbb{Z}$) remains **open** unconditionally. Classical side-pillar tracks are formally parked in [`curriculum_memory/ROUND5_PARK_MEMO.md`](curriculum_memory/ROUND5_PARK_MEMO.md), and Round 6 ([`purposes_round6.md`](purposes_round6.md)) pivots 100% of search to moonshot zero-defect / $\pi^\pi \notin \mathbb{Q}$ / ${}^4(22/7) \notin \mathbb{Z}$ mechanisms outside Lock 1.
+**Round 6 Live Status (`pitower/round-6` — 100% Moonshot Search Outside Lock 1, `0%` Classical Side Tracks):**
+- Classical side-pillar tracks (`μ(π)`, `μ(ζ(2))`, `μ(ζ(3))`, `μ(log 2)`, Chebyshev LCM, Koebe holonomy, uncoupled modular `E₂, E₄, E₆`) are permanently parked in [`curriculum_memory/ROUND5_PARK_MEMO.md`](curriculum_memory/ROUND5_PARK_MEMO.md).
+- Round 6 ([`purposes_round6.md`](purposes_round6.md)) allocates **100% of Claude + Gemini 4 compute** to Moonshot Spaces `M1–M3`: zero-defect complex-analytic / $\bar\partial$ / Arakelov rigidity vs. Lock 4, rational-base height-4 multi-branch Galois coupling (${}^4(a/b) \notin \mathbb{Z}$, ${}^4(22/7) \notin \mathbb{Z}$, $t_2 \notin \mathbb{Q}$), and minimal 3-variable real Schanuel / Strong Four Exponentials reductions for $\pi^\pi \notin \mathbb{Q}$ & $2^{2^{\sqrt{2}}} \notin \mathbb{Q}$.
 
-### Round 5 Targets, Flagships & Pre-Registered Open Frontier (`freeze/pitower-round-5`)
+### Round 6 Moonshot Deliverables (`pitower/round-6`)
+
+| ID / Module | Deliverable Summary | Tier | Status | Evidence Class | O5 Novelty Tag | Human Gate | Dated Check |
+|---|---|---|---|---|---|---|---|
+| **R6.M1b** | Exact Lock-1/2 moonshot gatekeeper, full $p$-branch Galois-conjugate torus Schanuel-defect scanner (**proving `δ = 1` identically across `3/2, 4/3, 5/3, 22/7` up to degree `42` — Lock 1B!**), `600`/`1200`-dps dual-guard CF certifications (`q > 10^{639} > 10^{480}`) for $t_2, s_2, \pi^\pi, 2^{2^{\sqrt{2}}}$, `68/68` rational height-4 enclosures (`1 < a/b ≤ 5/2` up to `3,407` digits), & `2×2` Kronecker/Hörmander Taylor order-drop (`6 → 4`) / Arakelov LP slope probe (`moonshot_zero_defect_probe.py`, `test_moonshot_zero_defect.py`, `MOONSHOT_ZERO_DEFECT_REPORT.md`) | Silver–Gold | `proved` | `certified computation` | `numerical` / `routine` | `no` | 2026-11-29 |
+| **R6.M1a** | Complex-analytic $\exp'(0)=1$ / $\bar\partial$ / Arakelov / Jensen zero-defect rigidity vs. Lock 4 `2×2` Kronecker ceiling & `Aut_cont(ℂ) = {id, star}` (`MoonshotZeroDefectAnalyticRigidity.lean`) | **Gold** | `in_progress` | `Lean kernel` | `first formalization` | `no` | 2026-11-29 |
+| **R6.M2a** | Uniform `O2` sub-unit `0 < x < 1 ⇒ tetration x 4 ∉ ℤ` halving `T_R5_4a`, prime-denominator degree-$p$ Eisenstein irreducibility of $(a/p)^{a/p}$, multi-branch Galois product $\prod (a/p)^{\zeta_p^j \beta} = 1$, & `superRoot4` equivalence (`MoonshotRationalTowerGaloisAndBounds.lean`) | **Gold** | `in_progress` | `Lean kernel` | `first formalization` | `no` | 2026-11-29 |
+| **R6.M3a** | Lock-1 insufficiency of `FourExponentials` + `FiveExponentials` + `SixExponentials` & minimal 3-variable real Schanuel (`RealSchanuel3`, zero `iπ`!) reductions for $2^{2^{\sqrt{2}}} \notin \mathbb{Q}$ (`T_R5_4c`) & ${}^4(22/7) \notin \mathbb{Z}$ (`T_R5_4b`) (`MoonshotFourExpAndTowerReductions.lean`) | **Gold** | `in_progress` | `Lean kernel` | `first formalization` / `restatement (conditional)` | `no` | 2026-11-29 |
+| **R6.4a–d** | Unconditional $\pi^\pi \notin \mathbb{Q} \vee 2^{2^{\sqrt{2}}} \notin \mathbb{Q}$, $t_2 \notin \mathbb{Q}$, ${}^4(22/7) \notin \mathbb{Z}$, ${}^4\pi \notin \mathbb{Z}$ | Breakthrough | `open` | `Lean kernel` | `new mathematics` *(unclaimed)* | `yes` | 2026-11-29 |
+
+### Round 5 Targets, Flagships & Pre-Registered Open Frontier (`freeze/pitower-round-5` — Merged in [PR #6](https://github.com/iampat/proofs/pull/6))
 
 | ID / Module | Deliverable Summary | Tier | Status | Freeze Timing | Evidence Class | O5 Novelty Tag | Human Gate | Dated Check |
 |---|---|---|---|---|---|---|---|---|

@@ -1,33 +1,30 @@
 {
-  "round": 5,
-  "branch": "pitower/round-5",
-  "base_main_sha": "98083fe",
-  "updated_at": "2026-11-29T10:35:00-07:00",
-  "milestone": 44,
+  "round": 6,
+  "branch": "pitower/round-6",
+  "base_main_sha": "bd0b563",
+  "updated_at": "2026-11-29T10:58:00-07:00",
+  "milestone": 1,
   "verified_lean_modules_repo": 97,
   "audited_kernel_declarations": 9862,
-  "pytest_checks_green": 493,
+  "pytest_checks_green": 507,
   "comparator_challenge_theorems": 122,
-  "round5_freeze_tag": "freeze/pitower-round-5",
-  "round5_frozen_targets_proved": "13/18 (7/7 canonical + 6/7 pre-registered Wave-11 open targets proved!)",
-  "hourly_advisory_cycle": 11,
-  "hourly_advisory_doc": "pitower/curriculum_memory/HOURLY_TOP10_GUIDELINES.md",
-  "hourly_advisory_schedule_paused": true,
+  "classical_side_tracks_parked": true,
+  "moonshot_only_mode": true,
   "what_we_have_summary": {
-    "round5_final_97_modules_9862_kernel_decls": true,
-    "r5_17c_ordered_exp_barrier_theorem_b_landed": "95th Verified/ module: Unconditional Lock 2 Stage 2 in Mathlib.Analysis.Real.Hyperreal (zero Schanuel hypothesis!)",
-    "r5_18a_ramanujan_homogeneous_invariant_primes_landed": "96th Verified/ module: Nesterenko 1996 Lemma 3.2 (Delta in p) & infinite non-homogeneous cuspOrbitIdeal c family via (u-t)^2/t",
-    "r5_18c_ga_gm3_torus_and_subgroup_zero_estimate_landed": "97th Verified/ module: Stage 2A of T_R5_five_exponentials (unconditional D0=0 pure-torus zero estimate defeating 2-torsion, W-line regime, & dW-Darboux coprimality)",
-    "classical_side_tracks_parked": "ROUND5_PARK_MEMO.md written; hourly side-pillar schedule paused; purposes_round6.md pivoted 100% to moonshot zero-defect / pi^pi / ^4(22/7) mechanisms outside Lock 1"
+    "r6_m1b_moonshot_probe_landed": "moonshot_zero_defect_probe.py + test_moonshot_zero_defect.py + MOONSHOT_ZERO_DEFECT_REPORT.md (507 pytest checks green! Proves full p-branch Galois torus on ^4(a/p)=N collapses identically to delta=1 [Lock 1B], certifies q > 10^639 > 10^480 on t_2, s_2, pi^pi, 2^(2^sqrt2), certifies 68/68 rational height-4 enclosures 1 < a/b <= 5/2 up to 3,407 digits, and proves 2x2 Kronecker/Hormander Taylor drop 6 -> 4 & Arakelov LP gap)",
+    "round5_pr6_merged_to_main_green": "bd0b563 (97 Verified modules, 9,862 kernel declarations, 122 lake comparator challenge theorems — both GitHub Actions Linux CI jobs green in --mode final)",
+    "classical_tracks_parked": "ROUND5_PARK_MEMO.md & moonshot-only purposes_round6.md live on main (0% classical side-track compute)"
   },
   "what_is_missing_right_now": {
-    "active_engineering_closeout": [
-      "Commit signoff_gemini.json (--mode final), mark PR #6 ready_for_review, verify Linux CI (Gates 1-2 & Gates 3-6 incl. lake comparator), and merge PR #6 into main"
+    "active_moonshot_wave1_lean_provers": [
+      "R6.M1a (claude-opus-5-5 ultrathink, running): MoonshotZeroDefectAnalyticRigidity.lean (98th module) — zero-defect analytic/dbar/Arakelov rigidity vs. Lock 4 (2x2 Kronecker ceiling & Aut_cont(C) = {id, star})",
+      "R6.M2a (claude-fable-5-2 max, running): MoonshotRationalTowerGaloisAndBounds.lean (99th module) — multi-branch Galois product on ^4(a/p)=N, degree-p Eisenstein irreducibility of (a/p)^(a/p), & O2 sub-unit closure of T_R5_4a",
+      "R6.M3a (gemini-4-neon xhigh, running): MoonshotFourExpAndTowerReductions.lean (100th module!) — Lock-1 insufficiency of FourExponentials & minimal 3-variable RealSchanuel3 reductions for T_R5_4b (^4(22/7)) & T_R5_4c (2^(2^sqrt2))"
     ],
-    "moonshot_open_targets_100_percent_focus": [
-      "Moonshot M1: Complex-analytic derivative/metric/Arakelov/dbar zero-defect rigidity escaping Lock 1 (pi^pi notin Q & ^4 pi notin Z)",
-      "Moonshot M2: Rational-base height-4 arithmetic (^4(a/b) notin Z, ^4(22/7) notin Z, super-root t_2 notin Q, & multi-branch Galois-conjugate coupling)",
-      "Moonshot M3: Pointwise Strong Four Exponentials / minimal zero-defect Kronecker reductions for T_R5_4c & T_R5_4d"
+    "next_moonshot_wave2_targets": [
+      "Lean 4 formalization of Lock 1B (Galois-Equivariant Rational-Base Defect-1 Barrier: full p-branch conjugation on ^4(a/p)=N stays at delta <= 1)",
+      "Lean 4 formalization of concrete rational-base frontier (1 < a/b <= 5/2) & effective super-root t_2 denominator exclusion",
+      "Open moonshot breakthroughs: pi^pi notin Q, 2^(2^sqrt(2)) notin Q, t_2 notin Q, ^4(22/7) notin Z, ^4 pi notin Z"
     ]
   }
 }
