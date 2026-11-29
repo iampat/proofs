@@ -4,6 +4,32 @@
 
 ---
 
+## Round 5 Live Update #31 (`T+404m` — `2026-11-29T05:14:00-07:00` — **`78` `Verified/` Modules & `6,188` Kernel-Replayed Declarations (`+36` Modules & `+3,917` Decls in Round 5!), `70` `lake comparator` Theorems, `485` Pytest Checks, Round 5 O1 Freeze (`freeze/pitower-round-5`, Pre-Registering Wave-11 Open Targets!) & `CdtKoebeRankTwoPi` All Landed!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #31 — `78` `Verified/` Modules (`+36` in Round 5!), `6,188` Kernel-Replayed Declarations (`+3,917` in Round 5!), `485` Pytest Checks Across 9 Suites, `70` `lake comparator` Challenge Theorems, `freeze/pitower-round-5` Live, Cycles #1–#7 Live)
+
+1. **NEW — `75th` `PiTower/Verified/` Module (`CdtKoebeRankTwoPi.lean` + `r5_cdt_koebe_rank_two_pi.json` — `1,099` Lines / `81` Public Decls / `97` Kernel Constants, `gemini-4-argon` `high`, `0` `C1/C2/C3/C3b/C4` Hits):**
+   - **Exact `2`-Adic Integrality of CDT §3.2 Quadratic-Pullback Series `(1 + 2w - w^2)^{-1/2}` & `H_quad(w)`:** `two_pow_half_mul_koebeQuadCoeff` (`(2 : ℚ)^(n/2) * c_n ∈ ℤ`), `koebeQuadCoeff_recurrence`, `exists_int_two_pow_mul_lcmUpto_mul_koebeQuadLogCoeff`, and constant-free `C = 1` global denominator bounds (`≤ 2^((n-1)/2) * 3^n` & `(149/50)^n`).
+   - **Exact Radical & Trigonometric Closed Forms (`a = i`, `θ = π/2`) + CDT Thm 2.6 Enclosures:** `koebeConformalL_eq_neg_two_log_sin_pi_div_eight`, `koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen`, PNT-free `cdt_koebe_muHol_lt_564_div_25_hanson_298` (`< 22.56`), and unit-`τ` `cdt_koebe_muHol_in_15084_to_15086` (`7542/500 < μ < 7543/500 = 15.086`, reproducing CDT ICM §3.3's printed `15.086` to 5 digits!) + `O3` `a = -1` negative-slope falsifier (`Real.log 4 / 2 - 3/4 < 0`).
+2. **NEW — Round 5 O1 Freeze & Pre-Registration Package (`76th`–`78th` Modules: `FrozenRound5.lean`, `O3WitnessesRound5.lean`, `FrozenRound5Check.lean`, `frozen_round5.json`, Git Tag `freeze/pitower-round-5`, Gate 6 R5 Enforcement, `70`-Theorem `ComparatorChallenge` Sync & `README.md` O5 Claims Ledger):**
+   - Locks `7 / 7` proved Round 5 canonical/flagship targets (`R5_1b`, `R5_3a`, `R5_szzb_86`, `R5_pi_trdeg2_six`, `R5_coupled_trdeg2`, `R5_euler_gs_family`, `R5_koebe_mu` — honestly tagged `frozen_post_proof`) + `4 / 4` proved Round 5 `O3` witnesses, AND **genuinely pre-registers `7` Wave-11 open targets (`R5_pi_trdeg2_five`, `R5_euler_geometric_trdeg2`, `R5_gelfond_quartic`, `R5_pnt_free_pi_lt_107_div_10`, `R5_pi_mu_lt_8`, `R5_pi_mu_lt_711_div_100`, `R5_five_exponentials`) + `R5_4a–d` (`pre_registered_open`) PRIOR to dispatching their provers**!
+3. **Recently Landed Wave-9/10 Milestones (`CoupledPiTowerTrdegTwo` Crossing `6,034` Decls at `fde6895`, `LaurentAnisotropicCeiling` + Rule `C4` `100%` Green on Linux CI `run/46257426098`, Cycle #7 Guidelines & `R5.2a` `d`-Slit Suite)!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`2` Wave-10 Provers Finishing + `2` Pre-Registered Wave-11 Flagships Launching Across Claude & Gemini 4!)
+
+1. **In-Flight & Launching Engineering Deliverables (`2` Claude + `2` Gemini 4 Parallel Worktrees):**
+   - **`R5.13a` (`gemini-4-neon` `xhigh`, `itemCount: 218`):** `ZudilinZzTwoTwoThreeIntegrality.lean` (**79th `Verified/` module**) — `ZZ(2, 2, 3)` exact `I_n = a_n + b_n π`, `b_n / 2^{⌊5n/2⌋-2} ∈ ℤ`, and `∀ k : ℕ` prime-window exclusion `(3n/(3k+2), 2n/(2k+1)]`.
+   - **`R5.13b` (`claude-opus-5-5` `ultrathink`, `itemCount: 232`):** `HeightUniformBarrierAndNivenExp.lean` (**80th `Verified/` module**) — `O2` `∀ h ≥ 2` defect-1 Schanuel barrier + `C1`+`C3`+`C3b`-clean Niven `Irrational (Real.exp q)`.
+   - **NEW Pre-Registered Wave-11 Tasks Launching Immediately After `freeze/pitower-round-5`:**
+     - `R5.14a` (`claude-fable-5-2` `max`): `GeometricGridGelfondQuartic.lean` (**81st `Verified/` module**, discharging pre-registered `T_R5_pi_trdeg2_five`, `T_R5_euler_geometric_trdeg2`, & `T_R5_gelfond_quartic`!).
+     - `R5.14b` (`gemini-4-argon` `high`): `SzzbAndHansonPntFreeSharp.lean` (**82nd `Verified/` module**, discharging pre-registered `T_R5_pnt_free_pi_lt_107_div_10` + Robbins–Stirling `lcmUpto n * 25^n ≤ 74^n` (`2.96^n`) + PNT-free `¬ LiouvilleWith (105/10) Real.pi`!).
+2. **Deeper Open Mathematical Gaps:**
+   - **Stage 2 of `ZZ(2, 2, 3)` (`T_R5_pi_mu_lt_8` & `T_R5_pi_mu_lt_711_div_100`), Stage 2 `haux`-Free CDT Rank-2 Split-Taylor Holonomy, `T_R5_five_exponentials`, Ordered `Theorem B` (Lock 2), `ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md`, ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #30 (`T+383m` — `2026-11-29T04:53:30-07:00` — **`74` `Verified/` Modules & `6,034` Kernel-Replayed Declarations (`+32` Modules & `+3,763` Decls in Round 5 — CROSSING `6,000` KERNEL DECLARATIONS!!), `485` Pytest Checks, `63` `lake comparator` Theorems & Cycle #7 (`T+6h`) Guidelines Published & Broadcast!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #30 — `74` `Verified/` Modules (`+32` in Round 5!), `6,034` Kernel-Replayed Declarations (`+3,763` in Round 5!), `485` Pytest Checks Across 9 Suites, `63` `lake comparator` Challenge Theorems, Cycles #1–#7 Guidelines Live)

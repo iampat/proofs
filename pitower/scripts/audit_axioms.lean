@@ -274,7 +274,12 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
    `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
    `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
-   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi]
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -307,7 +312,12 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
    `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
    `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
-   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi]
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -379,7 +389,12 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_coupledPiTowerFive,
    `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_field_coupledPiTowerFive,
    `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_log2_cbrt_powers,
-   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers]
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -496,7 +511,12 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_coupledPiTowerFive,
    `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_field_coupledPiTowerFive,
    `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_log2_cbrt_powers,
-   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers]
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
@@ -1011,6 +1031,117 @@ def runAudit : IO Unit := do
             | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
           | _ => failAudit s!"{wThmName} in O3WitnessesRound4.lean must be a `theorem`"
 
+  -- Canonical O1 & O3 manifest check for Round 5 when `../contracts/frozen_round5.json` exists
+  let manifestR5Path : System.FilePath := "../contracts/frozen_round5.json"
+  let mut verifiedR5ProvedIds : Array String := #[]
+  let mut verifiedR5ProvedWitnesses : Array String := #[]
+  if ← manifestR5Path.pathExists then
+    let raw5 ← IO.FS.readFile manifestR5Path
+    let json5 ← match Json.parse raw5 with
+      | .ok j => pure j
+      | .error err => failAudit s!"Failed to parse ../contracts/frozen_round5.json: {err}"
+
+    let frozen5ModName := `PiTower.Verified.FrozenRound5
+    let check5ModName := `PiTower.Verified.FrozenRound5Check
+    let some frozen5ModIdx := modNameToIdx[frozen5ModName]?
+      | failAudit "frozen_round5.json exists, so PiTower.Verified.FrozenRound5 MUST be imported by PiTower.lean"
+    let some check5ModIdx := modNameToIdx[check5ModName]?
+      | failAudit "frozen_round5.json exists, so PiTower.Verified.FrozenRound5Check MUST be imported by PiTower.lean"
+
+    let frozen5ModData := env.header.moduleData[frozen5ModIdx.toNat]!
+    for imp in frozen5ModData.imports do
+      if !isAllowedDirectImportForFrozen imp.module then
+        failAudit s!"FrozenRound5.lean has non-Mathlib direct import `{imp.module}` (O1 requires Mathlib-only imports)"
+
+    let targets5Json ← match json5.getObjValAs? (Array Json) "targets" with
+      | .ok arr => pure arr
+      | .error err => failAudit s!"frozen_round5.json missing `targets` array: {err}"
+
+    let mut allowedCheck5Decls : Std.HashSet Name := {}
+    for item in targets5Json do
+      let tid ← match item.getObjValAs? String "id" with
+        | .ok s => pure s
+        | .error err => failAudit s!"R5 Target missing `id`: {err}"
+      let evClass ← match item.getObjValAs? String "evidence_class" with
+        | .ok s => pure s
+        | .error err => failAudit s!"R5 Target {tid} missing `evidence_class`: {err}"
+      let status ← match item.getObjValAs? String "status" with
+        | .ok s => pure s
+        | .error err => failAudit s!"R5 Target {tid} missing `status`: {err}"
+
+      if evClass == "Lean kernel" && status != "staged_freeze" then
+        let tFullName := (`PiTower.FrozenRound5).str s!"T_{tid}"
+        if env.const2ModIdx[tFullName]? != some frozen5ModIdx then
+          failAudit s!"R5 Lean target {tid} (status={status}) missing exact `def {tFullName} : Prop` in FrozenRound5.lean"
+        let some tInfo := replayedEnv.find? tFullName
+          | failAudit s!"Declaration {tFullName} missing from C++-replayed kernel environment"
+        match tInfo with
+        | .defnInfo dVal =>
+          match Kernel.isDefEq replayedEnv {} dVal.type (.sort .zero) with
+          | .ok true => pure ()
+          | _ => failAudit s!"{tFullName} in FrozenRound5.lean does not have type `Prop`"
+        | _ => failAudit s!"{tFullName} in FrozenRound5.lean must be a `def`"
+
+        if status == "proved" then
+          let fFullName := (`PiTower.FrozenRound5).str s!"frozen_{tid}"
+          allowedCheck5Decls := allowedCheck5Decls.insert fFullName
+          if env.const2ModIdx[fFullName]? != some check5ModIdx then
+            failAudit s!"Proved R5 Lean target {tid} missing exact `theorem {fFullName}` in FrozenRound5Check.lean"
+          let some fInfo := replayedEnv.find? fFullName
+            | failAudit s!"Declaration {fFullName} missing from C++-replayed kernel environment"
+          match fInfo with
+          | .thmInfo thmVal =>
+            let expectedType := mkConst tFullName []
+            match Kernel.isDefEq replayedEnv {} thmVal.type expectedType with
+            | .ok true =>
+              verifiedR5ProvedIds := verifiedR5ProvedIds.push tid
+            | .ok false =>
+              failAudit s!"Type mismatch: {fFullName} is not kernel-defeq to `{tFullName}`"
+            | .error _ =>
+              failAudit s!"Kernel exception while checking {fFullName} : {tFullName}"
+          | _ => failAudit s!"{fFullName} in FrozenRound5Check.lean must be a `theorem`"
+
+    for cInfo in env.header.moduleData[check5ModIdx.toNat]!.constants do
+      let declName := cInfo.name
+      if !allowedCheck5Decls.contains declName && !isCompilerAuxChildOf allowedCheck5Decls declName then
+        failAudit s!"FrozenRound5Check.lean defines unauthorized declaration `{declName}`"
+
+    if let .ok wit5Arr := json5.getObjValAs? (Array Json) "o3_witnesses" then
+      let o3Mod5Idx? := modNameToIdx[`PiTower.Verified.O3WitnessesRound5]?
+      for witem in wit5Arr do
+        let wname ← match witem.getObjValAs? String "name" with
+          | .ok s => pure s
+          | .error err => failAudit s!"R5 O3 witness missing `name`: {err}"
+        let wstatus ← match witem.getObjValAs? String "status" with
+          | .ok s => pure s
+          | .error err => failAudit s!"R5 O3 witness {wname} missing `status`: {err}"
+        let wDefName := (`PiTower.FrozenRound5).str wname
+        if env.const2ModIdx[wDefName]? != some frozen5ModIdx then
+          failAudit s!"R5 O3 witness `{wname}` missing exact `def {wDefName} : Prop` in FrozenRound5.lean"
+        let some wDefInfo := replayedEnv.find? wDefName
+          | failAudit s!"{wDefName} missing from C++-replayed kernel environment"
+        match wDefInfo with
+        | .defnInfo dVal =>
+          match Kernel.isDefEq replayedEnv {} dVal.type (.sort .zero) with
+          | .ok true => pure ()
+          | _ => failAudit s!"{wDefName} does not have type `Prop`"
+        | _ => failAudit s!"{wDefName} in FrozenRound5.lean must be a `def`"
+
+        if wstatus == "proved" then
+          let some o3Mod5Idx := o3Mod5Idx?
+            | failAudit s!"R5 O3 witness `{wname}` is `proved`, so PiTower.Verified.O3WitnessesRound5 MUST be imported"
+          let wThmName := (`PiTower.O3WitnessesRound5).str s!"o3_{wname}"
+          if env.const2ModIdx[wThmName]? != some o3Mod5Idx then
+            failAudit s!"Proved R5 O3 witness `{wname}` missing exact `theorem {wThmName}` in O3WitnessesRound5.lean"
+          let some wThmInfo := replayedEnv.find? wThmName
+            | failAudit s!"{wThmName} missing from C++-replayed kernel environment"
+          match wThmInfo with
+          | .thmInfo thmVal =>
+            match Kernel.isDefEq replayedEnv {} thmVal.type (mkConst wDefName []) with
+            | .ok true => verifiedR5ProvedWitnesses := verifiedR5ProvedWitnesses.push wname
+            | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
+          | _ => failAudit s!"{wThmName} in O3WitnessesRound5.lean must be a `theorem`"
+
   -- Mechanical Transitive Constant-Closure Clean-Room Rules (`C1`, `C2`, `C3`, `C4`) & Positive Controls
   let mut uClean : Std.HashSet Name := {}
   uClean ← verifyCleanRoomRule env "Rule C2 (HolonomyAndZetaNoFourierPiSq)" isBannedC2 c2MandatoryRoots c2StagedRoots uClean
@@ -1027,10 +1158,14 @@ def runAudit : IO Unit := do
   let sortedWits := verifiedProvedWitnesses.qsort (· < ·)
   let sortedR4Proved := verifiedR4ProvedIds.qsort (· < ·)
   let sortedR4Wits := verifiedR4ProvedWitnesses.qsort (· < ·)
+  let sortedR5Proved := verifiedR5ProvedIds.qsort (· < ·)
+  let sortedR5Wits := verifiedR5ProvedWitnesses.qsort (· < ·)
   IO.println s!"[GATE 5 PASS] Audited {auditedCount} declarations across {diskVerifiedList.size} Verified modules; strict module/meta whitelist passed; zero forbidden axioms."
   IO.println s!"GATE5_VERIFIED_PROVED_IDS_JSON={(Json.arr (sortedProved.map Json.str)).compress}"
   IO.println s!"GATE5_VERIFIED_WITNESSES_JSON={(Json.arr (sortedWits.map Json.str)).compress}"
   IO.println s!"GATE5_VERIFIED_R4_PROVED_IDS_JSON={(Json.arr (sortedR4Proved.map Json.str)).compress}"
   IO.println s!"GATE5_VERIFIED_R4_WITNESSES_JSON={(Json.arr (sortedR4Wits.map Json.str)).compress}"
+  IO.println s!"GATE5_VERIFIED_R5_PROVED_IDS_JSON={(Json.arr (sortedR5Proved.map Json.str)).compress}"
+  IO.println s!"GATE5_VERIFIED_R5_WITNESSES_JSON={(Json.arr (sortedR5Wits.map Json.str)).compress}"
 
 #eval runAudit

@@ -2,6 +2,7 @@ import PiTower.Verified.Defs
 import PiTower.Verified.MinimalHypotheses
 import PiTower.Verified.FrozenRound3
 import PiTower.Verified.FrozenRound4
+import PiTower.Verified.FrozenRound5
 
 /-!
 # Lake Comparator Challenge Module (`PiTower.ComparatorChallenge`)
@@ -62,6 +63,24 @@ theorem frozen_R4_3a : T_R4_3a := sorry
 theorem frozen_R4_3b : T_R4_3b := sorry
 
 end PiTower.FrozenRound4
+
+namespace PiTower.FrozenRound5
+
+theorem frozen_R5_1b : T_R5_1b := sorry
+
+theorem frozen_R5_3a : T_R5_3a := sorry
+
+theorem frozen_R5_szzb_86 : T_R5_szzb_86 := sorry
+
+theorem frozen_R5_pi_trdeg2_six : T_R5_pi_trdeg2_six := sorry
+
+theorem frozen_R5_coupled_trdeg2 : T_R5_coupled_trdeg2 := sorry
+
+theorem frozen_R5_euler_gs_family : T_R5_euler_gs_family := sorry
+
+theorem frozen_R5_koebe_mu : T_R5_koebe_mu := sorry
+
+end PiTower.FrozenRound5
 
 namespace PiTower.ChebyshevSubThreeLcm
 

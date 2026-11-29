@@ -567,6 +567,7 @@ def validate_comparator_config(
     expected_lean_proved: list[str],
     git_root: Path = GIT_ROOT,
     expected_r4_lean_proved: list[str] | None = None,
+    expected_r5_lean_proved: list[str] | None = None,
 ) -> None:
     comp_path = git_root / COMPARATOR_REL
     if not comp_path.exists():
@@ -607,6 +608,14 @@ def validate_comparator_config(
                     f"Proved R4 Lean target `{tid}` missing exact `{exact_name}` in `{COMPARATOR_REL}` theorem_names"
                 )
 
+    if expected_r5_lean_proved is not None:
+        for tid in expected_r5_lean_proved:
+            exact_name = f"PiTower.FrozenRound5.frozen_{tid}"
+            if exact_name not in thm_names:
+                raise IntegrityFailure(
+                    f"Proved R5 Lean target `{tid}` missing exact `{exact_name}` in `{COMPARATOR_REL}` theorem_names"
+                )
+
     chal_path = git_root / CHALLENGE_LEAN_REL
     if not chal_path.exists():
         raise IntegrityFailure(f"Missing `{CHALLENGE_LEAN_REL}`")
@@ -620,6 +629,7 @@ def validate_comparator_config(
                 "PiTower.Verified.MinimalHypotheses",
                 "PiTower.Verified.FrozenRound3",
                 "PiTower.Verified.FrozenRound4",
+                "PiTower.Verified.FrozenRound5",
             }:
                 raise IntegrityFailure(
                     f"`{CHALLENGE_LEAN_REL}` has unauthorized import `{imp_mod}` (must never import proof modules)"
@@ -669,6 +679,95 @@ def verify_round4_freeze_and_manifest(
     return proved_ids, proved_wits
 
 
+def extract_generic_purposes_part1_bytes(raw_bytes: bytes, label: str) -> bytes:
+    """Extract canonical Part I bytes from `purposes_round{N}.md` (`N >= 4`) with anti-spoofing checks."""
+    text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
+    m1_list = list(re.finditer(r"^# PART I\b[^\n]*$", text, flags=re.MULTILINE))
+    m2_list = list(re.finditer(r"^# PART II\b[^\n]*$", text, flags=re.MULTILINE))
+    if len(m1_list) != 1 or len(m2_list) != 1 or m2_list[0].start() <= m1_list[0].start():
+        raise IntegrityFailure(
+            f"{label} must contain exactly one `# PART I` followed by `# PART II` line"
+        )
+    preamble = text[: m1_list[0].start()]
+    if len(preamble.encode("utf-8")) > 1000 or "<!--" in preamble or "-->" in text[m1_list[0].start() : m2_list[0].start()]:
+        raise IntegrityFailure(f"{label} contains oversized preamble or HTML comment markers around Part I")
+    part1 = text[m1_list[0].start() : m2_list[0].start()].rstrip()
+    if part1.endswith("---"):
+        part1 = part1[:-3].rstrip()
+    return (part1 + "\n").encode("utf-8")
+
+
+def verify_round5_freeze_and_manifest(
+    git_root: Path = GIT_ROOT,
+) -> tuple[list[str], list[str], dict[str, dict[str, Any]]] | None:
+    """When `pitower/contracts/frozen_round5.json` exists, verify `freeze/pitower-round-5` O1 hashes and monotonic evolution."""
+    r5_manifest_rel = "pitower/contracts/frozen_round5.json"
+    r5_frozen_rel = "pitower/formal_lean/PiTower/Verified/FrozenRound5.lean"
+    r5_purposes_rel = "pitower/purposes_round5.md"
+    r5_manifest_path = git_root / r5_manifest_rel
+    if not r5_manifest_path.is_file():
+        return None
+
+    r5_tag = "freeze/pitower-round-5"
+    tag_sha = git_commit_of_ref(r5_tag, cwd=git_root)
+    head_sha = git_commit_of_ref("HEAD", cwd=git_root)
+    if not git_is_ancestor(tag_sha, head_sha, cwd=git_root):
+        raise IntegrityFailure(f"Round 5 freeze tag `{r5_tag}` ({tag_sha[:12]}) is NOT an ancestor of HEAD")
+
+    tag_frozen_b = git_cat_file_at_ref(r5_tag, r5_frozen_rel, cwd=git_root)
+    wt_frozen_b = (git_root / r5_frozen_rel).read_bytes()
+    if wt_frozen_b != tag_frozen_b:
+        raise IntegrityFailure(
+            f"Working-tree `{r5_frozen_rel}` drifted from `{r5_tag}` (O1 violation)"
+        )
+
+    tag_manifest_doc = load_strict_json_bytes(
+        git_cat_file_at_ref(r5_tag, r5_manifest_rel, cwd=git_root), f"{r5_tag}:{r5_manifest_rel}"
+    )
+    r5_doc = load_strict_json_bytes(r5_manifest_path.read_bytes(), r5_manifest_rel)
+    hashes = r5_doc.get("hashes", {})
+    if hashes.get("frozen_lean_sha256") != sha256_bytes(wt_frozen_b):
+        raise IntegrityFailure("FrozenRound5.lean SHA-256 mismatch against frozen_round5.json")
+    if hashes.get("lean_toolchain_sha256") != sha256_bytes((git_root / TOOLCHAIN_REL).read_bytes()):
+        raise IntegrityFailure("lean-toolchain SHA-256 mismatch against frozen_round5.json")
+    if hashes.get("lake_manifest_sha256") != sha256_bytes((git_root / LAKE_MANIFEST_REL).read_bytes()):
+        raise IntegrityFailure("lake-manifest.json SHA-256 mismatch against frozen_round5.json")
+    wt_p5_part1_sha = sha256_bytes(
+        extract_generic_purposes_part1_bytes((git_root / r5_purposes_rel).read_bytes(), r5_purposes_rel)
+    )
+    if hashes.get("purposes_part1_sha256") != wt_p5_part1_sha:
+        raise IntegrityFailure("purposes_round5.md Part I SHA-256 mismatch against frozen_round5.json")
+
+    tag_targets = {t["id"]: t for t in tag_manifest_doc.get("targets", [])}
+    wt_r5_targets = {t["id"]: t for t in r5_doc.get("targets", [])}
+    for tid, t_old in tag_targets.items():
+        if tid not in wt_r5_targets:
+            raise IntegrityFailure(f"O1 VIOLATION: frozen R5 target `{tid}` deleted from `{r5_manifest_rel}`")
+        t_new = wt_r5_targets[tid]
+        if t_old.get("lean_def") != t_new.get("lean_def"):
+            raise IntegrityFailure(f"O1 VIOLATION: frozen R5 target `{tid}` changed `lean_def`")
+        if t_old.get("status") == "proved" and t_new.get("status") != "proved":
+            raise IntegrityFailure(f"O1 VIOLATION: proved R5 target `{tid}` regressed from `proved`")
+
+    tag_wits = {w["name"]: w for w in tag_manifest_doc.get("o3_witnesses", [])}
+    wt_r5_wits = {w["name"]: w for w in r5_doc.get("o3_witnesses", [])}
+    for wname, w_old in tag_wits.items():
+        if wname not in wt_r5_wits:
+            raise IntegrityFailure(f"O3 VIOLATION: frozen R5 witness `{wname}` deleted from `{r5_manifest_rel}`")
+        if w_old.get("status") == "proved" and wt_r5_wits[wname].get("status") != "proved":
+            raise IntegrityFailure(f"O3 VIOLATION: proved R5 witness `{wname}` regressed from `proved`")
+
+    proved_ids = sorted(
+        t["id"]
+        for t in r5_doc.get("targets", [])
+        if t.get("status") == "proved" and t.get("evidence_class") == "Lean kernel"
+    )
+    proved_wits = sorted(
+        w["name"] for w in r5_doc.get("o3_witnesses", []) if w.get("status") == "proved"
+    )
+    return proved_ids, proved_wits, wt_r5_targets
+
+
 def verify_gate5_proved_ids_and_comparator(
     wt_targets: dict[str, dict[str, Any]],
     git_root: Path = GIT_ROOT,
@@ -688,6 +787,7 @@ def verify_gate5_proved_ids_and_comparator(
         wname for wname, w in wt_witnesses.items() if w.get("status") == "proved"
     )
     r4_expected = verify_round4_freeze_and_manifest(git_root=git_root)
+    r5_expected = verify_round5_freeze_and_manifest(git_root=git_root)
 
     formal_lean_dir = git_root / "pitower" / "formal_lean"
     proc = subprocess.run(
@@ -706,10 +806,14 @@ def verify_gate5_proved_ids_and_comparator(
     wit_marker = "GATE5_VERIFIED_WITNESSES_JSON="
     r4_proved_marker = "GATE5_VERIFIED_R4_PROVED_IDS_JSON="
     r4_wit_marker = "GATE5_VERIFIED_R4_WITNESSES_JSON="
+    r5_proved_marker = "GATE5_VERIFIED_R5_PROVED_IDS_JSON="
+    r5_wit_marker = "GATE5_VERIFIED_R5_WITNESSES_JSON="
     matched_proved: str | None = None
     matched_wits: str | None = None
     matched_r4_proved: str | None = None
     matched_r4_wits: str | None = None
+    matched_r5_proved: str | None = None
+    matched_r5_wits: str | None = None
     for line in proc.stdout.splitlines():
         if line.startswith(proved_marker):
             matched_proved = line[len(proved_marker) :].strip()
@@ -719,6 +823,10 @@ def verify_gate5_proved_ids_and_comparator(
             matched_r4_proved = line[len(r4_proved_marker) :].strip()
         elif line.startswith(r4_wit_marker):
             matched_r4_wits = line[len(r4_wit_marker) :].strip()
+        elif line.startswith(r5_proved_marker):
+            matched_r5_proved = line[len(r5_proved_marker) :].strip()
+        elif line.startswith(r5_wit_marker):
+            matched_r5_wits = line[len(r5_wit_marker) :].strip()
 
     if matched_proved is None:
         raise IntegrityFailure("Gate 5 output missing `GATE5_VERIFIED_PROVED_IDS_JSON=` line")
@@ -750,10 +858,25 @@ def verify_gate5_proved_ids_and_comparator(
                 f"R4 manifest `proved` witnesses {expected_r4_wits} != Gate 5 R4 verified witnesses {sorted(json.loads(matched_r4_wits))}"
             )
 
+    expected_r5_ids: list[str] | None = None
+    if r5_expected is not None:
+        expected_r5_ids, expected_r5_wits, _ = r5_expected
+        if matched_r5_proved is None or matched_r5_wits is None:
+            raise IntegrityFailure("Gate 5 output missing Round 5 markers")
+        if sorted(json.loads(matched_r5_proved)) != expected_r5_ids:
+            raise IntegrityFailure(
+                f"R5 manifest `proved` IDs {expected_r5_ids} != Gate 5 R5 verified IDs {sorted(json.loads(matched_r5_proved))}"
+            )
+        if sorted(json.loads(matched_r5_wits)) != expected_r5_wits:
+            raise IntegrityFailure(
+                f"R5 manifest `proved` witnesses {expected_r5_wits} != Gate 5 R5 verified witnesses {sorted(json.loads(matched_r5_wits))}"
+            )
+
     validate_comparator_config(
         expected_lean_proved,
         git_root=git_root,
         expected_r4_lean_proved=expected_r4_ids,
+        expected_r5_lean_proved=expected_r5_ids,
     )
 
 
@@ -783,7 +906,9 @@ def verify_final_mode_two_keys_and_completeness(
             f"`--mode final` forbids `--skip-worktree` / `--assume-unchanged` index flags: {flagged[:5]}"
         )
 
-    manifest_sha = sha256_bytes((git_root / MANIFEST_REL).read_bytes())
+    r5_manifest_rel = "pitower/contracts/frozen_round5.json"
+    active_manifest_rel = r5_manifest_rel if (git_root / r5_manifest_rel).is_file() else MANIFEST_REL
+    manifest_sha = sha256_bytes((git_root / active_manifest_rel).read_bytes())
 
     gem_path = git_root / SIGNOFF_GEMINI_REL
     cla_path = git_root / SIGNOFF_CLAUDE_REL
@@ -830,7 +955,7 @@ def verify_final_mode_two_keys_and_completeness(
 
     if not current_manifest_signoffs:
         raise IntegrityFailure(
-            f"`--mode final` requires at least one sign-off file matching current `{MANIFEST_REL}` SHA-256 ({manifest_sha})"
+            f"`--mode final` requires at least one sign-off file matching current `{active_manifest_rel}` SHA-256 ({manifest_sha})"
         )
 
     audited_shas = {doc["audited_commit_sha"] for _, doc in current_manifest_signoffs}
@@ -929,6 +1054,62 @@ def verify_final_mode_two_keys_and_completeness(
                 raise IntegrityFailure(
                     f"`{PARK_MEMO_REL}` must contain substantive analysis and explicit `# ... Re-entry Triggers`"
                 )
+
+    # Round 5 substantive end-of-round completeness check when `frozen_round5.json` exists
+    if (git_root / r5_manifest_rel).is_file():
+        r5_info = verify_round5_freeze_and_manifest(git_root=git_root)
+        assert r5_info is not None
+        _, _, wt_r5_targets = r5_info
+        r5_primary_status = wt_r5_targets.get("R5_4d", {}).get("status", "open")
+        if r5_primary_status != "proved":
+            r5_report_rel = "pitower/curriculum_memory/ROUND5_DISCOVERY_REPORT.md"
+            r6_purposes_rel = "pitower/purposes_round6.md"
+            r5_park_rel = "pitower/curriculum_memory/ROUND5_PARK_MEMO.md"
+            r5_report_path = git_root / r5_report_rel
+            r6_path = git_root / r6_purposes_rel
+            r5_park_path = git_root / r5_park_rel
+            if not r5_report_path.is_file():
+                raise IntegrityFailure(
+                    f"Round 5 primary target `R5_4d` is `{r5_primary_status}`, so `{r5_report_rel}` is required in `--mode final`"
+                )
+            r5_rep_text = r5_report_path.read_text(encoding="utf-8")
+            if (
+                len(re.sub(r"\s+", "", r5_rep_text)) < 600
+                or not re.search(r"^#+ .*Claims Ledger", r5_rep_text, flags=re.MULTILINE | re.IGNORECASE)
+                or not re.search(r"^#+ .*Fooled", r5_rep_text, flags=re.MULTILINE | re.IGNORECASE)
+                or not re.search(r"^#+ .*Unresolved Dissent", r5_rep_text, flags=re.MULTILINE | re.IGNORECASE)
+            ):
+                raise IntegrityFailure(
+                    f"`{r5_report_rel}` missing required substantive Protocol 4 sections (`Claims Ledger`, `Three Ways We Fooled Ourselves`, `Unresolved Dissent`)"
+                )
+            has_r6 = r6_path.is_file()
+            has_r5_park = r5_park_path.is_file()
+            if not (has_r6 or has_r5_park):
+                raise IntegrityFailure(
+                    f"Round 5 primary target `R5_4d` is `{r5_primary_status}`, so either `{r6_purposes_rel}` or `{r5_park_rel}` is required in `--mode final`"
+                )
+            if has_r6:
+                r6_text = r6_path.read_text(encoding="utf-8")
+                m1_list = list(re.finditer(r"^# PART I\b", r6_text, flags=re.MULTILINE))
+                m2_list = list(re.finditer(r"^# PART II\b", r6_text, flags=re.MULTILINE))
+                if len(m1_list) != 1 or len(m2_list) != 1 or m2_list[0].start() <= m1_list[0].start():
+                    raise IntegrityFailure(
+                        f"`{r6_purposes_rel}` must have exactly one line-anchored `# PART I` followed by `# PART II`"
+                    )
+                p1_b = re.sub(r"\s+", "", r6_text[m1_list[0].end() : m2_list[0].start()])
+                p2_b = re.sub(r"\s+", "", r6_text[m2_list[0].end() :])
+                if len(p1_b) < 400 or len(p2_b) < 400:
+                    raise IntegrityFailure(
+                        f"`{r6_purposes_rel}` Part I and Part II sections must each contain substantive content (>=400 non-whitespace chars)"
+                    )
+            if has_r5_park:
+                pk5_text = r5_park_path.read_text(encoding="utf-8")
+                if len(re.sub(r"\s+", "", pk5_text)) < 500 or not re.search(
+                    r"^#+ .*Re-entry", pk5_text, flags=re.MULTILINE | re.IGNORECASE
+                ):
+                    raise IntegrityFailure(
+                        f"`{r5_park_rel}` must contain substantive analysis and explicit `# ... Re-entry Triggers`"
+                    )
 
 
 def run_self_test() -> None:
