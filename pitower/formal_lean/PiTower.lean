@@ -47,4 +47,5 @@ import PiTower.Verified.SiegelAndSubharmonicBounds
 import PiTower.Verified.ChebyshevSubThreeLcm
 import PiTower.Verified.HolonomyTaylorAndHankelBridge
 import PiTower.Verified.LaurentCellAndNoGrid
+import PiTower.Verified.BeukersZetaTwoIrrationality
 import PiTower.Verified.FrozenRound4Check
