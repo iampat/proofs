@@ -43,4 +43,5 @@ import PiTower.Verified.ChebyshevLcmBound
 import PiTower.Verified.HadamardDeterminantBound
 import PiTower.Verified.CoupledComplexTowerRank4
 import PiTower.Verified.HolonomyMonodromyIndependence
+import PiTower.Verified.SiegelAndSubharmonicBounds
 import PiTower.Verified.FrozenRound4Check

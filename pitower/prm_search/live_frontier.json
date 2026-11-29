@@ -2,10 +2,10 @@
   "round": 5,
   "branch": "pitower/round-5",
   "base_main_sha": "98083fe",
-  "updated_at": "2026-11-28T22:35:00-07:00",
-  "milestone": 5,
-  "verified_lean_modules_repo": 46,
-  "audited_kernel_declarations": 2528,
+  "updated_at": "2026-11-28T22:38:30-07:00",
+  "milestone": 6,
+  "verified_lean_modules_repo": 47,
+  "audited_kernel_declarations": 2580,
   "pytest_checks_green": 415,
   "hourly_advisory_schedule_next_run_utc": "2026-11-29T06:31:41.104Z",
   "what_we_have_summary": {
@@ -17,16 +17,16 @@
     "r5_2b_modular_holonomy_catalan_l2_landed": "10 genus-0 eta-Hauptmoduln certified; X(4)~=X_0(16) 2-adic cusp-width/Schwarz obstruction S <= 2*log(2) - 2 = -0.6137 < 0 proved for Catalan G",
     "r5_3a_hadamard_determinant_bound_lean_35_theorems_landed": "||det A|| <= m^(m/2) B^m over RCLike & sharp S5 eval-det vanishing",
     "r5_3b_chebyshev_lcm_bound_lean_33_theorems_landed": "cdtRank7Denom n <= 32^n < 49^n unconditional without PNT",
-    "r5_3c_holonomy_monodromy_independence_lean_48_theorems_landed": "unconditional 2pi*i / 2pi monodromy discharge of hindep for log(1+-w), arcsin(2w), and CDT cdtComplexH; both PNT and hindep eliminated in cdt_pi_holonomy_contradiction_only_haux"
+    "r5_3c_holonomy_monodromy_independence_lean_48_theorems_landed": "unconditional 2pi*i / 2pi monodromy discharge of hindep for log(1+-w), arcsin(2w), and CDT cdtComplexH",
+    "r5_3d_siegel_and_subharmonic_bounds_lean_22_theorems_landed": "Siegel's integer auxiliary lemma, jet-vanishing integer polynomials, and Jensen circle-average jet bounds (circleAverage_log_norm_univalent_zero_free = log R)"
   },
   "what_is_missing_right_now": {
     "in_flight_threads": [
-      "R5.3d (claude-opus-5-5 ultrathink): SiegelAndSubharmonicBounds.lean (47th Verified/ module — Siegel's integer auxiliary lemma & Jensen circle-average jet bounds)",
-      "Hourly Advisory #1 (claude-fable-5-2 max & gemini-4-hydrogen xhigh): independent Top-10 promising theorem guidelines for agent broadcast"
+      "Hourly Advisory #1 (claude-fable-5-2 max & gemini-4-hydrogen xhigh): independent Top-10 promising theorem guidelines for Wave-3 agent broadcast"
     ],
     "deeper_open_mathematical_gaps": [
       "Primary open problem ^4 pi notin Z: obstructed by real-closed trdeg=4 models and 1x5 non-Cartesian Laurent ceiling (< 2); requires SC_4 + SchanuelAt_5 or iterated-exp functional zero estimates",
-      "Sole remaining CDT Lean bridge hypothesis (haux): replacing single-function sphere bounds with multi-point Bost-Charles T^2 logarithmic energy evaluation determinants",
+      "End-to-end Bost-Charles T^2 multi-point evaluation determinant assembly in Lean 4 (discharging haux unconditionally)",
       "Catalan G irrationality: bypassing the X(4) ~= X_0(16) cusp-width-4 Schwarz ceiling (2*log 2 - 2 < 0) via higher-dimensional period holonomy"
     ]
   }
