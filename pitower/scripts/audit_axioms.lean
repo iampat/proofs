@@ -620,7 +620,15 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_twentyone_div_ten_four_not_int,
    `PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_eleven_div_five_four_not_int,
    `PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_nine_div_four_four_not_int,
-   `PiTower.MoonshotTrillionDenomAndSuperExpRationals.anisotropic_one_point_jet_violates_laurent_rank]
+   `PiTower.MoonshotTrillionDenomAndSuperExpRationals.anisotropic_one_point_jet_violates_laurent_rank,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_sixteen_div_seven_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_seven_div_three_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_twelve_div_five_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_five_div_two_four_tight_bounds,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_five_div_two_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.frozen_tetration_five_div_two_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_four_not_int_five_halves_ladder,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.o3_tetration_three_four_is_int]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -929,7 +937,15 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_twentyone_div_ten_four_not_int,
    `PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_eleven_div_five_four_not_int,
    `PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_nine_div_four_four_not_int,
-   `PiTower.MoonshotTrillionDenomAndSuperExpRationals.anisotropic_one_point_jet_violates_laurent_rank]
+   `PiTower.MoonshotTrillionDenomAndSuperExpRationals.anisotropic_one_point_jet_violates_laurent_rank,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_sixteen_div_seven_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_seven_div_three_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_twelve_div_five_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_five_div_two_four_tight_bounds,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_five_div_two_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.frozen_tetration_five_div_two_four_not_int,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.tetration_four_not_int_five_halves_ladder,
+   `PiTower.MoonshotFiveHalvesTowerNonIntegrality.o3_tetration_three_four_is_int]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

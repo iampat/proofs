@@ -822,3 +822,26 @@ theorem anisotropic_one_point_jet_violates_laurent_rank
     d₀ + d₁ + d₂ + d₃ < 2 * α := sorry
 
 end PiTower.MoonshotTrillionDenomAndSuperExpRationals
+
+namespace PiTower.MoonshotFiveHalvesTowerNonIntegrality
+
+theorem tetration_sixteen_div_seven_four_not_int :
+    ¬ ∃ k : ℤ, PiTower.tetration (16 / 7 : ℝ) 4 = (k : ℝ) := sorry
+
+theorem tetration_seven_div_three_four_not_int :
+    ¬ ∃ k : ℤ, PiTower.tetration (7 / 3 : ℝ) 4 = (k : ℝ) := sorry
+
+theorem tetration_twelve_div_five_four_not_int :
+    ¬ ∃ k : ℤ, PiTower.tetration (12 / 5 : ℝ) 4 = (k : ℝ) := sorry
+
+theorem tetration_five_div_two_four_not_int :
+    ¬ ∃ k : ℤ, PiTower.tetration (5 / 2 : ℝ) 4 = (k : ℝ) := sorry
+
+theorem frozen_tetration_five_div_two_four_not_int :
+    ¬ ∃ k : ℤ, PiTower.FrozenRound5.tetration (5 / 2 : ℝ) 4 = (k : ℝ) := sorry
+
+theorem o3_tetration_three_four_is_int :
+    PiTower.tetration (3 : ℝ) 4 = ((3 ^ (3 ^ 27) : ℕ) : ℝ) ∧
+      ∃ k : ℤ, PiTower.tetration (3 : ℝ) 4 = (k : ℝ) := sorry
+
+end PiTower.MoonshotFiveHalvesTowerNonIntegrality

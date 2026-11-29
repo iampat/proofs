@@ -2,27 +2,25 @@
   "round": 6,
   "branch": "pitower/round-6",
   "base_main_sha": "bd0b563",
-  "updated_at": "2026-11-29T12:41:00-07:00",
-  "milestone": 8,
-  "verified_lean_modules_repo": 106,
-  "audited_kernel_declarations": 10903,
-  "pytest_checks_green": 505,
-  "comparator_challenge_theorems": 160,
+  "updated_at": "2026-11-29T13:11:00-07:00",
+  "milestone": 9,
+  "verified_lean_modules_repo": 107,
+  "audited_kernel_declarations": 12064,
+  "pytest_checks_green": 519,
+  "comparator_challenge_theorems": 166,
   "classical_side_tracks_parked": true,
   "moonshot_only_mode": true,
   "what_we_have_summary": {
-    "r6_m2e_lean_module_106_landed": "MoonshotTrillionDenomAndSuperExpRationals.lean + r6_moonshot_trillion_denom_and_super_exp_rationals.json (1,612 lines, 63 kernel constants — REACHING 106 VERIFIED MODULES & 10,903 KERNEL DECLARATIONS!! Proves 62-digit Stormer logs, 100% gap-free (1, 3/2] height-4 non-integrality for q <= 2,406,306,770,199, unified half-trillion q <= 5e11 exclusion on pi^pi & 2^(2^sqrt2) & t_2, ^4(21/10), ^4(11/5) [30 digits], ^4(9/4) [54 digits] notin Z, and anisotropic_one_point_jet_violates_laurent_rank)",
-    "r6_m3c_lean_module_105_landed": "MoonshotStructuralRankAndUniversalLock4c.lean + r6_moonshot_structural_rank_and_universal_lock4c.json (1,001 lines, 58 kernel constants: Lock 1C (AIL) => Diaz-Roy Structural Rank + SharpSixExp + Strong5EFull, and Universal Lock 4C across all Ga^d0 x Gm^d1)",
-    "r6_m2a_lean_module_104_landed": "MoonshotRationalTowerGaloisAndBounds.lean + r6_moonshot_rational_tower_galois_and_bounds.json (2,026 lines, 241 kernel constants: uniform 0 < x < 1 => ^h x notin Z, 44-gap Farey ladder proving T_R5_4a for all 0 < r <= 11/6 with den <= 20,000, ^4(201/100) & ^4(41/20) notin Z, [Q(^2(a/p)):Q] = p, and barrier_22_div_7_galois_branches_free)",
-    "r6_m1a_m1b_m1c_m2b_m2c_m2d_m3a_landed": "MoonshotFareySuperRootAndRationalExclusion (103rd), MoonshotDerivativeObstructionAndKroneckerDrop (102nd — Lock 4B), MoonshotGaloisEquivariantBarrier (101st — Lock 1B), MoonshotSuperRootDichotomyAndBounds (100th), MoonshotZeroDefectAnalyticRigidity (99th — Lock 4A), MoonshotFourExpAndTowerReductions (98th), moonshot_zero_defect_probe.py"
+    "r6_m2f_lean_module_107_landed": "MoonshotFiveHalvesTowerNonIntegrality.lean + r6_moonshot_five_halves_tower_non_integrality.json (2,478 lines, 1,161 kernel constants — REACHING 107 VERIFIED MODULES & 12,064 KERNEL DECLARATIONS!! Proves Round 3's iconic 3,407-decimal-digit O4 milestone ^4(5/2) notin Z with M_{5/2} + 1/4 < ^4(5/2) < M_{5/2} + 3/10, plus ^4(16/7) [86 digits], ^4(7/3) [168 digits], ^4(12/5) [488 digits], and ^4(9/4) [54 digits] 100% inside Lean 4's C++ kernel with zero native_decide!)",
+    "r6_m3b_beyond_lock4_probe_landed": "moonshot_beyond_lock4_probe.py + test_moonshot_beyond_lock4.py (14 new pytest checks -> 519 total!) + MOONSHOT_BEYOND_LOCK4_REPORT.md: Lock 1C taxonomy, 573-instance QQ DomainMatrix Universal Lock 4C scan, and 10-regime Philippon subgroup + 120-dps SVD audit for GaGm3ZeroEstimateOnScaleStatement",
+    "r6_m2e_lean_module_106_landed": "MoonshotTrillionDenomAndSuperExpRationals.lean (two-trillion q <= 2.4e12 superRoot4 2 & (1, 3/2] exclusion, unified half-trillion q <= 5e11 exclusion on pi^pi, 2^(2^sqrt2), t_2, ^4(21/10), ^4(11/5), ^4(9/4), & anisotropic_one_point_jet_violates_laurent_rank)",
+    "r6_m3c_lean_module_105_landed": "MoonshotStructuralRankAndUniversalLock4c.lean (Lock 1C (AIL) => Diaz-Roy Structural Rank + SharpSixExp + Strong5EFull, and Universal Lock 4C across all Ga^d0 x Gm^d1)",
+    "r6_m2a_lean_module_104_landed": "MoonshotRationalTowerGaloisAndBounds.lean (sub-unit 0 < x < 1 => ^h x notin Z, 44-gap Farey ladder proving T_R5_4a across (0, 11/6] for den <= 20,000, [Q(^2(a/p)):Q] = p, & barrier_22_div_7_galois_branches_free)"
   },
   "what_is_missing_right_now": {
-    "active_moonshot_agents": [
-      "R6.M2f (gemini-4-argon high, running): MoonshotFiveHalvesTowerNonIntegrality.lean (107th module — Lean-kernel proof of ^4(5/2) notin Z [3,407 digits] + 16/7, 7/3, 12/5)",
-      "R6.M3b (gemini-4-hydrogen xhigh, running): moonshot_beyond_lock4_probe.py — Roy Structural Rank taxonomy, Universal Lock 4C, & Stage-2B of T_R5_five_exponentials"
-    ],
+    "active_moonshot_agents": [],
     "open_moonshot_breakthroughs": [
-      "Unconditional Five Exponentials Theorem (T_R5_five_exponentials via Philippon multi-homogeneous Ga x Gm^3 zero estimate)",
+      "Unconditional Five Exponentials Theorem (T_R5_five_exponentials via bigraded Chardin-Philippon Ga x Gm^3 zero estimate)",
       "Unconditional pi^pi notin Q or 2^(2^sqrt(2)) notin Q (T_R5_4c)",
       "Unconditional irrationality of fourth super-root t_2 (^4 t_2 = 2) & ^4(22/7) notin Z (T_R5_4a-b)",
       "Primary target ^4 pi notin Z (T_R5_4d)"

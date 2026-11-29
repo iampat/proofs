@@ -4,6 +4,26 @@
 
 ---
 
+## Round 6 Moonshot Update #10 (`T+148m` — `2026-11-29T13:11:00-07:00` — **`107` `PiTower/Verified/` MODULES & `12,064` KERNEL-REPLAYED DECLARATIONS (`166` `lake comparator` Theorems, `519` Pytest Checks)!! `MoonshotFiveHalvesTowerNonIntegrality.lean` (`R6.M2f` — `107th` Module!) Proves `${}^4(5/2) \notin \mathbb{Z}$` (`3,407` Decimal Digits!) in Lean 4's C++ Kernel & `R6.M3b` (`moonshot_beyond_lock4_probe.py`) Certifies All `10` Philippon Subgroup Regimes (`Slack ≥ +1`) for `T_R5_five_exponentials`!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-6` Milestone #9 — **`107` `Verified/` Modules**, **`12,064` Kernel Declarations**, `166` `lake comparator` Theorems, `519` Pytest Checks, `0%` Classical Side Tracks!)
+
+1. **NEW — `107th` `PiTower/Verified/` Module (`MoonshotFiveHalvesTowerNonIntegrality.lean` + `r6_moonshot_five_halves_tower_non_integrality.json`, `2,478` Lines / `1,161` Kernel Constants, `32.6s` Build / `3.97s` C++ Kernel Replay — `gemini-4-argon` `high`, `0` `C3/C4` Hits):**
+   - **Floating-Dyadic `ExpBall` + `SqStep128` (`x^{128}` = 7 Squarings/Step) + Inverse-`exp` Log Engine:** Certifies `11,456`-bit (`3,448`-digit) logarithms and iterated exponentials purely via `norm_num` inequalities replayed at `trustLevel = 0` in Lean's C++ kernel with **zero `native_decide`**.
+   - **Flagship `^4(5/2) ∉ ℤ` (`3,407` Decimal Digits = `11,316` Bits):** Proves **`tetration_five_div_two_four_tight_bounds`** (`(M_five_halves : ℝ) + 1/4 < PiTower.tetration (5/2 : ℝ) 4 < (M_five_halves : ℝ) + 3/10`, matching Round 3's `O4` fractional part `0.265015191148474...`), `tetration_five_div_two_four_not_int`, and `frozen_tetration_five_div_two_four_not_int`!
+   - **Complete `(9/4, 5/2]` Super-Exponential Ladder (`tetration_four_not_int_five_halves_ladder`):** Proves `^4 r ∉ ℤ` for `9/4` (`54` digits), `16/7` (`86` digits), `7/3` (`168` digits), `12/5` (`488` digits), and `5/2` (`3,407` digits), paired with `o3_tetration_three_four_is_int` (`^4 3 = 3^(3^27) ∈ ℤ`)!
+2. **NEW — `R6.M3b` Beyond-Lock-4 PRM Probe (`moonshot_beyond_lock4_probe.py` + `test_moonshot_beyond_lock4.py` [`14 passed in 2.97s` → `519` total pytest checks!] + `MOONSHOT_BEYOND_LOCK4_REPORT.md` — `gemini-4-hydrogen` `xhigh`):**
+   - Verifies Lock 1C conjecture taxonomy across 5 Lock-1 models (`Roy2001_SchanuelSubgroup` with dropped Rule A2 is the unique named escape), scans `573` explicit `𝔾_a^{d₀} × 𝔾_m^{d₁}` instances (`0` counterexamples to Universal Lock 4C), AND certifies **all 10 Philippon subgroup regimes** (`slack ≥ +1`) + `120`-dps SVDs for `GaGm3ZeroEstimateOnScaleStatement` (`T_R5_five_exponentials`), mapping a concrete **bigraded Chardin–Philippon Hilbert-function descent on `ℙ¹ × ℙ³`**!
+3. **Landed in Milestones #1–8 (`6cd84ae` → `e33da56`):** `MoonshotTrillionDenomAndSuperExpRationals` (`106th`), `MoonshotStructuralRankAndUniversalLock4c` (`105th` — **Lock 1C & Universal Lock 4C**), `MoonshotRationalTowerGaloisAndBounds` (`104th` — 44-gap `(0, 11/6]` Farey ladder), `MoonshotFareySuperRootAndRationalExclusion` (`103rd`), `MoonshotDerivativeObstructionAndKroneckerDrop` (`102nd` — **Lock 4B**), `MoonshotGaloisEquivariantBarrier` (`101st` — **Lock 1B**), `MoonshotSuperRootDichotomyAndBounds` (`100th`), `MoonshotZeroDefectAnalyticRigidity` (`99th` — **Lock 4A**), `MoonshotFourExpAndTowerReductions` (`98th`), and `moonshot_zero_defect_probe.py`.
+
+---
+
+### ⏳ PART B — NEXT HIGH-LEVERAGE MOONSHOT FRONTIER (`T_R5_five_exponentials` — Chardin–Philippon Bigraded Descent on `𝔾_a × 𝔾_m³`!)
+
+1. **Wave-1 Moonshot Atlas (`12/12` Subagent Tracks) 100% Complete!** Launching focused prover search on **bigraded Chardin–Philippon Hilbert-function descent (`GaGm3ZeroEstimateOnScaleStatement` → `T_R5_five_exponentials`)**!
+
+---
+
 ## Round 6 Moonshot Update #9 (`T+120m` — `2026-11-29T12:41:00-07:00` — **`106` `PiTower/Verified/` Modules & `10,903` Kernel-Replayed Declarations (`160` `lake comparator` Theorems, `505` Pytest Checks)!! Triple Moonshot Landing (`R6.M2a`, `R6.M3c`, `R6.M2e`): 44-Gap Farey `(0, 11/6]` Ladder, Lock 1C (`(AIL) ⇒ Diaz–Roy Structural Rank`) & Universal Lock 4C Across All `𝔾_a^{d₀} × 𝔾_m^{d₁}`, Two-Trillion `t_2` / Half-Trillion `π^π` & `2^{2^{√2}}` Bounds, & Super-Exponential `21/10, 11/5, 9/4` (`54` Digits)!!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-6` Milestone #8 — **`106` `Verified/` Modules**, **`10,903` Kernel Declarations**, `160` `lake comparator` Theorems, `505` Pytest Checks, `0%` Classical Side Tracks!)

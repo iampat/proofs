@@ -104,3 +104,4 @@ import PiTower.Verified.MoonshotFareySuperRootAndRationalExclusion
 import PiTower.Verified.MoonshotRationalTowerGaloisAndBounds
 import PiTower.Verified.MoonshotStructuralRankAndUniversalLock4c
 import PiTower.Verified.MoonshotTrillionDenomAndSuperExpRationals
+import PiTower.Verified.MoonshotFiveHalvesTowerNonIntegrality
