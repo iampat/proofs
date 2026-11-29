@@ -1,16 +1,16 @@
 {
   "model_family": "gemini",
   "model_id": "gemini-4-carbon-high",
-  "audited_commit_sha": "dce87118be6383147b06c62cf9c21d85e130d102",
+  "audited_commit_sha": "5acaf38b1bab9cc879aa366b04a95e14ee6dacc2",
   "frozen_manifest_sha256": "f2b5690c56071e943ff8c15f84e4e37d4bf621e934032f3c5d375fade04754e9",
   "verdict": "NO FLAW",
-  "checked_at": "2026-11-29T10:36:00-07:00",
+  "checked_at": "2026-11-29T16:07:00-07:00",
   "artifact_checklist": [
-    "Gates 1-2 passed across all 9 suites: 493 pytest checks + 23-decoy redteam_filter.self_test + Gate 6 --self-test PASS",
-    "Gate 3 passed: lake build (8668 jobs) across all 97 PiTower/Verified/*.lean modules (55 new Round 5 modules) and PiTower.ComparatorChallenge",
+    "Gates 1-2 passed across all suites: 519 pytest checks + 23-decoy redteam_filter.self_test + Gate 6 --self-test PASS",
+    "Gate 3 passed: lake build (8708 jobs) across all 112 PiTower/Verified/*.lean modules (+15 new Round 6 Moonshot and Ga x Gm^3 modules) and PiTower.ComparatorChallenge",
     "Gate 4 passed: zero forbidden tokens across PiTower/Verified/ (rc == 1)",
-    "Gate 5 passed: C++ kernel replay (Lean.Kernel.Environment.replay) across 9,862 audited declarations in 97 Verified modules with Clean-Room Rules C1-C4 and positive controls passing, verifying 12 Round 3 + 5 Round 4 + 13 Round 5 proved targets and all O3 witnesses; 122 comparator challenge theorems kernel-defeq verified",
-    "Gate 6 passed in --mode draft and --mode final: freeze/pitower-round-3, freeze/pitower-round-3-staged-T4_2, freeze/pitower-round-4, and freeze/pitower-round-5 tag chains, SHA-256 hashes, comparator.json, ROUND5_DISCOVERY_REPORT.md, ROUND5_PARK_MEMO.md, README.md O5 Ledger, and purposes_round6.md verified",
-    "FrozenRound3.lean, FrozenRound4.lean, and FrozenRound5.lean verified 100% byte-identical to their freeze tags; zero new mathematics or Breakthrough claims asserted"
+    "Gate 5 passed: C++ kernel replay (Lean.Kernel.Environment.replay) across 12,874 audited declarations in 112 Verified modules with Clean-Room Rules C1-C4 and positive controls passing, verifying 12 Round 3 + 5 Round 4 + 13 Round 5 proved targets and all O3 witnesses; 179 comparator challenge theorems kernel-defeq verified",
+    "Gate 6 passed in --mode draft and --mode final: freeze/pitower-round-3, freeze/pitower-round-3-staged-T4_2, freeze/pitower-round-4, and freeze/pitower-round-5 tag chains, SHA-256 hashes, comparator.json, ROUND6_DISCOVERY_REPORT.md, ROUND6_PARK_MEMO.md, and README.md O5 Ledger verified",
+    "FrozenRound3.lean, FrozenRound4.lean, and FrozenRound5.lean verified 100% byte-identical to their freeze tags; zero new mathematics or Breakthrough claims asserted; project formally PARKED per CLAUDE.md §4.1"
   ]
 }
