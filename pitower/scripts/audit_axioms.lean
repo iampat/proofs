@@ -569,7 +569,14 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.MoonshotSuperRootDichotomyAndBounds.irrational_superRoot3_two,
    `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot3_transcendental_dichotomy,
    `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot4_transcendental_trichotomy,
-   `PiTower.MoonshotSuperRootDichotomyAndBounds.lock1_superRoot3_transcendence_barrier]
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.lock1_superRoot3_transcendence_barrier,
+   `PiTower.MoonshotGaloisEquivariantBarrier.irreducible_X_pow_sub_C_eisenstein_rat,
+   `PiTower.MoonshotGaloisEquivariantBarrier.finrank_adjoin_beta_eq_prime,
+   `PiTower.MoonshotGaloisEquivariantBarrier.galois_cyclotomic_linearIndependent,
+   `PiTower.MoonshotGaloisEquivariantBarrier.prod_gammaConj_eq_one,
+   `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_galois_conjugate_torus_defect_one,
+   `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_22_div_7_seven_branch_defect_one,
+   `PiTower.MoonshotGaloisEquivariantBarrier.o3_galois_torus_without_top_rung_zero_defect]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -826,7 +833,14 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.MoonshotSuperRootDichotomyAndBounds.irrational_superRoot3_two,
    `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot3_transcendental_dichotomy,
    `PiTower.MoonshotSuperRootDichotomyAndBounds.superRoot4_transcendental_trichotomy,
-   `PiTower.MoonshotSuperRootDichotomyAndBounds.lock1_superRoot3_transcendence_barrier]
+   `PiTower.MoonshotSuperRootDichotomyAndBounds.lock1_superRoot3_transcendence_barrier,
+   `PiTower.MoonshotGaloisEquivariantBarrier.irreducible_X_pow_sub_C_eisenstein_rat,
+   `PiTower.MoonshotGaloisEquivariantBarrier.finrank_adjoin_beta_eq_prime,
+   `PiTower.MoonshotGaloisEquivariantBarrier.galois_cyclotomic_linearIndependent,
+   `PiTower.MoonshotGaloisEquivariantBarrier.prod_gammaConj_eq_one,
+   `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_galois_conjugate_torus_defect_one,
+   `PiTower.MoonshotGaloisEquivariantBarrier.lock1b_22_div_7_seven_branch_defect_one,
+   `PiTower.MoonshotGaloisEquivariantBarrier.o3_galois_torus_without_top_rung_zero_defect]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

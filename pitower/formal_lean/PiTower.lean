@@ -98,3 +98,4 @@ import PiTower.Verified.GaGm3TorusAndSubgroupZeroEstimate
 import PiTower.Verified.MoonshotFourExpAndTowerReductions
 import PiTower.Verified.MoonshotZeroDefectAnalyticRigidity
 import PiTower.Verified.MoonshotSuperRootDichotomyAndBounds
+import PiTower.Verified.MoonshotGaloisEquivariantBarrier

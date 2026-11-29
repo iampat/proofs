@@ -684,3 +684,18 @@ theorem tetration_three_div_two_four_not_int :
     ¬ ∃ N : ℤ, PiTower.tetration (3 / 2 : ℝ) 4 = (N : ℝ) := sorry
 
 end PiTower.MoonshotSuperRootDichotomyAndBounds
+
+namespace PiTower.MoonshotGaloisEquivariantBarrier
+
+theorem beta_pow_eq_rat_pow_of_exp {K : Type*} [Field K] [CharZero K] {E : K → Kˣ}
+    (h0 : E 0 = 1) (hadd : ∀ x y : K, E (x + y) = E x * E y)
+    {p a : ℕ} (hp : p ≠ 0) {lam β : K}
+    (hElam : ((E lam : Kˣ) : K) = (((a : ℚ) / (p : ℚ) : ℚ) : K))
+    (hErlam : ((E ((((a : ℚ) / (p : ℚ) : ℚ) : K) * lam) : Kˣ) : K) = β) :
+    β ^ p = (((a : ℚ) / (p : ℚ) : ℚ) : K) ^ a := sorry
+
+theorem exists_prime_log {K : Type*} [Field K] [CharZero K] {E : K → Kˣ}
+    (hsurj : Function.Surjective E) (q : ℕ) (hq : Nat.Prime q) :
+    ∃ ℓ_q : K, ((E ℓ_q : Kˣ) : K) = (q : K) := sorry
+
+end PiTower.MoonshotGaloisEquivariantBarrier
