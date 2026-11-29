@@ -24,8 +24,8 @@ jobs:
         run: |
           uv venv --python 3.12 .venv
           uv pip install --python .venv/bin/python mpmath sympy numpy pydantic pytest gmpy2
-      - name: Gate 1 — Run pytest across all 8 suites
-        run: .venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ prm_search/ -v
+      - name: Gate 1 — Run pytest across all 9 suites
+        run: .venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ prm_search/ scripts/ -v
       - name: Gate 2 — Run O3 Red-Team self-test
         run: .venv/bin/python -m redteam_filter.self_test
       - name: Gate 6 hermetic self-test

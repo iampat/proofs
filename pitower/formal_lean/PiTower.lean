@@ -56,4 +56,7 @@ import PiTower.Verified.SylvesterResultantAndGelfond
 import PiTower.Verified.EffectivePiAndLogTwoMeasures
 import PiTower.Verified.RiemannZetaThreeAndDstepMeasure
 import PiTower.Verified.IteratedExpGrowthWall
+import PiTower.Verified.ZudilinNonInjectiveAndLogThree
+import PiTower.Verified.TijdemanZeroEstimate
+import PiTower.Verified.WeakPntClassicalMeasures
 import PiTower.Verified.FrozenRound4Check

@@ -131,8 +131,305 @@ private def isAllowedCompilerNonSafeHelper (env : Environment) (declName : Name)
     | _ => false
   | _ => false
 
+/-- Look up the defining module name for `declName` via `env.getModuleIdxFor?`
+    (with fallback to `env.const2ModIdx`). -/
+private def getDefiningModule? (env : Environment) (declName : Name) : Option Name :=
+  match env.getModuleIdxFor? declName <|> env.const2ModIdx[declName]? with
+  | some modIdx => env.header.moduleNames[modIdx.toNat]?
+  | none => none
+
+/-- True when `declName` is defined in a module matching any prefix in `modPrefixes`. -/
+private def isDefinedInModPrefix (env : Environment) (modPrefixes : List Name) (declName : Name) : Bool :=
+  match getDefiningModule? env declName with
+  | some mName => modPrefixes.any (fun p => hasPrefixOrEq p mName)
+  | none => false
+
+/-- True when `declName` equals or has a prefix in `constPrefixes`. -/
+private def hasConstPrefixOrEq (constPrefixes : List Name) (declName : Name) : Bool :=
+  constPrefixes.any (fun p => hasPrefixOrEq p declName)
+
+/-- Memoized / fast BFS transitive constant-closure walker (`collectTransitiveConstsAux`).
+    Walks BOTH `cinfo.type` and `cinfo.value?` (plus `.opaqueInfo` values, `.inductInfo`
+    constructors, and `.recInfo` rules), skipping any constant already in `alreadyClean`
+    and deduplicating with `Std.HashSet Name`. -/
+private def collectTransitiveConstsAux (env : Environment) (root : Name)
+    (alreadyClean : Std.HashSet Name := {}) : Std.HashSet Name := Id.run do
+  let mut visited : Std.HashSet Name := {}
+  let mut worklist : Array Name := #[root]
+  while _ : worklist.size > 0 do
+    let c := worklist.back!
+    worklist := worklist.pop
+    if !visited.contains c && !alreadyClean.contains c then
+      visited := visited.insert c
+      if let some cinfo := env.find? c then
+        worklist := cinfo.type.getUsedConstants.foldl Array.push worklist
+        for dep in (cinfo.value?.map Expr.getUsedConstants).getD #[] do
+          worklist := worklist.push dep
+        match cinfo with
+        | .thmInfo v =>
+          -- In Lean 4.36+, `ConstantInfo.value?` returns `none` on `.thmInfo`,
+          -- so we MUST also walk `v.value` on `.thmInfo` to traverse theorem proof bodies!
+          worklist := v.value.getUsedConstants.foldl Array.push worklist
+        | .opaqueInfo v =>
+          worklist := v.value.getUsedConstants.foldl Array.push worklist
+        | .inductInfo v =>
+          for ctor in v.ctors do
+            worklist := worklist.push ctor
+        | .recInfo v =>
+          for rule in v.rules do
+            worklist := rule.rhs.getUsedConstants.foldl Array.push worklist
+        | _ => pure ()
+  return visited
+
+/-- Full transitive constant-closure walker (`collectTransitiveConsts`) from `root`
+    across BOTH `cinfo.type` and `cinfo.value?`. -/
+private def collectTransitiveConsts (env : Environment) (root : Name) : Std.HashSet Name :=
+  collectTransitiveConstsAux env root {}
+
+/-! ### Clean-Room Transitive Constant-Closure Ban Rules (`C1`, `C2`, `C3`) -/
+
+private def c1BannedConstPrefixes : List Name :=
+  [`Real.irrational_pi,
+   `irrational_pi,
+   `PiTower.transcendental_pi,
+   `PiTower.PiTranscendental.transcendental_pi,
+   `PiTower.Defs.transcendental_pi,
+   `PiTower.transcendental_pi_of_hermite_lindemann,
+   `PiTower.HermiteLindemann.transcendental_pi_of_hermite_lindemann,
+   `LindemannWeierstrass]
+
+private def c1BannedModPrefixes : List Name :=
+  [`Mathlib.Analysis.Real.Pi.Irrational,
+   `Mathlib.NumberTheory.Transcendental.Lindemann,
+   `PiTower.Verified.PiTranscendental,
+   `PiTower.Verified.HermiteLindemann]
+
+/-- Rule C1 (`NoShortcutPi`): bans `Real.irrational_pi`, `transcendental_pi`,
+    `Mathlib.Analysis.Real.Pi.Irrational.*`, and `Mathlib.NumberTheory.Transcendental.Lindemann.*`. -/
+private def isBannedC1 (env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c1BannedConstPrefixes declName ||
+    isDefinedInModPrefix env c1BannedModPrefixes declName
+
+private def isBannedLindemannMod (env : Environment) (declName : Name) : Bool :=
+  isDefinedInModPrefix env [`Mathlib.NumberTheory.Transcendental.Lindemann] declName
+
+private def c1MandatoryRoots : List Name :=
+  [`PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_sq_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_pi_sq_irrationality_measure_lt_22,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_pi_irrationality_measure_lt_44,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_434_div_10_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_44_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouville_pi,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi]
+
+private def c1StagedRoots : List Name :=
+  [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
+
+private def c2BannedConstPrefixes : List Name :=
+  [`hasSum_zeta_two,
+   `Real.hasSum_zeta_two,
+   `Complex.hasSum_zeta_two,
+   `hasSum_zeta_two_mul,
+   `PiTower.BeukersZetaTwoIrrationality.zetaTwo_eq_pi_sq_div_six]
+
+/-- Rule C2 (`HolonomyAndZetaNoFourierPiSq`): bans `hasSum_zeta_two` / `Real.hasSum_zeta_two` /
+    `Complex.hasSum_zeta_two` from holonomy `π` and pure `ζ(2)` / `ζ(3)` proofs. -/
+private def isBannedC2 (_env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c2BannedConstPrefixes declName
+
+private def c2MandatoryRoots : List Name :=
+  [`PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_irrational_zeta_two,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_zeta_two_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_irrational_zeta_three,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_zeta_three_irrationality_measure_lt_29,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three]
+
+private def c2StagedRoots : List Name :=
+  [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
+private def c3BannedConstPrefixes : List Name :=
+  [`Nat.tendsto_log_lcmUpto_div_atTop,
+   `WeakPNT,
+   `WienerIkehara]
+
+private def c3BannedModPrefixes : List Name :=
+  [`Mathlib.NumberTheory.LSeries.WeakPNT,
+   `Mathlib.NumberTheory.LSeries.WienerIkehara,
+   `Mathlib.NumberTheory.LSeries.PrimesInAP,
+   `PiTower.Verified.WeakPntClassicalMeasures]
+
+/-- Rule C3 (`PntFree`): bans any constant defined in `Mathlib.NumberTheory.LSeries.WeakPNT`,
+    `Mathlib.NumberTheory.LSeries.WienerIkehara`, or `Mathlib.NumberTheory.LSeries.PrimesInAP`. -/
+private def isBannedC3 (env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c3BannedConstPrefixes declName ||
+    isDefinedInModPrefix env c3BannedModPrefixes declName
+
+private def c3MandatoryRoots : List Name :=
+  [`PiTower.ChebyshevSubThreeLcm.lcmUpto_mul_50_pow_le,
+   `PiTower.ChebyshevSubThreeLcm.chebyshev_sub_three_master_package,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_irrational_zeta_two,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_zeta_two_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_sq_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_pi_sq_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_irrational_zeta_three,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_zeta_three_irrationality_measure_lt_29,
+   `PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_pi_irrationality_measure_lt_44,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_434_div_10_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_44_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouville_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_irrational_log_two,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi]
+
+private def c3StagedRoots : List Name :=
+  [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
+private def logBannedHermiteConstPrefixes : List Name :=
+  [`HermiteLindemann,
+   `PiTower.HermiteLindemann,
+   `PiTower.transcendental_log_of_isAlgebraic_pos_ne_one,
+   `PiTower.transcendental_log_nat,
+   `PiTower.transcendental_log_int,
+   `PiTower.transcendental_exp_of_isAlgebraic_ne_zero,
+   `PiTower.transcendental_real_exp_of_isAlgebraic_ne_zero,
+   `LindemannWeierstrass]
+
+private def logBannedHermiteModPrefixes : List Name :=
+  [`PiTower.Verified.HermiteLindemann,
+   `PiTower.Verified.LogTranscendence,
+   `PiTower.Verified.PiTranscendental,
+   `Mathlib.NumberTheory.Transcendental.Lindemann]
+
+/-- Additional ban on `HermiteLindemann` / `PiTower.HermiteLindemann` / `Lindemann` for elementary
+    Beukers/Hankel logarithm irrationality theorems (`beukers_irrational_log_two` and
+    staged `hankel_not_rat_log_three`). -/
+private def isBannedHermiteLindemannLog (env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq logBannedHermiteConstPrefixes declName ||
+    isDefinedInModPrefix env logBannedHermiteModPrefixes declName
+
+private def logMandatoryRoots : List Name :=
+  [`PiTower.EffectivePiAndLogTwoMeasures.beukers_irrational_log_two,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two]
+
+private def logStagedRoots : List Name :=
+  [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
 private def failAudit (msg : String) : IO α :=
   throw (IO.userError s!"[GATE 5 FAIL] {msg}")
+
+/-- True when `declName` is clean under all clean-room rules (`C1`, `C2`, `C3`, `C3b`, and `Lindemann`).
+    Any constant whose transitive closure is `isUniversallyCleanConst` can never reach a banned
+    constant under any rule, allowing a single shared `universallyClean` memo table across all
+    rules and positive controls (~1.2s total across 55,000+ transitive constants). -/
+private def isUniversallyCleanConst (env : Environment) (declName : Name) : Bool :=
+  !isBannedC1 env declName &&
+    !isBannedC2 env declName &&
+    !isBannedC3 env declName &&
+    !isBannedHermiteLindemannLog env declName &&
+    !isBannedLindemannMod env declName
+
+/-- Verify a clean-room ban rule `ruleName` across `mandatoryRoots` (which MUST exist in `env`)
+    and `stagedRoots` (which are audited automatically whenever `env.contains root`), updating and
+    reusing the shared `universallyClean` set alongside rule-specific `verifiedClean`. -/
+private def verifyCleanRoomRule (env : Environment) (ruleName : String)
+    (isBanned : Environment → Name → Bool)
+    (mandatoryRoots : List Name) (stagedRoots : List Name)
+    (universallyClean : Std.HashSet Name) : IO (Std.HashSet Name) := do
+  let mut uClean := universallyClean
+  let mut ruleClean : Std.HashSet Name := uClean
+  let mut ruleEqualsUniv : Bool := true
+  for root in mandatoryRoots do
+    if (env.find? root).isNone then
+      failAudit s!"{ruleName}: mandatory root declaration `{root}` not found in PiTower environment"
+    let deltaClosure := collectTransitiveConstsAux env root ruleClean
+    let mut allUnivClean := ruleEqualsUniv
+    for c in deltaClosure do
+      if isBanned env c then
+        let defMod := (getDefiningModule? env c).getD .anonymous
+        failAudit s!"{ruleName} VIOLATION: mandatory root `{root}` transitively depends on banned constant `{c}` (defined in `{defMod}`)"
+      if allUnivClean && !isUniversallyCleanConst env c then
+        allUnivClean := false
+    if !allUnivClean then
+      ruleEqualsUniv := false
+    for c in deltaClosure do
+      ruleClean := ruleClean.insert c
+      if allUnivClean then
+        uClean := uClean.insert c
+  for root in stagedRoots do
+    if env.contains root then
+      let deltaClosure := collectTransitiveConstsAux env root ruleClean
+      let mut allUnivClean := ruleEqualsUniv
+      for c in deltaClosure do
+        if isBanned env c then
+          let defMod := (getDefiningModule? env c).getD .anonymous
+          failAudit s!"{ruleName} VIOLATION: staged root `{root}` transitively depends on banned constant `{c}` (defined in `{defMod}`)"
+        if allUnivClean && !isUniversallyCleanConst env c then
+          allUnivClean := false
+      if !allUnivClean then
+        ruleEqualsUniv := false
+      for c in deltaClosure do
+        ruleClean := ruleClean.insert c
+        if allUnivClean then
+          uClean := uClean.insert c
+  return uClean
+
+/-- Built-in positive-control self-checks ensuring our C1 (`Lindemann`) and C2 (`hasSum_zeta_two`)
+    transitive-closure detectors are live and never go blind. -/
+private def runClosurePositiveControls (env : Environment)
+    (universallyClean : Std.HashSet Name := {}) : IO Unit := do
+  -- Positive Control 1: `PiTower.transcendental_pi` (or `PiTower.PiTranscendental.transcendental_pi`)
+  -- MUST trigger the `Lindemann` detector (`Mathlib.NumberTheory.Transcendental.Lindemann.*`).
+  let transPiRoot ←
+    if env.contains `PiTower.transcendental_pi then
+      pure `PiTower.transcendental_pi
+    else if env.contains `PiTower.PiTranscendental.transcendental_pi then
+      pure `PiTower.PiTranscendental.transcendental_pi
+    else
+      failAudit "Positive-control root `PiTower.transcendental_pi` missing from environment"
+  let transPiClosure := collectTransitiveConstsAux env transPiRoot universallyClean
+  let mut caughtLindemann := false
+  for c in transPiClosure do
+    if isBannedLindemannMod env c && isBannedC1 env c then
+      caughtLindemann := true
+  if !caughtLindemann then
+    failAudit s!"Positive-control self-check FAILED: `{transPiRoot}` did NOT trigger the C1 `Lindemann` detector (`Mathlib.NumberTheory.Transcendental.Lindemann.*`)"
+
+  -- Positive Control 2: `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers`
+  -- MUST trigger the `hasSum_zeta_two` detector (`Rule C2`).
+  let beukersPiRoot := `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers
+  if (env.find? beukersPiRoot).isNone then
+    failAudit s!"Positive-control root `{beukersPiRoot}` missing from environment"
+  let beukersPiClosure := collectTransitiveConstsAux env beukersPiRoot universallyClean
+  let mut caughtZetaTwo := false
+  for c in beukersPiClosure do
+    if isBannedC2 env c then
+      caughtZetaTwo := true
+  if !caughtZetaTwo then
+    failAudit s!"Positive-control self-check FAILED: `{beukersPiRoot}` did NOT trigger the C2 `hasSum_zeta_two` detector"
+
+  -- Positive Control 3: `PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi` (when present)
+  -- MUST trigger the `WeakPNT` / `WienerIkehara` detector (`Rule C3`).
+  let weakPntRoot := `PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi
+  if env.contains weakPntRoot then
+    let weakPntClosure := collectTransitiveConstsAux env weakPntRoot universallyClean
+    let mut caughtWeakPnt := false
+    for c in weakPntClosure do
+      if isDefinedInModPrefix env [`Mathlib.NumberTheory.LSeries.WeakPNT] c && isBannedC3 env c then
+        caughtWeakPnt := true
+    if !caughtWeakPnt then
+      failAudit s!"Positive-control self-check FAILED: `{weakPntRoot}` did NOT trigger the C3 `WeakPNT` module detector"
 
 def runAudit : IO Unit := do
   Lean.initSearchPath (← Lean.findSysroot)
@@ -498,6 +795,15 @@ def runAudit : IO Unit := do
             | .ok true => verifiedR4ProvedWitnesses := verifiedR4ProvedWitnesses.push wname
             | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
           | _ => failAudit s!"{wThmName} in O3WitnessesRound4.lean must be a `theorem`"
+
+  -- Mechanical Transitive Constant-Closure Clean-Room Rules (`C1`, `C2`, `C3`) & Positive Controls
+  let mut uClean : Std.HashSet Name := {}
+  uClean ← verifyCleanRoomRule env "Rule C2 (HolonomyAndZetaNoFourierPiSq)" isBannedC2 c2MandatoryRoots c2StagedRoots uClean
+  uClean ← verifyCleanRoomRule env "Rule C3b (NoShortcutHermiteLindemannLog)"
+    isBannedHermiteLindemannLog logMandatoryRoots logStagedRoots uClean
+  uClean ← verifyCleanRoomRule env "Rule C1 (NoShortcutPi)" isBannedC1 c1MandatoryRoots c1StagedRoots uClean
+  uClean ← verifyCleanRoomRule env "Rule C3 (PntFree)" isBannedC3 c3MandatoryRoots c3StagedRoots uClean
+  runClosurePositiveControls env uClean
 
   let sortedProved := verifiedProvedIds.qsort (· < ·)
   let sortedWits := verifiedProvedWitnesses.qsort (· < ·)
