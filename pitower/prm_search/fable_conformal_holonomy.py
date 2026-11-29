@@ -16,14 +16,18 @@ What this module computes
        S     = sum_v log|phi_v'(0)|_v - tau(b) - I/m      (holonomy slack),
        alpha = log(1/rho)                                 (individual-convergence penalty),
        E     = sum_nu nu*m_nu/m                           (mean eta-degree).
-   It reproduces the three exponents printed in Section 5 of the paper from the
-   printed inputs (24781, 22.0724, 19.7439).
+   It reproduces the three exponents printed in Section 5 of the paper from the printed
+   inputs (24781, 22.0724, 19.7439).  The value mu(pi) <= 15.086 printed in Section 3.3 is
+   matched to all printed digits by a closed form (system {1, H}, univalent Koebe slit map,
+   a = i normalisation); that this is the paper's own route is an inference.
 2. The dihedral logarithm family of Section 3.3 at a = exp(2*pi*i/N), N in {2,3,4,6}
-   (number fields with one archimedean place), with closed forms for the Lemma 3.2
-   map and its pullbacks, an admissibility gate (monodromy defect of the pullback),
-   an O3 decoy (pi -> 22/7), and three families of slit-avoiding maps:
-       disc (the paper's choice), Moebius-shifted disc, and the strip (parabola) family,
-   the last one with exact closed forms for L, I and alpha.
+   (number fields with one archimedean place), with closed forms for the Lemma 3.2 map
+   and its pullbacks, an admissibility gate (monodromy defect of the pullback around every
+   interior singular preimage), O3 decoys (pi -> 22/7, branch-cut crossing, post-composition),
+   and four families of admissible maps:
+       disc (the map illustrated in the paper), Moebius-shifted disc,
+       strip / parabola (exact closed forms for L, I and alpha),
+       vertical strip (d = pi/2 is the univalent Koebe slit map).
 3. The hypergeometric "evaluation point" packagings of Catalan's constant and of
    L(2, chi_-3): exact denominator slopes, explicit uniformising charts, and a
    Landau-Schottky (two-puncture) bound on the conformal size of EVERY admissible map.
@@ -35,7 +39,8 @@ Scope and honesty
 * Intervals named `*_interval` are rigorous enclosures (mpmath.iv, >= 100 digits) of
   closed-form expressions or of the functional at printed inputs.  Quantities that
   come from float quadrature are labelled numerical and carry no interval.
-* The printed mu(pi) <= 15.086 of Section 3.3 is NOT reproduced; see the report.
+* The lifting lemmas behind the Catalan / L(2, chi_-3) obstructions and every use of
+  Theorem 2.6 are LLM-audited (unrefereed), not formalised.
 """
 from __future__ import annotations
 
@@ -735,12 +740,12 @@ def mobius_family_eval(system: DihedralLog, rho: float, b: float = 0.0, n_quad: 
             "branch_point_is_nearest": bool(rho_branch <= rho_pole)}
 
 
-def energy_bruteforce(f: Callable[[np.ndarray], np.ndarray], n: int = 1500) -> float:
-    """Plain 2D midpoint estimate of iint log|f(z) - f(w)| on offset grids (cross-checks only)."""
+def energy_bruteforce(f: Callable[[np.ndarray], np.ndarray], n: int = 1500, r: float = 1.0 - 1e-10) -> float:
+    """Plain 2D midpoint estimate of iint log|f(z) - f(w)| on offset interior circles |z|=|w|=r (cross-checks only)."""
     th = (np.arange(n) + 0.5) * 2 * PI / n
     tw = (np.arange(n) + 0.25) * 2 * PI / n
-    fz = f(np.exp(1j * th))
-    fw = f(np.exp(1j * tw))
+    fz = f(r * np.exp(1j * th))
+    fw = f(r * np.exp(1j * tw))
     return float(np.log(np.abs(fz[:, None] - fw[None, :])).mean())
 
 
@@ -873,7 +878,11 @@ def strip_riemann_map(system: DihedralLog, c: float) -> Callable[[np.ndarray], n
 
     def f(z):
         z = np.asarray(z, dtype=complex)
-        k = psi0 + (psi0 + 1) * 4 * z / (1 - z) ** 2
+        # On |z| = 1, 4z/(1-z)^2 in (-inf, -1] lies on the branch cut of arccosh;
+        # take the interior radial limit r -> 1^- so upper/lower semicircles map
+        # deterministically to Im(v) = +c / -c independent of platform libm +/-0j rounding.
+        z_int = np.where(np.abs(np.abs(z) - 1.0) < 1e-13, (1.0 - 1e-12) * z, z)
+        k = psi0 + (psi0 + 1) * 4 * z_int / (1 - z_int) ** 2
         return system.y_of_v((c / PI) * np.arccosh(k))
 
     return f
@@ -1148,7 +1157,44 @@ def quadratic_step_identity(dps: int = 40, nmax: int = 160) -> Dict[str, Any]:
         return {"identity": "H_{a=-1}(i(w - w^2/2)) = 2 H_{a=i}(lambda w)/(1 - w), lambda = -(1-i)/2",
                 "max_abs_residual": float(worst), "abs_lambda": float(abs(lam)),
                 "consequence": ("the x = 2 system after the quadratic map h(w) = w - w^2/2 is the a = i system; over Q its "
-                                "coefficients carry 2-adic denominators 2^(n/2), i.e. the same total conformal size log(4 + 2 sqrt 2)")}
+                                "coefficients carry 2-adic denominators at most 2^(n/2) (exact check in quadratic_step_two_adic_check), "
+                                "i.e. the same total conformal size log(4 + 2 sqrt 2)")}
+
+
+def quadratic_step_two_adic_check(N: int = 400) -> Dict[str, Any]:
+    """Exact 2-adic valuations of the coefficients c_n of (1 + 2w - w^2)^(-1/2) = (1 - w) * A_{a=-1}(w - w^2/2):
+        (n+1) c_(n+1) = -(2n+1) c_n + n c_(n-1),  c_0 = 1, c_1 = -1.
+    The x = 2 system pulled back by the quadratic map has 2-adic denominators at most 2^(n/2) over Q."""
+    c = [mpq(1), mpq(-1)]
+    for n in range(1, N):
+        c.append((-(2 * n + 1) * c[n] + n * c[n - 1]) / (n + 1))
+    worst, worst_n, violations = 0.0, 0, []
+    for n in range(1, N + 1):
+        v = _valuation(mpz(c[n].numerator), 2) - _valuation(mpz(c[n].denominator), 2) if c[n] != 0 else 0
+        if 2 * v < -n:
+            violations.append(n)
+        if n >= N // 2 and -v / (n / 2) > worst:
+            worst, worst_n = -v / (n / 2), n
+        if _valuation(mpz(c[n].denominator), 2) != -min(v, 0) or mpz(c[n].denominator) != mpz(2) ** max(-v, 0):
+            violations.append(-n)  # an odd prime in the denominator
+    return {"N": N, "first_coefficients": [str(t) for t in c[:6]], "violations_of_v2_ge_minus_n_over_2": violations,
+            "max_of_minus_v2_over_half_n_for_n_ge_N_over_2": worst, "attained_at_n": worst_n}
+
+
+def koebe_k1_exponent_for_real_a(a: float) -> Dict[str, float]:
+    """Falsifier.  The same k = 1 Koebe recipe at a real a > 1 (K = Q; a = 2 is x = -1, i.e. log 2):
+        alpha = 1/(1 + sqrt a)^2, beta = 1/(1 - sqrt a)^2 (same side of 0), L = log(4 beta), rho = Koebe preimage of alpha.
+    The paper remarks that Prop 2.4 does NOT recover the standard exponent when the usual Apery limit works,
+    so this must come out ABOVE the classical value 1 + (log(1/alpha) + 1)/(log(beta) - 1)."""
+    ra = math.sqrt(a)
+    alpha, beta = 1 / (1 + ra) ** 2, 1 / (1 - ra) ** 2
+    q = alpha / (4 * beta)
+    rho = ((1 - 2 * q) - math.sqrt(1 - 4 * q)) / (2 * q)
+    L = math.log(4 * beta)
+    S = L / 2 - 0.75
+    classical = 1 + (math.log(1 / alpha) + 1) / (math.log(beta) - 1)
+    return {"a": a, "L": L, "S": S, "alpha_penalty": -math.log(rho), "mu_holonomy_k1": mu_hol(S, -math.log(rho), 0.5),
+            "mu_classical_same_approximants": classical}
 
 
 # ---------------------------------------------------------------------------
@@ -1268,6 +1314,8 @@ def pi_section_3_3_audit() -> Dict[str, Any]:
                         "map": "univalent Koebe slit map onto C minus beta*[1, inf), conformal radius 4|beta| = 4 + 2 sqrt 2",
                         "rho": "Koebe preimage of alpha: rho = tan^2(pi/16)"},
         "quadratic_step_identity": quadratic_step_identity(),
+        "quadratic_step_two_adic_check": quadratic_step_two_adic_check(),
+        "falsifier_log_2": koebe_k1_exponent_for_real_a(2.0),
         "statement": ("The printed constant is reproduced to all printed digits (15.0857...) by the k = 1 system with a "
                       "univalent slit map.  It does not come from the power system with E = k/2, nor from the multivalent "
                       "map phi(R^2 z); those give 121.27 (exact tau) and 246.56 (tau = H_k) at x = 2.  The identification "
@@ -1466,7 +1514,8 @@ def catalan_obstruction(N: int = 800, dps: int = IV_DPS) -> Dict[str, Any]:
         },
         "required_conformal_size": required_conformal_size((2, 2)),
         "holonomy_quotient_Q": None,
-        "verdict": "obstructed: sup log|phi'(0)| <= 3.1286 < 4 for ALL admissible maps (Thm 2.1 hypothesis L > tau never holds)",
+        "verdict": ("obstructed: sup log|phi'(0)| <= 3.1286 over ALL admissible maps, while any holonomy contradiction needs "
+                    "log|phi'(0)| > 4, the exact denominator slope (lemma in required_conformal_size); for {1, H} the need is 6"),
         "scope": ("Thm 2.1/2.6 of arXiv:2510.04156 as printed with lcm-type denominators, and this partial-sum packaging. "
                   "The refined denominator theory of arXiv:2408.15403 (n^e types) and other Apery-limit realisations are not covered."),
         "evidence_class": "LLM-audited (unrefereed) for the lifting lemma; certified computation for the constants",
@@ -1552,8 +1601,10 @@ def cdt_catalan_ode_checks(N: int = 160, dps: int = 40) -> Dict[str, Any]:
         "relation_residual_with_plus_G_over_2": float(plus),
         "relation_residual_as_printed_minus_G_over_2": float(minus),
         "relation_verified": "D = B + (G/2) A - (pi^2/16) C  with B(0) = 0, B'(0) = 1",
-        "note_on_printed_sign": ("Eq. (5.10) prints B - (G/2) A - (pi^2/16) C.  With the printed normalisation of B the sign of the "
-                                 "G/2 term is +; this is a sign convention and does not affect the paper's conclusions."),
+        "note_on_printed_sign": ("Eq. (5.10) prints D = B - (G/2) A - (pi^2/16) C (checked in the raw arXiv HTML, both the LaTeX "
+                                 "source and the MathML).  With L, A, C, D and the normalisation B(0) = 0, B'(0) = 1 exactly as "
+                                 "printed, our numerics give + (G/2) A.  The cause of the difference is undetermined (a misprint, or a "
+                                 "convention not visible in the text); the role of pi^2 C, which is what the paper's remark uses, is unaffected."),
         "apery_combination": "H = B + (G/2) A = D + (pi^2/16) C",
         "local_structure_at_minus_1_over_16": ("D is holomorphic in s^2 = 1+16x and C = s * 2F1(1/2,1/2;1;s^2) is odd in s: "
                                                "H has a square-root singularity with coefficient pi^2/16, not a regular point"),
@@ -1616,7 +1667,7 @@ def claims_ledger() -> List[Dict[str, str]]:
     return [
         {"id": "CH1", "claim": "Single-place functional mu_hol = E/(1 - sqrt(1 - S/alpha)) from Thm 2.6; reproduces the printed 24781, 22.0724, 19.7439 from printed inputs",
          "novelty": "numerical", "evidence": "certified computation", "external_gate": "no", "literature_check": check},
-        {"id": "CH2", "claim": "The printed mu(pi) <= 15.086 equals (1/2)/(1 - sqrt(1 - S/alpha)) with S = (1/2) log(4 + 2 sqrt 2) - 3/4, alpha = -2 log tan(pi/16): system {1, H}, univalent Koebe slit map, a = i normalisation",
+        {"id": "CH2", "claim": "The printed mu(pi) <= 15.086 is matched to all printed digits by (1/2)/(1 - sqrt(1 - S/alpha)) = 15.0857307..., S = (1/2) log(4 + 2 sqrt 2) - 3/4, alpha = -2 log tan(pi/16): system {1, H}, univalent Koebe slit map, a = i normalisation (the closed form is certified; that it is the paper's route is an inference)",
          "novelty": "numerical", "evidence": "certified computation", "external_gate": "no", "literature_check": check},
         {"id": "CH3", "claim": "Closed forms A(phi) = sin(theta/2)/sin(2v), H(phi) = -4iv sin(theta/2)/sin(2v) for the Lemma 3.2 map at a = exp(i theta); x = 2 after one quadratic step is the a = i system",
          "novelty": "routine", "evidence": "certified computation", "external_gate": "no", "literature_check": check},
@@ -1700,7 +1751,7 @@ def build_report(full: bool = False) -> Dict[str, Any]:
                      "certificate": best["winner_certificate"]},
             "multivalent_families": multivalent,
             "koebe_local_optimality_k1": local_opt,
-            "answer": ("Best exponent found: 15.0857 (k = 1, univalent Koebe slit map, a = i), which is the paper's printed 15.086. "
+            "answer": ("Best exponent found: 15.0857 (k = 1, univalent Koebe slit map, a = i), which matches the paper's printed 15.086 to all printed digits. "
                        "No deformation in the disc, shifted-disc, strip or vertical-strip families improves it."),
             "literature_record": {"mu": MU_PI_RECORD, "source": "Zeilberger-Zudilin 2020"},
             "external_claim_unreplayed": "mu(pi) = 2 (openai/math family 017, see HOLONOMY_TRANSCENDENCE_BLUEPRINT.md section 4)",

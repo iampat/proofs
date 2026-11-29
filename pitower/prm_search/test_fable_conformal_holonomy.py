@@ -108,6 +108,30 @@ def test_quadratic_step_identity():
     assert abs(q["abs_lambda"] - 2 ** -0.5) < 1e-15
 
 
+def test_quadratic_step_two_adic_denominators():
+    c = fch.quadratic_step_two_adic_check(400)
+    assert c["first_coefficients"] == ["1", "-1", "2", "-4", "17/2", "-37/2"]
+    assert c["violations_of_v2_ge_minus_n_over_2"] == []  # denominators are powers of 2, at most 2^(n/2)
+    assert c["max_of_minus_v2_over_half_n_for_n_ge_N_over_2"] > 0.95  # and that rate is attained
+
+
+def test_falsifier_log2_stays_above_the_classical_exponent():
+    # The source says Prop 2.4 does not recover the standard bound when the usual Apery limit works.
+    r = fch.koebe_k1_exponent_for_real_a(2.0)
+    assert abs(r["mu_classical_same_approximants"] - 4.6221008) < 1e-6  # Alladi-Robinson value for log 2
+    assert abs(r["mu_holonomy_k1"] - 5.6775770) < 1e-6
+    assert r["mu_holonomy_k1"] > r["mu_classical_same_approximants"]
+
+
+def test_koebe_map_energy_equals_conformal_size():
+    # univalence => I(phi(r .)) = L + log r; measured by a brute-force double integral, not assumed
+    s = fch.DihedralLog(4)
+    f = fch.vstrip_map(s, PI / 2)
+    L = fch.vstrip_family_eval(s, PI / 2)["L"]
+    for r in (0.5, 0.9):
+        assert abs(fch.energy_bruteforce(lambda z, r=r: f(r * z), 1500) - (L + math.log(r))) < 1e-3
+
+
 def test_transcendence_recipe_numbers(report):
     audit = report["pi"]["section_3_3_audit"]
     assert abs(audit["exact_tau"]["mu"] - 121.267) < 0.01 and audit["exact_tau"]["k"] == 14
@@ -324,6 +348,7 @@ def test_catalan_obstruction(report):
     for v in cert.values():
         assert _width(v) <= fch.MAX_CERT_WIDTH
     assert cat["holonomy_quotient_Q"] is None
+    assert "log|phi'(0)| > 4" in cat["verdict"] and "never holds" not in cat["verdict"]
     for key in ("x0 = -1", "x0 = -1/3"):
         rows = cat["denominators"][key]["rows"]
         assert rows and all(3.8 < r["log_den_over_N"] < 4.06 for r in rows)

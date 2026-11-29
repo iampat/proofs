@@ -2,7 +2,7 @@
 
 **Author:** `fable52-r4-big-conformal-holonomy-003` · **Date:** 2026-11-28
 **Module:** [`prm_search/fable_conformal_holonomy.py`](../prm_search/fable_conformal_holonomy.py) (default run about 1 s)
-**Tests:** [`prm_search/test_fable_conformal_holonomy.py`](../prm_search/test_fable_conformal_holonomy.py) (56 pass, about 2 s)
+**Tests:** [`prm_search/test_fable_conformal_holonomy.py`](../prm_search/test_fable_conformal_holonomy.py) (59 pass, about 2 s)
 **Contract:** [`contracts/irrationality/r4_fable_conformal_holonomy.json`](../contracts/irrationality/r4_fable_conformal_holonomy.json) (96 certified intervals, widest $3.7\cdot10^{-12}$)
 **Snapshot:** [`prm_search/snapshots/fable_conformal_holonomy_snapshot.json`](../prm_search/snapshots/fable_conformal_holonomy_snapshot.json)
 
@@ -16,7 +16,7 @@
 | # | Claim | Novelty | Evidence | Human gate | Lit. check |
 |---|---|---|---|---|---|
 | CH1 | One-place functional $\mu_{\rm hol}=E/(1-\sqrt{1-S/\alpha})$ from Thm 2.6; reproduces the printed 24781, 22.0724, 19.7439 | `numerical` | `certified computation` | no | 2026-11-28 |
-| CH2 | The printed $\mu(\pi)\le 15.086$ equals a closed form: system $\{1,H\}$, univalent Koebe slit map, $a=i$ | `numerical` | `certified computation` | no | 2026-11-28 |
+| CH2 | The printed $\mu(\pi)\le 15.086$ is matched to all printed digits by a closed form: system $\{1,H\}$, univalent Koebe slit map, $a=i$ (the closed form is certified; that it is the paper's route is an inference) | `numerical` | `certified computation` | no | 2026-11-28 |
 | CH3 | Closed forms of the Lemma 3.2 pullbacks at $a=e^{i\theta}$; $x=2$ after one quadratic step is the $a=i$ system | `routine` | `certified computation` | no | 2026-11-28 |
 | CH4 | Strip (parabola) family: exact $L$, $I$, $\alpha$; two closed forms of the energy agree | `numerical` | `certified computation` | no | 2026-11-28 |
 | CH5 | Over four map families and all $k\le60$, the best holonomy exponent for $\pi$ is the Koebe value 15.0857 | `numerical` | `LLM-audited (unrefereed)` | no | 2026-11-28 |
@@ -65,7 +65,7 @@ $$A(\varphi)=\frac{\sin(\theta/2)}{\sin 2v},\qquad H(\varphi)=-\frac{4i\,v\,\sin
 
 - Checked against the Taylor series to $10^{-9}$ for $\theta=\pi,\ 2\pi/3,\ \pi/2,\ \pi/3$; denominator types checked exactly as polynomials in $x$ up to $n=18$.
 - $a=e^{2\pi i/N}$ with $N\in\{2,3,4,6\}$ gives a field with one archimedean place. $N=2$ ($K=\mathbf Q$) and $N=4$ ($K=\mathbf Q(i)$) target $\pi$; $N=3,6$ target $\pi/\sqrt3$.
-- **Quadratic step.** $H_{a=-1}\big(i(w-w^2/2)\big)=2\,H_{a=i}(\lambda w)/(1-w)$ with $\lambda=-(1-i)/2$ (series residual $10^{-55}$). So the $x=2$ system, after the quadratic map $h(w)=w-w^2/2$ from the proof sketch of Lemma 3.2, *is* the $a=i$ system. Over $\mathbf Q$ its coefficients carry 2-adic denominators $2^{n/2}$, which is the same total conformal size.
+- **Quadratic step.** $H_{a=-1}\big(i(w-w^2/2)\big)=2\,H_{a=i}(\lambda w)/(1-w)$ with $\lambda=-(1-i)/2$ (series residual $10^{-55}$). So the $x=2$ system, after the quadratic map $h(w)=w-w^2/2$ from the proof sketch of Lemma 3.2, *is* the $a=i$ system. Over $\mathbf Q$ its coefficients carry 2-adic denominators at most $2^{n/2}$ (exact check to $n=400$; the rate is attained), which is the same total conformal size.
 
 ### 2.2 Where the printed 15.086 comes from
 
@@ -79,6 +79,10 @@ $$\mu=\frac{1/2}{1-\sqrt{1-S/\alpha}},\qquad S=\tfrac12\log(4+2\sqrt2)-\tfrac34,
 | $\rho$ | Koebe preimage of $\alpha$: $\rho=\tan^2(\pi/16)$ |
 
 The match to all printed digits is strong evidence, but the identification of the paper's own route is an **inference**: the ICM text gives no derivation.
+
+Two falsification checks on the recipe:
+- **Energy.** A brute-force double integral of the Koebe map at radius $r$ gives $L+\log r$ to $2\cdot10^{-4}$, as univalence predicts.
+- **$\log 2$.** The source says Prop 2.4 does *not* recover the standard exponent when the usual Apéry limit works. The same recipe at $a=2$ gives 5.678, above the classical 4.622 (Alladi–Robinson) from the same approximants, as it should.
 
 ### 2.3 The map illustrated in §3.3 does not give 15.086
 
@@ -179,7 +183,7 @@ So for this packaging no map reaches a contradiction: the conformal size stays b
 ### 4.3 The paper's own ODE (footnote to §5.2)
 
 - $A=\sqrt{1+16x}\,{}_2F_1(\tfrac12,\tfrac12;1;-16x)\in\mathbf Z[[x]]$ and $B$ of type $[1..n]^2$: verified exactly.
-- Verified to 40 digits: $D=B+\tfrac G2A-\tfrac{\pi^2}{16}C$ with $B(0)=0$, $B'(0)=1$. Eq. (5.10) prints $-\tfrac G2$; with the printed normalisation the sign is $+$. This is a convention issue and does not affect the paper's argument.
+- Verified to 40 digits: $D=B+\tfrac G2A-\tfrac{\pi^2}{16}C$ with $\mathcal L$, $A$, $C$, $D$ and $B(0)=0$, $B'(0)=1$ exactly as printed. Eq. (5.10) prints $-\tfrac G2$ (checked in the raw arXiv HTML, LaTeX and MathML). The cause of the difference is undetermined: a misprint, or a convention not visible in the text. The role of $\pi^2C$, which is what the paper's remark uses, is unaffected.
 - $H=B+\tfrac G2A=D+\tfrac{\pi^2}{16}C$ has a square-root singularity at $x=-\tfrac1{16}$ with coefficient $\pi^2/16$, not a regular point.
 - **Modular diagnosis.** $x(Q)=-\lambda/16=Q+8Q^2+\dots$ and $A(x(Q))=\theta_3(Q)^2$ (verified). Both $A$ and $B$ are holomorphic on $\lvert Q\rvert<1$ with $x'(0)=1$, and the $s$-plane slit domain ($s^2=1+16x$) also has conformal radius 1. That is log-size $0$ against slope $2$.
 - Over $\mathbf R$ the combination carries the extra period $\pi^2$; 2-adically $\pi^2=0$, which is the paper's own explanation. A bound over all multivalent maps is **not** proved here for this realisation.
@@ -188,7 +192,7 @@ So for this packaging no map reaches a contradiction: the conformal size stays b
 
 - **Why 24781.** $E=\tfrac12$ (7 genuine functions of 14), $\alpha=\log11614=9.360$, and slack $S=3.777\cdot10^{-4}$: the quotient is $13.9938$ against $m=14$. The energy margin is $0.045\%$.
 - **Sensitivity.** A $0.1\%$ smaller energy at the same conformal size gives 7648; $1\%$ gives 1059; $5\%$ gives 219.
-- **Does optimizing the map sharpen it?** Almost certainly, and by a lot, but that needs the 14 functions and the contour of [34, Appendix A], which were not consulted. No sharpened exponent is claimed.
+- **Does optimizing the map sharpen it?** Unknown. The table shows what a smaller energy would be worth, not that one is attainable: the source's own contour only just clears 14. Testing it needs the 14 functions and the contour of [34, Appendix A], which were not consulted. No sharpened exponent is claimed.
 - **Hypergeometric packagings do not work.** At $-1/3$ it is the Catalan function (§4.2). At $3/4$, $L(2,\chi_{-3})=\tfrac13\big[{}_3F_2(1,1,\tfrac12;\tfrac32,\tfrac32;\tfrac34)+{}_3F_2(\tfrac12,\tfrac12,\tfrac12;\tfrac32,\tfrac32;\tfrac34)\big]$ has the chart $x=\sin^2u$, $F_1+F_2=\frac{1}{\sin u}\int_0^u w\cot\frac w2\,dw$. The odd poles cancel in the sum, leaving log punctures at $u^2=4\pi^2n^2$. The conformal bound is $\log\lvert\varphi'(0)\rvert\le6.1889$ against a measured slope $6.70$ (limit $4+4\log2=6.77$). Only slope $\ge5.44$ is proved, so this row is numerical.
 
 ## 6. Corrections to formulas in circulation
@@ -197,7 +201,7 @@ So for this packaging no map reaches a contradiction: the conformal size stays b
 |---|---|
 | $G=\tfrac12\int_0^1\arcsin(x)/x\,dx$ (task brief) | false: that integral is $\tfrac\pi4\log2=0.5444$. $G=\int_0^1\arctan(x)/x\,dx$. The ${}_3F_2$ form at $-1$ is correct. |
 | $L(2,\chi_{-3})$ identity at $3/4$ | correct with lower parameters $(\tfrac32,\tfrac32)$ in both terms. The string with $(1,\tfrac32)$ in `r4_catalan_l2_frontier.json` has residual $1.2\cdot10^{-2}$. |
-| eq. (5.10) of the source | sign of the $G/2$ term (§4.3) |
+| eq. (5.10) of the source | with the printed definitions our numerics give $+\tfrac G2A$ where the source prints $-\tfrac G2A$; cause undetermined (§4.3) |
 
 ## 7. Three ways we could be fooling ourselves
 

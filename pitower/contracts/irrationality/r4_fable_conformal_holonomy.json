@@ -116,7 +116,7 @@
    "evidence_class": "certified computation (exact recurrences) + numerical identities at 40 digits",
    "local_structure_at_minus_1_over_16": "D is holomorphic in s^2 = 1+16x and C = s * 2F1(1/2,1/2;1;s^2) is odd in s: H has a square-root singularity with coefficient pi^2/16, not a regular point",
    "modular_parameter": "x(Q) = -lambda/16 = Q + 8 Q^2 + ..., nome of lambda equal to -Q",
-   "note_on_printed_sign": "Eq. (5.10) prints B - (G/2) A - (pi^2/16) C.  With the printed normalisation of B the sign of the G/2 term is +; this is a sign convention and does not affect the paper's conclusions.",
+   "note_on_printed_sign": "Eq. (5.10) prints D = B - (G/2) A - (pi^2/16) C (checked in the raw arXiv HTML, both the LaTeX source and the MathML).  With L, A, C, D and the normalisation B(0) = 0, B'(0) = 1 exactly as printed, our numerics give + (G/2) A.  The cause of the difference is undetermined (a misprint, or a convention not visible in the text); the role of pi^2 C, which is what the paper's remark uses, is unaffected.",
    "relation_residual_as_printed_minus_G_over_2": 0.829847073925713,
    "relation_residual_with_plus_G_over_2": 5.775149348884475e-53,
    "relation_verified": "D = B + (G/2) A - (pi^2/16) C  with B(0) = 0, B'(0) = 1",
@@ -285,7 +285,7 @@
     "x0 = -1": "G (Catalan)",
     "x0 = -1/3": "(15/8) L(2,chi_-3) - pi sqrt(3) log(3)/12"
    },
-   "verdict": "obstructed: sup log|phi'(0)| <= 3.1286 < 4 for ALL admissible maps (Thm 2.1 hypothesis L > tau never holds)"
+   "verdict": "obstructed: sup log|phi'(0)| <= 3.1286 over ALL admissible maps, while any holonomy contradiction needs log|phi'(0)| > 4, the exact denominator slope (lemma in required_conformal_size); for {1, H} the need is 6"
   },
   "irrationality_status": "external claim (unreplayed); not established or used here"
  },
@@ -301,7 +301,7 @@
    "novelty": "numerical"
   },
   {
-   "claim": "The printed mu(pi) <= 15.086 equals (1/2)/(1 - sqrt(1 - S/alpha)) with S = (1/2) log(4 + 2 sqrt 2) - 3/4, alpha = -2 log tan(pi/16): system {1, H}, univalent Koebe slit map, a = i normalisation",
+   "claim": "The printed mu(pi) <= 15.086 is matched to all printed digits by (1/2)/(1 - sqrt(1 - S/alpha)) = 15.0857307..., S = (1/2) log(4 + 2 sqrt 2) - 3/4, alpha = -2 log tan(pi/16): system {1, H}, univalent Koebe slit map, a = i normalisation (the closed form is certified; that it is the paper's route is an inference)",
    "evidence": "certified computation",
    "external_gate": "no",
    "id": "CH2",
@@ -357,7 +357,7 @@
    "novelty": "routine"
   }
  ],
- "created_at": "2026-11-29T04:53:38.724383+00:00",
+ "created_at": "2026-11-29T05:01:08.537767+00:00",
  "deliverable_id": "R4.P3-conformal-holonomy",
  "dihedral_series_types": {
   "checked_up_to_n": 18,
@@ -379,7 +379,7 @@
  "model": "claude-fable-5-2",
  "new_mathematics_claimed": false,
  "pi": {
-  "answer": "Best exponent found: 15.0857 (k = 1, univalent Koebe slit map, a = i), which is the paper's printed 15.086. No deformation in the disc, shifted-disc, strip or vertical-strip families improves it.",
+  "answer": "Best exponent found: 15.0857 (k = 1, univalent Koebe slit map, a = i), which matches the paper's printed 15.086 to all printed digits. No deformation in the disc, shifted-disc, strip or vertical-strip families improves it.",
   "best": {
    "certificate": {
     "E": "1/2",
@@ -575,6 +575,14 @@
     "tau": 3.8159581777535068
    },
    "printed_15_086": {
+    "falsifier_log_2": {
+     "L": 3.1490415351589762,
+     "S": 0.8245207675794881,
+     "a": 2.0,
+     "alpha_penalty": 4.896904895355158,
+     "mu_classical_same_approximants": 4.622100832454233,
+     "mu_holonomy_k1": 5.67757697616277
+    },
     "ingredients": {
      "map": "univalent Koebe slit map onto C minus beta*[1, inf), conformal radius 4|beta| = 4 + 2 sqrt 2",
      "normalisation": "a = i over Q(i); equivalently x = 2 over Q after the quadratic map h(w) = w - w^2/2 with 2-adic radius 2^(-1/2)",
@@ -589,9 +597,23 @@
     ],
     "quadratic_step_identity": {
      "abs_lambda": 0.7071067811865476,
-     "consequence": "the x = 2 system after the quadratic map h(w) = w - w^2/2 is the a = i system; over Q its coefficients carry 2-adic denominators 2^(n/2), i.e. the same total conformal size log(4 + 2 sqrt 2)",
+     "consequence": "the x = 2 system after the quadratic map h(w) = w - w^2/2 is the a = i system; over Q its coefficients carry 2-adic denominators at most 2^(n/2) (exact check in quadratic_step_two_adic_check), i.e. the same total conformal size log(4 + 2 sqrt 2)",
      "identity": "H_{a=-1}(i(w - w^2/2)) = 2 H_{a=i}(lambda w)/(1 - w), lambda = -(1-i)/2",
      "max_abs_residual": 1.2234945877497233e-55
+    },
+    "quadratic_step_two_adic_check": {
+     "N": 400,
+     "attained_at_n": 256,
+     "first_coefficients": [
+      "1",
+      "-1",
+      "2",
+      "-4",
+      "17/2",
+      "-37/2"
+     ],
+     "max_of_minus_v2_over_half_n_for_n_ge_N_over_2": 0.9921875,
+     "violations_of_v2_ge_minus_n_over_2": []
     },
     "reproduced": true,
     "statement": "The printed constant is reproduced to all printed digits (15.0857...) by the k = 1 system with a univalent slit map.  It does not come from the power system with E = k/2, nor from the multivalent map phi(R^2 z); those give 121.27 (exact tau) and 246.56 (tau = H_k) at x = 2.  The identification of the paper's own route is an inference from this numerical match; the ICM text gives no derivation."
@@ -2250,21 +2272,21 @@
   }
  },
  "report_id": "r4_fable_conformal_holonomy",
- "runtime_seconds": 0.969,
+ "runtime_seconds": 0.983,
  "schema_version": "4.0",
  "source": "arXiv:2510.04156 (Calegari-Dimitrov-Tang), Thm 2.1, Prop 2.4, Thm 2.6, Lemma 3.2, Sec 3.3, Sec 5",
  "timings_seconds": {
   "benchmarks": 0.003,
   "catalan": 0.002,
   "cdt_catalan_ode": 0.005,
-  "chart_checks": 0.06,
+  "chart_checks": 0.061,
   "dual_3f2": 0.007,
   "koebe_local_optimality": 0.001,
-  "pi_section_3_3_audit": 0.139,
+  "pi_section_3_3_audit": 0.144,
   "series_types": 0.002,
-  "specialisation_N2": 0.274,
+  "specialisation_N2": 0.278,
   "specialisation_N3": 0.183,
-  "specialisation_N4": 0.15,
-  "specialisation_N6": 0.143
+  "specialisation_N4": 0.152,
+  "specialisation_N6": 0.145
  }
 }

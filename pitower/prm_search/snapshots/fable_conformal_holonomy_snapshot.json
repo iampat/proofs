@@ -33,11 +33,11 @@
    ]
   },
   "scope": "Thm 2.1/2.6 of arXiv:2510.04156 as printed with lcm-type denominators, and this partial-sum packaging. The refined denominator theory of arXiv:2408.15403 (n^e types) and other Apery-limit realisations are not covered.",
-  "verdict": "obstructed: sup log|phi'(0)| <= 3.1286 < 4 for ALL admissible maps (Thm 2.1 hypothesis L > tau never holds)"
+  "verdict": "obstructed: sup log|phi'(0)| <= 3.1286 over ALL admissible maps, while any holonomy contradiction needs log|phi'(0)| > 4, the exact denominator slope (lemma in required_conformal_size); for {1, H} the need is 6"
  },
  "certified_interval_count": 96,
  "certified_interval_max_width": 3.637978807091713e-12,
- "checkpoint": 3,
+ "checkpoint": 4,
  "evidence_class": "certified computation for closed forms and printed-input benchmarks; LLM-audited (unrefereed) for every implication drawn from the imported Thm 2.6",
  "functional": {
   "E": "sum_nu nu*m_nu/m  (1 - gamma in Prop 2.4; k/2 for {1, H, ..., H^k})",
@@ -55,7 +55,7 @@
   "exp(2*pi*i/6)": true
  },
  "pi": {
-  "answer": "Best exponent found: 15.0857 (k = 1, univalent Koebe slit map, a = i), which is the paper's printed 15.086. No deformation in the disc, shifted-disc, strip or vertical-strip families improves it.",
+  "answer": "Best exponent found: 15.0857 (k = 1, univalent Koebe slit map, a = i), which matches the paper's printed 15.086 to all printed digits. No deformation in the disc, shifted-disc, strip or vertical-strip families improves it.",
   "best": {
    "certificate": {
     "E": "1/2",
@@ -239,8 +239,8 @@
   }
  },
  "round": 4,
- "runtime_seconds": 0.969,
+ "runtime_seconds": 0.983,
  "source": "arXiv:2510.04156 (Calegari-Dimitrov-Tang), Thm 2.1, Prop 2.4, Thm 2.6, Lemma 3.2, Sec 3.3, Sec 5",
  "status": "complete: module, tests, contract and note committed",
- "updated_at": "2026-11-28T21:53:38-07:00"
+ "updated_at": "2026-11-28T22:01:08-07:00"
 }
