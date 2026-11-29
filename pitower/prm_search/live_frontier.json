@@ -1,48 +1,27 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T20:06:00-07:00",
-  "milestone": 8,
+  "updated_at": "2026-11-28T20:21:00-07:00",
+  "milestone": 9,
   "frozen_lean_targets_completed": "5/5",
-  "verified_lean_modules_round4": 14,
-  "in_flight_lean_modules_round4": 1,
-  "proved_theorems_round4": 188,
+  "verified_lean_modules_round4": 15,
+  "total_verified_lean_modules_repo": 38,
+  "proved_theorems_round4": 213,
   "what_we_have_summary": {
-    "lean_modules_proved": [
-      "O3WitnessesRound4.lean (3/3 O3 witnesses)",
-      "AbstractExpImplications.lean (R4.1a: AIL => Baker & 4E & 6E)",
-      "RationalTowerBarrier.lean (R4.1b: K_r rational-base barrier)",
-      "OrderedExpBarrier.lean (R4.1c: Shepherdson integer part & ordered tower separation)",
-      "RamanujanDifferentialRing.lean (R4.3a: Ramanujan derivation & D(Delta) = P*Delta)",
-      "HolonomyDimensionBound.lean (R4.3b: Borel-Dwork cutoff & finrank <= B)",
-      "BorelDworkRationality.lean (102 decls: denominator-slope polynomiality, CDT jet engine, Kronecker-Hankel iff)",
-      "CalegariDimitrovTangPi.lean (161 decls: CDT §3.3 pullbacks, monodromy, cdtMatrixCap = H_k - k/(2(k+1)))",
-      "ArcsinDenominatorAndS6.lean (93 decls: formal ODEs & sharp sorting-pigeonhole S6 denominator type)",
-      "EisensteinQSeries.lean (630 lines: weight-(2,4,6) grading, prime D-invariant Delta ideal, exists! formal Eisenstein solution)",
-      "RealSuperRootBarrier.lean (98 decls: unique t_N in (3,4) & RealSchanuel => delta = 0)",
-      "OrderedTrigCollapse.lean (100 decls: non-archimedean Z n FinSubring = Z, standardPart, T_trig collapse)",
-      "CauchyRiemannAndDim3.lean (unconditional dim_Q span(1,t,t^t,t^(t^t)) >= 3 & smooth Cauchy-Riemann barrier)",
-      "RationalTowerDiophantineGap.lean (65 decls: unconditional |b x - a| >= 1/((p^a+1) log(p/q)) gap)"
-    ],
-    "prm_and_cmf_discoveries": [
-      "Complete Ordered/Cauchy-Riemann Dichotomy (Thm B unconditional barrier without T_trig vs Thm A exact collapse with |E(ix)-1-ix|<=x^2)",
-      "9,758-ray CMF sweep + 5D Field3F2 exact mpq test uncovering 2-adic vs 3-adic reciprocity barrier on L(2,chi_-3) (z=-1/3 kills v_3 but blows up v_2>=3.975; z=3/4 kills v_2 but keeps v_3=1.981)",
-      "Wachs Table 1 exact reproduction + proof that even optimal 2-adic/binomial twists leave positive residual T'_B/B^2 in [0.37, 0.46] > 0 on Sun's Catalan construction",
-      "20,002 certified CF quotients of ^3(22/7) at 74,270 bits + proof that abc, explicit abc, Lang-Waldschmidt, and Yu p-adic bounds all fail on ^4(22/7) not in Z"
-    ]
+    "lean_all_15_modules_wired_and_built": true,
+    "fable_diophantine_suite_integrated": true,
+    "fable_wz_cmf_snapshot_5_rhin_viola_5_44124_reproduced": true,
+    "round4_discovery_report_and_o5_ledger_written": true
   },
   "what_is_missing_right_now": {
     "in_flight_round4_deliverables": [
-      "IrrationalityMeasureCertificate.lean (opus55-r4-cmf-wronskian at checkpoint 4: 2x2 CMF Wronskian det P_n != 0 => mu <= 1 + sigma/tau)",
-      "fable52-r4-diophantine-tower-002 final frontier markdown note (code + 27/27 tests green at commit #4)",
-      "fable52-r4-wz-cmf-3d-002 final pytest & JSON report (at snapshot #3 with Gosper-Zeilberger WZ solver & 3x3 zeta(3) CMF)",
-      "hydrogen-odd-zeta-r4 final pytest completion (odd_zeta_ball_probes.py + test_odd_zeta.py + r4_odd_zeta_frontier.json)",
-      "Final wiring into PiTower.lean, FrozenRound4Check.lean, ComparatorChallenge.lean, Gate 1-6 C++ kernel replay, and ROUND4_DISCOVERY_REPORT.md + README O5 Ledger"
+      "Final wrap-up commit of fable52-r4-wz-cmf-3d-002 (fable_wz_cmf_search.py + test_fable_wz_cmf.py + WZ_CMF_FRONTIER_FABLE.md, after snapshot #5)",
+      "Completion of full-tree Gate 5 + Gate 6 C++ kernel replay run across all 38 Verified/ modules"
     ],
-    "open_mathematical_frontiers": [
-      "^4 pi not in Z (T2_3d) & ^4(22/7) not in Z: every known route outside 3-/4-variable Schanuel is now proved blocked; requires new coupled sin(x)~x + real-tower bound below 10^-6.66e17 spacing",
-      "Full general-map CDT Arakelov/Jensen energy inequality S4 (arXiv:2510.04156 Thm 2.1 for non-disk holomorphic maps phi)",
-      "Beating late-2026 irrationality records (zeta(2)<=5.0954, zeta(3)<5.4197, L(2,chi_-3)<=13.6839, G<=270) requires asymmetric d>=6 permutation/Hankel constructions beyond rank-3 CMFs"
+    "round5_think_bigger_pillars": [
+      "Pillar 1: End-to-end Lean 4 proof of Theorem B (Unconditional Real-Closed Ordered Involutive ELA Barrier) + Nesterenko (pi, e^pi) disjunctive tower theorems",
+      "Pillar 2: Formalize general-map Poisson-Jensen + Vandermonde potential subgoals S3 + S4 of Calegari-Dimitrov-Tang (arXiv:2510.04156 Thm 2.1)",
+      "Pillar 3: Conformal-map / Faber-polynomial slit-domain optimization inside CDT §5 holonomy inequality for L(2, chi_-3) and Catalan G"
     ]
   }
 }

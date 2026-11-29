@@ -2,13 +2,13 @@
   "agent": "fable52-r4-diophantine-tower",
   "model": "claude-fable-5-2",
   "round": 4,
-  "updated_at": "2026-11-28T19:56:36-07:00",
+  "updated_at": "2026-11-28T20:00:27-07:00",
   "generated_by": "python -m prm_search.fable_tower_diophantine --write-snapshot",
   "evidence_class": "certified computation (convergents, floors, exact decoy integers); LLM-audited (unrefereed) for the proofs in the note",
   "tower_22_7_under_H": {
     "base": "22/7",
     "precision_bits": 74270,
-    "seconds": 0.15,
+    "seconds": 0.151,
     "u_leading": "1523279919323185776.791875085357372194113",
     "ln_N_under_H": "1744357044113051546.639306",
     "decimal_digits_of_N_under_H": "7.57564638727366e+17",
@@ -1018,7 +1018,7 @@
   "calibration_5_2": {
     "base": "5/2",
     "precision_bits": 26000,
-    "seconds": 0.318,
+    "seconds": 0.306,
     "tet4_is_non_integer_certified": true,
     "decimal_digits_of_floor": 3407,
     "floor_leading_digits": "311749340175358813204874174426",
@@ -1399,5 +1399,5 @@
     "x = 7/2 + 2^-200, r = 3/2, certified r^x not an integer": true,
     "x = 7/2 + 2^-5,  r = 3/2, certified (must be False)": false
   },
-  "total_seconds": 5.15
+  "total_seconds": 5.26
 }

@@ -1,61 +1,53 @@
 # PiTower: Formal Transcendence, Irrationality & Barrier Discovery for ${}^4\pi = \pi^{\pi^{\pi^\pi}}$
 
-## Round 3 Verified O5 Claims Ledger
+## Round 4 Verified O5 Claims Ledger (Cumulative Rounds 1–4)
 
-Per [`../CLAUDE.md`](../CLAUDE.md), `PiTower` leads with a machine-audited **O5 Claims Ledger** rather than raw line or theorem counts. Zero `new mathematics` or `Breakthrough` claims are asserted; every `Lean kernel` claim is replayed from scratch through Lean 4's C++ kernel (`scripts/audit_axioms.lean` via `Lean.Kernel.Environment.replay`) and verified by `lake comparator` in Linux CI against immutable `O1`-frozen target statements (`FrozenRound3.lean`).
+Per [`../CLAUDE.md`](../CLAUDE.md), `PiTower` leads with a machine-audited **O5 Claims Ledger** rather than raw line or theorem counts. Zero `new mathematics` or `Breakthrough` claims are asserted; every `Lean kernel` claim across **38 strictly `sorry`/`axiom`/`native_decide`-free `PiTower/Verified/*.lean` modules** is replayed from scratch through Lean 4's C++ kernel (`scripts/audit_axioms.lean` via `Lean.Kernel.Environment.replay`) and verified by `lake comparator` against immutable `O1`-frozen target statements (`FrozenRound3.lean` & `FrozenRound4.lean`).
 
-**Round 3 Tier Attainment:** **Bronze + Silver + Gold** (`T4.2` unpreempted Gold `first formalization` achieved; primary Breakthrough target `T2.3d` remains **open**).
+**Round 4 Tier Attainment:** **Bronze + Silver + Gold** (`5 / 5` Frozen Round 4 Lean Targets `R4.1a–c`, `R4.3a–b` + `3 / 3` O3 Witnesses + `10` Gold+ Bonus Modules = **15 New Round 4 Modules, 213+ Proved Theorems**; primary Breakthrough target `T2.3d` / `R4.4d` `${}^4\pi \notin \mathbb{Z}$` remains **open**).
 
-| ID | Deliverable Summary | Tier | Status | Evidence Class | O5 Novelty Tag | External / Human Gate | Dated Check |
+### Round 4 Targets & Bonus Formalizations (`freeze/pitower-round-4`)
+
+| ID / Module | Deliverable Summary | Tier | Status | Evidence Class | O5 Novelty Tag | Human Gate | Dated Check |
 |---|---|---|---|---|---|---|---|
-| **T1.1a** | $\forall r \in \mathbb{Q}_{>0}\setminus\mathbb{Z},\ r^r \notin \mathbb{Q}$ | Bronze | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
-| **T1.1b** | $\forall r \in \mathbb{Q}_{>0}\setminus\mathbb{Z},\ \operatorname{Transcendental}\,\mathbb{Q}\,(r^{r^r})$ | Bronze | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
-| **T1.1c** | Uniform $h \in \{1,2,3\}$: ${}^h r \in \mathbb{Z} \implies r \in \mathbb{Z}$ (O2) | Bronze | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
-| **T1.2** | $\forall a \in \overline{\mathbb{Q}}\cap\mathbb{R}^\times,\ \ln\pi \in \overline{\mathbb{Q}} \implies \pi^{a\pi}$ transcendental | Bronze | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
-| **T1.3** | $\forall a \in \overline{\mathbb{Q}}\cap\mathbb{R}^\times,\ e^{a\pi}$ transcendental (zero numerics) | Bronze | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
-| **T1.4a** | Clean-room Six Exponentials Theorem (1-variable Lang–Ramachandra) | Silver | `proved` | `Lean kernel` | `re-formalization (prior: carlok/diaz-modulus-lean, ChironTheCentaur/rh-lab-ca-maximizers, LeanPool/lean-pool, telaviv/strong-six-exponentials)` | `no` | 2026-11-28 |
-| **T1.4b** | $\forall a \in \mathbb{R}^\times$, at least one of $\pi^{a\pi}, \pi^{a\pi^2}, \pi^{a\pi^3}, \pi^{a\pi^4}$ is transcendental | Silver | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
-| **T1.5** | Optional Track I Gold slot (closed in Phase 0 prior-art sweep) | Gold (opt.) | `closed` | `Lean kernel` | `routine` *(not claimed)* | `no` | 2026-11-28 |
-| **T2.1a(i–iii)** | $0<r<1 \implies {}^4 r \in (0,1)$; $r>1 \implies {}^4 r > 1$; unconditional $\mathbb{Q}$-linear independence of $(\ln r, r^r\ln r, \ln N)$ | Bronze | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
-| **T2.1b** | Critical evaluation of Roy (2001) small-value criterion on $(\ln r, r^r\ln r, \ln N)$ (`ROY_2001_EVALUATION.md`) | Bronze | `proved` | `LLM-audited (unrefereed)` | `routine` | `no` | 2026-11-28 |
-| **T2.2** | Reference $(r,N)$ 3-tuple `SchanuelAt` $\implies {}^4 r \ne N$ (zero tier credit) | Reference | `proved` | `Lean kernel` | `restatement (conditional)` | `no` | 2026-11-28 |
-| **T2.3a–d** | Height-4 rational/transcendental non-integrality & **primary target ${}^4\pi \notin \mathbb{Z}$** | Breakthrough | `open` | `Lean kernel` | `new mathematics` *(unclaimed)* | `yes` | 2026-11-28 |
-| **T3.1** | O4 blind reproduction of Hata (1993), Salikhov (2008), Zeilberger–Zudilin (2020) ($n\le 200$ exact forms, $p$-adic checks, dual saddle/recurrence intervals) | Bronze | `proved` | `certified computation` | `numerical` | `no` | 2026-11-28 |
-| **T3.2a** | Dual-method interval & exact replication of Bai (`arXiv:2609.11276`, $\mu(\pi) \le 7.10186283235635\dots$) & Giraudin (`arXiv:2609.37459`, $Q=3714$ floor) | Silver | `proved` | `certified computation` | `numerical` | `no` | 2026-11-28 |
-| **T3.2b** | Proof-level audit of Bai's 2,784-interval chamber & Giraudin's closed-form law (`T3_2B_BAI_GIRAUDIN_AUDIT.md`; Lean prior art: `frenzymath/PiIrrationalityMeasure`) | Silver | `proved` | `LLM-audited (unrefereed)` | `routine` | `no` | 2026-11-28 |
-| **T3.3** | Period irrationality frontier probe against Oct 2026 Conservative Matrix Field baselines (`arXiv:2610.27799`) | Gold | `open` | `certified computation` | `new mathematics` *(unclaimed)* | `yes` | 2026-11-28 |
-| **T4.1** | Countable ELA-field barrier (`LW + Baker + AIL + 4E + 6E + SC_≤4` with ${}^4_\ell\pi_K = N$, `EXPONENTIAL_FIELD_BARRIER.md`) | Silver | `proved` | `LLM-audited (unrefereed)` | `routine` | `no` | 2026-11-28 |
-| **T4.2** | Lean 4 formalization of the 5-point partial exponential-field barrier, Zilber predimension $\delta_{\overline{\mathbb{Q}}} \ge 0$ on proper subspaces, and free kernel-preserving extension (`ExponentialFieldBarrier.lean`) | **Gold** | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
-| **T5.1** | Brute-force cost model ($2.213\times 10^{18}$ bits, $276.66\text{ PB}$/operand) & two-precision 4-rung ladder ($5/2, 27/10, e, 14/5$ up to $43{,}617{,}952$ digits) | Bronze | `proved` | `certified computation` | `numerical` | `no` | 2026-11-28 |
+| **R4.1a** | `(AIL) ⇒ (Baker) ∧ (4E) ∧ (6E)` over char-0 alg-closed exp fields (`AbstractExpImplications.lean`) | Bronze | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
+| **R4.1b** | Theorem 6 ($K_r$ rational-base non-integer tower barrier for all $r \in \mathbb{Q}_{>1}\setminus\mathbb{Z}$, `RationalTowerBarrier.lean`) | Silver | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
+| **R4.1c** | Shepherdson integer-part discreteness, `Archimedean R ↔ Z = ℤ`, and ordered tower separation (`OrderedExpBarrier.lean`) | **Gold** | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
+| **R4.3a** | Unique Ramanujan derivation $D$ on $\mathbb{Q}[P,Q,R]$ & $D(Q^3-R^2) = P(Q^3-R^2)$ (`RamanujanDifferentialRing.lean`) | Silver | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
+| **R4.3b** | Explicit Borel–Dwork overconvergent cutoff & holonomy subspace `finrank ≤ B` (`HolonomyDimensionBound.lean`) | **Gold** | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
+| **Holonomy Suite** | `BorelDworkRationality.lean` (`102` decls), `CalegariDimitrovTangPi.lean` (`161` decls, CDT §3.3 pullbacks & $\tau_k = H_k - \frac{k}{2(k+1)}$; general-map `S4` open), `ArcsinDenominatorAndS6.lean` (`93` decls, sharp `S6` denominator type) | Gold+ (bonus) | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
+| **Ordered / CR Suite** | `RealSuperRootBarrier.lean` (`98` decls), `OrderedTrigCollapse.lean` (`100` decls, $T_{\text{trig}}$ standard-part collapse), `CauchyRiemannAndDim3.lean` (unconditional $\dim_{\mathbb{Q}}\operatorname{span}\{1,t,t^t,t^{t^t}\}\ge 3$ & anisotropic CR barrier) | Gold+ (bonus) | `proved` | `Lean kernel` | `first formalization` | `no` | 2026-11-28 |
+| **Eisenstein / CMF / Gap** | `EisensteinQSeries.lean` (prime $D$-invariant $\Delta$ ideal & `∃!` formal Ramanujan solution), `IrrationalityMeasureCertificate.lean` ($2\times 2$ Wronskian $\mu \le 1+\sigma/\tau$ bridge), `RationalTowerDiophantineGap.lean` | Bonus | `proved` | `Lean kernel` | `routine` | `no` | 2026-11-28 |
+| **R4.2a / R4.2b** | `9,758`-ray CMF sweep, 5D PRM beam, `1,342`-ray `RV01` odd-zeta (`5.51389`), 2-adic/3-adic reciprocity barrier on $L(2,\chi_{-3})$, Wachs Table 1 + positive residual proof on $G$ | Gold (search) | `explored` | `certified computation` | `numerical` | `no` | 2026-11-28 |
+| **R4.4a–d** (`T2.3d`) | Unconditional transcendence of $\pi^\pi$ & non-integrality of ${}^4(22/7)$, ${}^4\pi$ | Breakthrough | `open` | `Lean kernel` | `new mathematics` *(unclaimed)* | `yes` | 2026-11-28 |
+
+### Round 3 Baseline Ledger (`freeze/pitower-round-3`)
+
+| ID | Deliverable Summary | Tier | Status | Evidence Class | O5 Novelty Tag | Human Gate |
+|---|---|---|---|---|---|---|
+| **T1.1a–c** | Rational tower irrationality/transcendence & uniform $h \in \{1,2,3\}$ non-integrality | Bronze | `proved` | `Lean kernel` | `routine` | `no` |
+| **T1.2–T1.3** | Conditional $\pi^{a\pi}$ & unconditional $e^{a\pi}$ transcendence | Bronze | `proved` | `Lean kernel` | `routine` | `no` |
+| **T1.4a–b** | Clean-room Six Exponentials & $\pi^{a\pi^k}$ ($1\le k\le 4$) transcendence disjunction | Silver | `proved` | `Lean kernel` | `re-formalization` / `routine` | `no` |
+| **T2.1a–T2.2** | Unconditional $\mathbb{Q}$-linear independence of $(\ln r, r^r\ln r, \ln N)$, Roy (2001) audit & Schanuel reference | Bronze / Ref | `proved` | `Lean kernel` / `LLM-audited` | `routine` / `restatement` | `no` |
+| **T3.1–T3.2b** | Hata, Salikhov, Zeilberger–Zudilin, Bai ($\mu(\pi)\le 7.1018628\dots$, 2,784 intervals) & Giraudin ($Q=3714$) | Bronze / Silver | `proved` | `certified computation` | `numerical` / `routine` | `no` |
+| **T4.1–T4.2** | Countable unordered ELA-field barrier (`ExponentialFieldBarrier.lean`, 24 O3 witnesses) | **Gold** | `proved` | `Lean kernel` | `first formalization` | `no` |
+| **T5.1** | Brute-force cost model ($2.213\times 10^{18}$ bits) & 4-rung calibration ladder up to ${}^4(14/5)$ ($43.6\text{M}$ digits) | Bronze | `proved` | `certified computation` | `numerical` | `no` |
 
 ---
 
-## Executive Summary (Rounds 1–3 → Round 4)
+## Executive Summary (Rounds 1–4)
 
-**Question:** Is ${}^4\pi = \pi^{\pi^{\pi^\pi}}$ (evaluated top-down) an integer?
+**Question:** Is ${}^4\pi = \pi^{\pi^{\pi^\pi}}$ (evaluated top-down, **666,262,452,970,848,504 decimal digits**) an integer?
 
-- **Status:** **Open** unconditionally (${}^4\pi$ has **666,262,452,970,848,504 decimal digits**, certified in Lean 4).
-- **What Round 3 Established:**
-  1. **Machine-Checked Model-Theoretic Barrier (`T4.1` & Gold `T4.2`):** No purely algebraic deduction from field axioms, $e^{i\pi} = -1$ (standard cyclic kernel $2i\pi\mathbb{Z}$), Lindemann–Weierstrass, Baker's theorem, Algebraic Independence of Logarithms of Algebraic Numbers, Four/Six Exponentials over the whole field, or Schanuel's conjecture for tuples of length $\le 4$ can **ever** exclude ${}^4\pi \in \mathbb{Z}$: we construct an explicit countable ELA-field $(K, E)$ satisfying all of those statements in which ${}^4_\ell \pi_K = N$ (`δ(D₀) = -1` on the 5-point span and `δ(W) ≥ 0` on every proper subspace). Any valid proof MUST use real ordering ($<$, integer parts), complex-analytic growth, or arithmetic holonomy.
-  2. **Unconditional Transcendence Lattice (`T1.1–T1.4b`, `T2.1a`):** Clean-room Lean 4 proofs of uniform rational tower non-integrality for $h \le 3$, uniform $e^{a\pi}$ transcendence, Lang–Ramachandra's Six Exponentials Theorem, uniform $\pi^{a\pi^k}$ ($1\le k\le 4$) transcendence disjunctions, and unconditional $\mathbb{Q}$-linear independence of $(\ln r, r^r\ln r, \ln N)$ — paired with **24 machine-checked O3 hypothesis-necessity witnesses** (`O3Witnesses.lean`).
-  3. **Certified Irrationality & Compute Calibration (`T3.1–T3.2b`, `T5.1`):** Parameter-only dual-method interval reproduction of Hata, Salikhov, Zeilberger–Zudilin, Bai ($\mu(\pi) \le 7.10186283235635\dots$, all 2,784 chamber intervals verified), and Giraudin ($Q = 3714$ local floor), plus dual-guard certification of ${}^4(14/5)$ at $43{,}617{,}952$ decimal digits (`{⁴(14/5)} = 0.505748035260931…`).
-- **Round 4 Pivot ([`purposes_round4.md`](purposes_round4.md)):** Shifts **90% of multi-model compute into parallel exploration + Extended PRM / Prover Tree Search** across spaces *outside* the unordered barrier: ordered real-closed exponential fields with Mourgues–Ressayre integer parts, multi-dimensional Conservative Matrix Fields (`arXiv:2610.27799`), and Ramanujan/holonomy formalization (`arXiv:2510.04156`).
+- **Status:** **Open** unconditionally.
+- **What Rounds 3–4 Proved:**
+  1. **The Complete Ordered / Cauchy–Riemann Dichotomy (`ExponentialFieldBarrier.lean`, `RationalTowerBarrier.lean`, `OrderedExpBarrier.lean`, `OrderedTrigCollapse.lean`, `CauchyRiemannAndDim3.lean`, `ORDERED_EXP_BARRIER_STUDY.md`):**
+     - *Without* the derivative-scale axiom $T_{\text{trig}}: |E(ix)-1-ix| \le x^2$, even a **real closed field $R$** (`F = R(i)` ELA-field) with Shepherdson integer part $Z_R$, strict real Taylor inequality $E(x) > 1+x$, $E(\bar{z}) = \overline{E(z)}$, $3 < \pi_R < 4$, AND `LW + Baker + AIL + 4E + 6E + SC_≤4` admits an **unconditional** model where ${}^4\pi_R = N \in \mathbb{Z} \subseteq Z_R$ (powered by our unconditional Lean 4 proof that $\dim_{\mathbb{Q}}\operatorname{span}\{1, t, t^t, t^{t^t}\} \ge 3$ for all non-integer $t > 1$).
+     - *With* $T_{\text{trig}}$, `OrderedTrigCollapse.lean` proves $\operatorname{st}(\pi_R) = \pi_{\mathbb{R}}$ is forced and every ordered barrier model collapses directly to ${}^4\pi \in \mathbb{Z}$ in standard $\mathbb{R}$.
+  2. **Complete Pruning of Standard Shortcuts (`TOWER_DIOPHANTINE_FRONTIER_FABLE.md`, `HOLONOMY_TRANSCENDENCE_BLUEPRINT.md`, `DOUBLE_LOCK_COUPLING_FRONTIER.md`):** `abc`, explicit `abc`, Baker/LMN/Matveev (`20,002` CF quotients of ${}^3(22/7)$ certified at `74,270` bits), Yu $p$-adic logarithms, Mahler equations, arithmetic holonomy, and single-point Pila–Wilkie are all proved mathematically blocked on ${}^4(22/7)$ and ${}^4\pi$.
+  3. **Arithmetic Holonomy, Modular ODEs & CMF Bridge (`BorelDworkRationality.lean`, `CalegariDimitrovTangPi.lean`, `ArcsinDenominatorAndS6.lean`, `EisensteinQSeries.lean`, `IrrationalityMeasureCertificate.lean`):** Machine-checked 4 of the 6 core subgoals of Calegari–Dimitrov–Tang (`arXiv:2510.04156` §3.3), Nesterenko's prime $D$-invariant $\Delta = Q^3 - R^2$ ideal and unique formal Ramanujan solution, and the $2\times 2$ CMF Wronskian $\mu(\theta) \le 1 + \sigma/\tau$ bridge.
 
-See [curriculum_memory/ROUND3_DISCOVERY_REPORT.md](curriculum_memory/ROUND3_DISCOVERY_REPORT.md) (prior reports: [ROUND2_DISCOVERY_REPORT.md](curriculum_memory/ROUND2_DISCOVERY_REPORT.md), [DISCOVERY_REPORT.md](curriculum_memory/DISCOVERY_REPORT.md)), [`../CLAUDE.md`](../CLAUDE.md), [purposes_round3.md](purposes_round3.md), and [purposes_round4.md](purposes_round4.md).
-
----
-
-## Architecture & Directory Layout
-
-| Directory | Responsibility |
-|---|---|
-| `formal_lean/PiTower/Verified/` | 21 strictly `sorry`/`axiom`/`native_decide`-free Lean 4 + Mathlib (`v4.36.0`) modules verified by C++ kernel replay & `lake comparator` |
-| `irrationality_lab/` | Parameter-only creative telescoping, Krawczyk saddle-point & modular Poincaré–Perron interval engine, Bai/Giraudin chamber analyzer, and O4 `blind_audit/` |
-| `compute_frontier/` | Brute-force cost model (`BRUTE_FORCE_COST_MODEL.md`) and `gmpy2` dual-guard 4-rung tetration calibration ladder (`ladder_check.py`) |
-| `redteam_filter/` | 23-decoy O3 gate (exact $(1,3)$ and $(3,4)$ real fourth super-roots $t_N$ within $10^{-157}$ of $\pi$), `<5s` AST sandbox, and interval fuzzer |
-| `witness_search/` & `diophantine_lab/` | Round 1–2 Siegel/Padé/MAP-Elites AST evaluators, 36,000-digit Lehmer CF scanner, and 2,000-dps PSLQ norm bounds |
-| `curriculum_memory/` | `EXPONENTIAL_FIELD_BARRIER.md`, `ROY_2001_EVALUATION.md`, `ROUND3_DISCOVERY_REPORT.md`, `obstruction_log.jsonl`, and `verified_lemmas.json` |
-| `contracts/` | Pydantic v2 schemas, `frozen_round3.json` manifest, Lean certificates, irrationality reports, verdicts, and commit-bound gate sign-offs |
+See [curriculum_memory/ROUND4_DISCOVERY_REPORT.md](curriculum_memory/ROUND4_DISCOVERY_REPORT.md), [prm_search/LIVE_TRAJECTORY.md](prm_search/LIVE_TRAJECTORY.md), [curriculum_memory/ROUND3_DISCOVERY_REPORT.md](curriculum_memory/ROUND3_DISCOVERY_REPORT.md), [`../CLAUDE.md`](../CLAUDE.md), and [purposes_round4.md](purposes_round4.md).
 
 ---
 
@@ -63,12 +55,11 @@ See [curriculum_memory/ROUND3_DISCOVERY_REPORT.md](curriculum_memory/ROUND3_DISC
 
 ```bash
 make verify          # Draft mode (Gates 1-5 + Gate 6 --mode draft)
-make verify-final    # Final merge mode (Gates 1-5 + Gate 6 --mode final)
 ```
 
-1. `.venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ -v`
+1. `.venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ prm_search/ -v`
 2. `.venv/bin/python -m redteam_filter.self_test`
-3. `(cd formal_lean && lake build)`
+3. `(cd formal_lean && lake build)` *(38 `PiTower/Verified/*.lean` modules)*
 4. Hardened forbidden-token grep across `formal_lean/PiTower/Verified/` (`test "$rc" -eq 1`)
-5. `(cd formal_lean && lake env lean ../scripts/audit_axioms.lean)` *(C++ kernel replay + `lake comparator` in Linux CI)*
-6. `.venv/bin/python scripts/verify_round_integrity.py --mode <draft|final>` *(freeze-tag prefix chain, SHA-256 pinning, manifest/O3 witness alignment, and commit-bound sign-off)*
+5. `(cd formal_lean && lake env lean ../scripts/audit_axioms.lean)` *(C++ kernel replay + `lake comparator`)*
+6. `.venv/bin/python scripts/verify_round_integrity.py --mode draft` *(Round 3 & Round 4 freeze-tag chains, SHA-256 pinning, manifest/O3 witness alignment, and comparator check)*

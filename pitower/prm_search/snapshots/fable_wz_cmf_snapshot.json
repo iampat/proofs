@@ -4,9 +4,9 @@
   "round": 4,
   "branch": "t3/wz-cmf-search",
   "track": "III (R4.2a / R4.2b) - Wilf-Zeilberger rational certificates & higher-rank conservative matrix fields",
-  "updated_at": "2026-11-28T20:04:22-07:00",
-  "snapshot_seq": 3,
-  "status": "anchors reproduced; scoring pipeline + L(2,chi_-3)/Catalan families next",
+  "updated_at": "2026-11-28T20:14:47-07:00",
+  "snapshot_seq": 4,
+  "status": "scoring pipeline online; first L(2,chi_-3) / Catalan trajectories scored; background scans launching",
   "breakthrough_claimed": false,
   "plan": [
     "P1 exact core: hypergeometric brick kernels over gmpy2.mpq, exact partial-fraction linear forms (q_n, p_n), 3-term contamination gate",
@@ -34,6 +34,12 @@
       "kind": "anchor",
       "evidence": "dual method: Laplace saddle vs WZ-recurrence characteristic roots; exact window law",
       "summary": "Apery zeta(2) ray reproduced from the kernel alone: WZ recurrence -36 l_5 + 465 l_6 + 49 l_7 = 0 (certificate verified), characteristic roots 0.0901699437494742 and -11.0901699437494733 = -+phi^(-+5), Laplace decay = sup-growth = 5 log(phi) = 2.40605912529801723749 (two independent methods agree), prime-window denominator law gives exactly c2 = 2 (d_n^2; zero violations against exact v_p(q_n), v_p(p_n) for every admissible prime, n = 2..40), hence mu <= 11.850782191052342696 (Apery/Beukers 1979 value). Ball well-poised series reproduces 2x Apery zeta(3) forms (146 zeta(3) - 351/2, 66002 zeta(3) - 11424695/144) with a 2nd-order WZ recurrence."
+    },
+    {
+      "time": "2026-11-28T20:14:47-07:00",
+      "kind": "frontier",
+      "evidence": "exact 2-term forms (gate), WZ-recurrence roots cross-checked against fitted slopes, prime-window proxy (midpoint rule)",
+      "summary": "First clean-room kernels for the two loose-baseline targets. L(2,chi_-3) cubic kernel R=[(t-n+1/3)_n/n!][(t-n+2/3)_n/n!][n!/(t)_{n+1}]^2 summed over the cosets 1/3, 2/3 gives exact 2-term forms (22 L - 103/6, (890/3) L - 83443/360, ...), a 3rd-order WZ recurrence with characteristic roots (1+sqrt2)^(+-4) and 1, remainder decay exp(-3.5255 n) - but denominators cost exp(6.74 n) (3-adic part 3^(3n) plus window-reduced lcm^2 of (3m+1),(3m+2)): efficiency c0/c2 = 0.52 < 1, no irrationality certificate. Catalan well-poised double-pole kernels (pi-term killed by reflection, only on even n; odd n give pure pi forms such as (5/2) pi - 8) reach efficiency 0.20-0.22. Structural reason: decay scales with the number n of poles while the harmonic denominators scale with 3n (L) or 2n (G)."
     }
   ],
   "best_candidates": {
@@ -43,6 +49,9 @@
       "status": "anchor (re-derivation, prior: Apery 1979 / Beukers 1979)"
     }
   },
-  "pruned_paths": [],
-  "next": "scoring pipeline; oblique zeta(2)/zeta(3) rays; L(2,chi_-3) cubic kernels; Catalan well-poised kernels"
+  "pruned_paths": [
+    "L(2,chi_-3): 2-brick cubic kernels over cosets 1/3,2/3 with integer double poles (efficiency ~0.5; needs > 1)",
+    "Catalan G: well-poised double-pole kernels with one half-integer zero pair (efficiency ~0.2)"
+  ],
+  "next": "background scans (G symmetric incl. triple poles; L3 block kernels), CMF instances for G/L3, zeta(2) multi-representation window benchmark"
 }

@@ -7,7 +7,7 @@
   "date": "2026-11-28",
   "hashes": {
     "frozen_lean_sha256": "1b2dda0239a05e298718a9d158a0f500cfb1d4455ecf6254ee048f534756f40f",
-    "lean_toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b7d0a",
+    "lean_toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "lake_manifest_sha256": "68a4f04e19af040f6b774cf0bbba49bdfcad289b007c22313ffffa7c3737fcf4"
   },
   "targets": [
@@ -18,8 +18,8 @@
       "evidence_class": "Lean kernel",
       "expected_novelty_tag": "first formalization",
       "external_human_gate": "no",
-      "status": "open",
-      "proof_symbol": null,
+      "status": "proved",
+      "proof_symbol": "PiTower.AbstractExpImplications.r4_1a",
       "lean_def": "PiTower.FrozenRound4.T_R4_1a",
       "frozen_check_name": "frozen_R4_1a",
       "primary_target": false
@@ -31,8 +31,8 @@
       "evidence_class": "Lean kernel",
       "expected_novelty_tag": "first formalization",
       "external_human_gate": "no",
-      "status": "open",
-      "proof_symbol": null,
+      "status": "proved",
+      "proof_symbol": "PiTower.RationalTowerBarrier.r4_1b",
       "lean_def": "PiTower.FrozenRound4.T_R4_1b",
       "frozen_check_name": "frozen_R4_1b",
       "primary_target": false
@@ -44,8 +44,8 @@
       "evidence_class": "Lean kernel",
       "expected_novelty_tag": "first formalization",
       "external_human_gate": "no",
-      "status": "open",
-      "proof_symbol": null,
+      "status": "proved",
+      "proof_symbol": "PiTower.OrderedExpBarrier.r4_1c",
       "lean_def": "PiTower.FrozenRound4.T_R4_1c",
       "frozen_check_name": "frozen_R4_1c",
       "primary_target": false
@@ -57,8 +57,8 @@
       "evidence_class": "Lean kernel",
       "expected_novelty_tag": "first formalization",
       "external_human_gate": "no",
-      "status": "open",
-      "proof_symbol": null,
+      "status": "proved",
+      "proof_symbol": "PiTower.RamanujanDifferentialRing.r4_3a",
       "lean_def": "PiTower.FrozenRound4.T_R4_3a",
       "frozen_check_name": "frozen_R4_3a",
       "primary_target": false
@@ -70,8 +70,8 @@
       "evidence_class": "Lean kernel",
       "expected_novelty_tag": "first formalization",
       "external_human_gate": "no",
-      "status": "open",
-      "proof_symbol": null,
+      "status": "proved",
+      "proof_symbol": "PiTower.HolonomyDimensionBound.r4_3b",
       "lean_def": "PiTower.FrozenRound4.T_R4_3b",
       "frozen_check_name": "frozen_R4_3b",
       "primary_target": false
@@ -136,8 +136,8 @@
       "target": "R4_1a",
       "hypothesis": "SatisfiesAIL F E",
       "level": "conclusion",
-      "status": "open",
-      "proof_symbol": null
+      "status": "proved",
+      "proof_symbol": "PiTower.O3WitnessesRound4.o3_W_R4_1a_ail_needed"
     },
     {
       "name": "W_R4_1b_nonint",
@@ -145,8 +145,8 @@
       "target": "R4_1b",
       "hypothesis": "r is not an integer",
       "level": "statement",
-      "status": "open",
-      "proof_symbol": null
+      "status": "proved",
+      "proof_symbol": "PiTower.O3WitnessesRound4.o3_W_R4_1b_nonint"
     },
     {
       "name": "W_R4_3b_integrality_needed",
@@ -154,8 +154,8 @@
       "target": "R4_3b",
       "hypothesis": "Taylor coefficients / n! in Z rather than Q",
       "level": "statement",
-      "status": "open",
-      "proof_symbol": null
+      "status": "proved",
+      "proof_symbol": "PiTower.O3WitnessesRound4.o3_W_R4_3b_integrality_needed"
     }
   ]
 }

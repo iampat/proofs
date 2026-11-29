@@ -564,7 +564,9 @@ def verify_tag_chain_and_working_tree(
 
 
 def validate_comparator_config(
-    expected_lean_proved: list[str], git_root: Path = GIT_ROOT
+    expected_lean_proved: list[str],
+    git_root: Path = GIT_ROOT,
+    expected_r4_lean_proved: list[str] | None = None,
 ) -> None:
     comp_path = git_root / COMPARATOR_REL
     if not comp_path.exists():
@@ -597,6 +599,14 @@ def validate_comparator_config(
                 f"Proved Lean target `{tid}` missing exact `{exact_name}` in `{COMPARATOR_REL}` theorem_names"
             )
 
+    if expected_r4_lean_proved is not None:
+        for tid in expected_r4_lean_proved:
+            exact_name = f"PiTower.FrozenRound4.frozen_{tid}"
+            if exact_name not in thm_names:
+                raise IntegrityFailure(
+                    f"Proved R4 Lean target `{tid}` missing exact `{exact_name}` in `{COMPARATOR_REL}` theorem_names"
+                )
+
     chal_path = git_root / CHALLENGE_LEAN_REL
     if not chal_path.exists():
         raise IntegrityFailure(f"Missing `{CHALLENGE_LEAN_REL}`")
@@ -609,10 +619,54 @@ def validate_comparator_config(
                 "PiTower.Verified.Defs",
                 "PiTower.Verified.MinimalHypotheses",
                 "PiTower.Verified.FrozenRound3",
+                "PiTower.Verified.FrozenRound4",
             }:
                 raise IntegrityFailure(
                     f"`{CHALLENGE_LEAN_REL}` has unauthorized import `{imp_mod}` (must never import proof modules)"
                 )
+
+
+def verify_round4_freeze_and_manifest(
+    git_root: Path = GIT_ROOT,
+) -> tuple[list[str], list[str]] | None:
+    """When `pitower/contracts/frozen_round4.json` exists, verify `freeze/pitower-round-4` O1 hashes and evolution."""
+    r4_manifest_rel = "pitower/contracts/frozen_round4.json"
+    r4_frozen_rel = "pitower/formal_lean/PiTower/Verified/FrozenRound4.lean"
+    r4_manifest_path = git_root / r4_manifest_rel
+    if not r4_manifest_path.is_file():
+        return None
+
+    r4_tag = "freeze/pitower-round-4"
+    tag_sha = git_commit_of_ref(r4_tag, cwd=git_root)
+    head_sha = git_commit_of_ref("HEAD", cwd=git_root)
+    if not git_is_ancestor(tag_sha, head_sha, cwd=git_root):
+        raise IntegrityFailure(f"Round 4 freeze tag `{r4_tag}` ({tag_sha[:12]}) is NOT an ancestor of HEAD")
+
+    tag_frozen_b = git_cat_file_at_ref(r4_tag, r4_frozen_rel, cwd=git_root)
+    wt_frozen_b = (git_root / r4_frozen_rel).read_bytes()
+    if wt_frozen_b != tag_frozen_b:
+        raise IntegrityFailure(
+            f"Working-tree `{r4_frozen_rel}` drifted from `{r4_tag}` (O1 violation)"
+        )
+
+    r4_doc = load_strict_json_bytes(r4_manifest_path.read_bytes(), r4_manifest_rel)
+    hashes = r4_doc.get("hashes", {})
+    if hashes.get("frozen_lean_sha256") != sha256_bytes(wt_frozen_b):
+        raise IntegrityFailure("FrozenRound4.lean SHA-256 mismatch against frozen_round4.json")
+    if hashes.get("lean_toolchain_sha256") != sha256_bytes((git_root / TOOLCHAIN_REL).read_bytes()):
+        raise IntegrityFailure("lean-toolchain SHA-256 mismatch against frozen_round4.json")
+    if hashes.get("lake_manifest_sha256") != sha256_bytes((git_root / LAKE_MANIFEST_REL).read_bytes()):
+        raise IntegrityFailure("lake-manifest.json SHA-256 mismatch against frozen_round4.json")
+
+    proved_ids = sorted(
+        t["id"]
+        for t in r4_doc.get("targets", [])
+        if t.get("status") == "proved" and t.get("evidence_class") == "Lean kernel"
+    )
+    proved_wits = sorted(
+        w["name"] for w in r4_doc.get("o3_witnesses", []) if w.get("status") == "proved"
+    )
+    return proved_ids, proved_wits
 
 
 def verify_gate5_proved_ids_and_comparator(
@@ -633,6 +687,7 @@ def verify_gate5_proved_ids_and_comparator(
     expected_wit_proved = sorted(
         wname for wname, w in wt_witnesses.items() if w.get("status") == "proved"
     )
+    r4_expected = verify_round4_freeze_and_manifest(git_root=git_root)
 
     formal_lean_dir = git_root / "pitower" / "formal_lean"
     proc = subprocess.run(
@@ -649,13 +704,21 @@ def verify_gate5_proved_ids_and_comparator(
 
     proved_marker = "GATE5_VERIFIED_PROVED_IDS_JSON="
     wit_marker = "GATE5_VERIFIED_WITNESSES_JSON="
+    r4_proved_marker = "GATE5_VERIFIED_R4_PROVED_IDS_JSON="
+    r4_wit_marker = "GATE5_VERIFIED_R4_WITNESSES_JSON="
     matched_proved: str | None = None
     matched_wits: str | None = None
+    matched_r4_proved: str | None = None
+    matched_r4_wits: str | None = None
     for line in proc.stdout.splitlines():
         if line.startswith(proved_marker):
             matched_proved = line[len(proved_marker) :].strip()
         elif line.startswith(wit_marker):
             matched_wits = line[len(wit_marker) :].strip()
+        elif line.startswith(r4_proved_marker):
+            matched_r4_proved = line[len(r4_proved_marker) :].strip()
+        elif line.startswith(r4_wit_marker):
+            matched_r4_wits = line[len(r4_wit_marker) :].strip()
 
     if matched_proved is None:
         raise IntegrityFailure("Gate 5 output missing `GATE5_VERIFIED_PROVED_IDS_JSON=` line")
@@ -673,7 +736,25 @@ def verify_gate5_proved_ids_and_comparator(
             f"Manifest `proved` O3 witnesses {expected_wit_proved} != Gate 5 verified witnesses {gate5_wits}"
         )
 
-    validate_comparator_config(expected_lean_proved, git_root=git_root)
+    expected_r4_ids: list[str] | None = None
+    if r4_expected is not None:
+        expected_r4_ids, expected_r4_wits = r4_expected
+        if matched_r4_proved is None or matched_r4_wits is None:
+            raise IntegrityFailure("Gate 5 output missing Round 4 markers")
+        if sorted(json.loads(matched_r4_proved)) != expected_r4_ids:
+            raise IntegrityFailure(
+                f"R4 manifest `proved` IDs {expected_r4_ids} != Gate 5 R4 verified IDs {sorted(json.loads(matched_r4_proved))}"
+            )
+        if sorted(json.loads(matched_r4_wits)) != expected_r4_wits:
+            raise IntegrityFailure(
+                f"R4 manifest `proved` witnesses {expected_r4_wits} != Gate 5 R4 verified witnesses {sorted(json.loads(matched_r4_wits))}"
+            )
+
+    validate_comparator_config(
+        expected_lean_proved,
+        git_root=git_root,
+        expected_r4_lean_proved=expected_r4_ids,
+    )
 
 
 def verify_final_mode_two_keys_and_completeness(

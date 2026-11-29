@@ -16,7 +16,12 @@
     "PiTower.FrozenRound3.frozen_T2_1a_ii",
     "PiTower.FrozenRound3.frozen_T2_1a_iii",
     "PiTower.FrozenRound3.frozen_T2_2",
-    "PiTower.FrozenRound3.frozen_T4_2"
+    "PiTower.FrozenRound3.frozen_T4_2",
+    "PiTower.FrozenRound4.frozen_R4_1a",
+    "PiTower.FrozenRound4.frozen_R4_1b",
+    "PiTower.FrozenRound4.frozen_R4_1c",
+    "PiTower.FrozenRound4.frozen_R4_3a",
+    "PiTower.FrozenRound4.frozen_R4_3b"
   ],
   "definition_names": [],
   "permitted_axioms": [

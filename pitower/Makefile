@@ -13,7 +13,7 @@ schemas:
 
 # Gate 1: Project test suites (strict deps including gmpy2, no silent `|| true`)
 test-python:
-	$(VENV_PYTEST) witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ -v
+	$(VENV_PYTEST) witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ prm_search/ -v
 
 # Gate 2: O3 True-negative / red-team self-test
 test-self:
