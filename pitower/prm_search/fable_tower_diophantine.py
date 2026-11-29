@@ -408,25 +408,41 @@ def detect_contradiction(rows: Iterable[Row]) -> list[tuple[int, str]]:
     return [(row.k, name) for row in rows for name in row.violated]
 
 
-def certify_no_violation(p: int, q: int, cf: CertifiedCF, ln_n_lower: Any, k_max: int | None = None) -> int:
-    """Interval-arithmetic proof that NO sound cap is broken for k <= k_max.
+def certify_no_violation(p: int, q: int, cf: CertifiedCF, k_max: int | None = None) -> int:
+    """Interval-arithmetic proof that NO cap of this module is broken for k <= k_max, with
+    ln N = u ln r (the value under H).  Row k is certified if
 
-    Uses the weakest form of each cap from below:  integer gap >= a ln p,  so it is enough to
-    check  ln(b_k + b_{k+1}) - ln ln r <= a_k ln p  rigorously.  Returns the number of rows
-    checked; raises if a row cannot be certified.  (`ln_n_lower` is unused by the gap cap and
-    kept so that the signature matches the other certifiers.)
+        ln(b_k + b_{k+1}) - ln ln r  <=  min( e* a_k ln p,  LMN_low,  Matveev_low ),
+
+    where each term is a lower bound for the caps it covers:
+      * integer gap >= a_k ln p, and every abc form >= e* a_k ln p with
+        e* = min eps/(1+eps) over ABC_FORMS (the other abc terms are >= 0 because K >= 1);
+      * LMN >= 24.34 * 21^2 * max(ln p, 1) * max(ln N, 1);
+      * Matveev >= C_M * ln p * ln N   (because 1 + ln max(a, b) >= 1).
+    ln N is taken at the lower end of the enclosure of u.  Returns the number of rows
+    certified and raises if a row cannot be certified.
     """
     old = iv.prec
     iv.prec = 128
     try:
-        ln_ln_r = iv.log(iv.log(iv.mpf(p) / iv.mpf(q)))
+        ln_r = iv.log(iv.mpf(p) / iv.mpf(q))
+        ln_ln_r = iv.log(ln_r)
         ln_p = iv.log(iv.mpf(p))
+        u_low = iv.mpf(int(cf.enclosure.lo)) / iv.mpf(int(cf.enclosure.den))
+        ln_n_low = (u_low * ln_r).a  # lower end, as an interval of width 0
+        e_star = min(eps / (1 + eps) for eps, _ in ABC_FORMS.values())
+        e_star_iv = iv.mpf([float(e_star) - 1e-12, float(e_star) - 1e-12])  # rounded down
+        one = iv.mpf(1)
+        lmn_low = (iv.mpf("24.34") * 21 * 21 * (ln_p if ln_p.a > 1 else one)
+                   * (ln_n_low if ln_n_low.a > 1 else one)).a
+        mat_low = (iv.mpf("1.4") * 30**5 * iv.mpf(2) ** iv.mpf("4.5") * ln_p * ln_n_low).a
+        flat_low = lmn_low if lmn_low.a < mat_low.a else mat_low
         last = cf.n - 2 if k_max is None else min(cf.n - 2, k_max)
         for k in range(last + 1):
             actual_hi = iv.log(iv.mpf(int(cf.b[k] + cf.b[k + 1]))) - ln_ln_r
-            cap_lo = iv.mpf(int(cf.a[k])) * ln_p
-            if not actual_hi.b <= cap_lo.a:
-                raise ArithmeticError(f"row {k}: integer-gap cap not certified")
+            linear_low = (e_star_iv * iv.mpf(int(cf.a[k])) * ln_p).a
+            if not (actual_hi.b <= linear_low.a and actual_hi.b <= flat_low.a):
+                raise ArithmeticError(f"row {k}: caps not certified unbroken")
         return last + 1
     finally:
         iv.prec = old
@@ -663,7 +679,7 @@ class GateResult:
 def true_negative_library(depth_bits: int = 900) -> list[tuple[int, int, int, CertifiedCF]]:
     """Small exact true negatives (p, q, N, cf of ln N / ln(p/q))."""
     cases = [(3, 2, 2), (3, 2, 3), (3, 2, 10), (5, 2, 3), (5, 2, 7), (22, 7, 2), (22, 7, 10),
-             (22, 7, 2**20), (4, 3, 2), (7, 5, 30)]
+             (22, 7, 2**20), (4, 3, 2), (7, 5, 30), (6, 5, 12), (10, 3, 20)]  # last three: gcd(p, N) > 1
     return [(p, q, n, log_ratio_cf(n, p, q, depth_bits)) for p, q, n in cases]
 
 
@@ -741,7 +757,7 @@ def under_h_report(p: int, q: int, depth: int, table_rows: int = 24) -> dict[str
         caps.update(CONDITIONAL_CAPS)
         rows = convergent_rows(p, q, cf, ln_n, caps)
         hits = detect_contradiction(rows)
-        n_certified_clean = certify_no_violation(p, q, cf, None)
+        n_certified_clean = certify_no_violation(p, q, cf)
         ln_ln_r = mp.log(ln_r)
         table = []
         for row in rows[:table_rows]:
@@ -780,6 +796,7 @@ def under_h_report(p: int, q: int, depth: int, table_rows: int = 24) -> dict[str
             "first_partial_quotients": [int(c) for c in cf.cf[:40]],
             "statistics": cf_statistics(cf),
             "violations_found": [[k, name] for k, name in hits],
+            "violations_by_cap": {name: sum(1 for _, nm in hits if nm == name) for name in caps},
             "rows_certified_clean_by_interval_arithmetic": n_certified_clean,
             "largest_actual_over_best_cap": _s(worst.actual_hi / worst.best_cap, 6),
             "largest_actual_over_best_cap_at_k": worst.k,
@@ -852,6 +869,8 @@ def small_decoy_report(depth_bits: int = 900) -> dict[str, Any]:
         out[f"({p}/{q})^theta={n}"] = {
             "theta_partial_quotients": [int(c) for c in cf.cf[:16]],
             "rows": len(rows),
+            "rows_with_gcd_above_1": sum(1 for r in rows if r.gcd_bits > 1),
+            "rows_fully_factored": sum(1 for r in rows if r.quality_exact is not None),
             "all_caps_hold": all(all(r.caps_ok.values()) for r in rows),
             "max_abc_quality_exact": _s(max((r.quality_exact for r in rows if r.quality_exact is not None),
                                             default=mp.mpf(0)), 8),
@@ -861,34 +880,106 @@ def small_decoy_report(depth_bits: int = 900) -> dict[str, Any]:
     return out
 
 
-def gate_report(target_violations: int = 0) -> list[dict[str, Any]]:
+def gate_report(target: tuple[int, int] = (22, 7), target_rows: int = 600) -> list[dict[str, Any]]:
+    """Score every cap as an obstruction ansatz.  The number of rows of the TARGET on which the
+    cap is broken is computed here, not assumed: for a sound cap it turns out to be 0, for the
+    false control cap it is large, and the gate rejects the control because it also breaks on
+    true negatives."""
+    p, q = target
     negatives = true_negative_library()
     caps: dict[str, CapFn] = dict(SOUND_CAPS)
     caps.update(CONDITIONAL_CAPS)
     caps["NEGATIVE_CONTROL_bounded_quotients"] = cap_unsound_bounded_quotients
+    cf = tower3_cf(p, q, bits_for_depth(target_rows, 64), target_rows + 2)
+    with mp.workdps(WORK_DPS):
+        ln_n = mp.mpf(int(cf.enclosure.lo)) / mp.mpf(int(cf.enclosure.den)) * mp.log(mp.mpf(p) / q)
+    rows = convergent_rows(p, q, cf, ln_n, caps)
+    hits = detect_contradiction(rows)
     out = []
     for name, fn in caps.items():
-        res = stage_b_gate(name, fn, target_violations, negatives)
-        out.append({"cap": res.cap, "reward": "-inf" if res.reward == -math.inf else res.reward,
-                    "reason": res.reason})
+        broken_on_target = sum(1 for _, nm in hits if nm == name)
+        res = stage_b_gate(name, fn, broken_on_target, negatives)
+        out.append({"cap": res.cap, "target": f"tet3({p}/{q}), {len(rows)} rows",
+                    "rows_broken_on_target": broken_on_target,
+                    "reward": "-inf" if res.reward == -math.inf else res.reward, "reason": res.reason})
     return out
+
+
+# Hand-maintained record of the Lean check described in Section 10 of the note.  The harness
+# does not run Lean; this block is documentation carried in the snapshot.
+LEAN_SCRATCH_CHECK: dict[str, Any] = {
+    "date": "2026-11-28",
+    "toolchain": "leanprover/lean4:v4.36.0; Mathlib and PiTower.Verified.FrozenRound4 oleans of the main "
+                 "checkout of pitower/formal_lean; plain `lean` outside lake",
+    "frozen_round4_source_sha256": "1b2dda0239a05e298718a9d158a0f500cfb1d4455ecf6254ee048f534756f40f",
+    "location": "source printed in TOWER_DIOPHANTINE_FRONTIER_FABLE.md, Section 10; the block was extracted "
+                "from the committed note and compiled as extracted; not in formal_lean/, not imported by "
+                "PiTower.lean, not covered by Gates 3-5",
+    "theorems_compiled": ["pow_ne_pow_mul", "inv_succ_le_abs_log_sub_log", "tower_exponent_gap",
+                          "exists_nat_logb_near", "rpow_ne_nat_of_near_rational",
+                          "tet4_ne_nat_of_tet3_near_rational", "tetration_three", "tetration_four",
+                          "exists_nat_of_int_tetration_four", "not_exists_int_tetration_four_of_near_rational",
+                          "T_R4_4b_of_near_rational", "not_exists_int_tetration_four_of_S3"],
+    "axioms_reported": ["propext", "Classical.choice", "Quot.sound"],
+    "gate4_pattern_matches_in_block": 0,
+    "statements_only": ["ABC", "S_abc_cap", "TwoLogBound", "S_not_liouville", "S_tet3_log_not_log_nat"],
+}
 
 
 def build_snapshot(depth: int = 20000, quick: bool = False) -> dict[str, Any]:
     t0 = time.time()
+    t22 = under_h_report(22, 7, 400 if quick else depth)
+    t52 = under_h_report(5, 2, 400 if quick else depth)
+    cal = calibration_report(bits=26000)
+    gate = gate_report()
+    shared = max(cal["shared_partial_quotients_u_vs_log_floor"], cal["shared_partial_quotients_u_vs_log_ceil"])
     snap: dict[str, Any] = {
         "agent": "fable52-r4-diophantine-tower",
         "model": "claude-fable-5-2",
         "round": 4,
         "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "generated_by": "python -m prm_search.fable_tower_diophantine --write-snapshot",
+        "note": "curriculum_memory/TOWER_DIOPHANTINE_FRONTIER_FABLE.md",
         "evidence_class": "certified computation (convergents, floors, exact decoy integers); "
                           "LLM-audited (unrefereed) for the proofs in the note",
-        "tower_22_7_under_H": under_h_report(22, 7, 400 if quick else depth),
-        "tower_5_2_under_H": under_h_report(5, 2, 400 if quick else depth),
-        "calibration_5_2": calibration_report(bits=26000),
+        "verdict": "OBSTRUCTION, not a reduction. Convergents of tet3(p/q) plus any true lower bound for "
+                   "|b ln N - a ln r| (integer gap, abc in any form, Lang-Waldschmidt, LMN, Matveev, p-adic) "
+                   "cannot refute tet4(p/q) in Z with fewer bits of tet3 than direct floor certification.",
+        "headline": [
+            "Every cap is an UPPER bound on the next convergent denominator of tet3(r): a contradiction "
+            "would need tet3(r) to be abnormally well approximable.",
+            f"22/7: {t22['certified_partial_quotients']} certified partial quotients, no cap broken; largest "
+            f"value/cap = {t22['largest_actual_over_best_cap']}; at k = 0 the next partial quotient would need "
+            f"{t22['table'][0]['decimal_digits_of_next_quotient_needed_to_break']} decimal digits; the largest "
+            f"observed is {t22['statistics']['max_quotient']}.",
+            "abc's cap keeps the term ln rad(pqN), and rad(N) is unknown (ln N = 1.74e18 for 22/7). Even if "
+            "rad(N) divided pq the explicit forms would leave at least 0.375 a_k ln p >= 1.7e18 "
+            "(3/7 a_k ln p = 2.0e18 for the 7/4 form).",
+            "Thresholds: integer gap needs limsup ln b_{k+1}/b_k > u ln p; abc needs it > 0; Matveev needs "
+            f"mu(tet3) > {t22['matveev_irrationality_exponent_bound_under_H']}. Liouville is not enough for abc.",
+            f"Decoy (O3): tet3(5/2) shares its first {shared} partial quotients with log_(5/2)(floor tet4(5/2)), "
+            f"a true negative; the proved guarantee is {cal['guaranteed_shared_by_cylinder_lemma']}. No cap "
+            "breaks on any of 13 exact true negatives; a false cap is rejected with reward -inf.",
+            "Sensitivity: tet4(5/2) is certified NOT an integer (3407 digits) yet the route finds nothing "
+            f"through {t52['certified_partial_quotients']} partial quotients, at 6.5x brute-force precision.",
+            "Only implication produced: if tet3(r) is a Liouville number then tet4(r) is not an integer "
+            "(not expected to apply).",
+            "Named conjecture: none about integers alone works by this route. Sufficient: Schanuel at "
+            "(ln r, r^r ln r, ln N). The Marques-Sondow Schanuel Subset Conjecture is the named statement "
+            "that covers power towers; its exact wording was not re-read.",
+            "Lean: integer-gap lemma, decoy-distance lemma, corollaries and a bridge concluding the frozen "
+            "target T_R4_4b from one good approximation compiled (scratch, standard axioms only); see "
+            "lean_scratch_check.",
+        ],
+        "stage_b_reward_of_the_route": max(
+            (g["reward"] for g in gate if not g["cap"].startswith("NEGATIVE_CONTROL") and g["reward"] != "-inf"),
+            default=0.0),
+        "lean_scratch_check": LEAN_SCRATCH_CHECK,
+        "tower_22_7_under_H": t22,
+        "tower_5_2_under_H": t52,
+        "calibration_5_2": cal,
         "small_true_negatives": small_decoy_report(),
-        "stage_b_gate": gate_report(),
+        "stage_b_gate": gate,
         "positive_control_near_rational": {
             "x = 7/2 + 2^-200, r = 3/2, certified r^x not an integer": near_rational_exclusion(3, 2, 7, 2, 200),
             "x = 7/2 + 2^-5,  r = 3/2, certified (must be False)": near_rational_exclusion(3, 2, 7, 2, 5),
@@ -898,6 +989,16 @@ def build_snapshot(depth: int = 20000, quick: bool = False) -> dict[str, Any]:
     return snap
 
 
+def compact_json(obj: Any) -> str:
+    """json.dumps(indent=2) with every list of scalars collapsed onto one line."""
+    import re
+
+    text = json.dumps(obj, indent=2, default=str)
+    pattern = re.compile(r"\[\s*((?:-?\d+(?:\.\d+)?(?:e[+-]?\d+)?|\"[^\"\n]{0,24}\")(?:,\s*"
+                         r"(?:-?\d+(?:\.\d+)?(?:e[+-]?\d+)?|\"[^\"\n]{0,24}\"))*)\s*\]")
+    return pattern.sub(lambda m: "[" + re.sub(r"\s+", " ", m.group(1)) + "]", text)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--depth", type=int, default=20000, help="partial quotients of tet3 to certify")
@@ -905,7 +1006,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--write-snapshot", action="store_true")
     args = parser.parse_args(argv)
     snap = build_snapshot(args.depth, args.quick)
-    text = json.dumps(snap, indent=2, default=str)
+    text = compact_json(snap)
     if args.write_snapshot:
         SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
         SNAPSHOT_PATH.write_text(text + "\n", encoding="utf-8")

@@ -4,11 +4,11 @@
 |---|---|
 | Scope | Exploration branch for `R4.4a`–`R4.4b` (Part I §1.2 item 4), `pitower` Round 4. No tier credit is claimed. |
 | Verdict | **Obstruction, not reduction.** The route "convergents of ${}^3 r$ + a lower bound for a linear form in two logarithms" cannot refute ${}^4 r \in \mathbb{Z}$ with fewer bits of ${}^3 r$ than direct floor certification needs. This holds for every lower bound that is a true statement about all integers: the elementary one, `abc` in any form, Lang–Waldschmidt, and $p$-adic bounds. |
-| Evidence class | `LLM-audited (unrefereed)` for the proofs in Sections 2–7. `certified computation` for Section 8. Four lemmas and two corollaries were also compiled in Lean (Section 10); that file is not in `Verified/` and is not covered by Gates 3–5. |
-| Novelty tag | `routine` (dated check in Section 9) |
+| Evidence class | `LLM-audited (unrefereed)` for the proofs in Sections 1–7. `certified computation` for Section 8 (two rows in Appendix A.3). Lemmas 1.1, 2.1, 2.2, 5.1 and Corollary 2.3 were also compiled in Lean, with a bridge to the frozen targets (Section 10); that file is not in `Verified/` and is not covered by Gates 3–5. |
+| Novelty tag | `routine` for the proofs, `numerical` for Section 8 (dated check in Section 9) |
 | External / human gate | `no` |
 | Author | Claude Fable 5.2, 2026-11-28 |
-| Code | `prm_search/fable_tower_diophantine.py`, `prm_search/test_fable_diophantine.py` (27 tests in `prm_search/`, about 1.5 s), snapshot `prm_search/snapshots/fable_diophantine_snapshot.json` |
+| Code | `prm_search/fable_tower_diophantine.py`, `prm_search/test_fable_diophantine.py` (29 tests in `prm_search/`, about 2.5 s), snapshot `prm_search/snapshots/fable_diophantine_snapshot.json` |
 
 Sections 1 to 8 contain definitions, statements, proofs and certified numbers. Remarks about the
 task brief are confined to Appendix A.
@@ -35,7 +35,7 @@ for $-\ln|\Lambda(a,b)|$ that follows from $r^x = N$.
 | C6 | $\mathrm{H}(r)$ implies that ${}^3 r$ is not a Liouville number. Equivalently: if ${}^3 r$ is a Liouville number then ${}^4 r \notin \mathbb{Z}$. | Corollary 4.3, from Matveev's theorem. |
 | C7 | **Decoy theorem** (nothing assumed about ${}^4 r$ except ${}^4 r \ge \frac32$). Let $N_0$ be an integer nearest to $r^u$ and $\theta_0 = \ln N_0/\ln r$, so that $r^{\theta_0} = N_0 \in \mathbb{Z}$. Then $\lvert u - \theta_0\rvert \le \frac{1}{(2N_0 - 1)\ln r}$, and $u$ and $\theta_0$ have the same partial quotients $c_0, \dots, c_k$ whenever $4 b_{k+1} b_{k+2} \le (2N_0 - 1)\ln r$. Hence no valid cap can be broken at a convergent in that range, whether or not $\mathrm{H}$ holds. | Lemma 5.1 (compiled in Lean), Lemma 5.2, Theorem 5.3. Proved. |
 | C8 | **Cost.** An argument that uses ${}^3 r$ only through an enclosure $[u^-, u^+]$ and concludes that a valid cap is broken must have $\theta_0 \notin [u^-, u^+]$. It therefore needs accuracy better than $\frac{1}{(2N_0-1)\ln r}$ on the side of $\theta_0$, that is more than $\log_2 N_0 + \log_2\ln r$ bits. Direct floor certification needs the same accuracy. For $r = 22/7$ this is $2.52 \times 10^{18}$ bits. | Corollary 5.4. Proved. |
-| C9 | No conjecture about integers alone (`abc`, explicit `abc`, Lang–Waldschmidt, $p$-adic bounds) implies ${}^4(22/7) \notin \mathbb{Z}$ by this route. The statements known to suffice are the Schanuel instance at $(\ln r, r^r \ln r, \ln N)$ and the Schanuel Subset Conjecture of Marques–Sondow, which coincide on this instance. | Section 7. |
+| C9 | No conjecture about integers alone (`abc`, explicit `abc`, Lang–Waldschmidt, $p$-adic bounds) implies ${}^4(22/7) \notin \mathbb{Z}$ by this route. The statement known to suffice is the Schanuel instance at $(\ln r, r^r \ln r, \ln N)$. The named conjecture that covers power towers is the Schanuel Subset Conjecture of Marques–Sondow; its wording was not re-read, and as far as I can tell it is not a weaker input on this instance. | Section 7. |
 
 **Certified numbers** (Section 8).
 
@@ -58,8 +58,9 @@ Consequently $\ln N / \ln r \notin \mathbb{Q}$, and $r$, $N$ are multiplicativel
 does not divide $p^a$. If $a = 0$ then $q^a N^b = N^b \ge 2 > 1 = p^a$. If $\ln N/\ln r = a/b$
 with $b \ge 1$, then $a \ge 1$ and $N^b q^a = p^a$. Finally let $r^s N^t = 1$ with integers
 $(s,t) \ne (0,0)$. If $s$ and $t$ have opposite signs, or one of them is $0$, this reads
-$p^{|s|} = q^{|s|} N^{|t|}$, which is excluded unless $s = t = 0$. If they have the same sign then
-$r^{|s|} N^{|t|} = 1$ with both factors $\ge 1$ and one of them $> 1$. $\square$
+$p^{|s|} = q^{|s|} N^{|t|}$. That is excluded by the first part when $t \ne 0$, and by $p > q$
+when $t = 0$. If $s$ and $t$ have the same sign then $r^{|s|} N^{|t|} = 1$ with both factors
+$> 1$. $\square$
 
 The numbers $\beta = r^r$ and $u = r^\beta$: $\beta$ is a $q$-th root of $r^p$, algebraic and
 irrational (Round 3, `EXPONENTIAL_FIELD_BARRIER.md` §5.1), so $u$ is transcendental by the
@@ -205,7 +206,7 @@ The caps in this form, for $\mathrm{H}(r)$:
 | Integer gap | $a_k \ln p$ | nothing |
 | `abc` | $\frac{\varepsilon}{1+\varepsilon}\, a_k \ln p + \frac{\ln K}{1+\varepsilon} + \ln\operatorname{rad}(pqN)$ | $\mathrm{ABC}(\varepsilon, K)$ |
 | LMN | $24.34\,(\max\{\ln b_k + O(1), 21\})^2 \ln p \ln N$ | published theorem |
-| Matveev | $C_M (1 + \ln a_k) \ln p \ln N$ | published theorem |
+| Matveev | $C_M (1 + \ln\max(a_k, b_k)) \ln p \ln N$ | published theorem |
 
 Since $a_k \approx u\, b_k$, the first two grow linearly in $b_k$ and the last two
 logarithmically. `abc` improves the integer gap by the factor $\frac{\varepsilon}{1+\varepsilon}$
@@ -227,8 +228,9 @@ $r^x = N \in \mathbb{Z}_{\ge 2}$. Then:
 $a_k / b_k \to x$. (ii) By (2), $\ln b_{k+1} < \frac{\varepsilon}{1+\varepsilon}(a_k \ln p + \ln r) + O_{\varepsilon, N}(1)$,
 so $\tau(x) \le \frac{\varepsilon}{1+\varepsilon}\, x \ln p$ for every $\varepsilon$.
 (iii) By Proposition 3.3 and $\lvert\Lambda_k\rvert < \ln r$,
-$\ln b_{k+1} < C_M (1 + \ln a_k) \ln p \ln N + O(1)$ and $\ln a_k = \ln b_k + O(1)$. A finite
-$\mu$ gives $\ln b_{k+1} = O(\ln b_k)$, hence $\tau = 0$. $\square$
+$\ln b_{k+1} < C_M (1 + \ln\max(a_k, b_k)) \ln p \ln N + O(1)$ and
+$\ln\max(a_k, b_k) = \ln b_k + O(1)$. A finite $\mu$ gives $\ln b_{k+1} = O(\ln b_k)$, hence
+$\tau = 0$. $\square$
 
 Read as criteria for refuting $\mathrm{H}(r)$ through the behaviour of infinitely many
 convergents of $u = {}^3 r$:
@@ -345,7 +347,7 @@ from the single fact $x \in [u^-, u^+]$ one can derive, for some integers $a \ge
 that a valid cap fails for $x$ at $(a, b)$, so that $r^x \notin \mathbb{Z}$. Then
 $\theta_0 \notin [u^-, u^+]$. Consequently the end of the enclosure on the side of $\theta_0$ is
 closer to $u$ than $\lvert u - \theta_0\rvert \le \frac{1}{(2N_0-1)\ln r}$, and a computation
-that delivers $u$ with an error of up to $2^{-t}$ on either side needs
+whose error bound is $2^{-t}$ on either side guarantees this only if
 
 $$t \;>\; \log_2(2N_0 - 1) + \log_2 \ln r .$$
 
@@ -404,7 +406,7 @@ A statement $\mathcal{S}$ that implies ${}^4 r \notin \mathbb{Z}$ has to pass tw
   Schanuel's statement on every space not containing
   $\operatorname{span}_{\mathbb{Q}}(\lambda, \beta\lambda, \gamma\lambda)$, $\mathcal{S}$ must
   involve that triple.
-* **F2 (decoys, Theorem 5.3).** If $\mathcal{S}$ is a universally quantified statement about
+* **F2 (decoys, Theorem 5.3 and Corollary 5.4).** If $\mathcal{S}$ is a universally quantified statement about
   integers, it holds for $N_0$ and the convergents of $\theta_0$, so it cannot separate
   ${}^3 r$ from $\theta_0$ below brute-force precision.
 
@@ -434,6 +436,20 @@ For $r = 22/7$, $k = 0$ the first term is of order $10^{9}$ and the second is st
 only by $\ln N \approx 1.7 \times 10^{18}$. So the obstruction is $\operatorname{rad}(N)$, not
 the exponent in `abc`.
 
+**Remark 7.2** (a pointer outside this route). The one unconditional statement I know that
+bears on `R4.4a` uniformly in $r$ comes from the ordered side, not from Diophantine inequalities.
+The function $x \mapsto {}^4 x$ on $(1, \infty)$ is transcendental and is given by an explicit
+Pfaffian chain ($1/x$, $\ln x$, $x^x$, ${}^3 x$, ${}^4 x$, each with a polynomial triangular
+differential equation). Counting theorems for such sets (Pila for Pfaffian curves;
+Binyamini–Novikov–Zack, Wilkie's conjecture for Pfaffian structures) bound the number of
+rational points of height at most $H$ on the graph by a power of $\log H$. In particular the
+number of integers $N \le H$ whose fourth super-root is a rational number of height at most $H$
+would be $O((\log H)^{\kappa})$, against the trivial bound $H$. This uses the real ordering and
+analysis, so it is not available in $K_r$; it is an exact property of the curve, so it is not
+subject to F2. It bounds a count and says nothing about a single base such as $22/7$. The
+statements were located but not re-read (Section 9), and the constants were not computed. It
+belongs to the ordered track and is recorded here only so that it is not lost.
+
 **The named statement that does suffice.** Marques and Sondow (arXiv:1212.6931) introduce the
 *Schanuel Subset Conjecture*, a priori weaker than Schanuel's conjecture, and prove that it
 implies *Gel'fond's Power Tower Conjecture*, the transcendence of towers of algebraic numbers.
@@ -443,13 +459,13 @@ $\lambda, \beta\lambda, u\lambda, r, u, r^u$ are all rational functions over
 $\overline{\mathbb{Q}}$ of the three numbers $\lambda, u, r^u$. As I understand the subset
 conjecture (its exact wording was not re-read, see Section 9), on this instance it asserts what
 Schanuel's statement for the triple asserts: $\lambda$, $u$, $r^u$ are algebraically
-independent. So it is not a weaker input here. I found no named statement strictly between "conjectures about
-integers", which fail F2, and this instance. The weakest sufficient statement is the single
-non-vanishing
+independent. So it is not a weaker input here. I found no named statement strictly between
+"conjectures about integers", which fail F2, and this instance. The weakest sufficient statement
+is the single non-vanishing
 
 $$ {}^3 r \cdot \ln r \;\ne\; \ln N \qquad (N \in \mathbb{Z}_{\ge 2}),$$
 
-which is $\mathrm{R4.4a}$ itself for $r > 1$ (statement `S_tet3_log_not_log_nat` in Section 10).
+which is the content of $\mathrm{R4.4a}$ for non-integer $r > 1$ (statement `S_tet3_log_not_log_nat` in Section 10, with the implication to the frozen spelling proved there).
 Any such conjecture enters the ledger as `restatement (conditional)` with no unconditional credit.
 
 ---
@@ -460,12 +476,14 @@ All numbers are produced by `python -m prm_search.fable_tower_diophantine --dept
 (about 5 s) and stored in the snapshot file.
 
 **Method.** ${}^3 r$ is enclosed twice, by `mpmath` interval arithmetic and by MPFR with directed
-rounding (`gmpy2`), at $74\,270$ bits. Each enclosure is expanded by Lehmer's criterion in exact
+rounding (`gmpy2`), at about $74\,000$ bits. Each enclosure is expanded by Lehmer's criterion in exact
 integer arithmetic: a partial quotient is emitted only if both ends of the current interval have
 the same integer part. A partial quotient is kept only if both methods emit it. Convergents are
-exact integers. Comparisons of a value with a cap use interval arithmetic for the integer-gap
-cap (`certify_no_violation`) and $60$-digit arithmetic otherwise; no comparison is closer than
-three orders of magnitude.
+exact integers. That no cap is broken is certified in interval arithmetic
+(`certify_no_violation`), through a lower bound for each cap: $0.375\, a_k \ln p$ for the integer
+gap and the three `abc` forms, $24.34 \cdot 21^2 \ln p \ln N$ for LMN and $C_M \ln p \ln N$ for
+Matveev, with $\ln N$ taken at the lower end of the enclosure. The cap values printed in the
+tables are $60$-digit evaluations; no comparison is closer than three orders of magnitude.
 
 ### 8.1 $r = 22/7$, all rows under $\mathrm{H}$
 
@@ -476,7 +494,8 @@ so $N$ would have $7.5756 \times 10^{17}$ decimal digits.
 $u = [1523279919323185776;\ 1, 3, 1, 4, 8, 8, 4, 2, 4, 1, 5, 2, 3, 51, 2, 1, 13, 12, 11, 1, 1, 3, 2, 1, 7, \dots]$.
 
 Units are nats. "abc" is the $7/4$ form. "needed" is the number of decimal digits the next
-partial quotient would need for the smallest cap in the row to break.
+partial quotient would need to break the smallest of all caps computed for that row, including
+the two Chim–Shorey–Sinha forms, which are not shown.
 
 | $k$ | $b_k$ | $c_{k+1}$ | $-\ln\lvert\Lambda_k\rvert$ lies in | integer gap | abc, $\operatorname{rad} N$ unknown | abc, if $\operatorname{rad} N \mid 154$ | LMN | Matveev | needed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -494,7 +513,7 @@ case, in which every prime of $N$ divides $pq$.
 
 Over all $20\,001$ certified convergents ($b_k$ up to $10^{10305}$):
 
-* no cap is broken; the integer-gap cap is certified unbroken at every row by interval arithmetic;
+* no cap is broken, certified at every row by interval arithmetic;
 * the largest value of (upper bound for $-\ln\lvert\Lambda_k\rvert$)/(smallest cap) is $4.2 \times 10^{-19}$, at $k = 1$;
 * the largest partial quotient is $19\,925$ (index $1212$); the geometric mean of the partial quotients is $2.6831$ (Khinchin's constant: $2.6855$) and $\ln b_k / k = 1.18640$ (Lévy's constant: $1.18657$);
 * the range of Theorem 5.3(b) extends to about $\ln N/(2 \cdot 1.1866) \approx 7.35 \times 10^{17}$ partial quotients (an estimate from Lévy's constant; the exact value would need $N_0$).
@@ -524,8 +543,9 @@ computation detects it.** This is the sensitivity test of the method, and it fai
 
 ### 8.3 Decoy coincidence for $r = 5/2$
 
-Let $N_- = \lfloor {}^4(5/2) \rfloor$, $\theta_\mp = \log_{5/2}(N_-)$, $\log_{5/2}(N_- + 1)$.
-Both are true negatives: $(5/2)^{\theta_-} = N_-$ exactly.
+Let $N_- = \lfloor {}^4(5/2) \rfloor$, $\theta_- = \log_{5/2} N_-$ and
+$\theta_+ = \log_{5/2}(N_- + 1)$. Both are true negatives: $(5/2)^{\theta_-} = N_-$ and
+$(5/2)^{\theta_+} = N_- + 1$ exactly.
 
 | Quantity | Value |
 |---|---|
@@ -547,8 +567,8 @@ and for $(5, 2, N_-)$, the integers $A = p^{a_k}$, $C = q^{a_k}N^{b_k}$, $B = A 
 exactly (up to $5 \times 10^{5}$ bits) and the following are checked at every convergent:
 
 * $B \ne 0$ and $\operatorname{sign} B = (-1)^{k+1}$;
-* the exact value of $-\ln\lvert\Lambda_k\rvert$ is below every cap, including $\ln(\min(A, C) + 1)$;
-* the cases with $\gcd(p, N) > 1$, namely $(22,7,2^{20})$, $(6,5,12)$, $(10,3,20)$, have $g > 1$ and satisfy the `abc` caps after division by $g$;
+* the value of $-\ln\lvert\Lambda_k\rvert$, computed from the exact integers, is below every cap, including $\ln(\min(A, C) + 1)$;
+* seven of the twelve small triples have $\gcd(p, N) > 1$: $(3,2,3)$, $(22,7,2)$, $(22,7,10)$, $(22,7,2^{20})$, $(4,3,2)$, $(6,5,12)$, $(10,3,20)$. There $g > 1$ at the convergents, and the `abc` caps hold after division by $g$;
 * when $B/g < 2^{64}$ the radical is computed by factoring and the `abc` quality $\ln M'/\ln\operatorname{rad}$ is exact. The largest value found is $1.2728$, from $3^5 + 13 = 2^8$ (the convergent $5/3$ of $\ln 2/\ln\frac32$); $3^{12} = 2^{19} + 7153$ gives $1.2359$. All are below $7/4$.
 * $v_\ell(B)$ for primes $\ell \le 19$ not dividing $pqN$ is at most $4$.
 
@@ -558,13 +578,19 @@ triples, not only at convergents.
 ### 8.5 The Stage B gate (O3)
 
 `stage_b_gate` scores a cap as an obstruction ansatz: $-\infty$ if it is broken on any true
-negative, $1$ if it survives them and is broken on the target, $0$ otherwise.
+negative, $1$ if it survives them and is broken on the target, $0$ otherwise. The number of
+target rows on which a cap is broken is computed (`gate_report`, $601$ rows of ${}^3(22/7)$), not
+assumed.
 
-| Cap | Reward | Reason |
-|---|---|---|
-| integer gap, LMN, Matveev, three explicit `abc` forms | $0$ | survive every true negative; never broken on the target |
-| negative control "every partial quotient is at most $5$" (false) | $-\infty$ | broken on $(3/2)^\theta = 2$ at $k = 7$ (partial quotient $23$) |
-| positive control: $x = \frac72 + 2^{-200}$, $r = \frac32$ | certified $r^x \notin \mathbb{Z}$ | Corollary 2.3 applies; with $2^{-5}$ in place of $2^{-200}$ it does not |
+| Cap | Rows broken on the target | Reward | Reason |
+|---|---|---|---|
+| integer gap, LMN, Matveev, three explicit `abc` forms | $0$ each | $0$ | survive every true negative; never broken on the target |
+| negative control "every partial quotient is at most $5$" (false) | $114$ of $601$ | $-\infty$ | also broken on the true negative $(3/2)^\theta = 2$ at $k = 7$ (partial quotient $23$) |
+
+Two controls for the detector itself: for $x = \frac72 + 2^{-200}$ and $r = \frac32$,
+Corollary 2.3 certifies $r^x \notin \mathbb{Z}$, and with $2^{-5}$ in place of $2^{-200}$ it does
+not; a fabricated expansion $[2; 10^{40}, 1]$ is refused by `certify_no_violation` and flagged by
+the detector.
 
 The route is sound and has no power on the target: reward $0$.
 
@@ -606,6 +632,12 @@ source or in papers citing it. Nothing below was re-read in full.
 * **[BL96]** Y. Bugeaud, M. Laurent, *Minoration effective de la distance $p$-adique entre
   puissances de nombres algébriques*, J. Number Theory 61 (1996). Existence and subject
   confirmed; no constant is used here. Yu's theorems are cited from memory.
+* **[P06], [BNZ22]** J. Pila, *Note on the rational points of a Pfaff curve*, Proc. Edinburgh
+  Math. Soc. 49 (2006), 391–397, arXiv:math/0506293; G. Binyamini, D. Novikov, B. Zack, *Wilkie's
+  conjecture for Pfaffian structures*, arXiv:2202.05305. Existence and subject confirmed (a
+  power-of-$\log H$ bound for rational points in the transcendental part, with constants
+  depending on the Pfaffian complexity). The hypotheses were not checked against the tower curve
+  beyond what Remark 7.2 says.
 * **Not confirmed, quoted from memory:** the shape $\exp(-C \ln b \,\ln\ln b)$ of the best
   approximation measure for $\alpha^\beta$ (Section 4, consequence 3); the refined `abc`
   conjecture of Robert–Stewart–Tenenbaum (Remark 7.1); Ridout's theorem in the form used in
@@ -621,12 +653,18 @@ not find these applied to the height-4 rational tower, and make no `new mathemat
 
 ## 10. Lean-ready statements
 
-The file below was compiled on 2026-11-28 with Lean 4.36.0 against the Mathlib build of
-`pitower/formal_lean` (plain `lean` with `LEAN_PATH` set to the package build directories, outside `lake`). The six theorems are proved and
-`#print axioms` reports `propext`, `Classical.choice`, `Quot.sound` only. The four `def`s are
-statements, not theorems: they elaborate, and nothing is asserted about them. The file lives
-outside the repository tree, is not imported by `PiTower.lean`, and has not been through Gates
-3–5. It contains none of the Gate 4 tokens.
+The file below was compiled on 2026-11-28 with Lean 4.36.0 (plain `lean` outside `lake`, with
+`LEAN_PATH` pointing at the package builds and at the `PiTower` build of the main checkout, whose
+`FrozenRound4.lean` has the same SHA-256 `1b2dda02…f40f` as the one on this branch). The check
+was run on the block as it stands in this note: the fenced block was extracted from the committed
+file and compiled unchanged.
+
+* The twelve theorems are proved. `#print axioms` reports `propext`, `Classical.choice`,
+  `Quot.sound` only.
+* The five `def`s are statements, not theorems. They elaborate, and nothing is asserted about them.
+* The Gate 4 pattern from the `Makefile` has no match in the block.
+* The file is outside the repository tree, is not imported by `PiTower.lean`, and has not been
+  through Gates 3–5. It is `Lean kernel` evidence only after promotion.
 
 | Name | Content | Status |
 |---|---|---|
@@ -634,16 +672,25 @@ outside the repository tree, is not imported by `PiTower.lean`, and has not been
 | `inv_succ_le_abs_log_sub_log` | Lemma 2.1 | proved |
 | `tower_exponent_gap` | Lemma 2.2 (C1) | proved |
 | `exists_nat_logb_near` | Lemma 5.1 (C7, first part) | proved |
-| `rpow_ne_nat_of_near_rational`, `tet4_ne_nat_of_tet3_near_rational` | Corollary 2.3 | proved |
+| `rpow_ne_nat_of_near_rational`, `tet4_ne_nat_of_tet3_near_rational` | Corollary 2.3, raw `rpow` | proved |
+| `tetration_three`, `tetration_four`, `exists_nat_of_int_tetration_four` | unfolding of the frozen `PiTower.FrozenRound4.tetration` | proved |
+| `not_exists_int_tetration_four_of_near_rational` | Corollary 2.3 in the spelling of `T_R4_4a` (integer $N$, frozen `tetration`) | proved |
+| `T_R4_4b_of_near_rational` | one approximation $a/b$ of `tetration (22/7) 3` inside the integer gap implies the frozen target `T_R4_4b` | proved; its hypothesis is not known and not expected to hold |
 | `ABC`, `S_abc_cap` | Proposition 3.1 with `abc` as an explicit `Prop` | statement only |
 | `TwoLogBound`, `S_not_liouville` | Corollary 4.3 with the two-logarithm theorem as an explicit `Prop` | statement only |
-| `S_tet3_log_not_log_nat` | the weakest sufficient statement of Section 7 | statement only; equivalent to `R4.4a` for $r > 1$ |
+| `S_tet3_log_not_log_nat` | the weakest sufficient statement of Section 7 | statement only |
+| `not_exists_int_tetration_four_of_S3` | `S_tet3_log_not_log_nat` gives the conclusion of `T_R4_4a` for every non-integer rational base $> 1$ | proved |
+
+`T_R4_4a` itself quantifies over all positive rationals and concludes $r \in \mathbb{Z}$. The
+cases $r < 1$ and $r = 1$ are not treated in this file, and no equivalence between
+`S_tet3_log_not_log_nat` and `T_R4_4a` was formalized.
 
 Lemma 5.2 and Theorem 5.3 are not stated in Lean here. A formal statement needs Mathlib's
 `GenContFract` API and was not attempted.
 
 ```lean
 import Mathlib
+import PiTower.Verified.FrozenRound4
 
 namespace PiTower.DiophantineFrontier
 
@@ -828,6 +875,69 @@ def S_tet3_log_not_log_nat : Prop :=
   ∀ p q : ℕ, 2 ≤ q → q < p → Nat.Coprime p q → ∀ N : ℕ, 2 ≤ N →
     ((p : ℝ) / q) ^ (((p : ℝ) / q) ^ ((p : ℝ) / q)) * Real.log ((p : ℝ) / q) ≠ Real.log N
 
+/-! ### Bridge to the frozen Round 4 targets (`PiTower.FrozenRound4`) -/
+
+open PiTower.FrozenRound4 in
+theorem tetration_three (x : ℝ) : tetration x 3 = x ^ (x ^ x) := by
+  simp [tetration]
+
+open PiTower.FrozenRound4 in
+theorem tetration_four (x : ℝ) : tetration x 4 = x ^ (x ^ (x ^ x)) := by
+  simp [tetration]
+
+/-- If the frozen `tetration (p/q) 4` is an integer, it is a natural number `≥ 2`. -/
+theorem exists_nat_of_int_tetration_four {p q : ℕ} (hq : 2 ≤ q) (hqp : q < p)
+    (h : ∃ N : ℤ, PiTower.FrozenRound4.tetration ((p : ℝ) / q) 4 = (N : ℝ)) :
+    ∃ n : ℕ, 2 ≤ n ∧
+      ((p : ℝ) / q) ^ (((p : ℝ) / q) ^ (((p : ℝ) / q) ^ ((p : ℝ) / q))) = (n : ℝ) := by
+  obtain ⟨N, hN⟩ := h
+  have hq0 : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  have hr1 : (1 : ℝ) < (p : ℝ) / q := by rw [one_lt_div hq0]; exact_mod_cast hqp
+  rw [tetration_four] at hN
+  have hpos3 : 0 < ((p : ℝ) / q) ^ (((p : ℝ) / q) ^ ((p : ℝ) / q)) :=
+    Real.rpow_pos_of_pos (by linarith) _
+  have hgt : (1 : ℝ) < ((p : ℝ) / q) ^ (((p : ℝ) / q) ^ (((p : ℝ) / q) ^ ((p : ℝ) / q))) :=
+    Real.one_lt_rpow hr1 hpos3
+  have hN1 : (1 : ℤ) < N := by
+    have h1 : (1 : ℝ) < (N : ℝ) := by rw [← hN]; exact hgt
+    exact_mod_cast h1
+  obtain ⟨n, rfl⟩ : ∃ n : ℕ, N = (n : ℤ) := ⟨N.toNat, (Int.toNat_of_nonneg (by omega)).symm⟩
+  exact ⟨n, by omega, by exact_mod_cast hN⟩
+
+/-- C3. Corollary 2.3 in the spelling of the frozen targets: integer `N`, frozen `tetration`. -/
+theorem not_exists_int_tetration_four_of_near_rational {p q : ℕ} (hq : 2 ≤ q) (hqp : q < p)
+    (hpq : Nat.Coprime p q) (a : ℕ) {b : ℕ} (hb : 1 ≤ b)
+    (hclose : |(b : ℝ) * PiTower.FrozenRound4.tetration ((p : ℝ) / q) 3 - a|
+      < 1 / (((p : ℝ) ^ a + 1) * Real.log ((p : ℝ) / q))) :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound4.tetration ((p : ℝ) / q) 4 = (N : ℝ) := by
+  intro h
+  obtain ⟨n, hn2, hn⟩ := exists_nat_of_int_tetration_four hq hqp h
+  rw [tetration_three] at hclose
+  exact tet4_ne_nat_of_tet3_near_rational hq hqp hpq a hb hclose hn2 hn
+
+/-- C4. The frozen target `T_R4_4b` follows from one rational approximation `a / b` of
+`tetration (22/7) 3` that is closer than the integer gap.  (No such `a / b` is known or expected.) -/
+theorem T_R4_4b_of_near_rational (a : ℕ) {b : ℕ} (hb : 1 ≤ b)
+    (hclose : |(b : ℝ) * PiTower.FrozenRound4.tetration ((22 : ℝ) / 7) 3 - a|
+      < 1 / (((22 : ℝ) ^ a + 1) * Real.log ((22 : ℝ) / 7))) :
+    PiTower.FrozenRound4.T_R4_4b := by
+  have h := not_exists_int_tetration_four_of_near_rational (p := 22) (q := 7)
+    (by norm_num) (by norm_num) (by norm_num) a hb
+  simp only [Nat.cast_ofNat] at h
+  exact h hclose
+
+/-- C5. `S_tet3_log_not_log_nat` gives the conclusion of the frozen target `T_R4_4a` for every
+non-integer rational base `p/q > 1`. -/
+theorem not_exists_int_tetration_four_of_S3 (hS : S_tet3_log_not_log_nat) {p q : ℕ}
+    (hq : 2 ≤ q) (hqp : q < p) (hpq : Nat.Coprime p q) :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound4.tetration ((p : ℝ) / q) 4 = (N : ℝ) := by
+  intro h
+  obtain ⟨n, hn2, hn⟩ := exists_nat_of_int_tetration_four hq hqp h
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast (by omega : 0 < p)
+  have hq0 : (0 : ℝ) < q := by exact_mod_cast (by omega : 0 < q)
+  apply hS p q hq hqp hpq n hn2
+  rw [← hn, Real.log_rpow (div_pos hp0 hq0)]
+
 end PiTower.DiophantineFrontier
 ```
 
@@ -865,14 +975,19 @@ paper only.
 2. *Typical statistics look like a proof of typical behaviour.* The $20\,001$ partial quotients
    say nothing about the next one. The argument that the route fails does not use them.
 3. *A conditional reduction can be true and empty.* "`abc` and $\tau({}^3 r) > 0$ imply
-   ${}^4 r \notin \mathbb{Z}$" is a correct implication whose second hypothesis is false by known
-   transcendence measures. It must not be recorded as a reduction to `abc`.
+   ${}^4 r \notin \mathbb{Z}$" is a correct implication whose second hypothesis is false by the
+   transcendence measures quoted in Section 4 (from memory). It must not be recorded as a
+   reduction to `abc`.
 
 ## A.3 O5 row
 
-| ID | Novelty tag | Evidence class | External / human gate | Dated check |
-|---|---|---|---|---|
-| `R4.4` exploration, Diophantine route | `routine` | `LLM-audited (unrefereed)`; numerics `certified computation` | `no` | 2026-11-28 |
+| ID | Deliverable | Novelty tag | Evidence class | External / human gate | Dated check |
+|---|---|---|---|---|---|
+| `R4.4`-explore-D1 | Sections 1–7 of this note (statements and proofs) | `routine` | `LLM-audited (unrefereed)` | `no` | 2026-11-28 |
+| `R4.4`-explore-D2 | Section 8 (certified convergents, floor of ${}^4(5/2)$, exact true negatives) | `numerical` | `certified computation` | `no` | 2026-11-28 |
+
+Neither row carries tier credit. The Lean file of Section 10 is not a deliverable of this round:
+it would become `Lean kernel` evidence only after promotion to `Verified/` and Gates 3–5.
 
 ## A.4 Proposed stop-list entry for Round 5
 

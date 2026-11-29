@@ -237,7 +237,20 @@ def test_no_cap_breaks_on_tet3_22_7(cf_22_7) -> None:
     # the next partial quotient would need more than 10^18 decimal digits
     assert float(rep["table"][0]["decimal_digits_of_next_quotient_needed_to_break"]) > 1e18
     assert rep["first_partial_quotients"][:20] == CF_22_7
-    assert M.certify_no_violation(22, 7, cf_22_7, None) == cf_22_7.n - 1
+    assert M.certify_no_violation(22, 7, cf_22_7) == cf_22_7.n - 1
+
+
+def test_certifier_refuses_a_fabricated_violation() -> None:
+    """Positive control for `certify_no_violation`: a made-up expansion [2; 10^40, 1] for base 3/2
+    has b_1 = 10^40, far beyond every cap, and must not be certified."""
+    cf = [2, 10**40, 1]
+    a, b = M.convergents(cf)
+    fake = M.CertifiedCF("fabricated", 64, cf, a, b, 3, 3, M.Enclosure(mpz(2), mpz(2), mpz(1)))
+    with pytest.raises(ArithmeticError):
+        M.certify_no_violation(3, 2, fake)
+    # the same data are flagged by the detector as a contradiction with the integer-gap cap
+    rows = M.convergent_rows(3, 2, fake, mp.mpf(2) * mp.log(mp.mpf(3) / 2), dict(M.SOUND_CAPS))
+    assert (0, "integer_gap") in M.detect_contradiction(rows)
 
 
 def test_route_misses_a_known_non_integer_tower(calibration) -> None:
@@ -333,6 +346,17 @@ def test_stage_b_gate() -> None:
     assert M.stage_b_gate("control", M.cap_unsound_bounded_quotients, 5, negatives).reward == -math.inf
     # reward 1 is reachable in principle: sound on negatives and breaking on the target
     assert M.stage_b_gate("integer_gap", M.cap_integer_gap, 1, negatives).reward == 1.0
+
+
+def test_gate_report_computes_the_target_counts() -> None:
+    report = {g["cap"]: g for g in M.gate_report(target_rows=150)}
+    for name in list(M.SOUND_CAPS) + list(M.CONDITIONAL_CAPS):
+        assert report[name]["rows_broken_on_target"] == 0
+        assert report[name]["reward"] == 0.0
+    control = report["NEGATIVE_CONTROL_bounded_quotients"]
+    # the false cap 'refutes' the hypothesis on the target many times and is still rejected
+    assert control["rows_broken_on_target"] > 10
+    assert control["reward"] == "-inf"
 
 
 def test_positive_control_near_rational_exponent() -> None:

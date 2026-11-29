@@ -1,27 +1,30 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T20:21:00-07:00",
-  "milestone": 9,
+  "updated_at": "2026-11-28T20:43:30-07:00",
+  "milestone": 10,
   "frozen_lean_targets_completed": "5/5",
-  "verified_lean_modules_round4": 15,
-  "total_verified_lean_modules_repo": 38,
-  "proved_theorems_round4": 213,
+  "verified_lean_modules_round4": 16,
+  "total_verified_lean_modules_repo": 39,
+  "proved_theorems_round4": 231,
   "what_we_have_summary": {
-    "lean_all_15_modules_wired_and_built": true,
-    "fable_diophantine_suite_integrated": true,
-    "fable_wz_cmf_snapshot_5_rhin_viola_5_44124_reproduced": true,
-    "round4_discovery_report_and_o5_ledger_written": true
+    "lean_all_16_modules_wired_and_built": true,
+    "pillar_1b_disjunctive_and_nesterenko_towers_proved": true,
+    "gate5_topological_kernel_replay_23s": true,
+    "fable_diophantine_suite_completed_and_verified": true,
+    "fable_wz_cmf_snapshot_7_rhin_viola_local_opt_and_676_rays": true
   },
   "what_is_missing_right_now": {
-    "in_flight_round4_deliverables": [
-      "Final wrap-up commit of fable52-r4-wz-cmf-3d-002 (fable_wz_cmf_search.py + test_fable_wz_cmf.py + WZ_CMF_FRONTIER_FABLE.md, after snapshot #5)",
-      "Completion of full-tree Gate 5 + Gate 6 C++ kernel replay run across all 38 Verified/ modules"
+    "in_flight_think_bigger_deliverables": [
+      "Pillar 1A (opus55-r4-big-ordered-ela-003, Checkpoint 2 1b9390f reached): OrderedFourPointPredim.lean finishing AM-GM cut consistency + packaging",
+      "Pillar 2 (@neon-cdt-s3-s4): HolonomyPullbackEngine.lean (CDT subgoals S3 Hankel row-denominator integrality + S4 dslope general holomorphic pullback vanishing)",
+      "Pillar 3 (fable52-r4-big-conformal-holonomy-003): conformal_holonomy_optimizer.py (slit-avoiding conformal maps inside CDT §5 holonomy inequality)",
+      "Track III wrap-up (fable52-r4-wz-cmf-3d-002, head 2ce60c8): test_fable_wz_cmf.py + WZ_CMF_FRONTIER_FABLE.md"
     ],
-    "round5_think_bigger_pillars": [
-      "Pillar 1: End-to-end Lean 4 proof of Theorem B (Unconditional Real-Closed Ordered Involutive ELA Barrier) + Nesterenko (pi, e^pi) disjunctive tower theorems",
-      "Pillar 2: Formalize general-map Poisson-Jensen + Vandermonde potential subgoals S3 + S4 of Calegari-Dimitrov-Tang (arXiv:2510.04156 Thm 2.1)",
-      "Pillar 3: Conformal-map / Faber-polynomial slit-domain optimization inside CDT §5 holonomy inequality for L(2, chi_-3) and Catalan G"
+    "deeper_open_mathematical_gaps": [
+      "Primary open problem ^4 pi notin Z: requires a coupled real-order + complex-periodic (Double-Lock / T_trig) transcendence mechanism beyond uncoupled real-closed ELA + SC_<=4",
+      "CDT 2025 Subgoal S5 in Lean 4: complex-analytic Poisson-Jensen + Fekete-Szego Vandermonde potential bound (once S1-S4, S6 are all in Verified/)",
+      "Catalan G irrationality: hypergeometric WZ-CMFs top out at c0/c2 = 0.261 < 1 and Sun 2026 Wachs residual stays >= +0.37*B^2 > 0; requires multi-cut holonomy"
     ]
   }
 }

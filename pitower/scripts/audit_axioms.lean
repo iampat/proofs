@@ -196,9 +196,9 @@ def runAudit : IO Unit := do
     failAudit s!"Found {badDecls.size} forbidden axiom or unsafe/opaque declaration(s) in PiTower.Verified.*"
 
   -- Full in-process C++ Kernel Replay (`Lean.Kernel.Environment.replay`) onto clean external-only `baseEnv`
-  -- Blocks `run_cmd` / `addDeclCore ... (doCheck := false)` and circular self-references in seconds!
+  -- Replayed in module topological order (`allPiTowerModIndices` follows `env.header.moduleNames`),
+  -- blocking `run_cmd` / `addDeclCore ... (doCheck := false)` and circular self-references in ~20s!
   let baseEnv ← Lean.importModules extImports {} 0
-  let mut filteredReplay : Std.HashMap Name ConstantInfo := {}
   for (declName, cInfo) in toReplay do
     if let some baseInfo := baseEnv.find? declName then
       match cInfo, baseInfo with
@@ -211,15 +211,23 @@ def runAudit : IO Unit := do
           failAudit s!"PiTower theorem `{declName}` collides with external declaration of different universe parameters"
       | _, _ =>
         failAudit s!"PiTower declaration `{declName}` collides with an external base-environment declaration"
-    else
-      filteredReplay := filteredReplay.insert declName cInfo
 
-  let replayedKernelEnv ←
-    try
-      Lean.Kernel.Environment.replay filteredReplay baseEnv.toKernelEnv
-    catch ex =>
-      failAudit s!"C++ Kernel Replay (`Lean.Kernel.Environment.replay`) REJECTED Verified declarations: {ex.toString}"
-  let replayedEnv := Environment.ofKernelEnv replayedKernelEnv
+  let mut kEnv := baseEnv.toKernelEnv
+  for modIdx in allPiTowerModIndices do
+    let mName := modNames[modIdx.toNat]!
+    let curEnv := Environment.ofKernelEnv kEnv
+    let mut modReplay : Std.HashMap Name ConstantInfo := {}
+    for cInfo in env.header.moduleData[modIdx.toNat]!.constants do
+      let declName := cInfo.name
+      if toReplay.contains declName && (curEnv.find? declName).isNone then
+        modReplay := modReplay.insert declName cInfo
+    if !modReplay.isEmpty then
+      kEnv ←
+        try
+          Lean.Kernel.Environment.replay modReplay kEnv
+        catch ex =>
+          failAudit s!"C++ Kernel Replay (`Lean.Kernel.Environment.replay`) REJECTED `{mName}`: {ex.toString}"
+  let replayedEnv := Environment.ofKernelEnv kEnv
 
   -- Canonical O1 & O3 manifest check when `../contracts/frozen_round3.json` exists
   let manifestPath : System.FilePath := "../contracts/frozen_round3.json"
