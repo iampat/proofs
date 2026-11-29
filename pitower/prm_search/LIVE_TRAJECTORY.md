@@ -4,6 +4,30 @@
 
 ---
 
+## Round 5 Live Update #37 (`T+516m` — `2026-11-29T07:06:30-07:00` — **`87` `Verified/` Modules & `7,985` Kernel-Replayed Declarations (`+45` Modules & `+5,714` Decls in Round 5!), `100` `lake comparator` Theorems, Both GitHub Actions CI Jobs `success` on `7882be9`, Cycle #9 (`T+8h`) Independent Top-10 Guidelines Live & `2` Claude + `2` Gemini 4 Wave-13 Provers Active!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #37 — `87` `Verified/` Modules, `7,985` Kernel-Replayed Declarations, `489` Pytest Checks, `100` `lake comparator` Theorems, GitHub Actions CI `100%` Green on `7882be9`, & Cycle #9 `T+8h` Side-by-Side Guidelines Published!)
+
+1. **NEW — Cycle #9 (`T+8h`) Independent Claude Opus 5.5 (`ultrathink`) & Gemini 4 Hydrogen (`xhigh`) Top-10 Theorem Guidelines (`HOURLY_TOP10_GUIDELINES.md`) + `purposes_round6.md` R6.1a Precision Fix:**
+   - **Unanimous `#1` (`Claude #1` == `Gemini #1`):** Stage 2 closure of `T_R5_five_exponentials` (`7 / 7` pre-registered Wave-11 targets!) via WLOG `x₁ = 1` + `T > L₃` 2-torsion elimination (`e^{i π k₂} = (-1)^{k₂}`) and `(L₀ = m², L₁=L₂=L₃ = m, S = m^{11/8}, T = m^{19/8})` scaling determinant `M(s)` (`ord₀ = 24 ≥ 21` at `16×16` and `116 ≥ 114` at `36×36` over `𝔽_{1000003}[[s]]`).
+   - **Independent Convergence on `RamanujanDarbouxUniqueness` (`Claude #4` == `Gemini #3`), Koebe `∀ L` Schur Positivity & Shidlovskii Wronskian (`Claude #2, #5` == `Gemini #2`), Lock 2 `Hyperreal` Stage 2 (`Claude #7` == `Gemini #4`), & `ζ(2)` Sharp Measures (`Claude #10` + `Gemini #7`).**
+   - **Spec Precision Fix (`Claude Finding #2`):** Updated `purposes_round6.md` and `ROUND5_DISCOVERY_REPORT.md` to cite verified Five-Exponentials 3-value families `{π^{aπ}, π^{aπ²}, π^{aπ³}}`, `{2^π, 2^{π²}, 2^{π³}}`, and `{π^π, π^{π²}, N^{1/π}}` under `^4 π = N`.
+2. **GitHub Actions Linux CI `100%` Green on `7882be9` (`87` Modules, `7,985` Decls, `100` `lake comparator` Theorems — Both `Gates 1-2` & `Gates 3-6` `success`!)** including `CdtKoebeRankTwoHankel.lean` (`86th`) and `IteratedExpGrowthWallClosure.lean` (`87th`).
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`2` Claude + `2` Gemini 4 Parallel Wave-13 Worktree Provers Actively Running!)
+
+1. **In-Flight Engineering Deliverables (`4` Active Parallel Worktree Provers: `2` Claude + `2` Gemini 4):**
+   - **`R5.16a` (`claude-fable-5-2` `max`, running):** `ZeroEstimateGaGm3TwoVar.lean` (**88th `Verified/` module**) — 2-variable `𝔾_a × 𝔾_m³` directional-derivative (`∂/∂z₁ - ∂/∂z₂`) zero estimate toward pre-registered **`T_R5_five_exponentials`**!
+   - **`R5.16b` (`claude-opus-5-5` `ultrathink`, running):** `RukhadzeHataLogTwoMeasure.lean` (**89th `Verified/` module**) — Rukhadze–Hata derivative-Legendre **`¬ LiouvilleWith (41/10) (Real.log 2)`**!
+   - **`R5.16c` (`gemini-4-neon` `xhigh`, running):** `HataZetaTwoPrimeWindowMeasure.lean` (**90th `Verified/` module**) — PNT-free `< 41/2` (`20.5`) & Hata `(8,6,7,7,8)` `< 8` / `< 7.6` `ζ(2)` measures!
+   - **`R5.16d` (`gemini-4-argon` `high`, running):** `RamanujanDarbouxUniqueness.lean` (**91st `Verified/` module**) — Nesterenko 1996 Lemma 3.1 complete Darboux & height-1 invariant prime ideal uniqueness (`⟨Δ⟩`) on `ℚ[P, Q, R]`!
+2. **Deeper Open Mathematical Gaps:**
+   - **Stage 2 of `T_R5_five_exponentials` (`7 / 7` pre-registered Wave-11 targets!), `haux`-Free CDT Rank-2 Siegel–Jensen Measure (`< 564/25`), Lock 2 `Hyperreal` Stage 2, Nesterenko `O(D⁴)` Multiplicity, ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #36 (`T+487m` — `2026-11-29T06:38:00-07:00` — **`87` `Verified/` Modules & `7,985` Kernel-Replayed Declarations (`+45` Modules & `+5,714` Decls in Round 5!!), `100` `lake comparator` Theorems, `489` Pytest Checks, `ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md` Landed & Cycle #9 (`T+8h`) Running!!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #36 — `87` `Verified/` Modules (`+45` in Round 5!), `7,985` Kernel-Replayed Declarations (`+5,714` in Round 5!), `489` Pytest Checks Across 9 Suites, `100` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)

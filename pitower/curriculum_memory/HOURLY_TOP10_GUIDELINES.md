@@ -7,6 +7,62 @@
 
 ---
 
+## Cycle #9 (`2026-11-29T07:05:00-07:00` — Repo Baseline: `7882be9`, `87` `Verified/` Modules Landed, `7,985` Kernel-Replayed Declarations, `100` `lake comparator` Theorems, `489` Pytest Checks, `6 / 7` Pre-Registered `FrozenRound5` Open Targets Proved, `ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md` Live!)
+
+### What Was Proved & Retired Between Cycle #8 and Cycle #9 (`+6` Landed Modules `81 → 87`, `+716` Kernel Declarations `7,269 → 7,985`, `100` `lake comparator` Theorems, & `6 / 7` Pre-Registered `FrozenRound5` Open Targets Discharged!)
+- **Landed on `pitower/round-5` (`9e58dfa → 7882be9`, Both GitHub Actions CI Jobs `success` on `7882be9`!):**
+  1. `SzzbAndHansonPntFreeSharp.lean` (`82nd`): discharges **`T_R5_pnt_free_pi_lt_107_div_10`**, proves `C = 1` **`lcmUpto n * 25^n ≤ 74^n` (`2.96^n`)**, & PNT-free **`¬ LiouvilleWith (105/10) π`**.
+  2. `ZudilinZzTwoTwoThreeMeasure.lean` (`83rd`): discharges **`T_R5_pi_mu_lt_8`**, `< 15/2`, **`T_R5_pi_mu_lt_711_div_100`**, AND **`¬ LiouvilleWith (1421/200) π` (`μ(π) < 7.105`, `0` `C1/C2/C4` hits)**.
+  3. `GeometricGridGelfondQuartic.lean` (`84th`): discharges **`T_R5_pi_trdeg2_five` (`Icc 1 5`)**, **`T_R5_euler_geometric_trdeg2`**, & **`T_R5_gelfond_quartic`**, plus `e^e, …, e^{e^5}`.
+  4. `EulerGeometricCubicGrid.lean` (`85th`): sharpens Euler–geometric `exp(i π^k)` to **`Icc 2 4`**, `exp(π²) ∨ exp(iπ³) ∨ exp(π⁴)`, & `O2` `log_alg_exists_algIndep_pow`.
+  5. `CdtKoebeRankTwoHankel.lean` (`86th`): universal rank-2 `splitTaylorMat_det` with exact `(-1)^{L(L-1)/2}` sign, principal-minor Kronecker theorem, **`0`-`haux` `frequently_splitTaylorMat_koebe_det_ne_zero`**, & pure `ℚ(i)` `log(1 - (1 - i)) = i π / 2` (`0` `C1/C2/C3/C3b/C4` hits).
+  6. `IteratedExpGrowthWallClosure.lean` (`87th`): closes Wall 3 §4.7 multi-term cancellation via height-free Lagrange lower bound, full 5-generator `ℂ[u, e^u, z^z, ^3 z, ^4 z]` infinite-order Cauchy-ratio wall, & multi-point Schwarz deficit.
+  7. `ROUND5_DISCOVERY_REPORT.md` & `purposes_round6.md` landed (`--mode final` governance ready).
+
+### Cross-Family Independent Breakthroughs & `<60s` Falsification Catches in Cycle #9
+1. **Unanimous `#1` (`Claude #1` == `Gemini #1`): Stage 2 Closure of `T_R5_five_exponentials` + Torsion & Scaling Resolution:**
+   - Claude Opus 5.5 caught the 2-torsion subtlety at the payoff instance `x = (1, π), γ = i` (`e^{i π k₂} = (-1)^{k₂}`, so `Y₃² - 1 = 0` on `Γ` at `T = 0`!); WLOG rescaling `(x₁, x₂, y₁, y₂) ↦ (1, x₂/x₁, x₁ y₁, x₁ y₂)` makes `dφ₀(D_W) = (1, 0, 0, -γ) ∈ ℚ̄⁴` purely algebraic, and choosing derivative order **`T > L₃`** forces `(Y₃² - 1)` to fail order-`T` vanishing along `D_W` (`-2 γ t + O(t²) ≠ 0`)!
+   - Gemini 4 Hydrogen independently calibrated the exact 1-variable scaling determinant `M(s)` with **`(L₀ = m², L₁=L₂=L₃ = m, S = m^{11/8}, T = m^{19/8})`** (automatically satisfying `T = m^{19/8} ≫ m = L₃` and subgroup margins `≥ +0.125`) and verified `ord_{s=0} M(s)` over `𝔽_{1000003}[[s]]` (`24 ≥ 21` at `16 × 16` and `116 ≥ 114` at `36 × 36`)!
+2. **Nesterenko Lemma 3.1 Darboux & Height-1 Prime Ideal Uniqueness (`Claude #4` == `Gemini #3`, Launched as `R5.16d` `RamanujanDarbouxUniqueness.lean`):** Both models independently ran exhaustive SymPy checks up to weight `36` confirming `Δ = Q³ - R²` is the unique irreducible Darboux polynomial of `ramanujanDeriv` on `ℚ[P, Q, R]`, with the height-2 rational normal curve `Ideal.span {Q - P², R - P³}` serving as a sharp `O3` witness (`Δ ∈ ⟨Q - P², R - P³⟩`).
+3. **Koebe `a = i` `∀ L` Chebyshev–Schur Positivity & Shidlovskii–Wronskian `ord₀ ≤ 2d + 2` (`Claude #2, #5` == `Gemini #2`):** Claude found `(hankelMat koebeQuadCoeff 0 L).det = (1/2)^{(L-1)(L-2)/2}` and `0 < (hankelMat koebeQuadLogCoeff 1 L).det` for ALL `L ≥ 1` via Schur product with Hilbert; Gemini proved `ord₀(P₀ + P₁ H) ≤ 2d + 2` via Frobenius exponent `1/2 ∉ ℤ` and independently falsified the real single-cut shortcut (`-1.4379 < 0`).
+4. **Lock 2 Stage 2 via Mathlib `Hyperreal` (`Claude #7` == `Gemini #4`), `ζ(2)` Sharp Measures (`Claude #10` `< 41/2` PNT-Free + `Gemini #7` Prime-Window, Launched as `R5.16c`), & Spec Fix (`Claude Finding #2`):** Replaced `{π^π, ³π, π^{π^π+π}}` in `purposes_round6.md` with verified `{π^{aπ}, π^{aπ²}, π^{aπ³}}`, `{2^π, 2^{π²}, 2^{π³}}`, and `{π^π, π^{π²}, N^{1/π}}` under `^4 π = N`.
+
+---
+
+### Part A — Claude Opus 5.5 (`ultrathink`) Independent Top 10 (`claude-top10-advisory-h8-009`, Baseline `7882be9` `87` Modules)
+
+| Rank | Theorem / Target | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **`FiveExpReductionAndObstruction.lean` (`fiveExponentialsStatement_iff_independentCase` + `finrank_ker_fiveExpCharForm_le_one` + `o3_fiveExp_torsion_obstruction`)** | `HermiteLindemann` dependent reduction + character-kernel & torsion Stage-2 algebra for `T_R5_five_exponentials` | `Immediate 1-module` | Indirect (`3`-value tower) |
+| **2** | **`CdtKoebeArcsineHankel.lean` (`(1/2)^{(L-1)(L-2)/2}` Closed Form + Schur `0 < (hankelMat koebeQuadLogCoeff 1 L).det` ∀ `L`)** | Upgrades `frequently ≠ 0` to `∀ L` (`O3`: shift-1 vanishes iff `L % 4 = 2`) | `Immediate 1-module` | `0` (holonomy pillar) |
+| **3** | **`GaGmTrdegTwoThreeThree.lean` (Boundary `3 × 3` `ℓ d = ℓ + 2d` Log-Sharp Engine: `Icc 1 4` Pure-`π` & `gelfond_cubic` `2^{∛2}, 2^{∛4}`)** | Tightens `Icc 1 5 → Icc 1 4` & drops `log 2` from cubic independence | `2-module staged` | Indirect |
+| **4** | **`RamanujanDarboux.lean` (`ramanujan_darboux_homogeneous` + `o3_cusp_curve_invariant` `⟨Q - P², R - P³⟩`)** *(Launched in non-homog generality as `R5.16d`!)* | Height-1 `D`-invariant prime classification on `ℚ[P, Q, R]` | `Immediate 1-module` | `0` (Nesterenko pillar) |
+| **5** | **`CdtKoebeRankTwoMeasureBridge.lean` (`cdt_rank_two_not_liouvilleWith_of_aux` → `< 564/25` via Siegel/Pullback)** | Wires `CdtKoebeRankTwoPi` `cdtMuHol` to `¬ LiouvilleWith` | `2-module staged` | `0` |
+| **6** | **`FiveExponentialsTheorem.lean` Extension (`O2` `pi_scaled_three_value_of_fiveExp`: `π^{aπ} ∨ π^{aπ²} ∨ π^{aπ³}` + `purposes_round6` Spec Fix)** *(Spec fixed!)* | Uniform `O2` 3-value `π`-tower family | `Immediate` | Indirect |
+| **7** | **`OrderedTheoremBStageTwo.lean` (`Mathlib.Analysis.Real.Hyperreal` Ultrapower Lift under `AxSchanuelExpProp` / Claim 2)** | Discharges `OrderedGenericTowerGermProp` in Lock 2 | `2-module staged` | Is Lock 2 |
+| **8** | **`BakerTwoLogsInhomogeneous.lean` (`γ ≠ a λ₁ + b λ₂` for Algebraic `γ ≠ 0, a, b` & `exp λ_i ∈ ℚ̄`)** | Classical Baker 2-log theorem & independent route to `FiveExponentials` | `Multi-module` | Indirect |
+| **9** | **`seriesHom_injective_weight` (`k ≤ 16` Weight-Graded `q`-Expansion Injectivity Certificate on `ℚ[P,Q,R]_k`)** | Verifies `max ord₀ = dim - 1` saturation for `E2s, E4s, E6s` | `Immediate` | `0` |
+| **10** | **PNT-Free Beukers `ζ(2)` + `(74/25)^n` (`¬ LiouvilleWith (41/2) (Real.pi ^ 2 / 6)`, `20.418 < 20.5`)** *(Included in `R5.16c` Part 1!)* | Sharpens PNT-free `μ(ζ(2))` from `< 22` to `< 20.5` | `Immediate 1-module` | `0` |
+
+---
+
+### Part B — Gemini 4 Hydrogen (`xhigh`) Independent Top 10 (`gemini-top10-advisory-h8-009`, Baseline `7882be9` `87` Modules)
+
+| Rank | Theorem / Target | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **`FiveExponentialsLaurentClosure.lean` (`M(s)` `(2, 1, 11/8, 19/8)` Scaling Determinant ⇒ `T_R5_five_exponentials` & `π^π ∨ π^{π²} ∨ π^{π³}`)** | Completes **7 / 7** pre-registered Wave-11 targets | `Immediate 1-module` | Indirect (`3`-value tower) |
+| **2** | **`CdtKoebeRankTwoShidlovskiiMeasure.lean` (`ord₀(P₀ + P₁ H) ≤ 2d + 2` Wronskian + `0`-`haux` `< 564/25` PNT-Free & `< 1509/100` `WeakPNT`)** | Discharges `haux` in rank-2 CDT Siegel–Jensen holonomy | `2-module staged` | `0` (holonomy pillar) |
+| **3** | **`NesterenkoHeightOneDeltaClassification.lean` (`delta_unique_height_one_invariant_prime` + Formal `(E2s, E4s, E6s)` Independence)** *(Part 1 launched as `R5.16d`!)* | Unique height-1 `D`-invariant prime `⟨Δ⟩` on `ℚ[P, Q, R]` | `1–2 modules` | `0` (Nesterenko pillar) |
+| **4** | **`OrderedExpBarrierTheoremB.lean` (`Mathlib.Analysis.Real.Hyperreal` Claim-2 Hypersurface Avoidance ⇒ Unconditional `Theorem B`)** | Seals Lock 2 real-closed ordered height-4 barrier | `2-module staged` | Is Lock 2 |
+| **5** | **`NesterenkoModularZeroEstimate.lean` (Height-2 `⟨Q - P², R - P³⟩` Dichotomy + `ord₀ A(q, E₂, E₄, E₆) ≤ C D⁴` Zero Estimate)** | Core Philippon–Nesterenko modular zero estimate | `2-module staged` | `0` (Nesterenko pillar) |
+| **6** | **`CoupledFiveExpAndNesterenkoTowers.lean` (`2^π ∨ 2^{π²} ∨ 2^{π³}` + `{π^π, π^{π²}, N^{1/π}}` under `^4 π = N`)** | Cross-tower & conditional `^4 π = N` payoffs of `FiveExponentials` | `Immediate 1-module` | Indirect (`^4 π = N` bridge) |
+| **7** | **`RhinViolaPrimeWindowZetaTwoMeasure.lean` (`(12,12,14,14,13)` / Hata Prime-Window `¬ LiouvilleWith (55/10) ζ(2)` & `< 11 π`)** *(Hata `(8,6,7,7,8)` launched as `R5.16c`!)* | Cuts `WeakPNT` `μ(ζ(2))` from `11.85` to `< 7.6 → < 5.5` | `1–2 modules` | `0` |
+| **8** | **`HansonFiveTuplePntFreeSharp.lean` (`(2,3,7,43,1806)` `lcmUpto n ≤ C · (2954/1000)^n` & PNT-Free `¬ LiouvilleWith (1043/100) π`)** | Pushes PNT-free `μ(π)` below `10.43` & CDT PNT-free below `21.55` | `Immediate 1-module` | `0` |
+| **9** | **`RationalTetrationThreeTranscendence.lean` (`∀ r ∈ ℚ_{>0} \ ℤ, Irrational (^2 r) ∧ Transcendental ℚ (^3 r)`, incl. `^3(22/7)`)** | Solves rungs 2–3 of `T_R5_4a` & `T_R5_4b` (`O2`-uniform!) | `Immediate 1-module` | Isolates `^3 r log r = log N` |
+| **10** | **`OrderOneLaurentTwoLogRepulsion.lean` (`ℂ[z, e^{ω z}]` Order-1 2-Log Determinant Repulsion on `|^3(22/7) - p/q|`)** | Finite-order (`Wall 3`-clean!) effective Baker repulsion on `T_R5_4b` | `2-module staged` | Finite-order `T_R5_4b` bound |
+
+---
+
 ## Cycle #8 (`2026-11-29T06:00:00-07:00` — Repo Baseline: `f22d760 → 9e58dfa`, `81` `Verified/` Modules Landed + `82nd` & `83rd` Modules Completed, `7,269+` Kernel-Replayed Declarations, `77+` `lake comparator` Theorems, `489` Pytest Checks Across 9 Suites, `freeze/pitower-round-5` Live!)
 
 ### What Was Proved & Retired Between Cycle #7 and Cycle #8 (`+8` Landed Modules `73 → 81` + `2` Completed Modules `82–83` Wiring Now, Surging Past `7,500` Kernel Declarations & Discharging `3` Pre-Registered `FrozenRound5` Open Targets!)
