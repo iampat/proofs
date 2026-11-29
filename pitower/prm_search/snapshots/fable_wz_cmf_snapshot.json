@@ -4,9 +4,9 @@
   "round": 4,
   "branch": "t3/wz-cmf-search",
   "track": "III (R4.2a / R4.2b) - Wilf-Zeilberger rational certificates & higher-rank conservative matrix fields",
-  "updated_at": "2026-11-28T19:56:51-07:00",
-  "snapshot_seq": 2,
-  "status": "WZ certificate solver + CMF flatness online; anchoring",
+  "updated_at": "2026-11-28T20:04:22-07:00",
+  "snapshot_seq": 3,
+  "status": "anchors reproduced; scoring pipeline + L(2,chi_-3)/Catalan families next",
   "breakthrough_claimed": false,
   "plan": [
     "P1 exact core: hypergeometric brick kernels over gmpy2.mpq, exact partial-fraction linear forms (q_n, p_n), 3-term contamination gate",
@@ -28,9 +28,21 @@
       "kind": "engine",
       "evidence": "exact mpq; polynomial identities re-verified on > degree many points",
       "summary": "Gosper-Zeilberger WZ certificates by exact linear algebra generate contiguity matrices on the parameter lattice. (i) 2D zeta(2) field R=[(t-n)_n/n!][m!/(t)_{m+1}]^2: 2x2 matrices, flatness M_m(x+e_n)M_n(x)=M_n(x+e_m)M_m(x) holds exactly at 30/30 lattice points, e.g. -4 l(3,4)+5 l(4,4)+5 l(5,4)=0 with certificate polynomial w=-6; the exact cocycle walk along the Apery diagonal to n=40 and along oblique rays (1,2),(3,2) reproduces the directly computed partial-fraction forms exactly. (ii) 2D zeta(3) derivative-sum field R=[(t-n)_n/n!]^2[m!/(t)_{m+1}]^2 is NOT rank 2: the engine proves no 3-term contiguity exists and finds a genuine 3x3 conservative matrix field (flat at 20/20 points) whose forms are 2-term (1, zeta(3)) exactly on n<=m and pick up zeta(2) for n>m (third-period gate)."
+    },
+    {
+      "time": "2026-11-28T20:04:22-07:00",
+      "kind": "anchor",
+      "evidence": "dual method: Laplace saddle vs WZ-recurrence characteristic roots; exact window law",
+      "summary": "Apery zeta(2) ray reproduced from the kernel alone: WZ recurrence -36 l_5 + 465 l_6 + 49 l_7 = 0 (certificate verified), characteristic roots 0.0901699437494742 and -11.0901699437494733 = -+phi^(-+5), Laplace decay = sup-growth = 5 log(phi) = 2.40605912529801723749 (two independent methods agree), prime-window denominator law gives exactly c2 = 2 (d_n^2; zero violations against exact v_p(q_n), v_p(p_n) for every admissible prime, n = 2..40), hence mu <= 11.850782191052342696 (Apery/Beukers 1979 value). Ball well-poised series reproduces 2x Apery zeta(3) forms (146 zeta(3) - 351/2, 66002 zeta(3) - 11424695/144) with a 2nd-order WZ recurrence."
     }
   ],
-  "best_candidates": {},
+  "best_candidates": {
+    "zeta2": {
+      "ray": "apery diagonal (1,1)",
+      "mu_hat": "11.850782191052342696",
+      "status": "anchor (re-derivation, prior: Apery 1979 / Beukers 1979)"
+    }
+  },
   "pruned_paths": [],
-  "next": "ray recurrences + certified characteristic roots + Apery anchors 11.85078 / 13.41782, then p-adic window engine"
+  "next": "scoring pipeline; oblique zeta(2)/zeta(3) rays; L(2,chi_-3) cubic kernels; Catalan well-poised kernels"
 }

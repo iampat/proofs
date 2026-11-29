@@ -439,6 +439,9 @@ class CocycleWalkResult:
     pnt_normalized_slope: float
     large_p_lcm_slope: float
     tail_lcm_slope: float
+    reduced_sigma_slope: float
+    v2_slope: float
+    v3_slope: float
     prime_valuations_final: dict[int, int]
     path_independence_verified: bool
 
@@ -806,7 +809,7 @@ class ConservativeMatrixField:
 
         rec_set = set(record_steps) if record_steps is not None else set(range(1, n_steps + 1))
         rec_set.add(n_steps)
-        tail_lo = max(10, n_steps // 2)
+        tail_lo = min(n_steps - 1, max(1, n_steps // 2))
         rec_set.add(tail_lo)
 
         curr_x = list(x_start)
@@ -882,7 +885,7 @@ class ConservativeMatrixField:
 
         # Large-prime PNT-corrected p-adic valuation slope on sqrt(n) < p <= max_prime
         step_scale = max(1, sum(abs(c) for c in direction))
-        p_bound = min(1500, max(n_steps + 20, n_steps * step_scale + 25))
+        p_bound = min(4000, max(n_steps + 25, n_steps * step_scale + 30))
         pval_profile: dict[int, int] = {}
         sqrt_n = math.isqrt(n_steps)
         num_large_log = 0.0
@@ -898,6 +901,15 @@ class ConservativeMatrixField:
                 if vp > 0:
                     num_large_log += vp * lp
         large_p_slope = (num_large_log / den_unit_log) if den_unit_log > 0 else pnt_slope
+
+        v2_slope = padic_valuation_mpz(d_final, 2) * math.log(2.0) / n_steps if d_final > 0 else 0.0
+        v3_slope = padic_valuation_mpz(d_final, 3) * math.log(3.0) / n_steps if d_final > 0 else 0.0
+
+        r_hi = reduced_denoms[n_steps]
+        r_lo = reduced_denoms[tail_lo]
+        log_r_hi = float(gmpy2.log(mpz(r_hi))) if r_hi > 1 else 0.0
+        log_r_lo = float(gmpy2.log(mpz(r_lo))) if r_lo > 1 else 0.0
+        reduced_sigma_slope = (log_r_hi - log_r_lo) / max(1, n_steps - tail_lo)
 
         return CocycleWalkResult(
             cmf_name=self.name,
@@ -915,6 +927,9 @@ class ConservativeMatrixField:
             pnt_normalized_slope=pnt_slope,
             large_p_lcm_slope=large_p_slope,
             tail_lcm_slope=tail_slope,
+            reduced_sigma_slope=reduced_sigma_slope,
+            v2_slope=v2_slope,
+            v3_slope=v3_slope,
             prime_valuations_final=pval_profile,
             path_independence_verified=path_ok,
         )
@@ -1096,3 +1111,43 @@ def build_projected_sublattice_cmf(
         matrices=axis_mats,
         verify_symbolic=verify_symbolic,
     )
+
+
+def sp_mat_exterior2(mat: sp.Matrix) -> sp.Matrix:
+    """Compute the 2nd exterior power Lambda^2(M) on ordered index pairs [(0,1), (0,2), (1,2)]."""
+    if mat.rows != 3 or mat.cols != 3:
+        raise ValueError("Exterior square helper currently targets rank-3 matrices.")
+    pairs = ((0, 1), (0, 2), (1, 2))
+    out = sp.zeros(3, 3)
+    for r_i, (i0, i1) in enumerate(pairs):
+        for c_j, (j0, j1) in enumerate(pairs):
+            out[r_i, c_j] = sp.cancel(mat[i0, j0] * mat[i1, j1] - mat[i0, j1] * mat[i1, j0])
+    return out
+
+
+def mpq_mat_exterior2(mat: list[list[mpq]]) -> list[list[mpq]]:
+    """Compute exact gmpy2.mpq 2nd exterior power Lambda^2(M) for a 3x3 matrix."""
+    pairs = ((0, 1), (0, 2), (1, 2))
+    return [
+        [mat[i0][j0] * mat[i1][j1] - mat[i0][j1] * mat[i1][j0] for j0, j1 in pairs]
+        for i0, i1 in pairs
+    ]
+
+
+def build_exterior_square_cmf(
+    parent: ConservativeMatrixField,
+    name: str | None = None,
+    verify_symbolic: bool = False,
+) -> ConservativeMatrixField:
+    """Construct the rank-3 Lambda^2 CMF (preserving conservativity via functoriality)."""
+    if parent.rank != 3:
+        raise ValueError("build_exterior_square_cmf requires rank == 3.")
+    ext_mats = [sp_mat_exterior2(m) for m in parent.matrices]
+    return ConservativeMatrixField(
+        name=name or f"{parent.name}_ext2",
+        variables=parent.variables,
+        matrices=ext_mats,
+        default_x0=parent.default_x0,
+        verify_symbolic=verify_symbolic,
+    )
+

@@ -94,8 +94,57 @@ def certify_matrix_charpoly_roots_iv(
             all_roots.append(
                 CertifiedComplexRoot(box=z_box, abs_interval=abs_iv, log_abs_interval=log_abs_iv)
             )
+        elif len(fac_coeffs) == 3:
+            # Exact quadratic formula in mpmath.iv (handles wide coefficient spans without stall)
+            a_f, b_f, c_f = fac_coeffs[0][0], fac_coeffs[1][0], fac_coeffs[2][0]
+            span = max(
+                abs(int(a_f.numerator)).bit_length() + abs(int(c_f.numerator)).bit_length(),
+                abs(int(b_f.numerator)).bit_length(),
+            )
+            work_iv_dps = max(dps, int(span * 0.35) + 80)
+            mp.iv.dps = work_iv_dps
+            a_iv = iv_mpf_from_fraction(a_f, work_iv_dps)
+            b_iv = iv_mpf_from_fraction(b_f, work_iv_dps)
+            c_iv = iv_mpf_from_fraction(c_f, work_iv_dps)
+            disc_iv = b_iv * b_iv - 4 * a_iv * c_iv
+            if disc_iv.a >= 0:
+                sqrt_disc = mp.iv.sqrt(disc_iv)
+                for sgn in (-1, 1):
+                    r_iv = (-b_iv + sgn * sqrt_disc) / (2 * a_iv)
+                    z_box = mp.iv.mpc(r_iv, mp.iv.mpf(0))
+                    abs_iv = abs(r_iv)
+                    if abs_iv.a > 0:
+                        all_roots.append(
+                            CertifiedComplexRoot(
+                                box=z_box,
+                                abs_interval=abs_iv,
+                                log_abs_interval=mp.iv.log(abs_iv),
+                            )
+                        )
+            else:
+                sqrt_neg = mp.iv.sqrt(-disc_iv)
+                re_iv = -b_iv / (2 * a_iv)
+                im_mag = sqrt_neg / abs(2 * a_iv)
+                for sgn in (-1, 1):
+                    z_box = mp.iv.mpc(re_iv, sgn * im_mag)
+                    abs_iv = abs(z_box)
+                    if abs_iv.a > 0:
+                        all_roots.append(
+                            CertifiedComplexRoot(
+                                box=z_box,
+                                abs_interval=abs_iv,
+                                log_abs_interval=mp.iv.log(abs_iv),
+                            )
+                        )
+            mp.iv.dps = dps
         else:
-            roots = certify_polynomial_roots_iv(fac_coeffs, dps=dps)
+            max_bits = max(
+                abs(int(c_re.numerator)).bit_length() + abs(int(c_re.denominator)).bit_length()
+                for c_re, _ in fac_coeffs
+                if c_re != 0
+            )
+            cert_dps = max(dps, int(max_bits * 0.35) + 60)
+            roots = certify_polynomial_roots_iv(fac_coeffs, dps=cert_dps)
             all_roots.extend(roots)
 
     all_roots.sort(key=lambda r: r.abs_interval.a)
@@ -149,10 +198,14 @@ class BeamNode:
     s_lcm_slope: float | None = None
     raw_lcm_slope: float | None = None
     pnt_lcm_slope: float | None = None
+    reduced_c2_slope: float | None = None
+    v2_slope: float | None = None
+    v3_slope: float | None = None
     tau_iv: tuple[str, str] | None = None
     sigma_iv: tuple[str, str] | None = None
     mu_hat_iv: tuple[str, str] | None = None
     mu_hat_upper: float | None = None
+    reduced_mu_hat_upper: float | None = None
     baseline_mu: float | None = None
     empirical_error_final: str | None = None
     empirical_decay_rate: float | None = None
@@ -411,10 +464,17 @@ class PRMStepScorer:
         sigma_iv = c1_iv + s_lcm_iv
         tau_iv = c0_iv - s_lcm_iv
 
+        red_c2 = max(0.0, walk.reduced_sigma_slope - emp_growth)
+        red_tau = c0_float - red_c2
+        red_mu = (1.0 + (c1_float + red_c2) / red_tau) if red_tau > 0 else None
+
         if tau_iv.a <= 0:
             mu_hat_iv = None
             mu_upper = None
             reward = float(tau_iv.b) - 100.0
+            if red_mu is not None:
+                # Slight bonus if reduced GCD reveals Phi-group cancellation while keeping negative rank
+                reward += 0.1 / max(1.0, red_mu)
         else:
             mu_hat_iv = mp.iv.mpf(1) + sigma_iv / tau_iv
             mu_upper = float(mu_hat_iv.b)
@@ -440,10 +500,14 @@ class PRMStepScorer:
             s_lcm_slope=s_lcm_val,
             raw_lcm_slope=walk.raw_lcm_slope,
             pnt_lcm_slope=walk.pnt_normalized_slope,
+            reduced_c2_slope=red_c2,
+            v2_slope=walk.v2_slope,
+            v3_slope=walk.v3_slope,
             tau_iv=tuple(interval_to_str_pair(tau_iv, digits=18)),
             sigma_iv=tuple(interval_to_str_pair(sigma_iv, digits=18)),
             mu_hat_iv=tuple(interval_to_str_pair(mu_hat_iv, digits=18)) if mu_hat_iv is not None else None,
             mu_hat_upper=mu_upper,
+            reduced_mu_hat_upper=red_mu,
             baseline_mu=baseline_mu,
             empirical_error_final=mp.nstr(err_hi.b, 12),
             empirical_decay_rate=emp_decay,

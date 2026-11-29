@@ -1,0 +1,2193 @@
+{
+  "agent": "cmf-prm-r4",
+  "any_2026_baseline_beaten": false,
+  "apery_benchmarks": {
+    "zeta(2)": {
+      "c0_decay_iv": [
+        "2.40605912529801724",
+        "2.40605912529801724"
+      ],
+      "c1_growth_iv": [
+        "2.40605912529801724",
+        "2.40605912529801724"
+      ],
+      "cmf_name": "apery_zeta2_1d",
+      "coboundary_label": "identity",
+      "depth": 0,
+      "direction": [
+        1
+      ],
+      "dual_roots_agreed": true,
+      "elapsed_seconds": 0.0016,
+      "empirical_error_final": "[1.131763131187703036591926700888377573821414342588470288424724089057199682773819117973e-104, 1.131763131187703036591926700888377573821414342588470288424724089057199682773819117973e-104]",
+      "mu_hat_iv": [
+        "11.8507821910523427",
+        "11.8507821910523427"
+      ],
+      "mu_hat_upper": 11.850782191052343,
+      "node_id": "apery_zeta2_1d",
+      "parent_id": null,
+      "passed_gate": true,
+      "path_independence_verified": true,
+      "pnt_lcm_slope": 1.9674764973682757,
+      "raw_lcm_slope": 1.9472264734480527,
+      "reduced_c2_slope": 1.9289900469407923,
+      "reduced_mu_hat_upper": 10.086837460030829,
+      "rejection_reason": null,
+      "reward": -7.139649575299348,
+      "s_lcm_slope": 2.0,
+      "sigma_iv": [
+        "4.40605912529801724",
+        "4.40605912529801724"
+      ],
+      "target_constant": "zeta(2)",
+      "tau_iv": [
+        "0.406059125298017237",
+        "0.406059125298017237"
+      ],
+      "v2_slope": 0.13862943611198905,
+      "v3_slope": 0.13183347464017317,
+      "x0": [
+        "1"
+      ]
+    },
+    "zeta(3)": {
+      "c0_decay_iv": [
+        "3.5254943480781721",
+        "3.5254943480781721"
+      ],
+      "c1_growth_iv": [
+        "3.5254943480781721",
+        "3.5254943480781721"
+      ],
+      "cmf_name": "apery_zeta3_1d",
+      "coboundary_label": "identity",
+      "depth": 0,
+      "direction": [
+        1
+      ],
+      "dual_roots_agreed": true,
+      "elapsed_seconds": 0.0014,
+      "empirical_error_final": "[5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138, 5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138]",
+      "mu_hat_iv": [
+        "13.4178202333537658",
+        "13.4178202333537658"
+      ],
+      "mu_hat_upper": 13.417820233353766,
+      "node_id": "apery_zeta3_1d",
+      "parent_id": null,
+      "passed_gate": true,
+      "path_independence_verified": true,
+      "pnt_lcm_slope": 2.958988619083894,
+      "raw_lcm_slope": 2.8728046590162433,
+      "reduced_c2_slope": 3.296298119417831,
+      "reduced_mu_hat_upper": 30.76398218840508,
+      "rejection_reason": null,
+      "reward": -7.923592479768708,
+      "s_lcm_slope": 3.0,
+      "sigma_iv": [
+        "6.5254943480781721",
+        "6.5254943480781721"
+      ],
+      "target_constant": "zeta(3)",
+      "tau_iv": [
+        "0.525494348078172101",
+        "0.525494348078172101"
+      ],
+      "v2_slope": 0.21564578950753852,
+      "v3_slope": 0.19530885131877507,
+      "x0": [
+        "1"
+      ]
+    }
+  },
+  "beam_width": 4,
+  "created_at": "2026-11-29T03:01:20.753108+00:00",
+  "dated_2026_baselines": {
+    "L(2, chi_-3)": {
+      "bound": "13.6839",
+      "source": "Litsey (slitsey/catalan-irrationality-measure, 2026-10)"
+    },
+    "catalan_G": {
+      "bound": "270",
+      "source": "Litsey (slitsey/catalan-irrationality-measure, 2026-10)"
+    },
+    "zeta(2)": {
+      "bound": "4.62675",
+      "source": "Leibtag et al. (arXiv:2610.27799, 2026-10-20)"
+    },
+    "zeta(3)": {
+      "bound": "5.4197",
+      "source": "Leibtag et al. (arXiv:2610.27799, 2026-10-20)"
+    }
+  },
+  "deliverable_ids": [
+    "R4.2a",
+    "R4.2b"
+  ],
+  "elapsed_seconds": 29.897,
+  "notes": "Clean-room Round 4 PRM Beam Search across 2D/3D/5D/7D CMFs and polynomial coboundary twists. Reproduces Apery zeta(2) & zeta(3) exact cocycle bounds, Rhin-Viola (1996/2001) certified intervals, pure mod-3 L(2, chi_-3) odd-reflected forms, and Catalan G parity/2-adic obstructions.",
+  "round": 4,
+  "schema": "pitower.r4_cmf_beam.v1",
+  "targets": {
+    "L(2, chi_-3)": {
+      "beam_pruned_count": 25,
+      "beam_total_evaluated": 73,
+      "beats_2026_baseline": false,
+      "best_finite_cmf_mu": null,
+      "dated_2026_baseline": 13.6839,
+      "mod3_odd_reflected_forms": [
+        {
+          "A": 1,
+          "N": 8,
+          "finite_n_mu": 57.032635746652765,
+          "logB_per_N": 5.983372388039224,
+          "log_err_per_N": -0.10678370396660582,
+          "m": 6,
+          "pure_2term_collapsed": true,
+          "v2_per_N": 0.6931471805599453,
+          "v3_per_N": 0.13732653608351372
+        },
+        {
+          "A": 2,
+          "N": 10,
+          "finite_n_mu": 12.954834549888414,
+          "logB_per_N": 4.7898305228575895,
+          "log_err_per_N": -0.40066054472517126,
+          "m": 5,
+          "pure_2term_collapsed": true,
+          "v2_per_N": 0.0,
+          "v3_per_N": 0.10986122886681098
+        },
+        {
+          "A": 0,
+          "N": 14,
+          "finite_n_mu": null,
+          "logB_per_N": 6.320342374655629,
+          "log_err_per_N": 0.7245691426844754,
+          "m": 7,
+          "pure_2term_collapsed": true,
+          "v2_per_N": 0.44559461607425055,
+          "v3_per_N": 0.07847230633343641
+        },
+        {
+          "A": 0,
+          "N": 18,
+          "finite_n_mu": null,
+          "logB_per_N": 6.276768283365674,
+          "log_err_per_N": 0.6728644356675647,
+          "m": 9,
+          "pure_2term_collapsed": true,
+          "v2_per_N": 0.34657359027997264,
+          "v3_per_N": 0.06103401603711721
+        }
+      ],
+      "target": "L(2, chi_-3)",
+      "top_ranked": [
+        {
+          "c0_decay_iv": [
+            "-1.09861228866810969",
+            "-1.09861228866810969"
+          ],
+          "c1_growth_iv": [
+            "2.48490664978800031",
+            "2.48490664978800031"
+          ],
+          "cmf_name": "l2_3f2_m13_ext2",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0101,
+          "empirical_error_final": "[0.000000000000000000007945270134919446586544119029935948060052997511908455710111267833934556839738202302413, 0.000000000000000000007945270134919446586544119029935948060052997511908455710111267833934556839738202302413]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "l2_3f2_m13_ext_10011",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 3.469757977924906,
+          "raw_lcm_slope": 3.3272563389952494,
+          "reduced_c2_slope": 1.5651647375582485,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -105.55955117798938,
+          "s_lcm_slope": 4.460938889321263,
+          "sigma_iv": [
+            "6.94584553910926368",
+            "6.94584553910926368"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-5.55955117798937306",
+            "-5.55955117798937306"
+          ],
+          "v2_slope": 0.12232009068704916,
+          "v3_slope": 0.0,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-0.287682072451780927",
+            "-0.287682072451780927"
+          ],
+          "c1_growth_iv": [
+            "0.575364144903561855",
+            "0.575364144903561855"
+          ],
+          "cmf_name": "l2_3f2_34_ext2",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0166,
+          "empirical_error_final": "[0.0000007069084708868094873399911400745861951830811726418784064533774365295283537627560449106, 0.0000007069084708868094873399911400745861951830811726418784064533774365295283537627560449106]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "l2_3f2_34_ext_11011",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 5.596219079216198,
+          "raw_lcm_slope": 5.366384492576052,
+          "reduced_c2_slope": 3.7524553709849244,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -105.88390115166798,
+          "s_lcm_slope": 5.596219079216198,
+          "sigma_iv": [
+            "6.17158322411975951",
+            "6.17158322411975951"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-5.88390115166797858",
+            "-5.88390115166797858"
+          ],
+          "v2_slope": 0.06116004534352458,
+          "v3_slope": 2.1002881989243276,
+          "x0": [
+            "1",
+            "1",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-1.09861228866810969",
+            "-1.09861228866810969"
+          ],
+          "c1_growth_iv": [
+            "2.19722457733621938",
+            "2.19722457733621938"
+          ],
+          "cmf_name": "l2_3f2_m13_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0116,
+          "empirical_error_final": "[0.000000000000000000002628444202083072462102773661724142369066352134038115201474075169435130197779131161015, 0.000000000000000000002628444202083072462102773661724142369066352134038115201474075169435130197779131161015]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "L(2, chi_-3)_l2_3f2_m13_ext2_d1_3",
+          "parent_id": "l2_3f2_m13_ext_10011",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 4.821019598935913,
+          "raw_lcm_slope": 4.623022159768347,
+          "reduced_c2_slope": 1.3946545399723504,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -105.91963188760403,
+          "s_lcm_slope": 4.821019598935913,
+          "sigma_iv": [
+            "7.01824417627213241",
+            "7.01824417627213241"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-5.91963188760402272",
+            "-5.91963188760402272"
+          ],
+          "v2_slope": 1.4474544064634152,
+          "v3_slope": 0.0,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-1.09861228866810969",
+            "-1.09861228866810969"
+          ],
+          "c1_growth_iv": [
+            "2.19722457733621938",
+            "2.19722457733621938"
+          ],
+          "cmf_name": "l2_3f2_m13_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0116,
+          "empirical_error_final": "[0.000000000000000000002628444202083072462102773661724142369066352134038115201474075169435130197779131161015, 0.000000000000000000002628444202083072462102773661724142369066352134038115201474075169435130197779131161015]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "L(2, chi_-3)_l2_3f2_m13_ext2_d1_4",
+          "parent_id": "l2_3f2_m13_ext_10011",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 4.821019598935913,
+          "raw_lcm_slope": 4.623022159768347,
+          "reduced_c2_slope": 1.3946545399723504,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -105.91963188760403,
+          "s_lcm_slope": 4.821019598935913,
+          "sigma_iv": [
+            "7.01824417627213241",
+            "7.01824417627213241"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-5.91963188760402272",
+            "-5.91963188760402272"
+          ],
+          "v2_slope": 1.4474544064634152,
+          "v3_slope": 0.0,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-0.287682072451780927",
+            "-0.287682072451780927"
+          ],
+          "c1_growth_iv": [
+            "0.575364144903561855",
+            "0.575364144903561855"
+          ],
+          "cmf_name": "l2_3f2_34_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0119,
+          "empirical_error_final": "[0.00000005187059352401375483720396733346952379481736158094935912606683222137128054672947486275, 0.00000005187059352401375483720396733346952379481736158094935912606683222137128054672947486275]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "L(2, chi_-3)_l2_3f2_34_ext2_d1_16",
+          "parent_id": "l2_3f2_34_ext_01121",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 6.712887556616472,
+          "raw_lcm_slope": 6.437191820817505,
+          "reduced_c2_slope": 3.4286470970474925,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -107.00056962906825,
+          "s_lcm_slope": 6.712887556616472,
+          "sigma_iv": [
+            "7.28825170152003415",
+            "7.28825170152003415"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-7.00056962906825322",
+            "-7.00056962906825322"
+          ],
+          "v2_slope": 0.0,
+          "v3_slope": 2.1972245773362196,
+          "x0": [
+            "1",
+            "1",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-2.19722457733621938",
+            "-2.19722457733621938"
+          ],
+          "c1_growth_iv": [
+            "4.8311403711858528",
+            "4.8311403711858528"
+          ],
+          "cmf_name": "l2_3f2_m13_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0182,
+          "empirical_error_final": "[3.503928955865619338713060361710128848849206871100075061158132759558046529760027361238e-47, 3.503928955865619338713060361710128848849206871100075061158132759558046529760027361238e-47]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "L(2, chi_-3)_l2_3f2_m13_ext2_d1_27",
+          "parent_id": "l2_3f2_m13_ext_11122",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 4.815159661883022,
+          "raw_lcm_slope": 4.617402888098856,
+          "reduced_c2_slope": 1.3340529273437856,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -107.01238423921924,
+          "s_lcm_slope": 4.815159661883022,
+          "sigma_iv": [
+            "9.64630003306887449",
+            "9.64630003306887449"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-7.01238423921924107",
+            "-7.01238423921924107"
+          ],
+          "v2_slope": 1.4474544064634152,
+          "v3_slope": 0.0,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-2.77258872223978124",
+            "-2.77258872223978124"
+          ],
+          "c1_growth_iv": [
+            "5.25749537202778155",
+            "5.25749537202778155"
+          ],
+          "cmf_name": "l2_3f2_m13_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0129,
+          "empirical_error_final": "[1.168359126335669578612101221558529992765911072776948531197008797458861259415693202129e-39, 1.168359126335669578612101221558529992765911072776948531197008797458861259415693202129e-39]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "L(2, chi_-3)_l2_3f2_m13_ext2_d1_8",
+          "parent_id": "l2_3f2_m13_ext_10011",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 3.3737789908193045,
+          "raw_lcm_slope": 3.23521917234294,
+          "reduced_c2_slope": 1.1665290601297098,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -107.31954159255937,
+          "s_lcm_slope": 4.546952870319591,
+          "sigma_iv": [
+            "9.80444824234737227",
+            "9.80444824234737227"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-7.31954159255937196",
+            "-7.31954159255937196"
+          ],
+          "v2_slope": 0.02038668178117486,
+          "v3_slope": 0.0,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-1.38629436111989062",
+            "-1.38629436111989062"
+          ],
+          "c1_growth_iv": [
+            "2.77258872223978124",
+            "2.77258872223978124"
+          ],
+          "cmf_name": "l2_3f2_m13_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0087,
+          "empirical_error_final": "[0.00000000000000000000009169352273902947583812174939206955583746602186780510900339670744042118441644711466922, 0.00000000000000000000009169352273902947583812174939206955583746602186780510900339670744042118441644711466922]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "L(2, chi_-3)_l2_3f2_m13_ext2_d1_1",
+          "parent_id": "l2_3f2_m13_ext_10011",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 4.522647012553112,
+          "raw_lcm_slope": 4.336903621893177,
+          "reduced_c2_slope": 2.089328651694142,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -107.4027637755378,
+          "s_lcm_slope": 6.0164694144179105,
+          "sigma_iv": [
+            "8.78905813665769174",
+            "8.78905813665769174"
+          ],
+          "target_constant": "L(2, chi_-3)",
+          "tau_iv": [
+            "-7.40276377553780112",
+            "-7.40276377553780112"
+          ],
+          "v2_slope": 0.0,
+          "v3_slope": 0.09693637841189204,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        }
+      ]
+    },
+    "catalan_G": {
+      "beam_pruned_count": 13,
+      "beam_total_evaluated": 48,
+      "beats_2026_baseline": false,
+      "best_finite_mu": null,
+      "dated_2026_baseline": 270.0,
+      "parity_well_poised_forms": [
+        {
+          "N": 6,
+          "finite_n_mu": null,
+          "logB_per_N": 4.919597597304738,
+          "log_err_per_N": 1.2561910162216363,
+          "m": 5,
+          "pure_2term_collapsed": true,
+          "v2_per_N": 0.11552453009332421
+        },
+        {
+          "N": 8,
+          "finite_n_mu": null,
+          "logB_per_N": 5.50075344322372,
+          "log_err_per_N": 1.7612686152106882,
+          "m": 7,
+          "pure_2term_collapsed": true,
+          "v2_per_N": 0.08664339756999316
+        },
+        {
+          "N": 8,
+          "finite_n_mu": null,
+          "logB_per_N": 5.401318911257307,
+          "log_err_per_N": 1.4831970818689948,
+          "m": 8,
+          "pure_2term_collapsed": true,
+          "v2_per_N": 0.08664339756999316
+        }
+      ],
+      "prime2_obstruction_confirmed": true,
+      "target": "catalan_G",
+      "top_ranked": [
+        {
+          "c0_decay_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "c1_growth_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "cmf_name": "catalan_2d_aligned__bal",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.002,
+          "empirical_error_final": "[4.762299654184646917069251800506572944665959081423618252979516172850224278402467794545e-84, 4.762299654184646917069251800506572944665959081423618252979516172850224278402467794545e-84]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "g_2d_11",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 7.761145627882981,
+          "raw_lcm_slope": 7.026660076676345,
+          "reduced_c2_slope": 7.006617448751678,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -105.35508650258497,
+          "s_lcm_slope": 7.761145627882981,
+          "sigma_iv": [
+            "10.1672047531809984",
+            "10.1672047531809984"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-5.35508650258496389",
+            "-5.35508650258496389"
+          ],
+          "v2_slope": 5.389219328853574,
+          "v3_slope": 0.16479184330021646,
+          "x0": [
+            "1",
+            "1/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-3.43253965031585836e-78",
+            "3.43148543052153531e-78"
+          ],
+          "c1_growth_iv": [
+            "1.76274717403908605",
+            "1.76274717403908605"
+          ],
+          "cmf_name": "catalan_3f2_neg1_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0158,
+          "empirical_error_final": "[4.324332528406736296624102864983324840830574996298223398438405754666223425432655139369e-38, 4.324332528406736296624102864983324840830574996298223398438405754666223425432655139369e-38]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "catalan_G_catalan_3f2_neg1_ext2_d1_7",
+          "parent_id": "g_3f2_ext_11122",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 5.85645900773146,
+          "raw_lcm_slope": 5.302225814765844,
+          "reduced_c2_slope": 4.892841450477619,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -105.85645900773146,
+          "s_lcm_slope": 5.85645900773146,
+          "sigma_iv": [
+            "7.61920618177054605",
+            "7.61920618177054605"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-5.85645900773146",
+            "-5.85645900773146"
+          ],
+          "v2_slope": 2.0967702211938346,
+          "v3_slope": 0.08239592165010823,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "1.14192184516183616",
+            "1.14192184516183616"
+          ],
+          "c1_growth_iv": [
+            "3.67013805144356293",
+            "3.67013805144356293"
+          ],
+          "cmf_name": "catalan_3f2_neg1_ext2",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0198,
+          "empirical_error_final": "[1.07598009000837132406586490695621259036848161284465466666247983775252434337423069515e-86, 1.07598009000837132406586490695621259036848161284465466666247983775252434337423069515e-86]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "g_3f2_ext_11122",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 7.745068759618643,
+          "raw_lcm_slope": 7.012104662590934,
+          "reduced_c2_slope": 5.35609724146619,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -106.70640233265648,
+          "s_lcm_slope": 7.848324177818319,
+          "sigma_iv": [
+            "11.518462229261882",
+            "11.518462229261882"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-6.70640233265648288",
+            "-6.70640233265648288"
+          ],
+          "v2_slope": 1.4036230406338892,
+          "v3_slope": 0.21972245773362195,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "-3.43253965031585836e-78",
+            "3.43148543052153531e-78"
+          ],
+          "c1_growth_iv": [
+            "1.76274717403908605",
+            "1.76274717403908605"
+          ],
+          "cmf_name": "catalan_3f2_neg1_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0166,
+          "empirical_error_final": "[4.324332528406736296624102864983324840830574996298223398438405754666223425432655139369e-38, 4.324332528406736296624102864983324840830574996298223398438405754666223425432655139369e-38]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "catalan_G_catalan_3f2_neg1_ext2_d1_9",
+          "parent_id": "g_3f2_ext_11122",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 6.972529695600386,
+          "raw_lcm_slope": 6.31267578197467,
+          "reduced_c2_slope": 4.896641795521149,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -106.97252969560039,
+          "s_lcm_slope": 6.972529695600386,
+          "sigma_iv": [
+            "8.73527686963947199",
+            "8.73527686963947199"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-6.97252969560038593",
+            "-6.97252969560038593"
+          ],
+          "v2_slope": 2.0967702211938346,
+          "v3_slope": 0.13732653608351372,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "1.02632782585005395",
+            "1.02632782585005395"
+          ],
+          "c1_growth_iv": [
+            "4.82524437393988913",
+            "4.82524437393988913"
+          ],
+          "cmf_name": "catalan_3f2_neg1_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            1,
+            1,
+            2,
+            3
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0218,
+          "empirical_error_final": "[5.837392018617615771246301037383359621301682799684746627380404257651589199833572196047e-104, 5.837392018617615771246301037383359621301682799684746627380404257651589199833572196047e-104]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "catalan_G_catalan_3f2_neg1_ext2_d1_10",
+          "parent_id": "g_3f2_ext_11122",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 7.328497865489805,
+          "raw_lcm_slope": 6.63495646679308,
+          "reduced_c2_slope": 5.739732152443984,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -107.36809311560134,
+          "s_lcm_slope": 8.39442094145139,
+          "sigma_iv": [
+            "13.2196653153912791",
+            "13.2196653153912791"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-7.368093115601336",
+            "-7.368093115601336"
+          ],
+          "v2_slope": 0.7104758600739439,
+          "v3_slope": 0.13732653608351372,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "3.14904153515897667",
+            "3.14904153515897667"
+          ],
+          "c1_growth_iv": [
+            "0.376452812919195432",
+            "0.376452812919195432"
+          ],
+          "cmf_name": "catalan_3f2_neg1_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            2,
+            1,
+            1,
+            2,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0219,
+          "empirical_error_final": "[8.373703276306199341135249336790177995982382865733770593166812847297118004790573657469e-63, 8.373703276306199341135249336790177995982382865733770593166812847297118004790573657469e-63]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "catalan_G_catalan_3f2_neg1_ext2_d1_2",
+          "parent_id": "g_3f2_ext_11122",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 10.76857116610055,
+          "raw_lcm_slope": 9.749474204406416,
+          "reduced_c2_slope": 8.372073982594303,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -107.61952963094157,
+          "s_lcm_slope": 10.76857116610055,
+          "sigma_iv": [
+            "11.1450239790197453",
+            "11.1450239790197453"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-7.6195296309415732",
+            "-7.6195296309415732"
+          ],
+          "v2_slope": 4.17621176287367,
+          "v3_slope": 0.16479184330021646,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "2.3914312128902098",
+            "2.3914312128902098"
+          ],
+          "c1_growth_iv": [
+            "3.77772557401010042",
+            "3.77772557401010042"
+          ],
+          "cmf_name": "catalan_2d_aligned__bal",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            2,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0024,
+          "empirical_error_final": "[2.021922472664295636297337987340070345554812364165299179037571966208363485610649097966e-107, 2.021922472664295636297337987340070345554812364165299179037571966208363485610649097966e-107]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "catalan_G_catalan_2d_aligned__bal_d1_2",
+          "parent_id": "g_2d_11",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 10.02761165965896,
+          "raw_lcm_slope": 9.078636311139478,
+          "reduced_c2_slope": 8.988833331834819,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -107.63618044676875,
+          "s_lcm_slope": 10.02761165965896,
+          "sigma_iv": [
+            "13.805337233669061",
+            "13.805337233669061"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-7.63618044676875082",
+            "-7.63618044676875082"
+          ],
+          "v2_slope": 7.4686608705334105,
+          "v3_slope": 0.13732653608351372,
+          "x0": [
+            "1",
+            "1/2"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "0.693147180559945309",
+            "0.693147180559945309"
+          ],
+          "c1_growth_iv": [
+            "0.693147180559945309",
+            "0.693147180559945309"
+          ],
+          "cmf_name": "catalan_3f2_neg1_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0141,
+          "empirical_error_final": "[6.757045124506452698366963675720560042183629664366759935758940115708690708783756796103e-31, 6.757045124506452698366963675720560042183629664366759935758940115708690708783756796103e-31]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "catalan_G_catalan_3f2_neg1_ext2_d1_17",
+          "parent_id": "g_3f2_ext_01122",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 6.997859008331033,
+          "raw_lcm_slope": 6.335608024077521,
+          "reduced_c2_slope": 5.243518118173796,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -108.13869232694674,
+          "s_lcm_slope": 8.831839507506691,
+          "sigma_iv": [
+            "9.52498668806663664",
+            "9.52498668806663664"
+          ],
+          "target_constant": "catalan_G",
+          "tau_iv": [
+            "-8.13869232694674602",
+            "-8.13869232694674602"
+          ],
+          "v2_slope": 0.06931471805599453,
+          "v3_slope": 0.19225715051691922,
+          "x0": [
+            "1",
+            "1/2",
+            "1/2",
+            "5/2",
+            "5/2"
+          ]
+        }
+      ]
+    },
+    "zeta(2)": {
+      "apery_benchmark": {
+        "c0_decay_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c1_growth_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "cmf_name": "apery_zeta2_1d",
+        "coboundary_label": "identity",
+        "depth": 0,
+        "direction": [
+          1
+        ],
+        "dual_roots_agreed": true,
+        "elapsed_seconds": 0.0016,
+        "empirical_error_final": "[1.131763131187703036591926700888377573821414342588470288424724089057199682773819117973e-104, 1.131763131187703036591926700888377573821414342588470288424724089057199682773819117973e-104]",
+        "mu_hat_iv": [
+          "11.8507821910523427",
+          "11.8507821910523427"
+        ],
+        "mu_hat_upper": 11.850782191052343,
+        "node_id": "apery_zeta2_1d",
+        "parent_id": null,
+        "passed_gate": true,
+        "path_independence_verified": true,
+        "pnt_lcm_slope": 1.9674764973682757,
+        "raw_lcm_slope": 1.9472264734480527,
+        "reduced_c2_slope": 1.9289900469407923,
+        "reduced_mu_hat_upper": 10.086837460030829,
+        "rejection_reason": null,
+        "reward": -7.139649575299348,
+        "s_lcm_slope": 2.0,
+        "sigma_iv": [
+          "4.40605912529801724",
+          "4.40605912529801724"
+        ],
+        "target_constant": "zeta(2)",
+        "tau_iv": [
+          "0.406059125298017237",
+          "0.406059125298017237"
+        ],
+        "v2_slope": 0.13862943611198905,
+        "v3_slope": 0.13183347464017317,
+        "x0": [
+          "1"
+        ]
+      },
+      "beam_pruned_count": 2,
+      "beam_total_evaluated": 37,
+      "beats_2026_baseline": false,
+      "beukers_5d": {
+        "c0_decay_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "c1_growth_iv": [
+          "2.40605912529801724",
+          "2.40605912529801724"
+        ],
+        "cmf_name": "beukers_rv96_5d__bal",
+        "coboundary_label": "identity",
+        "depth": 0,
+        "direction": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "dual_roots_agreed": true,
+        "elapsed_seconds": 0.0096,
+        "empirical_error_final": "[2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106, 2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106]",
+        "mu_hat_iv": [
+          "11.8507821910523427",
+          "11.8507821910523427"
+        ],
+        "mu_hat_upper": 11.850782191052343,
+        "node_id": "z2_beukers_5d_11122",
+        "parent_id": null,
+        "passed_gate": true,
+        "path_independence_verified": true,
+        "pnt_lcm_slope": 2.0,
+        "raw_lcm_slope": 1.9794152316967348,
+        "reduced_c2_slope": 1.9612458597960765,
+        "reduced_mu_hat_upper": 10.818288535450709,
+        "rejection_reason": null,
+        "reward": -7.139649575299348,
+        "s_lcm_slope": 2.0,
+        "sigma_iv": [
+          "4.40605912529801724",
+          "4.40605912529801724"
+        ],
+        "target_constant": "zeta(2)",
+        "tau_iv": [
+          "0.406059125298017237",
+          "0.406059125298017237"
+        ],
+        "v2_slope": 0.13862943611198905,
+        "v3_slope": 0.13183347464017317,
+        "x0": [
+          "1",
+          "1",
+          "1",
+          "3",
+          "3"
+        ]
+      },
+      "dated_2026_baseline": 4.62675,
+      "rv96_5d_cocycle": {
+        "c0_decay_iv": [
+          "31.2717885712077333",
+          "31.2717885712077333"
+        ],
+        "c1_growth_iv": [
+          "30.4182818922547983",
+          "30.4182818922547983"
+        ],
+        "cmf_name": "beukers_rv96_5d__bal",
+        "coboundary_label": "identity",
+        "depth": 0,
+        "direction": [
+          13,
+          12,
+          14,
+          24,
+          28
+        ],
+        "dual_roots_agreed": true,
+        "elapsed_seconds": 0.182,
+        "empirical_error_final": "[1.767597769567024260695536493254728695146860821428762260242715003222216564332676873061e-1341, 1.767597769567024260695536493254728695146860821428762260242715003222216564332676873061e-1341]",
+        "mu_hat_iv": null,
+        "mu_hat_upper": null,
+        "node_id": "z2_rv96_5d_13_12_14_24_28",
+        "parent_id": null,
+        "passed_gate": true,
+        "path_independence_verified": true,
+        "pnt_lcm_slope": 31.06598547270828,
+        "raw_lcm_slope": 30.746242416174127,
+        "reduced_c2_slope": 20.00355225670166,
+        "reduced_mu_hat_upper": 5.474687319438475,
+        "rejection_reason": null,
+        "reward": -110.69837506997479,
+        "s_lcm_slope": 41.98842952454082,
+        "sigma_iv": [
+          "72.406711416795618",
+          "72.406711416795618"
+        ],
+        "target_constant": "zeta(2)",
+        "tau_iv": [
+          "-10.7166409533330864",
+          "-10.7166409533330864"
+        ],
+        "v2_slope": 0.2218070977791825,
+        "v3_slope": 0.19775021196025974,
+        "x0": [
+          "1",
+          "1",
+          "1",
+          "3",
+          "3"
+        ]
+      },
+      "rv96_certified_integral": {
+        "c0_iv": [
+          "31.2717885712077333",
+          "31.2717885712077333"
+        ],
+        "c1_iv": [
+          "30.4182818922547983",
+          "30.4182818922547983"
+        ],
+        "c2_iv": [
+          "19.9342915971283422",
+          "19.9342915971283422"
+        ],
+        "mu_iv": [
+          "5.44124250745141106",
+          "5.44124250745141106"
+        ],
+        "mu_upper": 5.441242507451411,
+        "parameters": [
+          12,
+          12,
+          14,
+          14,
+          13
+        ]
+      },
+      "target": "zeta(2)",
+      "top_ranked": [
+        {
+          "c0_decay_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "c1_growth_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "cmf_name": "apery_zeta2_1d",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0016,
+          "empirical_error_final": "[1.131763131187703036591926700888377573821414342588470288424724089057199682773819117973e-104, 1.131763131187703036591926700888377573821414342588470288424724089057199682773819117973e-104]",
+          "mu_hat_iv": [
+            "11.8507821910523427",
+            "11.8507821910523427"
+          ],
+          "mu_hat_upper": 11.850782191052343,
+          "node_id": "apery_zeta2_1d",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 1.9674764973682757,
+          "raw_lcm_slope": 1.9472264734480527,
+          "reduced_c2_slope": 1.9289900469407923,
+          "reduced_mu_hat_upper": 10.086837460030829,
+          "rejection_reason": null,
+          "reward": -7.139649575299348,
+          "s_lcm_slope": 2.0,
+          "sigma_iv": [
+            "4.40605912529801724",
+            "4.40605912529801724"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "0.406059125298017237",
+            "0.406059125298017237"
+          ],
+          "v2_slope": 0.13862943611198905,
+          "v3_slope": 0.13183347464017317,
+          "x0": [
+            "1"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "c1_growth_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "cmf_name": "beukers_rv96_5d__bal",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0096,
+          "empirical_error_final": "[2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106, 2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106]",
+          "mu_hat_iv": [
+            "11.8507821910523427",
+            "11.8507821910523427"
+          ],
+          "mu_hat_upper": 11.850782191052343,
+          "node_id": "z2_beukers_5d_11122",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 2.0,
+          "raw_lcm_slope": 1.9794152316967348,
+          "reduced_c2_slope": 1.9612458597960765,
+          "reduced_mu_hat_upper": 10.818288535450709,
+          "rejection_reason": null,
+          "reward": -7.139649575299348,
+          "s_lcm_slope": 2.0,
+          "sigma_iv": [
+            "4.40605912529801724",
+            "4.40605912529801724"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "0.406059125298017237",
+            "0.406059125298017237"
+          ],
+          "v2_slope": 0.13862943611198905,
+          "v3_slope": 0.13183347464017317,
+          "x0": [
+            "1",
+            "1",
+            "1",
+            "3",
+            "3"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "c1_growth_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "cmf_name": "beukers_rv96_proj3d",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0047,
+          "empirical_error_final": "[2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106, 2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106]",
+          "mu_hat_iv": [
+            "11.8507821910523427",
+            "11.8507821910523427"
+          ],
+          "mu_hat_upper": 11.850782191052343,
+          "node_id": "z2_proj3d_beukers",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 2.0,
+          "raw_lcm_slope": 1.9794152316967348,
+          "reduced_c2_slope": 1.9612458597960765,
+          "reduced_mu_hat_upper": 10.818288535450709,
+          "rejection_reason": null,
+          "reward": -7.139649575299348,
+          "s_lcm_slope": 2.0,
+          "sigma_iv": [
+            "4.40605912529801724",
+            "4.40605912529801724"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "0.406059125298017237",
+            "0.406059125298017237"
+          ],
+          "v2_slope": 0.13862943611198905,
+          "v3_slope": 0.13183347464017317,
+          "x0": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "c1_growth_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "cmf_name": "beukers_rv96_proj3d",
+          "coboundary_label": "diag_x0_p1",
+          "depth": 1,
+          "direction": [
+            1,
+            0,
+            0
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0045,
+          "empirical_error_final": "[2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106, 2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106]",
+          "mu_hat_iv": [
+            "11.8507821910523427",
+            "11.8507821910523427"
+          ],
+          "mu_hat_upper": 11.850782191052343,
+          "node_id": "zeta(2)_beukers_rv96_proj3d_diag_x0_p1_d1_4",
+          "parent_id": "z2_proj3d_beukers",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 2.0,
+          "raw_lcm_slope": 1.9794152316967348,
+          "reduced_c2_slope": 1.9612458597960765,
+          "reduced_mu_hat_upper": 10.818288535450709,
+          "rejection_reason": null,
+          "reward": -7.139649575299348,
+          "s_lcm_slope": 2.0,
+          "sigma_iv": [
+            "4.40605912529801724",
+            "4.40605912529801724"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "0.406059125298017237",
+            "0.406059125298017237"
+          ],
+          "v2_slope": 0.13862943611198905,
+          "v3_slope": 0.13183347464017317,
+          "x0": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "c1_growth_iv": [
+            "2.40605912529801724",
+            "2.40605912529801724"
+          ],
+          "cmf_name": "beukers_rv96_proj3d",
+          "coboundary_label": "identity",
+          "depth": 2,
+          "direction": [
+            0,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0042,
+          "empirical_error_final": "[2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106, 2.473192409604474970877239595403878432825894728507056990808583251324565477773805140718e-106]",
+          "mu_hat_iv": [
+            "11.8507821910523427",
+            "11.8507821910523427"
+          ],
+          "mu_hat_upper": 11.850782191052343,
+          "node_id": "zeta(2)_beukers_rv96_proj3d_d2_33",
+          "parent_id": "zeta(2)_beukers_rv96_proj3d_d1_6",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 2.0,
+          "raw_lcm_slope": 1.9794152316967348,
+          "reduced_c2_slope": 1.9612458597960765,
+          "reduced_mu_hat_upper": 10.818288535450709,
+          "rejection_reason": null,
+          "reward": -7.139649575299348,
+          "s_lcm_slope": 2.0,
+          "sigma_iv": [
+            "4.40605912529801724",
+            "4.40605912529801724"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "0.406059125298017237",
+            "0.406059125298017237"
+          ],
+          "v2_slope": 0.13862943611198905,
+          "v3_slope": 0.13183347464017317,
+          "x0": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "c1_growth_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "cmf_name": "beukers_rv96_proj3d",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0099,
+          "empirical_error_final": "[7.865222673351365969722209344789085873061355742318714132062228524457839514954430783712e-211, 7.865222673351365969722209344789085873061355742318714132062228524457839514954430783712e-211]",
+          "mu_hat_iv": [
+            "63.6878825004226364",
+            "63.6878825004226364"
+          ],
+          "mu_hat_upper": 63.68788250042263,
+          "node_id": "zeta(2)_beukers_rv96_proj3d_d1_6",
+          "parent_id": "z2_proj3d_211",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 3.951249861921365,
+          "raw_lcm_slope": 3.910582080463385,
+          "reduced_c2_slope": 4.166195348111185,
+          "reduced_mu_hat_upper": 14.899977170909848,
+          "rejection_reason": null,
+          "reward": -59.04543092642238,
+          "s_lcm_slope": 4.661002588976602,
+          "sigma_iv": [
+            "9.47312083957263605",
+            "9.47312083957263605"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "0.151115661619432896",
+            "0.151115661619432896"
+          ],
+          "v2_slope": 0.15249237972318797,
+          "v3_slope": 0.15380572041353535,
+          "x0": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "c1_growth_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "cmf_name": "beukers_rv96_proj3d",
+          "coboundary_label": "diag_x0_p1",
+          "depth": 2,
+          "direction": [
+            1,
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0097,
+          "empirical_error_final": "[7.865222673351365969722209344789085873061355742318714132062228524457839514954430783712e-211, 7.865222673351365969722209344789085873061355742318714132062228524457839514954430783712e-211]",
+          "mu_hat_iv": [
+            "63.6878825004226364",
+            "63.6878825004226364"
+          ],
+          "mu_hat_upper": 63.68788250042263,
+          "node_id": "zeta(2)_beukers_rv96_proj3d_diag_x0_p1_d2_39",
+          "parent_id": "zeta(2)_beukers_rv96_proj3d_d1_6",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 3.951249861921365,
+          "raw_lcm_slope": 3.910582080463385,
+          "reduced_c2_slope": 4.166195348111185,
+          "reduced_mu_hat_upper": 14.899977170909848,
+          "rejection_reason": null,
+          "reward": -59.04543092642238,
+          "s_lcm_slope": 4.661002588976602,
+          "sigma_iv": [
+            "9.47312083957263605",
+            "9.47312083957263605"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "0.151115661619432896",
+            "0.151115661619432896"
+          ],
+          "v2_slope": 0.15249237972318797,
+          "v3_slope": 0.15380572041353535,
+          "x0": [
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "6.66742561903165269",
+            "6.66742561903165269"
+          ],
+          "c1_growth_iv": [
+            "6.32762754544085775",
+            "6.32762754544085775"
+          ],
+          "cmf_name": "beukers_rv96_proj3d",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            2,
+            1,
+            0
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.012,
+          "empirical_error_final": "[4.67690332607815549609678461753720347055769709539216068820104115194087118924586454851e-284, 4.67690332607815549609678461753720347055769709539216068820104115194087118924586454851e-284]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "zeta(2)_beukers_rv96_proj3d_d1_10",
+          "parent_id": "z2_proj3d_211",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 6.117500606885381,
+          "raw_lcm_slope": 6.054536940591471,
+          "reduced_c2_slope": 5.8490809253150475,
+          "reduced_mu_hat_upper": 15.879681586806665,
+          "rejection_reason": null,
+          "reward": -100.20255557810417,
+          "s_lcm_slope": 6.876278552624543,
+          "sigma_iv": [
+            "13.2039060980654004",
+            "13.2039060980654004"
+          ],
+          "target_constant": "zeta(2)",
+          "tau_iv": [
+            "-0.208852933592889993",
+            "-0.208852933592889993"
+          ],
+          "v2_slope": 0.13862943611198905,
+          "v3_slope": 0.17577796618689756,
+          "x0": [
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "zeta(3)": {
+      "apery_benchmark": {
+        "c0_decay_iv": [
+          "3.5254943480781721",
+          "3.5254943480781721"
+        ],
+        "c1_growth_iv": [
+          "3.5254943480781721",
+          "3.5254943480781721"
+        ],
+        "cmf_name": "apery_zeta3_1d",
+        "coboundary_label": "identity",
+        "depth": 0,
+        "direction": [
+          1
+        ],
+        "dual_roots_agreed": true,
+        "elapsed_seconds": 0.0014,
+        "empirical_error_final": "[5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138, 5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138]",
+        "mu_hat_iv": [
+          "13.4178202333537658",
+          "13.4178202333537658"
+        ],
+        "mu_hat_upper": 13.417820233353766,
+        "node_id": "apery_zeta3_1d",
+        "parent_id": null,
+        "passed_gate": true,
+        "path_independence_verified": true,
+        "pnt_lcm_slope": 2.958988619083894,
+        "raw_lcm_slope": 2.8728046590162433,
+        "reduced_c2_slope": 3.296298119417831,
+        "reduced_mu_hat_upper": 30.76398218840508,
+        "rejection_reason": null,
+        "reward": -7.923592479768708,
+        "s_lcm_slope": 3.0,
+        "sigma_iv": [
+          "6.5254943480781721",
+          "6.5254943480781721"
+        ],
+        "target_constant": "zeta(3)",
+        "tau_iv": [
+          "0.525494348078172101",
+          "0.525494348078172101"
+        ],
+        "v2_slope": 0.21564578950753852,
+        "v3_slope": 0.19530885131877507,
+        "x0": [
+          "1"
+        ]
+      },
+      "beam_pruned_count": 24,
+      "beam_total_evaluated": 51,
+      "beats_2026_baseline": false,
+      "dated_2026_baseline": 5.4197,
+      "rv01_certified_integral": {
+        "c0_iv": [
+          "47.1547207963856439",
+          "47.1547207963856439"
+        ],
+        "c1_iv": [
+          "48.469409645013074",
+          "48.469409645013074"
+        ],
+        "c2_iv": [
+          "29.812314696470831",
+          "29.812314696470831"
+        ],
+        "mu_iv": [
+          "5.51389062685300801",
+          "5.51389062685300801"
+        ],
+        "mu_upper": 5.513890626853008,
+        "parameters": [
+          16,
+          17,
+          19,
+          15,
+          12,
+          11,
+          9,
+          13
+        ]
+      },
+      "target": "zeta(3)",
+      "top_ranked": [
+        {
+          "c0_decay_iv": [
+            "3.5254943480781721",
+            "3.5254943480781721"
+          ],
+          "c1_growth_iv": [
+            "3.5254943480781721",
+            "3.5254943480781721"
+          ],
+          "cmf_name": "apery_zeta3_1d",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0014,
+          "empirical_error_final": "[5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138, 5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138]",
+          "mu_hat_iv": [
+            "13.4178202333537658",
+            "13.4178202333537658"
+          ],
+          "mu_hat_upper": 13.417820233353766,
+          "node_id": "apery_zeta3_1d",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 2.958988619083894,
+          "raw_lcm_slope": 2.8728046590162433,
+          "reduced_c2_slope": 3.296298119417831,
+          "reduced_mu_hat_upper": 30.76398218840508,
+          "rejection_reason": null,
+          "reward": -7.923592479768708,
+          "s_lcm_slope": 3.0,
+          "sigma_iv": [
+            "6.5254943480781721",
+            "6.5254943480781721"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "0.525494348078172101",
+            "0.525494348078172101"
+          ],
+          "v2_slope": 0.21564578950753852,
+          "v3_slope": 0.19530885131877507,
+          "x0": [
+            "1"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "3.5254943480781721",
+            "3.5254943480781721"
+          ],
+          "c1_growth_iv": [
+            "3.5254943480781721",
+            "3.5254943480781721"
+          ],
+          "cmf_name": "z3_2d_deg0__bal",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0018,
+          "empirical_error_final": "[5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138, 5.712587863717391524719816790629488796023303326973714489052436797025557255358105971778e-138]",
+          "mu_hat_iv": [
+            "13.4178202333537658",
+            "13.4178202333537658"
+          ],
+          "mu_hat_upper": 13.417820233353766,
+          "node_id": "z3_2d_11",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 2.958988619083894,
+          "raw_lcm_slope": 2.8728046590162433,
+          "reduced_c2_slope": 3.296298119417831,
+          "reduced_mu_hat_upper": 30.76398218840508,
+          "rejection_reason": null,
+          "reward": -7.923592479768708,
+          "s_lcm_slope": 3.0,
+          "sigma_iv": [
+            "6.5254943480781721",
+            "6.5254943480781721"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "0.525494348078172101",
+            "0.525494348078172101"
+          ],
+          "v2_slope": 0.21564578950753852,
+          "v3_slope": 0.19530885131877507,
+          "x0": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "8.52992357265093734",
+            "8.52992357265093734"
+          ],
+          "c1_growth_iv": [
+            "8.52992357265093734",
+            "8.52992357265093734"
+          ],
+          "cmf_name": "z3_2d_deg0__bal",
+          "coboundary_label": "identity",
+          "depth": 2,
+          "direction": [
+            2,
+            3
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0044,
+          "empirical_error_final": "[1.274770385322333989981215269190835750098009229722536779478274046436177872800841039494e-333, 1.274770385322333989981215269190835750098009229722536779478274046436177872800841039494e-333]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "zeta(3)_z3_2d_deg0__bal_d2_20",
+          "parent_id": "zeta(3)_z3_2d_deg0__bal_d1_10",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 9.05071863344877,
+          "raw_lcm_slope": 8.787106003018923,
+          "reduced_c2_slope": 9.272655975419775,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -101.9478926241852,
+          "s_lcm_slope": 10.477816196836137,
+          "sigma_iv": [
+            "19.0077397694870748",
+            "19.0077397694870748"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "-1.94789262418520007",
+            "-1.94789262418520007"
+          ],
+          "v2_slope": 0.3234686842613078,
+          "v3_slope": 0.2929632769781626,
+          "x0": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "8.52992357265093734",
+            "8.52992357265093734"
+          ],
+          "c1_growth_iv": [
+            "8.52992357265093734",
+            "8.52992357265093734"
+          ],
+          "cmf_name": "z3_2d_deg0__bal",
+          "coboundary_label": "identity",
+          "depth": 2,
+          "direction": [
+            3,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0043,
+          "empirical_error_final": "[1.274770385322333989981215269190835750098009229722536779478274046436177872800841039494e-333, 1.274770385322333989981215269190835750098009229722536779478274046436177872800841039494e-333]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "zeta(3)_z3_2d_deg0__bal_d2_28",
+          "parent_id": "zeta(3)_z3_2d_deg0__bal_d1_14",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 9.05071863344877,
+          "raw_lcm_slope": 8.787106003018923,
+          "reduced_c2_slope": 9.272655975419775,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -101.9478926241852,
+          "s_lcm_slope": 10.477816196836137,
+          "sigma_iv": [
+            "19.0077397694870748",
+            "19.0077397694870748"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "-1.94789262418520007",
+            "-1.94789262418520007"
+          ],
+          "v2_slope": 0.3234686842613078,
+          "v3_slope": 0.2929632769781626,
+          "x0": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "1.31018925851876244",
+            "1.31018925851876244"
+          ],
+          "c1_growth_iv": [
+            "5.39296723927730611",
+            "5.39296723927730611"
+          ],
+          "cmf_name": "beukers_4f3_7d_ext2",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.061,
+          "empirical_error_final": "[5.289058691642001867416075198964199478538682478233045965250471653264905792152192709381e-137, 5.289058691642001867416075198964199478538682478233045965250471653264905792152192709381e-137]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "z3_4f3_ext_1111222",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 3.2485114180922188,
+          "raw_lcm_slope": 3.1538947722117605,
+          "reduced_c2_slope": 1.5990934780226604,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -102.03246361833581,
+          "s_lcm_slope": 3.3426528768545722,
+          "sigma_iv": [
+            "8.73562011613187835",
+            "8.73562011613187835"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "-2.03246361833580981",
+            "-2.03246361833580981"
+          ],
+          "v2_slope": 0.21564578950753852,
+          "v3_slope": 0.21972245773362195,
+          "x0": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "5",
+            "5",
+            "5"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "c1_growth_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "cmf_name": "z3_2d_deg0__bal",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            1,
+            2
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0027,
+          "empirical_error_final": "[2.133011437602576666790526658276344047325055042584821864857204782670824310424008240368e-188, 2.133011437602576666790526658276344047325055042584821864857204782670824310424008240368e-188]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "z3_2d_12",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 6.143647510781083,
+          "raw_lcm_slope": 5.9647066833902675,
+          "reduced_c2_slope": 6.001410588828697,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -102.1028316070022,
+          "s_lcm_slope": 6.9149498575982316,
+          "sigma_iv": [
+            "11.727068108194266",
+            "11.727068108194266"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "-2.10283160700219708",
+            "-2.10283160700219708"
+          ],
+          "v2_slope": 0.2772588722239781,
+          "v3_slope": 0.2929632769781626,
+          "x0": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "c1_growth_iv": [
+            "4.81211825059603447",
+            "4.81211825059603447"
+          ],
+          "cmf_name": "z3_2d_deg0__bal",
+          "coboundary_label": "identity",
+          "depth": 0,
+          "direction": [
+            2,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0026,
+          "empirical_error_final": "[2.133011437602576666790526658276344047325055042584821864857204782670824310424008240368e-188, 2.133011437602576666790526658276344047325055042584821864857204782670824310424008240368e-188]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "z3_2d_21",
+          "parent_id": null,
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 6.143647510781083,
+          "raw_lcm_slope": 5.9647066833902675,
+          "reduced_c2_slope": 6.001410588828697,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -102.1028316070022,
+          "s_lcm_slope": 6.9149498575982316,
+          "sigma_iv": [
+            "11.727068108194266",
+            "11.727068108194266"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "-2.10283160700219708",
+            "-2.10283160700219708"
+          ],
+          "v2_slope": 0.2772588722239781,
+          "v3_slope": 0.2929632769781626,
+          "x0": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "c0_decay_iv": [
+            "1.38629436111989062",
+            "1.38629436111989062"
+          ],
+          "c1_growth_iv": [
+            "1.38629436111989062",
+            "1.38629436111989062"
+          ],
+          "cmf_name": "beukers_4f3_7d_ext2",
+          "coboundary_label": "identity",
+          "depth": 1,
+          "direction": [
+            1,
+            1,
+            1,
+            0,
+            2,
+            2,
+            1
+          ],
+          "dual_roots_agreed": true,
+          "elapsed_seconds": 0.0477,
+          "empirical_error_final": "[3.317449109522950971909029709430002101980503902425825411106996148229018331459788182357e-72, 3.317449109522950971909029709430002101980503902425825411106996148229018331459788182357e-72]",
+          "mu_hat_iv": null,
+          "mu_hat_upper": null,
+          "node_id": "zeta(3)_beukers_4f3_7d_ext2_d1_27",
+          "parent_id": "z3_4f3_ext_1110222",
+          "passed_gate": true,
+          "path_independence_verified": true,
+          "pnt_lcm_slope": 4.000286400085812,
+          "raw_lcm_slope": 3.8837734398328925,
+          "reduced_c2_slope": 3.3488534386353477,
+          "reduced_mu_hat_upper": null,
+          "rejection_reason": null,
+          "reward": -102.91868892474619,
+          "s_lcm_slope": 4.304983285866079,
+          "sigma_iv": [
+            "5.69127764698596988",
+            "5.69127764698596988"
+          ],
+          "target_constant": "zeta(3)",
+          "tau_iv": [
+            "-2.91868892474618864",
+            "-2.91868892474618864"
+          ],
+          "v2_slope": 0.20024251882842864,
+          "v3_slope": 0.24413606414846886,
+          "x0": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "5",
+            "5",
+            "5"
+          ]
+        }
+      ]
+    }
+  }
+}

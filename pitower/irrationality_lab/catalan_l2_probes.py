@@ -437,7 +437,7 @@ def probe_l2_well_poised_mod3(max_n: int = 16, dps: int = 110) -> CatalanL2Famil
     nonvanishing = True
     for n in range(1, max_n + 1):
         m_zeros = 2 * n
-        scale = mpq(math.factorial(3 * n + 2) ** 2, (math.factorial(m_zeros) ** 2) * (math.factorial(n) ** 2))
+        scale = mpq(math.factorial(n) ** 4, math.factorial(m_zeros) ** 2)
         a1_list: list[mpq] = []
         b1_list: list[mpq] = []
         for j in range(n + 1):
@@ -511,9 +511,9 @@ def probe_l2_well_poised_mod3(max_n: int = 16, dps: int = 110) -> CatalanL2Famil
         snapshots=snapshots,
         cmf_beam_guidance=(
             "Odd reflection t -> -t-n-1 swaps 1/3 <-> 2/3, annihilating BOTH pi/sqrt(3) and ln(3) in 1 step! "
-            "Notice 2-adic slope is ZERO (v_2/n = 0), 3-adic slope stays bounded, and the sole bottleneck is "
-            "coprime-to-6 primes up to 3n+1 in 3(i-j)+1 (c2_cop6 ~ 6.1). Multi-axis CMF coboundaries that "
-            "couple mod-3 shifts with integer-factorial cancellation directly target this coprime-to-6 lcm."
+            "Unlike Catalan G (where v_2(D_n)/n -> 4 linearly), here 2-adic valuation is strictly sublinear/bounded "
+            "from lcm(1..3n)^2 while coprime-to-3 primes up to 3n+1 in 3(i-j)+1 dominate c2. Multi-axis CMF "
+            "coboundaries coupling mod-3 shifts with integer-factorial cancellation directly target this lcm."
         ),
     )
 
@@ -735,12 +735,13 @@ def run_catalan_l2_frontier_scout(
                 "Any viable G trajectory must prioritize 2-adic coboundary cancellation before odd-prime shifts."
             ),
             "L2_chi_minus3_bottleneck_and_opportunity": (
-                "Pure mod-3 odd-reflected well-poised series annihilate pi/sqrt(3) and ln(3) with ZERO 2-adic "
-                "growth (v_2(D_n)/n = 0!), isolating coprime-to-6 primes in 3(i-j)+1 <= 3n+1 as the sole classical "
-                "barrier. Among 3F2(z) creative-telescoping kernels, z = -1/3 achieves c0 = 2.849769, c1 = 3.765950 "
-                "(giving tau = +0.849769, mu_hat = 7.7852 if coboundary twists absorb 3^n, whereas unabsorbed 3^n "
-                "leaves c2 = 2 + ln(3) = 3.098612 > c0 -> tau = -0.248843). Non-fixed-rank holonomy/Lowner "
-                "determinants bypass this fixed-rank lcm wall to achieve mu <= 24781 (CDT 2025) and 13.6839 (Litsey 2026)."
+                "Pure mod-3 odd-reflected well-poised series annihilate pi/sqrt(3) and ln(3) in 1 step without "
+                "Catalan's linear 2^4n denominator factor (3-adic slope vanishes: v_3(D_n)/n = 0!), isolating "
+                "lcm(1..3n)^2 primes in 3(i-j)+1 <= 3n+1 as the classical barrier. Among 3F2(z) creative-telescoping "
+                "kernels, z = -1/3 achieves c0 = 2.849769, c1 = 3.765950 (giving tau = +0.849769, mu_hat = 7.7853 if "
+                "coboundary twists absorb 3^n, whereas unabsorbed 3^n leaves c2 = 2 + ln(3) = 3.098612 > c0 -> "
+                "tau = -0.248843). Non-fixed-rank holonomy/Lowner determinants bypass this fixed-rank lcm wall "
+                "to achieve mu <= 24781 (CDT 2025) and 13.6839 (Litsey 2026)."
             ),
         },
     }
