@@ -1,0 +1,26 @@
+{
+  "round": 4,
+  "branch": "pitower/round-4",
+  "updated_at": "2026-11-28T19:15:00-07:00",
+  "milestone": 0,
+  "active_explorers": 8,
+  "claude_explorers": [
+    "claude-r4-cmf-zeta-catalan",
+    "claude-r4-ordered-barrier",
+    "claude-r4-holonomy-audit",
+    "claude-r4-lean-kr-barrier"
+  ],
+  "gemini_swarm_explorers": [
+    "lean-holonomy-r4",
+    "lean-ordered-r4",
+    "cmf-prm-r4",
+    "trajectory-scout-r4"
+  ],
+  "discoveries": [],
+  "pruned_paths": [
+    "Unordered algebraic exponential-field grids (closed by Round 3 T4.1/T4.2)",
+    "1D SZZB pi contour tuning (closed at Q=3714)",
+    "Direct brute-force floor computation (closed at 2.213e18 bits)"
+  ],
+  "current_trajectory_guidance": "Initial parallel fan-out across CMF period trajectories (focusing on Catalan G <= 270, L(2,chi_-3) <= 13.6839, zeta(2), zeta(3)), Mourgues-Ressayre ordered exponential integer-part models, arithmetic holonomy blueprints, and 5 unformalized Lean 4 targets (R4.1a-c, R4.3a-b)."
+}

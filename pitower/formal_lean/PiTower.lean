@@ -19,3 +19,5 @@ import PiTower.Verified.SixExponentials
 import PiTower.Verified.ExponentialFieldBarrier
 import PiTower.Verified.O3Witnesses
 import PiTower.Verified.FrozenRound3Check
+import PiTower.Verified.FrozenRound4
+import PiTower.Verified.FrozenRound4Check
