@@ -1,51 +1,49 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T19:47:00-07:00",
-  "milestone": 5,
+  "updated_at": "2026-11-28T19:53:00-07:00",
+  "milestone": 6,
   "frozen_lean_targets_completed": "5/5",
-  "verified_lean_modules_round4": 10,
-  "proved_theorems_round4": 123,
+  "verified_lean_modules_round4": 12,
+  "proved_theorems_round4": 166,
   "discoveries": [
     {
-      "time": "2026-11-28T19:42:56-07:00",
+      "time": "2026-11-28T19:47:56-07:00",
+      "agent": "opus-holonomy-audit",
+      "target": "catalan_prime2_zeta5_probe",
+      "summary": "Reproduced Wachs Table 1 (B=20..80) AND proved optimal 2-adic/binomial twist STILL leaves positive residual T'_B/B^2 in [0.37, 0.46] > 0; odd-zeta (2t+n) requires odd n with only O(log n) 2-adic savings."
+    },
+    {
+      "time": "2026-11-28T19:49:00-07:00",
+      "agent": "fable52-r4-diophantine-tower-002",
+      "target": "fable_diophantine_snapshot #1",
+      "summary": "Proved abc, explicit abc, Lang-Waldschmidt, and Yu p-adic bounds all fail to imply ^4(22/7) not in Z (abc dominated by Laurent 2-logs; O3 decoy shares all convergents below N_0 ln r); derived unconditional F4 gap |b x - a| >= 1/((p^a+1) ln r)."
+    },
+    {
+      "time": "2026-11-28T19:49:45-07:00",
+      "agent": "lean-holonomy-r4",
+      "target": "ArcsinDenominatorAndS6.lean",
+      "summary": "Proved 93-declaration ArcsinDenominatorAndS6.lean (21 theorems): exact formal ODEs for A(z), B(z) and sharp sorting-pigeonhole S6_denominator_type prod_{i<j} lcm[1..floor(n/(i+1))] * [z^n](B^j) in Z."
+    },
+    {
+      "time": "2026-11-28T19:51:02-07:00",
       "agent": "trajectory-scout-r4",
-      "target": "catalan_l2_probes",
-      "summary": "Exposed exact 2-adic blowup v_2(D_n)/n -> 4 on Zudilin Catalan recurrence (tau = -4.3665); proved dual-3F2(3/4) identity for L(2,chi_-3) and identified z = -1/3 locus (c_0 = 2.8498, conditional mu_hat = 7.7853 if 3^n absorbed)."
+      "target": "padic_tower_probe + test_catalan_l2",
+      "summary": "Certified ramification e_p(Q(^2(22/7))/Q) = 7 (p in {2,7,11}) and 7-adic sign-valuation obstruction |(22/7)^b1 N^-b2 - 1|_7 >= 7^b1 > 1 blocking Yu's squeeze."
     },
     {
-      "time": "2026-11-28T19:44:02-07:00",
-      "agent": "opus-lean-kr-barrier",
-      "target": "R4_1b (RationalTowerBarrier.lean)",
-      "summary": "Proved 1,750-line Silver R4.1b (Theorem 6 K_r barrier for all non-integer rationals r > 0), completing ALL 5/5 Frozen Round 4 Lean targets!"
-    },
-    {
-      "time": "2026-11-28T19:44:23-07:00",
-      "agent": "opus-ordered-barrier",
-      "target": "ORDERED_EXP_BARRIER_STUDY",
-      "summary": "Proved Unconditional Ordered Involutive Barrier (Thm B: real closed R, R(i) ELA, E(x)>1+x, Z_R, SC_<=4, ^4 pi_R = N via dim_Q span(1,t_N,^2t_N,^3t_N) >= 3) AND Exact Collapse Equivalence (Thm A: adding T_trig |E(ix)-1-ix|<=x^2 forces st(pi_R)=pi, collapsing iff ^4 pi in Z)."
-    },
-    {
-      "time": "2026-11-28T19:44:36-07:00",
-      "agent": "argon-mahler-tower-r4",
-      "target": "r4_frontier_synthesizer",
-      "summary": "Built <0.23s deterministic cross-track Pareto aggregator validating 7 Lean JSON certificates (123 proved theorems), 15 intervals, and 9 O3 decoy probes."
-    },
-    {
-      "time": "2026-11-28T19:45:00-07:00",
-      "agent": "opus55-r4-nesterenko-qseries-lean-001",
-      "target": "EisensteinQSeries.lean",
-      "summary": "Proved 630-line EisensteinQSeries.lean (20 theorems): weight-(2,4,6) Ramanujan grading, Delta irreducible & prime D-invariant ideal, cusp equilibrium, 1728 q discriminant, and exists! normalized formal power-series Ramanujan solution."
+      "time": "2026-11-28T19:52:04-07:00",
+      "agent": "lean-ordered-r4",
+      "target": "OrderedTrigCollapse.lean",
+      "summary": "Proved 100-declaration OrderedTrigCollapse.lean: non-archimedean Shepherdson Fin-collapse, canonical standardPart : FinSubring R ->+* R, unconditional monotone-exp forcing, and T_trig barrier collapse to standard R."
     }
   ],
   "pruned_paths": [
-    "Unordered algebraic exponential-field grids (closed by Round 3 T4.1/T4.2)",
-    "Ordered / real-closed involutive ELA arguments with E(x)>1+x + Z_R + SC_<=4 + E(i*pi_R)=-1 WITHOUT derivative scale |E(ix)-1-ix|<=x^2 (closed unconditionally by Thm B in ORDERED_EXP_BARRIER_STUDY.md!)",
-    "Th(R,+,*,<,exp,Z) u {3<c<4, ^4c in Z} without pi-pinning (satisfiable via c = t_N, delta = 0)",
-    "Arithmetic holonomy -> R4.4c/d (pi^pi or ^4 pi): non-D-finite growth and transcendental exponent outside Fischler-Rivoal G-ring",
-    "Single-point Pila-Wilkie on R_{an,exp} curves at rational (1, N) & macroscopic complex Jensen contours",
-    "Unpinned Mahler equations (R_arch = 0) and standalone p-adic exp_p valuation filters",
-    "arXiv:2609.04176 Sun Catalan claim (Wachs arXiv:2609.22339 prime-2 (2 log 2)B^2 gap)"
+    "abc, explicit abc, Lang-Waldschmidt, and Yu p-adic linear forms in logarithms for ^4(22/7) not in Z (dominated by Laurent 2-logs and defeated by O3 shared CF convergents + 7-adic sign-valuation |(22/7)^b1 N^-b2 - 1|_7 >= 7^b1 > 1)",
+    "2-adic / binomial twist rescue of Sun's Catalan construction (residual T'_B / B^2 in [0.37, 0.46] > 0 remains strictly positive)",
+    "Parity-projected 2-adic weights on Ball-Rivoal odd-zeta forms (only O(log n) savings)",
+    "Ordered / real-closed involutive ELA arguments WITHOUT derivative scale |E(ix)-1-ix|<=x^2 (closed unconditionally by Thm B)",
+    "Arithmetic holonomy -> R4.4c/d (pi^pi or ^4 pi)"
   ],
-  "current_trajectory_guidance": "1) Barrier/Collapse Lean track: finish Wave-4 Lean proofs (OrderedTrigCollapse.lean, ArcsinDenominatorAndS6.lean, CauchyRiemannAndDim3.lean) to lock the full Theorem A + B Ordered/Cauchy-Riemann Dichotomy in Lean 4! 2) CMF/Zeta/Catalan track: finish exact mpq coboundary tests on z = -1/3, 1/4, -1/8 for L(2,chi_-3), prime-2 Catalan probes, odd-zeta Ball probes, and WZ/Diophantine Fable 5.2 worktrees."
+  "current_trajectory_guidance": "Finish Wave-5 Lean modules (CauchyRiemannAndDim3.lean, RationalTowerDiophantineGap.lean, IrrationalityMeasureCertificate.lean) and harvest final CMF / odd-zeta / Fable 5.2 WZ & Diophantine suites, then wire all Verified/*.lean modules into PiTower.lean, FrozenRound4Check.lean, and Gate 1-6 full kernel replay!"
 }
