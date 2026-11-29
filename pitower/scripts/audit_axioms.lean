@@ -318,7 +318,10 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
    `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_irrational_log_succ_div,
    `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_not_liouvilleWith_log_succ_div,
-   `PiTower.UniformAlladiRobinsonRatLogs.tendsto_arPntFreeExponent_atTop]
+   `PiTower.UniformAlladiRobinsonRatLogs.tendsto_arPntFreeExponent_atTop,
+   `PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_piTowerSet,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_field_piTowerSet]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
