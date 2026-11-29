@@ -3115,3 +3115,187 @@ def certified_zeta3_decay(kernel: Zeta3Kernel, dps: int = 110) -> "mp.iv.mpf":
     if rep is None:
         raise ValueError("no verified very-well-poised representation for this kernel")
     return certified_laplace_exponent(rep.ray, dps) - factorial_ratio_rate(rep, dps)
+
+
+# --------------------------------------------------------------------------------------
+# Section 17: scan enumerators (so every reported scan can be re-run from this module)
+# --------------------------------------------------------------------------------------
+
+def scan_specs_catalan() -> list[tuple]:
+    """Reflection-symmetric Catalan kernels of the reported scan.
+
+    Entries are ``("G", C, bs, half_pairs, int_pairs, odd)``: two pole bricks (double poles,
+    no antisymmetric factor) or three pole bricks (triple poles, WITH the factor 2t + C n
+    that the reflection parity requires).
+    """
+    import itertools
+
+    out = []
+    for c in (2, 4):
+        bvals = list(range(-1, c // 2))
+        for nb in (2, 3):
+            for bs in itertools.combinations_with_replacement(bvals, nb):
+                budget = sum(c - 2 * b for b in bs) - (1 if nb == 3 else 0)
+                for mu in range(1, budget // 2 + 1):
+                    half = [(-mu, mu)]
+                    out.append(("G", c, bs, half, [], nb == 3))
+                    left = budget - 2 * mu
+                    for mi in range(1, min(left // 2, 2) + 1):
+                        out.append(("G", c, bs, half, [(-mi, mi)], nb == 3))
+    return out
+
+
+def scan_specs_L3() -> list[tuple]:
+    """Cubic ``L(2, chi_-3)`` kernels of the reported scan: ``("L", thirds, ints, dens)``."""
+    out = []
+    for m1, m2 in [(1, 1), (2, 2), (1, 2), (2, 1), (3, 3), (2, 3)]:
+        for b1, b2 in [(0, 0), (0, 1), (1, 1), (-1, 0), (0, -1), (-1, -1), (0, 2), (1, 2)]:
+            for d1 in (1, 2, 3):
+                for d2 in (1, 2, 3):
+                    if d2 < d1 and b1 == b2:
+                        continue
+                    if m1 + m2 > d1 + d2:
+                        continue
+                    thirds = [(1, -m1, m1), (2, -m2, m2)]
+                    out.append(("L", thirds, [], [(b1, d1), (b2, d2)]))
+                    if d1 + d2 - m1 - m2 >= 1:
+                        out.append(("L", thirds, [(-1, 1)], [(b1, d1), (b2, d2)]))
+    return out
+
+
+def build_scan_ray(spec: tuple) -> Ray:
+    """Ray of a scan spec produced by ``scan_specs_catalan`` / ``scan_specs_L3``."""
+    if spec[0] == "G":
+        _, c, bs, half, ints, odd = spec
+        return ray_G_symmetric(c, bs[0], bs[1], half_pairs=half, int_pairs=ints, extra_b=tuple(bs[2:]), odd_factor=odd)
+    if spec[0] == "L":
+        _, thirds, ints, dens = spec
+        return ray_L3_blocks(thirds, ints, dens)
+    raise ValueError(f"unknown scan spec {spec[0]!r}")
+
+
+def exact_scan_score(spec: tuple) -> dict:
+    """Score of a twisted (G / L) scan ray with the EXACT window law (never the proxy).
+
+    The gate uses exact forms, the decay / growth exponents are the numerically
+    identified recurrence roots, and c2 is the interval-certified single-kernel law.
+    """
+    out: dict = {"spec": repr(spec)}
+    try:
+        ray = build_scan_ray(spec)
+        out["name"] = ray.name
+        sc = score_ray(ray, fit_ns=(8, 12, 16), window_samples=24, order_probe=9, root_levels=(24, 6))
+        out["gate"] = sc.gate
+        if sc.gate != "ok":
+            return out
+        # exponents: recurrence roots when a recurrence of order <= 4 exists, otherwise the
+        # slopes fitted on the exact forms (flagged as such)
+        c0, c1 = sc.c0_sharp, sc.c1_sharp
+        out["exponents"] = "recurrence roots"
+        if c0 is None or c1 is None:
+            c0, c1 = sc.fit_decay, sc.fit_growth
+            out["exponents"] = "fitted on exact forms n = 8, 12, 16 (no recurrence of order <= 4)"
+        cw = certified_window_exponent(ray, dps=40)
+        c2 = float(mp.mpf(cw["c2"].b))
+        out.update(
+            order=sc.order,
+            c0_sharp=c0,
+            c1_sharp=c1,
+            c2_exact=c2,
+            tau=c0 - c2,
+            efficiency=c0 / c2,
+            mu_hat=(1 + (c1 + c2) / (c0 - c2)) if c0 > c2 else None,
+            window_periodic_ok=cw["periodic_ok"],
+        )
+    except Exception as exc:  # noqa: BLE001 - scan workers must not die
+        out["gate"] = f"-inf: unexpected {type(exc).__name__}: {exc}"
+    return out
+
+
+def zeta2_scan_directions(max_entry: int) -> list[Vec5]:
+    """One Beukers direction per orbit of the full group: entries 1..max_entry, gcd 1, cone interior."""
+    import itertools
+
+    seen: set[Vec5] = set()
+    out = []
+    for v in itertools.product(range(1, max_entry + 1), repeat=5):
+        if math.gcd(*v) != 1 or min(beukers_ten(v)) <= 0:
+            continue
+        c = beukers_canonical(v)
+        if c in seen:
+            continue
+        seen.add(c)
+        out.append(v)
+    return out
+
+
+def zeta3_kernel_class(kernel: Zeta3Kernel) -> list[Zeta3Kernel]:
+    """All kernels reachable from ``kernel`` by Bailey / S5 edges (before exact verification)."""
+    seen = {kernel}
+    frontier = [kernel]
+    while frontier:
+        nxt = []
+        for k in frontier:
+            for k2, _, _ in zeta3_kernel_neighbours(k):
+                if k2 not in seen:
+                    seen.add(k2)
+                    nxt.append(k2)
+        frontier = nxt
+    return sorted(seen)
+
+
+def zeta3_scan_classes(l_max: int, r_max: int) -> list[list[Zeta3Kernel]]:
+    """Kernel classes of the reported zeta(3) scan: balanced kernels with L <= l_max, R <= r_max."""
+    import itertools
+
+    seen: set[Zeta3Kernel] = set()
+    out = []
+    for l in itertools.combinations_with_replacement(range(1, l_max + 1), 4):
+        for r in range(0, r_max + 1):
+            tot = sum(l) + r
+            for d1 in range(max(l[0], 1), tot // 2 + 1):
+                k = zeta3_kernel_normalise(l, r, (d1, tot - d1))
+                if k in seen:
+                    continue
+                if math.gcd(*[v for v in k[0] + (k[1],) + k[2] if v]) != 1:
+                    continue
+                if zeta3_kernel_bricks(k) is None:
+                    continue
+                cls = zeta3_kernel_class(k)
+                seen.update(cls)
+                out.append(cls)
+    return out
+
+
+def zeta3_class_score(members: Sequence[Zeta3Kernel]) -> dict:
+    """Orbit-law score of a zeta(3) kernel class (rigorous decay, growth bound, exact orbit law)."""
+    out: dict = {"class_size": len(members)}
+    base = None
+    for k in sorted(members):
+        if zeta3_kernel_bricks(k) is not None and zeta3_vwp_representation(k, verify_ns=(1,)) is not None:
+            base = k
+            break
+    if base is None:
+        out["error"] = "no member with a verified 7F6 series"
+        return out
+    out["kernel"] = [list(base[0]), base[1], list(base[2])]
+    ray = zeta3_kernel_bricks(base)[0]
+    c0 = float(mp.mpf(certified_zeta3_decay(base, 40).a))
+    c1 = float(mp.mpf(certified_growth_bound(ray, 40).b))
+    out.update(c0=c0, c1=c1)
+    if c0 <= 0:
+        return out
+    c2s = float(mp.mpf(certified_window_exponent(ray, dps=40)["c2"].b))
+    reps = zeta3_orbit(base, verify_ns=(1,))
+    law = orbit_law(reps)
+    c2 = law["c2"]
+    out.update(
+        c2_single=c2s,
+        c2_orbit=c2,
+        representations=len(reps),
+        cells=law["cells"],
+        periodic_ok=law["periodic_ok"],
+        mu_orbit=(1 + (c1 + c2) / (c0 - c2)) if c0 > c2 else None,
+        mu_single=(1 + (c1 + c2s) / (c0 - c2s)) if c0 > c2s else None,
+    )
+    return out

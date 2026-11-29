@@ -8,7 +8,7 @@ searched families, search-space pruning. **No record is claimed** (`breakthrough
 | Artifact | Path |
 |---|---|
 | Engine (clean-room) | `pitower/prm_search/fable_wz_cmf_search.py` |
-| Tests (26, ≈ 6 s) | `pitower/prm_search/test_fable_wz_cmf.py` |
+| Tests (26, ≈ 9 s) | `pitower/prm_search/test_fable_wz_cmf.py` |
 | Certified report | `pitower/contracts/irrationality/r4_fable_wz_cmf.json` |
 | Live snapshot | `pitower/prm_search/snapshots/fable_wz_cmf_snapshot.json` |
 
@@ -21,16 +21,17 @@ searched families, search-space pruning. **No record is claimed** (`breakthrough
 | ζ(2) | μ ≤ **5.441242507451411** on the oblique direction (12,12,14,14,13) | 4.62675 | re-derivation (prior: Rhin–Viola 1996); **above** baseline |
 | ζ(2) | μ ≤ 5.981230791410056 on (5,7,7,8,8) — best direction with entries ≤ 8 | — | certified scan floor |
 | ζ(2) | μ ≤ 11.850782191052343 on the classical 1D ray (1,1,1,1,1) | — | anchor (prior: Apéry / Beukers 1979) |
-| ζ(3) | μ ≤ **6.687834229819756** on the oblique kernel L=(5,6,6,7), R=5, D=(14,15) | 5.4197 | re-derivation level (prior: Hata 2000, Rhin–Viola 2001); **above** baseline |
+| ζ(3) | μ ≤ **5.716019840724028** on the oblique kernel L=(7,8,9,10), R=7, D=(20,21) | 5.4197 | re-derivation level (prior: Rhin–Viola 2001, 5.513891); **above** that record and the baseline |
+| ζ(3) | μ ≤ 6.687834229819756 on L=(5,6,6,7), R=5, D=(14,15) — best kernel class with L ≤ 8, R ≤ 3 | — | certified scan floor |
 | ζ(3) | μ ≤ 13.417820233353766 on the diagonal of the 3×3 field | — | anchor (prior: Apéry 1979) |
 | L(2, χ₋₃) | **no certificate**: best efficiency c₀/c₂ = 0.599 (need > 1) | 13.6839 | 2-term WZ-CMF trajectories pruned |
-| Catalan G | **no certificate**: best efficiency c₀/c₂ = 0.261 (need > 1) | 270 | 2-term WZ-CMF trajectories pruned |
+| Catalan G | **no certificate**: best efficiency c₀/c₂ = 0.300 (need > 1) | 270 | 2-term WZ-CMF trajectories pruned |
 
 Notation: a trajectory gives exact forms ℓₙ = qₙ·ξ − pₙ with |ℓₙ| = e^(−c₀ n), |qₙ| ≤ e^(c₁ n),
 and integer normaliser Dₙ = e^(c₂ n). Then τ = c₀ − c₂, σ = c₁ + c₂ and **μ̂ = 1 + σ/τ** when τ > 0.
 "Efficiency" is c₀/c₂; a proof of irrationality needs it to exceed 1.
 
-**1D classical rays versus oblique directions:** ζ(2) 11.8508 → 5.4412; ζ(3) 13.4178 → 6.6878.
+**1D classical rays versus oblique directions:** ζ(2) 11.8508 → 5.4412; ζ(3) 13.4178 → 5.7160.
 In both cases the gain needs a *transformation orbit* of kernels, not just a better direction.
 
 ---
@@ -44,10 +45,10 @@ In both cases the gain needs a *transformation orbit* of kernels, not just a bet
 | F3 | μ(ζ(2)) ≤ 5.44124250745141 on (12,12,14,14,13) via the orbit prime-window law over the full order-120 group — parameter-only benchmark reproduction by a second, independent method | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F4 | ζ(2) scans with the full group: best direction with entries ≤ 8 is (5,7,7,8,8), μ ≤ 5.98123079; no ±1 neighbour of the Rhin–Viola direction improves on it | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F5 | μ(ζ(3)) ≤ 13.4178202333538 on the diagonal of the 3×3 derivative field | `numerical` | `certified computation` | no | 2026-11-28 † |
-| F6 | Catalan: no convergent 2-term trajectory among 264 reflection-symmetric kernels; clean-room re-derivation of the recurrence λ² − 11λ − 1 | `numerical` | `certified computation` | no | 2026-11-28 † |
-| F7 | L(2,χ₋₃): no convergent 2-term trajectory among 412 cubic kernels + dual well-poised kernels; cubic and dual forms proportional for n ≤ 40 | `numerical` | `certified computation` | no | 2026-11-28 † |
+| F6 | Catalan: no convergent 2-term trajectory among 222 reflection-symmetric kernels scored with the exact law (72 double-pole, 150 triple-pole; max efficiency 0.300); clean-room re-derivation of the recurrence λ² − 11λ − 1 | `numerical` | `certified computation` | no | 2026-11-28 † |
+| F7 | L(2,χ₋₃): no convergent 2-term trajectory among 412 cubic kernels (392 pass the gate, all scored with the exact law; max efficiency 0.599) + dual well-poised kernels; cubic and dual forms proportional for n ≤ 40 | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F8 | Structural explanation of F6/F7 (scale obstruction); all-n validity of proportionality and cone degeneracy | `routine` | `LLM-audited (unrefereed)` | no | 2026-11-28 † |
-| F9 | ζ(3) oblique directions: certified μ(ζ(3)) ≤ 6.687834 with the Bailey/S5 orbit law and decay from the positive ₇F₆ series | `numerical` | `certified computation` | no | 2026-11-28 † |
+| F9 | ζ(3) oblique directions: certified μ(ζ(3)) ≤ 5.716020 with the Bailey/S5 orbit law and decay from the positive ₇F₆ series. **Depends on** two steps not machine-checked for all n: Bailey's formula and its factorial cocycles (written from memory, verified exactly for n ≤ 6 / n ≤ 3 on orbit edges) and the unrefereed valuation lemma | `numerical` | `certified computation` | no | 2026-11-28 † |
 | F10 | Transformation groups recovered by the engine: ζ(2) group completed to order 120 by exact search (4th generator χ); ζ(3) kernel transformations with factorial cocycles derived from Bailey's formula and verified exactly | `numerical` | `certified computation` | no | 2026-11-28 † |
 
 † Offline check: model knowledge through mid-2026 plus the dated sources of `purposes_round4.md`
@@ -70,8 +71,8 @@ Every reported bound separates three claims; μ is called certified only when al
 
 - Exact `gmpy2.mpq` forms (qₙ, pₙ) are tabulated for n = 1…40 with SHA-256 digests (n ≤ 20 / 10 for
   the two heaviest twisted kernels), each with a rigorous non-zero remainder enclosure.
-- Remainder precision is set per n from the size of qₙ (up to 1114 dps at n = 40 on the
-  Rhin–Viola direction); 100 dps is only the floor.
+- Remainder precision is set per n from the size of qₙ (up to 1480 dps at n = 40 on the best
+  ζ(3) kernel, 1114 dps on the Rhin–Viola direction); 100 dps is only the floor.
 - The denominator lemma is elementary but **not machine-checked**; it was audited against exact
   valuations: 0 violations in > 4000 (kernel, n, prime) checks over 8 kernel families, including
   the ramified primes 2 and 3, and it is attained in 79–100 % of the cases.
@@ -157,23 +158,30 @@ Exact cocycle walks along the diagonals and along oblique directions (e.g. (5,7,
   (1,2;1,1;1,2) ~ (1,3;0,2;0,2) with multiplier (−1)ⁿ C(2n,n)/C(3n,n), exact for n ≤ 6.
 - **… then derived.** A balanced derivative kernel is a Barnes integral J(L;R;D); Bailey's
   formula makes it a very-well-poised ₇F₆(1), symmetric in five parameters. Each kernel gets up
-  to 14 companions with factorial multipliers N(K,j)/N(K′,j′),
+  to 19 companions (classes of up to 20 kernels) with factorial multipliers N(K,j)/N(K′,j′),
   N = ∏Γ(Lᵢ)·∏_{i≠j}Γ(R+Lᵢ). The ₇F₆ itself is a positive series, which makes the decay rigorous.
-- **Scan** (6341 kernel classes, l ≤ 8, r ≤ 3; 1965 with a verified positive series; orbit law):
-  315 converge.
+- **Scan** (6341 kernel classes, L ≤ 8, R ≤ 3; 1965 with a verified positive series; orbit law):
+  315 converge; floor 6.6878342298.
+- **Local search** (archival, stopped deliberately after 141 classes): ±1 perturbations of
+  scaled best directions. The bound keeps improving with the scale; the best class found was
+  then certified in full and the scaling was stopped there.
 
 | Kernel (L; R; D) | Orbit | c₀ | c₁ | c₂ orbit (single) | μ ≤ orbit (single) |
 |---|---|---|---|---|---|
-| (5,6,6,7); 5; (14,15) | 14 kernels, 576 cells | 28.3957633406 | 28.9790359519 | 19.8167828633 (22.0894) | **6.6878342298197563** (9.0979) |
+| (7,8,9,10); 7; (20,21) | 20 kernels, 1212 cells | 39.9294092858 | 41.0511382728 | 25.7621128426 (29.5412) | **5.7160198407240281** (7.7954) |
+| (5,6,6,7); 5; (14,15) | 14 kernels, 576 cells | 28.3957633406 | 28.9790359519 | 19.8167828633 (22.0894) | 6.6878342298197563 (9.0979) |
 | (6,6,7,7); 2; (14,14) | 5 kernels, 396 cells | 26.0310142620 | 26.2816694071 | 18.9406113119 (20.1243) | 7.377956378108955 (8.8565) |
 | (1,1,1,1); 0; (2,2) — diagonal | 1 kernel | 3.5254943481 | 3.5254943481 | 3 | 13.4178202333538 |
 
 - Dual method: the numerically extrapolated recurrence roots agree with the rigorous exponents
-  (e.g. −28.39576335 / +28.97903595 for the best kernel).
+  (e.g. −39.92940929 / +41.05113827 for the best kernel, −28.39576335 / +28.97903595 for the
+  L ≤ 8 floor).
 - The value 7.377956… of the symmetric kernel coincides with the bound published by Hata (2000)
   to the digits recalled — an unplanned benchmark agreement, not independently sourced here.
-- **Not reproduced:** 5.513891 (Rhin–Viola 2001). The search stopped at l ≤ 8 and the orbit
-  contains only the Bailey/S5 companions of the equal-zero-start bracketing.
+- **Not reproduced:** 5.513891 (Rhin–Viola 2001). No complete scan was run beyond L ≤ 8, and the
+  orbit (Bailey/S5 companions of the equal-zero-start bracketing) may still miss part of the
+  order-1920 group. Anything below 5.513891 from this engine must be treated as a bug until
+  falsified.
 
 ---
 
@@ -182,7 +190,7 @@ Exact cocycle walks along the diagonals and along oblique directions (e.g. (5,7,
 | Kernel | c₀ | c₁ | c₂ (exact law) | Efficiency | Recurrence |
 |---|---|---|---|---|---|
 | cubic, symmetric ray (zeros at thirds, integer double poles) | 3.52549 | 3.52549 | 6.74102 (3-adic 3.29584 + windows 3.44518) | 0.523 | order 3, roots (1+√2)^(±4), 1 |
-| cubic, staggered pole bricks (best of 412) | 5.89510 | 5.37186 | 9.83676 | **0.599** | order 3 |
+| cubic, staggered pole bricks (best of 412; 392 pass the gate, exact law) | 5.89510 | 5.37186 | 9.83676 | **0.599** | order 3 |
 | dual well-poised (poles at thirds, positive terms) | 3.52549 (Laplace, rigorous) | 3.52549 | 6.74102 (no 3-adic part) | 0.523 | order 2 |
 
 - Forms are clean 2-term, e.g. 22·L − 103/6 and (890/3)·L − 83443/360.
@@ -195,12 +203,18 @@ Exact cocycle walks along the diagonals and along oblique directions (e.g. (5,7,
 
 | Kernel | c₀ | c₁ | c₂ (exact law) | Efficiency |
 |---|---|---|---|---|
-| triple-pole well-poised, N = 2n (roots ∓φ^(∓5) per N, i.e. λ² − 11λ − 1) | 4.81212 | 4.81212 | 18.43554 (2-adic 5.54518) | **0.261** |
-| best double-pole symmetric (of 55 gated-ok) | 3.12252 | 8.14444 | 13.68443 | 0.228 |
+| best of the scan: triple poles, C=4, b=(0,0,1), zero pair (−2,2), factor 2t+Cn | 6.66548 | 7.00528 | 22.21098 | **0.300** |
+| triple-pole well-poised, N = 2n (roots ∓φ^(∓5) per N, i.e. λ² − 11λ − 1) | 4.81212 | 4.81212 | 18.43554 (2-adic 5.54518) | 0.261 |
+| best double-pole symmetric | 3.12252 | 8.14444 | 13.68443 | 0.228 |
 
-- 192 of 264 scanned kernels carry π or β(3) (wrong reflection parity) and are gated at −∞;
-  e.g. the double-pole kernel on odd n gives pure π-forms such as (5/2)π − 8.
-- The triple-pole kernel re-derives the Apéry-like Catalan recurrence (prior: Zudilin 2003).
+- Scan: 222 reflection-symmetric kernels (72 double-pole; 150 triple-pole **with** the
+  antisymmetric factor 2t + Cn that the reflection parity requires), all scored with the exact
+  window law: 0 converge. For 56 of them no recurrence of order ≤ 4 exists and the exponents are
+  slopes fitted on exact forms (their efficiencies are ≤ 0.17).
+- Parity matters: an earlier pass enumerated the triple-pole kernels *without* that factor and
+  all 192 carried π or β(3) — gated at −∞. Likewise the double-pole kernel on odd n gives pure
+  π-forms such as (5/2)π − 8.
+- The C=2 triple-pole kernel re-derives the Apéry-like Catalan recurrence (prior: Zudilin 2003).
 
 ## 9. Rank-1 WZ fields are accelerations, not certificates
 
@@ -232,7 +246,8 @@ on the G / L kernels; it would have to recover those same factors.
 1. **A fake record.** A 40-sample midpoint proxy of the orbit window integral gave c₂ = 14.6 and
    μ(ζ(2)) = 3.7, below every published value. It was treated as a bug: the integrand carries
    the weight dx/x², so coarse cells near small x are meaningless. The exact cell arrangement
-   gives 19.9342916 and the classical 5.4412425. Everything reported now uses the exact law.
+   gives 19.9342916 and the classical 5.4412425. The first G / L(2, χ₋₃) scan tables had been
+   ranked with that proxy too; they were re-scored, and every scan table now uses the exact law.
 2. **Representation-dependent denominators.** Starting the Beukers sum at t = 0 instead of at
    the left end of its zero block inflated c₂ from 2 to 3 on the Apéry ray (and from 3 to 4 for
    the ζ(3) Barnes bracketing); Ball's well-poised ζ(3) series proves only 5.77 where the truth
@@ -253,19 +268,21 @@ being readable as "nothing divisible".
 
 **Closed by this explorer**
 
-- Catalan: reflection-symmetric double- and triple-pole kernels with one half-integer zero pair.
+- Catalan: reflection-symmetric kernels with one half-integer zero pair (± an integer pair):
+  72 double-pole and 150 triple-pole, exact law, max efficiency 0.300.
 - L(2, χ₋₃): cubic thirds-kernels (2 thirds bricks ± integer partner brick, 2 pole bricks) and
   their dual well-poised form.
 - ζ(2): directions outside the classical cone; the Whipple representation inside it; all
   directions with entries ≤ 8 (floor 5.9812) and the ±1 neighbourhood of the record direction.
-- ζ(3): small oblique rays (entries ≤ 3); balanced Barnes kernels with l ≤ 8, r ≤ 3 under the
-  Bailey/S5 orbit (floor 6.6878).
+- ζ(3): small oblique rays (entries ≤ 3); balanced Barnes kernels with L ≤ 8, R ≤ 3 under the
+  Bailey/S5 orbit (floor 6.6878; larger kernels do better, best certified 5.7160).
 - All four: rank-1 WZ fields (accelerations).
 
 **High-reward next**
 
-- ζ(3): extend the direction search beyond l ≤ 8 and add the remaining transformations of the
-  order-1920 group to the orbit; target: reproduce 5.513891, then look past it.
+- ζ(3): run a complete scan beyond L ≤ 8 and add the remaining transformations of the
+  order-1920 group to the orbit; target: reproduce 5.513891 exactly (as was done for ζ(2)),
+  and only then look past it.
 - ζ(2): representations beyond ₃F₂(1)/₆F₅(−1) (the ₇F₆(1) family and its larger group); target:
   reproduce 5.0954. Any new representation can be fed straight into `orbit_law`.
 - G / L(2, χ₋₃): more direction search is unlikely to help; a mechanism that does not pay
@@ -280,8 +297,12 @@ being readable as "nothing divisible".
 
 ```bash
 # from the repository root
-pitower/.venv/bin/pytest pitower/prm_search/test_fable_wz_cmf.py -q      # 26 tests, ~6 s
+pitower/.venv/bin/pytest pitower/prm_search/test_fable_wz_cmf.py -q      # 26 tests, ~9 s
 ```
+
+Every scan can be re-run from the module (`scan_specs_catalan`, `scan_specs_L3`,
+`zeta2_scan_directions`, `zeta3_scan_classes` with `exact_scan_score`, `beukers_direction_score`,
+`zeta3_class_score`); only the stopped ζ(3) local search is archival.
 
 The tests re-verify the stored report (digests, the ζ(2) and ζ(3) orbit cells and their interval
 integrals, scan verdicts) and include true negatives: a perturbed certificate fails, a perturbed

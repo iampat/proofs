@@ -534,10 +534,21 @@ def test_report_rhin_viola_bound_is_reverifiable_from_stored_cells() -> None:
 def test_report_scan_verdicts() -> None:
     rep = _load_report()
     scans = rep["scans"]
-    assert scans["catalan_G"]["rows"] >= 250 and scans["L3"]["rows"] >= 400
-    assert max(r["efficiency"] for r in scans["catalan_G"]["top"]) < 0.5
-    assert max(r["efficiency"] for r in scans["L3"]["top"]) < 0.7
-    assert all(r.get("mu_hat") is None for r in scans["catalan_G"]["top"] + scans["L3"]["top"])
+    # Catalan / L(2,chi_-3): every gate-ok ray is scored with the EXACT window law (no proxy)
+    cat, l3 = scans["catalan_G"], scans["L3"]
+    assert "EXACT" in cat["method"] and "EXACT" in l3["method"]
+    assert cat["rows"] == cat["scored"] == 222 == len(W.scan_specs_catalan()) and cat["convergent"] == 0
+    assert l3["rows"] == 412 == len(W.scan_specs_L3()) and l3["scored"] == 392 and l3["convergent"] == 0
+    assert cat["max_efficiency"] < 0.31 and l3["max_efficiency"] < 0.60
+    assert max(r["efficiency"] for r in cat["top"]) == cat["max_efficiency"]
+    assert all(r.get("mu_hat") is None for r in cat["top"] + l3["top"])
+    assert "odd=1" in cat["top"][0]["name"]  # the best Catalan kernel is a triple-pole one
+    # spot re-derivation of the best row of each table from the module's enumerators
+    for table, tol in ((cat, 1e-6), (l3, 1e-6)):
+        row = table["top"][0]
+        again = W.exact_scan_score(eval(row["spec"]))  # noqa: S307 - spec is a literal tuple stored by us
+        assert again["gate"] == "ok" and abs(again["efficiency"] - row["efficiency"]) < tol
+        assert again["mu_hat"] is None and again["tau"] < 0
     box = scans["zeta2_box_entries_le_7"]["top"]
     assert box[0]["direction"] == [5, 7, 6, 7, 7] and abs(box[0]["mu_orbit"] - 7.275063) < 1e-5
     rv = scans["zeta2_rv_neighbourhood"]["top"]
@@ -635,9 +646,9 @@ def test_report_zeta3_oblique_candidates_are_reverifiable() -> None:
     """Stored zeta(3) orbit candidates: orbit, cells, interval integral and exponents recomputed."""
     rep = _load_report()
     cands = [c for c in rep["candidates"] if "kernel_slopes" in c]
-    assert len(cands) >= 2
+    assert len(cands) == 3
     best = min(cands, key=lambda c: float(c["mu_interval"][0]))
-    assert best["kernel_slopes"] == {"L": [5, 6, 6, 7], "R": 5, "D": [14, 15]}
+    assert best["kernel_slopes"] == {"L": [7, 8, 9, 10], "R": 7, "D": [20, 21]}
     for cand in cands:
         ks = cand["kernel_slopes"]
         kernel = (tuple(ks["L"]), ks["R"], tuple(ks["D"]))
@@ -664,7 +675,10 @@ def test_report_zeta3_oblique_candidates_are_reverifiable() -> None:
         # the orbit matters and the result stays above the classical record and the baseline
         assert _mid(cand["c2_single_representation_interval"]) > _mid(cand["c2_orbit_interval"]) + 1
         assert float(cand["mu_interval"][0]) > 5.513891 > float(rep["baselines"]["zeta(3)"]["bound"])
-    assert abs(float(best["mu_interval"][0]) - 6.68783422981975) < 1e-12
+    by_kernel = {(tuple(c["kernel_slopes"]["L"]), c["kernel_slopes"]["R"]): float(c["mu_interval"][0]) for c in cands}
+    assert abs(by_kernel[((7, 8, 9, 10), 7)] - 5.716019840724028) < 1e-12  # best certified here
+    assert abs(by_kernel[((5, 6, 6, 7), 5)] - 6.68783422981975) < 1e-12  # best with l <= 8
     # the symmetric kernel ((6,6,7,7),2,(14,14)) lands on the value 7.377956... (cf. Hata 2000)
-    other = next(c for c in cands if c is not best)
-    assert abs(float(other["mu_interval"][0]) - 7.377956378108955) < 1e-12
+    assert abs(by_kernel[((6, 6, 7, 7), 2)] - 7.377956378108955) < 1e-12
+    # honest placement: nothing here beats the classical record, let alone the Round 4 baseline
+    assert min(by_kernel.values()) > 5.513891

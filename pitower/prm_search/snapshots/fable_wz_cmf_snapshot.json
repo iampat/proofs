@@ -4,9 +4,9 @@
   "round": 4,
   "branch": "t3/wz-cmf-search",
   "track": "III (R4.2a / R4.2b) - Wilf-Zeilberger rational certificates & higher-rank conservative matrix fields",
-  "updated_at": "2026-11-28T21:30:31-07:00",
-  "snapshot_seq": 12,
-  "status": "zeta(3): oblique directions certified far below the diagonal via Bailey-orbit law; zeta(2) full-group scans folded in",
+  "updated_at": "2026-11-28T21:42:25-07:00",
+  "snapshot_seq": 13,
+  "status": "final: review gaps closed (exact-law G/L scans incl. triple poles with correct parity; zeta(3) best certified once at 5.7160; scans reproducible from the module); Gate 1 green (142 tests)",
   "breakthrough_claimed": false,
   "plan": [
     "P1 exact core: hypergeometric brick kernels over gmpy2.mpq, exact partial-fraction linear forms (q_n, p_n), 3-term contamination gate",
@@ -94,6 +94,12 @@
       "kind": "trajectory scan (zeta(2), full group)",
       "evidence": "exact orbit law over the full order-120 group; 554 canonical directions with entries <= 8; 39 canonical +-1 neighbours of the record direction",
       "summary": "zeta(2) with the full group: best direction with entries <= 8 is (5,7,7,8,8) with mu <= 5.9812307914100560 (single kernel: 9.889; 60 kernels in the orbit) - already close to the record direction (12,12,14,14,13) at 5.4412425075. Among its 39 canonical +-1 neighbours the record class is strictly best (next: 6.0810 at (12,12,15,15,13))."
+    },
+    {
+      "time": "2026-11-28T21:42:25-07:00",
+      "kind": "review fixes + final certified numbers",
+      "evidence": "exact-law re-scoring of 222 Catalan and 412 L(2,chi_-3) kernels; full certification of the best zeta(3) class (20 kernels, 1212 exact cells, exact forms n = 1..40 at up to 1480 dps); whole pitower suite 142 passed in one process",
+      "summary": "(1) Catalan scan redone with the correct reflection parity: 72 double-pole + 150 triple-pole kernels (with the antisymmetric factor 2t + C n), all scored with the EXACT window law - 0 converge, max efficiency 0.300 (the earlier pass without that factor produced 192 pi/beta(3)-contaminated kernels, all gated). (2) L(2,chi_-3): 392 gate-ok kernels re-scored with the exact law - 0 converge, max efficiency 0.599. No scan table uses the midpoint proxy any more. (3) zeta(3): a bounded local search at larger scale found the class L=(7,8,9,10), R=7, D=(20,21) (20 kernels in its Bailey orbit); certified in full: mu(zeta(3)) <= 5.7160198407240281. The bound improves with scale, as expected on the way to Rhin-Viola 5.513891, which is NOT reproduced; scaling was stopped here by decision, and anything below 5.513891 from this engine is to be treated as a bug until falsified. Dependencies of the zeta(3) number that are not machine-checked for all n: Bailey's formula with its factorial cocycles (verified exactly for n <= 6) and the valuation lemma (audited, unrefereed)."
     }
   ],
   "best_candidates": {
@@ -108,36 +114,38 @@
       "classical_1d_ray": "11.8507821910523"
     },
     "zeta3": {
-      "ray": "balanced Barnes kernel L=(5,6,6,7), R=5, D=(14,15), Bailey-orbit law (14 kernels)",
+      "ray": "balanced Barnes kernel L=(7,8,9,10), R=7, D=(20,21), Bailey-orbit law (20 kernels)",
       "mu_interval": [
-        "6.68783422981975632105",
-        "6.68783422981975632105"
+        "5.7160198407240280923242983375",
+        "5.7160198407240280923242983375"
       ],
-      "status": "re-derivation level (prior: Hata 2000 7.377956, Rhin-Viola 2001 5.513891); above Round 4 baseline 5.4197",
+      "status": "re-derivation level: above Rhin-Viola 2001 (5.513891) and above Round 4 baseline 5.4197",
+      "scan_floor_L_le_8": "6.68783422981975632 at L=(5,6,6,7), R=5, D=(14,15)",
       "diagonal_ray": "13.4178202333538",
-      "benchmark_agreement": "L=(6,6,7,7), R=2, D=(14,14) -> 7.377956378108955 (Hata 2000 value)"
+      "benchmark_agreement": "L=(6,6,7,7), R=2, D=(14,14) -> 7.377956378108955 (value of Hata 2000)"
     },
     "L3": {
       "ray": "cubic thirds-kernel with staggered pole bricks",
       "efficiency_c0_over_c2": 0.5992931572,
       "mu_interval": null,
-      "status": "no certificate (tau = -3.94 < 0); baseline 13.6839 not approached"
+      "status": "no certificate (tau = -3.94 < 0) among 392 gate-ok kernels scored with the exact law; baseline 13.6839 not approached"
     },
     "G": {
-      "ray": "triple-pole well-poised kernel (recurrence lambda^2 - 11 lambda - 1)",
-      "efficiency_c0_over_c2": 0.2610239751,
+      "ray": "triple-pole symmetric kernel C=4, b=(0,0,1), zero pair (-2,2), factor 2t+Cn",
+      "efficiency_c0_over_c2": 0.3000985855,
       "mu_interval": null,
-      "status": "no certificate (tau = -13.6 < 0); baseline 270 not approached"
+      "status": "no certificate (tau = -15.5 < 0) among 222 kernels scored with the exact law; baseline 270 not approached"
     }
   },
   "pruned_paths": [
-    "L(2,chi_-3): cubic thirds-kernels (2 thirds bricks + optional integer partner brick, 2 integer pole bricks, 412 rays): max efficiency 0.599 < 1",
-    "L(2,chi_-3): dual well-poised kernels with poles at thirds: proportional to the cubic forms, efficiency 0.52-0.59",
-    "Catalan G: reflection-symmetric double-pole kernels (55 gated-ok rays): max efficiency 0.228",
-    "Catalan G: triple-pole well-poised kernel (Zudilin-type): efficiency 0.26",
-    "Catalan G: any kernel with the wrong reflection parity (192 rays): 3-term (pi / beta(3)) contamination, gated at -infinity"
+    "Catalan G: reflection-symmetric kernels with one half-integer zero pair (+ optional integer pair): 72 double-pole (max efficiency 0.228) and 150 triple-pole with the antisymmetric factor (max 0.300), exact law",
+    "Catalan G: kernels with the wrong reflection parity: 3-term (pi / beta(3)) forms, gated at -infinity",
+    "L(2,chi_-3): cubic thirds-kernels (412 rays, 392 scored, exact law): max efficiency 0.599; dual well-poised kernels: proportional forms",
+    "zeta(2): directions outside the classical cone (zeta(2)-coefficient vanishes); Whipple 6F5(-1) inside it (no extra p-adic information); entries <= 8 (floor 5.9812)",
+    "zeta(3): small oblique rays (entries <= 3); kernel classes with L <= 8, R <= 3 under the Bailey orbit (floor 6.6878)",
+    "all four constants: rank-1 WZ fields (series accelerations, no decay of the integer remainder)"
   ],
-  "next": "frontier note with final numbers; final review",
+  "next": "handoff: (a) zeta(3): complete scan beyond L <= 8 + remaining order-1920 transformations, target reproduce 5.513891; (b) zeta(2): 7F6-type representations, target reproduce 5.0954; (c) G / L(2,chi_-3): needs a mechanism beyond 2-term hypergeometric trajectories",
   "artifacts": [
     "pitower/prm_search/fable_wz_cmf_search.py",
     "pitower/prm_search/test_fable_wz_cmf.py",
