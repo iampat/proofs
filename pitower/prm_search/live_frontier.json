@@ -1,25 +1,24 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T20:43:30-07:00",
-  "milestone": 10,
+  "updated_at": "2026-11-28T20:54:30-07:00",
+  "milestone": 11,
   "frozen_lean_targets_completed": "5/5",
-  "verified_lean_modules_round4": 16,
-  "total_verified_lean_modules_repo": 39,
-  "proved_theorems_round4": 231,
+  "verified_lean_modules_round4": 17,
+  "total_verified_lean_modules_repo": 40,
+  "proved_theorems_round4": 266,
   "what_we_have_summary": {
-    "lean_all_16_modules_wired_and_built": true,
+    "lean_all_17_modules_wired_and_built": true,
+    "pillar_1a_ordered_four_point_predim_proved": true,
     "pillar_1b_disjunctive_and_nesterenko_towers_proved": true,
-    "gate5_topological_kernel_replay_23s": true,
+    "fable_wz_cmf_complete_suite_and_certified_json_integrated": true,
     "fable_diophantine_suite_completed_and_verified": true,
-    "fable_wz_cmf_snapshot_7_rhin_viola_local_opt_and_676_rays": true
+    "gate5_topological_kernel_replay_23s": true
   },
   "what_is_missing_right_now": {
     "in_flight_think_bigger_deliverables": [
-      "Pillar 1A (opus55-r4-big-ordered-ela-003, Checkpoint 2 1b9390f reached): OrderedFourPointPredim.lean finishing AM-GM cut consistency + packaging",
-      "Pillar 2 (@neon-cdt-s3-s4): HolonomyPullbackEngine.lean (CDT subgoals S3 Hankel row-denominator integrality + S4 dslope general holomorphic pullback vanishing)",
-      "Pillar 3 (fable52-r4-big-conformal-holonomy-003): conformal_holonomy_optimizer.py (slit-avoiding conformal maps inside CDT §5 holonomy inequality)",
-      "Track III wrap-up (fable52-r4-wz-cmf-3d-002, head 2ce60c8): test_fable_wz_cmf.py + WZ_CMF_FRONTIER_FABLE.md"
+      "Pillar 2 (@neon-cdt-s3-s4, 1,773 lines in progress): HolonomyPullbackEngine.lean (CDT subgoals S3 + S4)",
+      "Pillar 3 (fable52-r4-big-conformal-holonomy-003): conformal_holonomy_optimizer.py (slit-avoiding conformal maps inside CDT §5 holonomy inequality)"
     ],
     "deeper_open_mathematical_gaps": [
       "Primary open problem ^4 pi notin Z: requires a coupled real-order + complex-periodic (Double-Lock / T_trig) transcendence mechanism beyond uncoupled real-closed ELA + SC_<=4",

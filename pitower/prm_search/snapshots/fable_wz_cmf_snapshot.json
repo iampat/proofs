@@ -4,9 +4,9 @@
   "round": 4,
   "branch": "t3/wz-cmf-search",
   "track": "III (R4.2a / R4.2b) - Wilf-Zeilberger rational certificates & higher-rank conservative matrix fields",
-  "updated_at": "2026-11-28T20:32:16-07:00",
-  "snapshot_seq": 7,
-  "status": "zeta(2): 1D ray vs oblique directions quantified with exact orbit law; Whipple 6F5(-1) representation verified",
+  "updated_at": "2026-11-28T20:47:22-07:00",
+  "snapshot_seq": 9,
+  "status": "frontier note landed; larger zeta(2) direction scan (entries <= 9) running",
   "breakthrough_claimed": false,
   "plan": [
     "P1 exact core: hypergeometric brick kernels over gmpy2.mpq, exact partial-fraction linear forms (q_n, p_n), 3-term contamination gate",
@@ -58,25 +58,50 @@
       "kind": "trajectory scan (zeta(2))",
       "evidence": "exact orbit prime-window law on the full breakpoint arrangement (no sampling proxy), Laplace exponents; 348 canonical directions with entries <= 7 plus the +-1 neighbourhood of the Rhin-Viola direction",
       "summary": "zeta(2), 5-axis Beukers CMF: the classical 1D ray (1,1,1,1,1) gives mu = 11.8508; oblique directions do much better - best with entries <= 7 is (5,7,6,7,7) with mu = 7.275063 (88 of 348 canonical directions converge; the orbit law is essential: e.g. (5,6,6,7,7) improves from 16.46 single-representation to 7.2889), and the record direction (12,12,14,14,13) gives 5.441242507. In its +-1 neighbourhood (21 directions scored so far) every non-equivalent neighbour is worse (next best 6.2953 at (11,11,14,14,13)): local optimality of the Rhin-Viola direction is reproduced by the engine. Whipple transformation to a very-well-poised 6F5(-1) alternating kernel (triple poles, derived here: I = i! j! l!/((h+l-j)!(k+l-i)!) * sum (-1)^t Rwp(t)) is verified exactly on all convergent instances, but adds no p-adic information inside the classical cone: 0 improvements in 1912 (direction, n, prime) checks and the orbit law of the RV direction is unchanged (c2 = 19.9342916)."
+    },
+    {
+      "time": "2026-11-28T20:44:23-07:00",
+      "kind": "certification",
+      "evidence": "mpmath.iv at 110 dps (Krawczyk-certified saddles, interval window integral with digamma enclosures), exact gmpy2.mpq linear forms n = 1..40 with SHA-256 digests, per-n remainder precision up to 1114 dps",
+      "summary": "Certified intervals now in pitower/contracts/irrationality/r4_fable_wz_cmf.json: zeta(2) classical ray mu <= 11.850782191052342695952876051; zeta(2) best direction with entries <= 7, (5,7,6,7,7): mu <= 7.27506272250680388254158368523; zeta(2) direction (12,12,14,14,13): mu <= 5.44124250745141106333207190041 (orbit law over 30 kernels, 1428 exact cells; all 40 neighbours within +-1 are equal-by-symmetry or worse); zeta(3) diagonal of the 3x3 derivative field: mu <= 13.4178202333537657845801992466 (decay via Ball positive series, forms identical for n <= 40). Every finite bound is a re-derivation and sits ABOVE the Round 4 baselines (4.62675, 5.4197); breakthrough_claimed = false. Catalan G and L(2,chi_-3): exact window laws confirm tau < 0 (efficiencies 0.261 and 0.599); the exact integer-normalised remainders grow (log|D_n l_n|/n = +2.74 at n = 40 for L(2,chi_-3), +7.8 at n = 20 for G). zeta(3) oblique derivative rays (exact law): all worse than the diagonal. Extra structural facts: the Beukers cone is the complete non-degenerate domain (562/562 out-of-cone points have vanishing zeta(2)-coefficient); cubic and dual L(2,chi_-3) kernels give proportional forms for all n <= 40."
+    },
+    {
+      "time": "2026-11-28T20:47:22-07:00",
+      "kind": "frontier note + rank-1 fields",
+      "evidence": "exact first-order WZ relations; certified error enclosures",
+      "summary": "WZ_CMF_FRONTIER_FABLE.md written (O5 ledger, certification table, three ways we fooled ourselves, pruning + next frontier). Rank-1 WZ fields: pure-pole kernels [n!/(t+a)_{n+1}]^2 satisfy first-order WZ relations with boundary terms for all four constants (q_n = binom(2n,n)-type; e.g. 54 L(2,chi_-3) - 15561/400) - these are the 4^-n Markov-WZ accelerations; p_n/q_n converges geometrically but q_n*xi - p_n does not decay, so they carry no irrationality information (scored, gated as non-certificates)."
     }
   ],
   "best_candidates": {
     "zeta2": {
-      "ray": "Beukers/RV direction (12,12,14,14,13), orbit window law",
-      "mu_hat": "5.441242507451402",
-      "status": "re-derivation (prior: Rhin-Viola 1996); above the Round 4 baseline 4.62675"
+      "ray": "Beukers direction (12,12,14,14,13), orbit prime-window law",
+      "mu_interval": [
+        "5.44124250745141106333207190041",
+        "5.44124250745141106333207190041"
+      ],
+      "status": "re-derivation (prior: Rhin-Viola 1996); above Round 4 baseline 4.62675",
+      "runner_up": "(5,7,6,7,7): 7.27506272250680",
+      "classical_1d_ray": "11.8507821910523"
+    },
+    "zeta3": {
+      "ray": "diagonal of the 3x3 derivative CMF (Apery)",
+      "mu_interval": [
+        "13.4178202333537657845801992466",
+        "13.4178202333537657845801992466"
+      ],
+      "status": "re-derivation (prior: Apery 1979); above Round 4 baseline 5.4197; the well-poised 7F6 orbit needed for 5.5139 is not implemented here"
     },
     "L3": {
-      "ray": "L3-blocks thirds (-2,2),(-2,2); dens (-1,2),(0,2)",
-      "efficiency_c0_over_c2": 0.599,
-      "mu_hat": null,
-      "status": "no certificate (tau < 0); Round 4 baseline 13.6839 not approached by 2-term WZ-CMF trajectories"
+      "ray": "cubic thirds-kernel with staggered pole bricks",
+      "efficiency_c0_over_c2": 0.5992931572,
+      "mu_interval": null,
+      "status": "no certificate (tau = -3.94 < 0); baseline 13.6839 not approached"
     },
     "G": {
-      "ray": "G-sym triple pole C=2 with odd factor (Zudilin-type recurrence lambda^2-11 lambda-1)",
-      "efficiency_c0_over_c2": 0.261,
-      "mu_hat": null,
-      "status": "no certificate (tau < 0); Round 4 baseline 270 not approached by 2-term WZ-CMF trajectories"
+      "ray": "triple-pole well-poised kernel (recurrence lambda^2 - 11 lambda - 1)",
+      "efficiency_c0_over_c2": 0.2610239751,
+      "mu_interval": null,
+      "status": "no certificate (tau = -13.6 < 0); baseline 270 not approached"
     }
   },
   "pruned_paths": [
@@ -86,5 +111,11 @@
     "Catalan G: triple-pole well-poised kernel (Zudilin-type): efficiency 0.26",
     "Catalan G: any kernel with the wrong reflection parity (192 rays): 3-term (pi / beta(3)) contamination, gated at -infinity"
   ],
-  "next": "zeta(3) derivative-sum CMF rays; CMF instances for G / L3; certification harness (iv exponents), tests, JSON report, frontier note"
+  "next": "fold the entries <= 9 zeta(2) scan into the report; final review",
+  "artifacts": [
+    "pitower/prm_search/fable_wz_cmf_search.py",
+    "pitower/prm_search/test_fable_wz_cmf.py",
+    "pitower/contracts/irrationality/r4_fable_wz_cmf.json",
+    "pitower/curriculum_memory/WZ_CMF_FRONTIER_FABLE.md"
+  ]
 }

@@ -1,0 +1,27 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T03:54:00+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/OrderedFourPointPredim.lean",
+  "notes": "Round 4 Pillar 1A Ordered Cut Consistency & Generic Four-Point Real Tower Predimension (clean-room Lean 4, leaf Mathlib imports only, 35 public theorems, zero unproven hypotheses): (1) AM-GM & Ordered Cut Consistency (ORDERED_EXP_BARRIER_STUDY.md §6.2 steps (e_R) and (l_R)): real_weighted_am_gm (prod u_i^w_i <= sum w_i u_i over R), two_point_am_gm (u^p v^q <= ((p u + q v)/(p+q))^(p+q) over ANY strict ordered field via Bernoulli induction without roots/logs, strict when q >= 1 and u != v), ordered_cut_exp_consistency_pow / ordered_cut_exp_consistency / ordered_cut_log_consistency (proving every lower bound of the cut defining a free real E-value or real logarithm lies strictly below every upper bound over any ordered field, ready for non-archimedean real-closed fields). (2) Generic Four-Point Real Tower Predimension (§6.1 Claim 2 / Prop 1.2): generic_real_tower_jacobian_rank_ge, generic_real_tower_predim_nonneg (for algebraically independent x = (l, w1, w2, L) and EVERY Q-independent q : Fin k -> Fin 4 -> Q with NO excluded subspace, k <= trdeg B(F_s, G_s)), and generic_real_tower_full_trdeg_eq_four (trdeg B Q(y, z) = 4, full predimension delta = 0). (3) O3 Hypothesis-Necessity Witnesses: W_cut_needs_notMem and W_predim_needs_algIndep.",
+  "result_id": "r4_ordered_four_point_predim",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.OrderedFourPointPredim.real_weighted_am_gm",
+    "PiTower.OrderedFourPointPredim.two_point_am_gm",
+    "PiTower.OrderedFourPointPredim.ordered_cut_exp_consistency_pow",
+    "PiTower.OrderedFourPointPredim.ordered_cut_exp_consistency",
+    "PiTower.OrderedFourPointPredim.ordered_cut_log_consistency",
+    "PiTower.OrderedFourPointPredim.generic_four_point_jacobian_rank_ge",
+    "PiTower.OrderedFourPointPredim.generic_four_point_trdeg_ge_finrank",
+    "PiTower.OrderedFourPointPredim.generic_real_tower_predim_nonneg",
+    "PiTower.OrderedFourPointPredim.generic_real_tower_jacobian_rank_ge",
+    "PiTower.OrderedFourPointPredim.generic_real_tower_full_trdeg_eq_four",
+    "PiTower.OrderedFourPointPredim.W_cut_needs_notMem",
+    "PiTower.OrderedFourPointPredim.W_predim_needs_algIndep"
+  ],
+  "zero_sorry_verified": true
+}
