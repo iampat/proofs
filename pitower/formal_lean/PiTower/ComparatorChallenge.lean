@@ -395,3 +395,11 @@ theorem zzWindowSet_floor_eq_real (k n : ℕ) :
     ⌊((2 : ℝ) / ((2 * k + 1 : ℕ) : ℝ)) * (n : ℝ)⌋₊ = (2 * n) / (2 * k + 1) := sorry
 
 end PiTower.ZudilinZzTwoTwoThreeIntegrality
+
+namespace PiTower.OrderedTheoremBLemma51AndClaim1
+
+theorem quadratic_coeffs_eq_zero {c₂ c₁ c₀ t₁ t₂ t₃ : ℝ} (h12 : t₁ ≠ t₂) (h13 : t₁ ≠ t₃)
+    (h23 : t₂ ≠ t₃) (e₁ : c₂ * t₁ ^ 2 + c₁ * t₁ + c₀ = 0) (e₂ : c₂ * t₂ ^ 2 + c₁ * t₂ + c₀ = 0)
+    (e₃ : c₂ * t₃ ^ 2 + c₁ * t₃ + c₀ = 0) : c₂ = 0 ∧ c₁ = 0 ∧ c₀ = 0 := sorry
+
+end PiTower.OrderedTheoremBLemma51AndClaim1

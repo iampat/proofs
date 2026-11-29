@@ -421,7 +421,12 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
-   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_superroot_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.pairR_kerVec_pos,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.affine_fPow_classification,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.fQ_no_double_pole_iff]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -564,7 +569,12 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
-   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package]
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_superroot_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.pairR_kerVec_pos,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.affine_fPow_classification,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.fQ_no_double_pole_iff]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
