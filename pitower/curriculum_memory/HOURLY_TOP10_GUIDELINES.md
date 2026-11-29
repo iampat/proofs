@@ -7,6 +7,61 @@
 
 ---
 
+## Cycle #5 (`2026-11-29T02:59:00-07:00` — Repo Baseline: `8052f64 → 362baca`, `63` `Verified/` Modules, `4,543` Kernel-Replayed Declarations, `468` Pytest Checks Across 9 Suites — `100%` Green on Linux `lake comparator`)
+
+### What Was Proved & Retired Between Cycle #4 and Cycle #5 (`+5` Landed Modules `58 → 63` + Gate-5 BFS Closure Auditor, Plus `4` Wave-7/8A Modules In-Flight)
+- **Landed & `100%` Green on GitHub Actions Ubuntu Linux `lake comparator` (`362baca`, `63` Modules, `4,543` Declarations):**
+  1. `IteratedExpGrowthWall.lean` (`59th`): upgrades Wall 3 of `${}^4\pi \notin \mathbb{Z}$ to `Lean kernel` (`towerU` entire jet ring, `algIndep_towerU`, `2π i k` period-point true negative, super-root indistinguishability, `S log log S` vs `S log S` Schwarz gain cap).
+  2. `ZudilinNonInjectiveAndLogThree.lean` (`60th`): Zudilin 2017 Prop. 2 without `InjOn` + PNT-free & `HermiteLindemann`-free `hankel_not_rat_log_three : Irrational (Real.log 3)` (`margin < 1/2`) + `o3_log3_one_form_not_tendsto_zero`.
+  3. `TijdemanZeroEstimate.lean` (`61st`): unconditional pure Newton-ODE Tijdeman exponential-polynomial zero estimate (`turan_tijdeman_growth_bound`, `tijdeman_mult_zero_count_bound`, `tijdeman_simple_zero_count_bound`) + `exp(exp z) - 1` Wall-3 contrast.
+  4. `WeakPntClassicalMeasures.lean` (`62nd`): classical benchmark exponents via isolated `Mathlib.NumberTheory.LSeries.WeakPNT` (`¬ LiouvilleWith (1342/100) (riemannZeta 3).re`, `¬ LiouvilleWith (1186/100) (π²)`, `¬ LiouvilleWith (2372/100) π`, `¬ LiouvilleWith (463/100) (log 2)`).
+  5. `FiveExponentialsTheorem.lean` (`63rd`): `algebraicSlopeTwoPoint_iff_gelfondSchneider` (`routine`) + clean `FiveExponentialsStatement : Prop` reduction (`fiveExponentialsStatement_iff_transcendental_slope`, isolating the 2-complex-variable `ℂ² → 𝔾_a × 𝔾_m²` core) + conditional 3-value pure-`π` bridge (`pi_three_value_of_fiveExponentials` via `γ = i, e^{iπ} = -1`, `restatement (conditional)`).
+  6. `pitower/scripts/audit_axioms.lean` + `test_audit_closure.py`: mechanical BFS transitive constant-closure auditor (`C1`–`C3b`) with 3 live positive controls (`Lindemann`, `hasSum_zeta_two`, `WeakPNT`).
+- **Currently Active in Wave-7 / Wave-8A Worktrees:** `SzzbPiMeasurePntFree.lean` (`R5.9a`), `PiTowerTrdegTwo.lean` (`R5.9c`), `BarrierModelsSatisfyAil.lean` (`R5.10a`), and `MatsuokaFourierFreeBasel.lean` (`R5.10b`).
+
+### Cross-Family Independent Breakthroughs & `<60s` Falsification Catches in Cycle #5
+1. **Shared Round 5 O1 Freeze, `comparator.json` Sync & Rule `C4` Conditional-Type Guard (`Claude #1, #5` == `Gemini #3`):** Both models independently rank preparing the Round 5 O1 freeze & verification package (`FrozenRound5.lean`, `FrozenRound5Check.lean`, `O3WitnessesRound5.lean`, `frozen_round5.json`, registering Round 5 theorems in `ComparatorChallenge.lean` / `comparator.json`, and adding Gate-5 Rule `C4` banning conditional `Prop`s like `SchanuelConjecture` / `FiveExponentialsStatement` from the `.type` closure of unconditional claims) as essential infrastructure before `--mode final`.
+2. **Kernel Proof That Both Height-4 Barrier Models (`T4.2` & `R4.1b`) Satisfy `AIL`, `HL`, `Baker`, `4E`, `5E`, and `6E` (`Claude #2`, Launched as `R5.10a`):** Because both `T4.2` (`y 1 = ℓ ∈ D₀`, `E(ℓ) = π_K` transcendental) and `R4.1b` (`t 1 = β · lam ∈ T_r`, `E(β · lam) = γ` transcendental) contain an element in `D₀` with transcendental `E`-image, any `V` with `E(V) ⊆ ℚ̄` automatically avoids `D₀` (`¬ D₀ ≤ V`), so `ZilberPredimNonnegOverQBar` yields `SatisfiesAIL K E` (and hence `HL ∧ Baker ∧ 4E ∧ 5E ∧ 6E` via `T_R4_1a`) directly in the Lean kernel!
+3. **Asymmetric Bilinear `(δ · τ)` Gel'fond Criterion & Pure-Exponential `(3×2)` / `(2×3)` Brownawell–Waldschmidt (`Gemini #1, #2`):** Preserving the bilinear `deg · (deg + log M)` product already proved in `SylvesterResultantAndGelfond.coprime_max_eval_ge_exp_neg_of_l2_exp` (before collapsing to `max(deg, ht)² = σ²`) expands valid `(d, l)` grid points from `1 → 76` on `(3, 2)` and unlocks pure-exponential `(3×2)` & `(2×3)` `trdeg ≥ 2` (`2 ≤ trdeg ℚ(i, π, log π, e^{i π²}, π^π, π^{π²})`)! *(Also note for `PiTowerTrdegTwo`: `𝔾_a × 𝔾_m^l` requires either `p(λ) ∈ ℤ[θ]` single-step Siegel so `(D₀ + 1)` cancels out at `T = 0` on `(d=4, l=3)`, OR `T > 0` derivatives on `(d=3, l=2)` / `(d=4, l=3)`, OR asymmetric `δ · τ` Gel'fond!)*
+4. **Matsuoka `1961` Fourier-Free Basel Proof (`Claude #4`, Launched as `R5.10b`) & Uniform `O2` Alladi–Robinson Rational-Log Family (`Gemini #8`):** Matsuoka's `H(x) = x cos^{2m} x + m x^2 cos^{2m-1} x sin x` telescopes `1/m² = 2(J_{m-1}/I_{m-1} - J_m/I_m)` with zero Fourier analysis (`C1`+`C2`+`C3`-clean `Irrational (π²)` & `∀ q > 0, Irrational (π √q)`), while shifted Legendre `∫₀¹ L_n(x)/(a+x) dx` gives a uniform PNT-free & `HermiteLindemann`-free `O2` measure family `∀ a ≥ 1, ¬ LiouvilleWith μ_a (log((a+1)/a))` (`2.98 · a · (√(a+1) - √a)² < 0.745 < 1` for all `a ≥ 1`; both models independently caught that `1D` `∫₀¹ L_n(x)/(1+2x) dx` for `log 3` diverges at `1.4567 > 1`!).
+5. **Gel'fond's `1949` Cubic Theorem `AlgebraicIndependent ℚ ![2^{∛2}, 2^{∛4}]` (`Claude #7`), Global `C = 1` Hanson `lcmUpto n ≤ 3^n` (`Gemini #4`), & `WeakPNT` Prime-Window `¬ LiouvilleWith (86/10) Real.pi` (`Gemini #6`).**
+
+---
+
+### Part A — Claude Opus 5.5 (`ultrathink`) Independent Top 10 (`claude-top10-advisory-h4-005`, Post-`8052f64`)
+
+| Rank | Theorem | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **Round 5 O1 Freeze Package (`FrozenRound5.lean`, `FrozenRound5Check.lean`, `O3WitnessesRound5.lean`, `frozen_round5.json`, Gate 6 & README Sync)** | O1 freeze & `--mode final` readiness | `Immediate harness` | `0` |
+| **2** | **`satisfiesAIL_of_t4_2_data` ⇒ Both `T4.2` & `R4.1b` Barrier Models Satisfy `AIL`, `Baker`, `4E`, `5E` & `6E` in the Lean Kernel** *(Launched as `R5.10a`!)* | Upgrades Round 3/4 barrier prose to `Lean kernel` | `Immediate 1-module` | Proves `4E/5E/6E/AIL` cannot solve `^4 π` |
+| **3** | **Transcendental-Slope Case of `FiveExponentialsStatement` (`2`-Variable / Multiplicity Engine ⇒ Unconditional `{π^π, π^{π²}, π^{π³}}` Disjunction)** | Unconditional 3-value pure-`π` disjunction | `2-module staged` | `0` (by `#2`) |
+| **4** | **Matsuoka `1961` Fourier-Free Basel Proof (`hasSum_zeta_two_matsuoka`) ⇒ `C2`-Clean `Irrational (π²)` & O2 Family `∀ q : ℚ, 0 < q → Irrational (π * √q)`** *(Launched as `R5.10b`!)* | `hasSum_zeta_two`-free `π²` & O2 family | `Immediate 1-module` | `0` |
+| **5** | **Gate-5 Rule `C4`: Ban Conditional `Prop` Hypotheses (`Schanuel*`, `FiveExponentialsStatement`) from `.type` Closure of Unconditional Claims** | Prevents conditional/unconditional mislabeling | `Immediate harness` | `0` |
+| **6** | **Brownawell–Waldschmidt `2 × 2` (`2 ≤ trdeg ℚ(π, log π, π^π, π^{π²})` & O4 Benchmark `e^e` vs `e^{e²}`)** | 4-number coupled `π` `trdeg ≥ 2` | `Exploratory + Lean` | `0` |
+| **7** | **Gel'fond's `1949` Cubic Algebraic-Independence Theorem (`deg_ℚ β = 3 ⇒ AlgebraicIndependent ℚ ![α^β, α^{β²}]`, e.g. `2^{∛2}, 2^{∛4}`)** | Explicit 2-number `trdeg = 2` pair! | `2-module staged` | `0` |
+| **8** | **Ordered Real-Closed Barrier (`Theorem B` Stage 1: Ordered 1-Step Predimension-Preserving Extension)** | Upgrades Lock 2 ordered barrier to `Lean kernel` | `2-module staged` | Is Lock 2 |
+| **9** | **Explicit-Instance Coupled Schanuel Chain (`h3 ∧ h4 ∧ h5 → Transcendental ℚ (^4 π)` with `T4.2` O3 Necessity of `h5`)** | Minimal finite-instance Schanuel bridge | `Immediate 1-module` | `0` (`restatement (conditional)`) |
+| **10** | **O2-Uniform General-Height Barrier (`∀ h ≥ 2, ∀ N ≥ 2, ∃ (K, E)` Satisfying `AIL` with `^h π_K = N`, Plus `h = 1` O3 Failure)** | Proves `^2 π, ^3 π` needed intervals | `2-module staged` | Barrier hardening |
+
+---
+
+### Part B — Gemini 4 Hydrogen (`xhigh`) Independent Top 10 (`gemini-top10-advisory-h4-005`, Post-`8052f64`)
+
+| Rank | Theorem | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **Asymmetric Bilinear `(δ · τ)` Gel'fond Criterion (`gelfond_criterion_asymmetric` via Multiplicative `polyMahlerInt`)** | Sharpens `σ²` to `deg · (deg + log M)` (`1 → 76` valid grid points!) | `Immediate 1-module` | `0` (unlocks `#2`) |
+| **2** | **Brownawell–Waldschmidt `(3×2)` & `(2×3)` `trdeg ≥ 2` ⇒ `2 ≤ trdeg ℚ(i, π, log π, e^{i π²}, π^π, π^{π²})`** | Coupled Euler–`π`-tower `trdeg ≥ 2` | `2-module staged` (after `#1`) | `0` |
+| **3** | **Round 5 O1 Freeze (`FrozenRound5*`, `frozen_round5.json`) + `ComparatorChallenge.lean` / `comparator.json` Sync** | O1 freeze & `lake comparator` coverage | `Immediate harness` | `0` |
+| **4** | **Hanson Multinomial `C = 1` Global Bounds (`lcmUpto n ≤ (16/5)^n` via `(2,3,7,42)` & `lcmUpto n ≤ 3^n` via `(2,3,7,43,1806)`)** | Constant-free `C = 1` PNT-free `lcm` bound | `Immediate 1-module` | `0` |
+| **5** | **`OrderedELAClosure.lean` → `OrderedTheoremB.lean` (Decoupled-Trig Non-Archimedean Ordered Barrier)** | Seals Lock 2 in `Lean kernel` | `2-module staged` | Is Lock 2 |
+| **6** | **`PrimeWindowSieveEngine.lean` (`WeakPNT` Window `tendsto_log_prime_prod_window_div` + `¬ LiouvilleWith (86/10) Real.pi` via `SZZB(2,1,2)`)** | Bridges `WeakPNT` to `< 8.6` & `ZZ(2,2,3)` `7.11` | `Immediate 1-module` | `0` |
+| **7** | **`LaurentAnisotropicCeiling.lean` (General `A × K` Mixed-Cell Vanishing Order `A K (A+K-2)/2` & Philippon Ceiling `≤ 1`)** | Seals Lock 1 for arbitrary `A × K` grids | `Immediate 1-module` | Hardens Lock 1 |
+| **8** | **`UniformAlladiRobinsonAndRatLogs.lean` (`∀ a ≥ 1, Irrational (log((a+1)/a))` & `¬ LiouvilleWith μ_a`, Zero `HermiteLindemann`, Zero PNT)** | O2 uniform infinite rational-log measure family | `Immediate 1-module` | `0` |
+| **9** | **`ShidlovskiiHolonomyZeroBound.lean` → `BostCharlesHolonomySlope.lean` (Closing `S4` in the Holonomy Blueprint)** | Closes `S4` ODE zero-order + slope bound | `2-module staged` | Advances holonomy pillar |
+| **10** | **`L2ChiMinus3ModularIntegrality.lean` (`X₀(2)` `256 q ℤ[[q]]` Integrality + `Li₂(h)` `lcm²` Clearing + CDT `μ_hol < 24781` Enclosure)** | Arithmetic & functional core for `L(2, χ_{-3})` | `Immediate 1-module` | `0` |
+
+---
+
 ## Cycle #4 (`2026-11-29T01:50:00-07:00` — Repo Baseline: `99a0a89 → 59fb8c7`, `58` `Verified/` Modules, `4,019` Kernel-Replayed Declarations, `460` Pytest Checks)
 
 ### What Was Proved & Retired Between Cycle #3 and Cycle #4 (`+2` Landed Modules `56 → 58`, Crossing `4,000` Declarations, Plus `2` Wave-5B Modules In-Flight)

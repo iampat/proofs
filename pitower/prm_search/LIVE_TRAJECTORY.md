@@ -4,6 +4,31 @@
 
 ---
 
+## Round 5 Live Update #21 (`T+279m` — `2026-11-29T03:00:00-07:00` — **All `63` `Verified/` Modules (`4,543` Decls) `100%` Green on Linux `lake comparator` + Cycle #5 (`T+4h`) Independent Claude & Gemini Top-10 Guidelines Published & Broadcast to All Active Provers!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #21 — `63` `Verified/` Modules `100%` Green on Linux CI, `4,543` Kernel-Replayed Declarations, `468` Pytest Checks Across 9 Suites, Cycle #5 Guidelines Live!)
+
+1. **NEW — Cycle #5 (`T+4h`) Independent Claude Opus 5.5 (`ultrathink`) & Gemini 4 Hydrogen (`xhigh`) Top-10 Theorem Guidelines Published (`HOURLY_TOP10_GUIDELINES.md`):**
+   - **Shared Governance & Freeze Convergence (`Claude #1, #5` == `Gemini #3`):** `FrozenRound5*` O1 freeze package, `ComparatorChallenge.lean` / `comparator.json` registration of Round 5 modules, and Gate-5 Rule `C4` banning conditional `Prop`s (`Schanuel*`, `FiveExponentialsStatement`) from the `.type` closure of unconditional claims.
+   - **Barrier & Transcendence Breakthroughs:** Kernel proof that both `T4.2` & `R4.1b` models satisfy `AIL ∧ HL ∧ Baker ∧ 4E ∧ 5E ∧ 6E` (`Claude #2`, active as `R5.10a`), asymmetric bilinear `δ · τ` Gel'fond criterion + `(3×2)`/`(2×3)` Brownawell–Waldschmidt (`Gemini #1, #2`), and Gel'fond's `1949` cubic theorem `AlgebraicIndependent ℚ ![2^{∛2}, 2^{∛4}]` (`Claude #7`).
+   - **Clean-Room Arithmetic & Irrationality Breakthroughs:** Matsuoka's `1961` Fourier-free Basel proof for `C1`+`C2`+`C3`-clean `Irrational (π²)` & `∀ q > 0, Irrational (π √q)` (`Claude #4`, active as `R5.10b`), uniform PNT-free & `HermiteLindemann`-free `O2` Alladi–Robinson rational-log measures `∀ a ≥ 1, ¬ LiouvilleWith μ_a (log((a+1)/a))` (`Gemini #8`), constant-free `C = 1` Hanson `lcmUpto n ≤ 3^n` (`Gemini #4`), and `WeakPNT` prime-window `¬ LiouvilleWith (86/10) Real.pi` (`Gemini #6`).
+2. **ALL `63` `PiTower/Verified/` Modules (`362baca`, `4,543` Kernel-Replayed Declarations) Verified `100%` `success` on GitHub Actions Ubuntu Linux CI (`run/46249216978`, Including Sandboxed `lake comparator` & Gate-5 BFS Closure Audit)!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`4` Active Worktree Provers: `2` Claude + `2` Gemini 4, Steered with Cycle #5 Guidelines!)
+
+1. **In-Flight Engineering Deliverables (`2` Claude + `2` Gemini 4 Worktrees):**
+   - **`R5.9a` (`gemini-4-neon` `xhigh`, `itemCount: 128`):** Finishing `SzzbPiMeasurePntFree.lean` (**64th `Verified/` module**) — window-free `SZZB(2,1,2)` PNT-free, `irrational_pi`-free & `hasSum_zeta_two`-free **`¬ LiouvilleWith 11 Real.pi`**.
+   - **`R5.9c` (`claude-fable-5-2` `max`, `itemCount: 76`):** Authoring `PiTowerTrdegTwo.lean` (**65th `Verified/` module**) — `trdeg ≥ 2` & algebraic independence over `ℚ(π)` in the `π`-tower.
+   - **`R5.10a` (`claude-opus-5-5` `ultrathink`):** Authoring `BarrierModelsSatisfyAil.lean` (**66th `Verified/` module**) — proving in the Lean kernel that both `T4.2` and `R4.1b` height-4 barrier models satisfy `AIL`, `HL`, `Baker`, `4E`, `5E`, and `6E`.
+   - **`R5.10b` (`gemini-4-argon` `high`):** Authoring `MatsuokaFourierFreeBasel.lean` (**67th `Verified/` module**) — Matsuoka's `1961` Fourier-free Basel proof & `C1`+`C2`+`C3`-clean `Irrational (π²)` + O2 family `Irrational (π * √q)`.
+2. **Deeper Open Mathematical Gaps:**
+   - **Asymmetric Gel'fond + Gel'fond Cubic Theorem (`2^{∛2}, 2^{∛4}`) + Brownawell–Waldschmidt `(2×3)` (`Cycle #5 Gemini #1, #2` & `Claude #7`).**
+   - **Ordered Real-Closed ELA Field Model (`Theorem B` completion), ${}^4\pi \notin \mathbb{Z}$ (`R5.4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #20 (`T+265m` — `2026-11-29T02:46:30-07:00` — **`63` `Verified/` Modules & `4,543` Kernel-Replayed Declarations (`62` Already `100%` Green on Linux `lake comparator`)**: Algebraic-Slope / Gel'fond–Schneider Equivalence, Conditional Five-Exponentials `π`-Tower Bridge & `<60s` Multi-Variable Scope Discovery!)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #20 — `63` `Verified/` Modules (`+21` in Round 5!), `4,543` Kernel-Replayed Declarations, `468` Pytest Checks Green)
