@@ -315,7 +315,10 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
-   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi]
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -385,7 +388,10 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
-   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi]
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -516,7 +522,8 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.ZeroEstimateGaGm3TwoVar.exists_minor_det_ne_zero,
    `PiTower.ZeroEstimateGaGm3TwoVar.iteratedDeriv_eval_curve_gridPoint,
    `PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp,
-   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus]
+   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -560,7 +567,10 @@ private def logMandatoryRoots : List Name :=
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
    `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
    `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
-   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
 
 private def logStagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -722,7 +732,10 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.ZeroEstimateGaGm3TwoVar.exists_minor_det_ne_zero,
    `PiTower.ZeroEstimateGaGm3TwoVar.iteratedDeriv_eval_curve_gridPoint,
    `PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp,
-   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus]
+   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

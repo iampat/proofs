@@ -592,3 +592,16 @@ theorem lattice_rank_two_mod_subtorus {a b γ τ : ℂ} (h3 : LinearIndependent 
       Complex.exp ((k₂ : ℂ) * τ * ((n' 0 : ℂ) * a + (n' 1 : ℂ) * b + (n' 2 : ℂ) * γ)) = 1) := sorry
 
 end PiTower.ZeroEstimateGaGm3TwoVar
+
+namespace PiTower.RukhadzeZudilinLogTwoSharpMeasure
+
+theorem rz_pntFree_not_liouvilleWith_52_div_7_log_two :
+    ¬ LiouvilleWith ((52 : ℝ) / 7) (Real.log 2) := sorry
+
+theorem not_liouvilleWith_39_div_10_log_two :
+    ¬ LiouvilleWith ((39 : ℝ) / 10) (Real.log 2) := sorry
+
+theorem not_liouvilleWith_74_div_19_log_two :
+    ¬ LiouvilleWith ((74 : ℝ) / 19) (Real.log 2) := sorry
+
+end PiTower.RukhadzeZudilinLogTwoSharpMeasure

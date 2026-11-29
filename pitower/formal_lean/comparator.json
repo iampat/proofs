@@ -116,7 +116,10 @@
     "PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi",
     "PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp",
     "PiTower.ZeroEstimateGaGm3TwoVar.lattice_sum_ne_zero",
-    "PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus"
+    "PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus",
+    "PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two",
+    "PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two",
+    "PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two"
   ],
   "definition_names": [],
   "permitted_axioms": [
