@@ -64,6 +64,7 @@ import PiTower.Verified.BarrierModelsSatisfyAil
 import PiTower.Verified.SzzbPiMeasurePntFree
 import PiTower.Verified.UniformAlladiRobinsonRatLogs
 import PiTower.Verified.PiTowerTrdegTwo
+import PiTower.Verified.AsymmetricGelfondAndBarrierLw
 import PiTower.Verified.WeakPntClassicalMeasures
 import PiTower.Verified.WeakPntSzzbAndPrimeWindow
 import PiTower.Verified.FrozenRound4Check

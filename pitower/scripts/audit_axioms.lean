@@ -321,7 +321,8 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.UniformAlladiRobinsonRatLogs.tendsto_arPntFreeExponent_atTop,
    `PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent,
    `PiTower.PiTowerTrdegTwo.two_le_trdeg_piTowerSet,
-   `PiTower.PiTowerTrdegTwo.two_le_trdeg_field_piTowerSet]
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_field_piTowerSet,
+   `PiTower.AsymmetricGelfondAndBarrierLw.gelfond_criterion_asymmetric]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
