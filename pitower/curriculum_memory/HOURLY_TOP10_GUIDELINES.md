@@ -7,6 +7,60 @@
 
 ---
 
+## Cycle #4 (`2026-11-29T01:50:00-07:00` — Repo Baseline: `99a0a89 → 59fb8c7`, `58` `Verified/` Modules, `4,019` Kernel-Replayed Declarations, `460` Pytest Checks)
+
+### What Was Proved & Retired Between Cycle #3 and Cycle #4 (`+2` Landed Modules `56 → 58`, Crossing `4,000` Declarations, Plus `2` Wave-5B Modules In-Flight)
+- **Landed at `59fb8c7`:**
+  1. `EffectivePiAndLogTwoMeasures.lean` (`57th`, verified `100%` `success` on Ubuntu Linux `lake comparator`): unconditional PNT-free & `irrational_pi`-free `not_liouvilleWith_434_div_10_pi` (`μ(π) < 43.4 < 44`), `beukers_irrational_log_two`, `not_liouvilleWith_53_div_10_log_two` (`μ(log 2) < 5.3`), and full Mathlib `LiouvilleWith` / `Liouville` corollaries for `π²`, `ζ(2)`, and `ζ(3)`.
+  2. `RiemannZetaThreeAndDstepMeasure.lean` (`58th`, pushing total audited declarations to **`4,019`**): Apéry's Theorem directly on Mathlib's canonical `riemannZeta 3` (`∀ q : ℚ, riemannZeta 3 ≠ (q : ℂ)`, `Irrational (riemannZeta 3).re`, `¬ LiouvilleWith 29 (riemannZeta 3).re`) + universal `d`-step recurrence non-collinearity & measure engine (`dstep_noncollinear_det_ne_zero`, `dstep_not_liouvilleWith`) + `d = 3` stuttering Pell O3 witness.
+- **Currently Finishing in Wave-5B Worktrees:** `IteratedExpGrowthWall.lean` (`59th`) and `ZudilinNonInjectiveAndLogThree.lean` (`60th`).
+
+### Cross-Family Independent Breakthroughs & `<60s` Falsification Catches in Cycle #4
+1. **Shared Governance & Oracle Priority (`Claude #1` == `Gemini #5`):** Both models independently rank upgrading `pitower/scripts/audit_axioms.lean` with a **mechanical BFS transitive constant-closure auditor** (walking both `ConstantInfo.type` and `ConstantInfo.value?`) as essential so CI **mechanically enforces** that:
+   - every `irrational_pi`-free theorem (`holonomy_hankel_not_rat_pi`, `irrational_pi_beukers`, `not_liouvilleWith_434_div_10_pi`, etc.) is free of `Real.irrational_pi` / `PiTower.*.transcendental_pi` / `lindemann`;
+   - every `hasSum_zeta_two`-free holonomy theorem (`holonomy_hankel_not_rat_pi`) is free of `hasSum_zeta_two`;
+   - every `PNT-free` theorem (`BeukersZetaTwoIrrationality`, `BeukersZetaThreeIrrationality`, `PiHankelHolonomyIrrationality`, `EffectivePiAndLogTwoMeasures`, `RiemannZetaThreeAndDstepMeasure`, `ZudilinNonInjectiveAndLogThree`) is free of `Mathlib.NumberTheory.LSeries.WeakPNT` / Wiener–Ikehara!
+2. **Gemini 4 Hydrogen (`#2`) 1-Module Pure Hockey-Stick Proof of Tijdeman's Exponential-Polynomial Zero Estimate (Zero Poisson–Jensen, Zero Contour Integrals!):** Annihilating `F(z) = ∑ P_j(z) e^{ω_j z}` (`N = ∑ (deg P_j + 1)`) by `∏_{i=1}^N (D - λ_i)` and expanding `F = ∑_{m=0}^{N-1} b_{m+1} K_{m+1}` in the Newton ODE basis (`K_{m+1}^{(j)}(0) = δ_{j,m}`, `b_{m+1} = ((D - λ_m) ⋯ (D - λ_1) F)(0)`) cancels `m!` against `1/m!` identically (verified numerically for all `N, Ω` and as `λ_i - λ_j → 0`), yielding **`M(5r) ≤ M(r) · 5^N · exp(6 r Ω)`** and **`Z(r) ≤ (log 5 / log 2) N + (6 / log 2) r Ω`** directly via `SchneiderEngine.schwarz_interpolation_bound` at `R = 5r`!
+3. **Claude Opus 5.5 (`#2`) Discovery (`Mathlib.NumberTheory.LSeries.WeakPNT` Ships in Pinned Mathlib!):** While keeping all PNT-free modules mechanically isolated via `#1`/`#5`, a separate clearly tagged Weak-PNT corollary module (`WeakPntClassicalMeasures.lean`) feeding Mathlib's `Nat.tendsto_log_lcmUpto_div_atTop` (`log lcm[1..n] / n → 1`) into our already-proved Apéry/Beukers/Alladi–Robinson engines immediately yields the **exact classical benchmark exponents in Mathlib's `LiouvilleWith` vocabulary**: `¬ LiouvilleWith (27 / 2) (riemannZeta 3).re` (`13.418 < 13.5`), `¬ LiouvilleWith 12 (Real.pi ^ 2)` (`11.851 < 12`), `¬ LiouvilleWith 24 Real.pi` (`23.702 < 24`), and `¬ LiouvilleWith (47 / 10) (Real.log 2)` (`4.622 < 4.7`)!
+4. **Pure-`π` Derivative-Free `trdeg ≥ 2` & Five Exponentials (`Gemini #4` & `#6`, `Claude #3, #4, #6`):** Using `(d=4, l=3, use_z=True, deriv=False)` with `L_0 = ⌊N^{0.95}⌋` (`+0.20` strict power excess over `2σ`!), simple-root Tijdeman (`#2`) immediately proves **`2 ≤ trdeg ℚ(π, π^π, π^{π²}, π^{π³}, π^{π⁴}, π^{π⁵})`** (without even adjoining `log π` or needing derivative multiplicities!) AND **Waldschmidt's Five Exponentials (`𝔾_a × 𝔾_m²`)** (`+0.474` power excess via `(d=2, l=2, use_z=True, deriv=False)`), while multiplicity Tijdeman unlocks **`2 ≤ trdeg ℚ(π, log π, π^π, π^{π²}, π^{π³})`** (`+0.11` strict power excess)!
+5. **Window-Free `SZZB(2,1,2)` PNT-Free `μ(π) < 22` / `< 11` (`Gemini #1`):** Consuming `RiemannZetaThreeAndDstepMeasure.lean`'s just-landed `dstep_not_liouvilleWith` (`d = 3`), Salikhov's window-free `SZZB(2,1,2)` (`W = 0`, `2 · lcmUpto(2n)`) slashes PNT-free `μ(π)` from `43.4` to `< 22` (`21.13` on straight vertical segment `-1 + i y`) or `< 11` (`10.65` on parabola `-y²/4 + i y`).
+
+---
+
+### Part A — Claude Opus 5.5 (`ultrathink`) Independent Top 10 (`claude-top10-advisory-h3-004`, Post-Wave-5A)
+
+| Rank | Theorem | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **Mechanical Transitive Constant-Closure Gate in `audit_axioms.lean` + `FrozenRound5.lean` O1 Anchor** (walking `.type` & `.value?` to ban `irrational_pi` / `hasSum_zeta_two` / `WeakPNT` per claim class) | O1 freeze & uncheatable dependency audit | `Immediate (harness)` | `0` |
+| **2** | **Classical Benchmark Measures via Mathlib's `WeakPNT` (`¬ LiouvilleWith (27/2) (riemannZeta 3).re`, `¬ LiouvilleWith 12 (π²)`, `¬ LiouvilleWith 24 π`, `¬ LiouvilleWith (47/10) (log 2)`)** | Matches Apéry `13.42`, Beukers `11.85`, Alladi–Robinson `4.62` | `Immediate 1-module` | `0` |
+| **3** | **Tijdeman's Exponential-Polynomial Zero Estimate (`∑_{z ∈ Z} ord_z F ≤ c₁ N + c₂ R Ω`)** (plus `exp(exp z) - 1` exponential zero-count Wall-3 contrast) | Gateway for `#4` and `#6` | `Immediate 1-module` | `0` (contrasts Wall 3) |
+| **4** | **Strict `2 × 3` Small Transcendence Degree ⇒ `2 ≤ trdeg ℚ(π, log π, π^π, π^{π²}, π^{π³})`** | Coupled Euler–tower `trdeg ≥ 2` | `2-module staged` (after `#3`) | `0` |
+| **5** | **Sub-`23` `μ(π)` (`¬ LiouvilleWith 23 Real.pi`) via Prime-Cancellation / Salikhov Forms** (rejecting naive Dalzell `+2.45` & unnormalized `ℤ[i]` Hata `+0.47` decoys caught in `<60s` check) | `μ(π) < 23` / `< 22` | `Exploratory + Lean` | `0` |
+| **6** | **Waldschmidt Five Exponentials ⇒ One of `{π^π, π^{π²}, π^{π³}}` Is Transcendental** | 3-value pure-`π` disjunction | `2-module` (after `#3`) | `0` |
+| **7** | **Theorem B (Ordered Real-Closed Barrier) + Verification That the Model Satisfies `#4` & `#6`** | Barrier hardening & non-staleness | `2-module (large)` | Is the barrier |
+| **8** | **Conditional Sanity Bridge `Schanuel4Prop → 4 ≤ trdeg ℚ(π, log π, π^π, π^{π²}, π^{π³})`** | Certifies `#4` consistency & zero `^4 π` power | `Immediate (small)` | `0` |
+| **9** | **Pytest Decoy & Ceiling Harness (`Gates 1–2`) Rejecting Divergent Dalzell / Naive `ℤ[i]` Hata / Doubling Ceilings** | Stops wasted search compute | `Immediate (harness)` | `0` |
+| **10** | **Sharper Elementary Sylvester–Chebyshev LCM Base (`< 2.95`)** | Tighter PNT-free measures | `1-module (heavy)` | `0` |
+
+---
+
+### Part B — Gemini 4 Hydrogen (`xhigh`) Independent Top 10 (`gemini-top10-advisory-h3-004`, Post-`57` Modules)
+
+| Rank | Theorem | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **Window-Free `SZZB(2,1,2)` PNT-Free & `irrational_pi`-Free `¬ LiouvilleWith 22 Real.pi` (`21.13` Straight Line) / `< 11` (`10.65` Parabola)** (consuming `RiemannZetaThreeAndDstepMeasure.dstep_not_liouvilleWith` + `2 · lcmUpto(2n)`) | Leaps PNT-free `μ(π)` from `43.4` to `< 22` | `Immediate 1-module` | `0` |
+| **2** | **1-Module Pure Hockey-Stick Tijdeman Exponential-Polynomial Zero Estimate (`TijdemanZeroEstimate.lean`)** (`M(5r) ≤ M(r) · 5^N · exp(6 r Ω)` via Newton ODE basis, zero Poisson–Jensen!) | Unlocks `#3`, `#4`, `#6` | `Immediate 1-module` | `0` (infrastructure) |
+| **3** | **Unconditional Coupled Euler–Tower `2 ≤ trdeg ℚ(π, log π, π^π, π^{π²}, π^{π³})`** (`(d=3, l=2)` sublinear `L_0 = ⌊N^{0.95}⌋`, `+0.11` power excess over `2σ` in `gelfond_criterion_eventually`) | Coupled Euler–tower `trdeg ≥ 2` | `Immediate 1-module` (after `#2`) | `0` |
+| **4** | **Derivative-Free Pure-`π` Tower `2 ≤ trdeg ℚ(π, π^π, π^{π²}, π^{π³}, π^{π⁴}, π^{π⁵})`** (`(d=4, l=3, deriv=False)`, `+0.20` power excess, needs only simple-root `#2`!) | Pure `π`-tower `trdeg ≥ 2` (zero `log π`!) | `Immediate 1-module` (after `#2`) | `0` |
+| **5** | **Gate-5 BFS Transitive Constant-Closure Auditor (`audit_axioms.lean`) + Round 5 O1 Contract Freeze** | Mechanical `irrational_pi` / PNT / `hasSum_zeta_two` ban | `Immediate 1-module` | `0` |
+| **6** | **Waldschmidt Five Exponentials (`𝔾_a × 𝔾_m²`, `(d=2, l=2, deriv=False)`, `+0.474` Excess) + Pure-`π` 3-Value Disjunction & Conditional `^4 π ∈ ℚ` Exclusion** | 3-value pure-`π` disjunction (`{π^π, π^{π²}, π^{π³}}`) | `Immediate 1-module` (after `#2`) | Squeezes algebraic `tet2, tet3` |
+| **7** | **Constructive Non-Archimedean Countable Ordered ELA Field Model (`Theorem B` Completion)** | Ordered Shepherdson barrier hardening | `2-module staged` | Is the barrier |
+| **8** | **Elementary Chebyshev `(1,2,3,5; 30)` Prime-Window Lower Bound (`ψ(x) ≥ 0.92129 x - O(log² x)`) & Constant-Free `lcmUpto n ≤ 3^n`** | PNT-free prime-window savings | `Immediate 1-module` | `0` |
+| **9** | **`L(2, χ_{-3})` Dual-`₃F₂` Parasitic-Period Cancellation & Multi-Function CDT Block Holonomy** | Non-`π` holonomy benchmark | `Exploratory + Lean` | `0` |
+| **10** | **Formal Eisenstein `j`-Invariant ODE (`(D j_raw)² = E₄ j_raw (j_raw - 1)`) & Coupled Nesterenko–`tet4` Bridge** | Unites Track V (`NesterenkoModular`) with `#3` | `2-module staged` | Pinpoints `log π ∉ ℚ̄(π, e^π, Γ(1/4))` |
+
+---
+
 ## Cycle #3 (`2026-11-29T01:25:00-07:00` — Repo Baseline: `0292f29 → e7f33cc`, `56` `Verified/` Modules, `3,759` Kernel-Replayed Declarations, `460` Pytest Checks)
 
 ### What Was Proved & Retired Between Cycle #2 and Cycle #3 (`+6` Modules: `50 → 56`)
