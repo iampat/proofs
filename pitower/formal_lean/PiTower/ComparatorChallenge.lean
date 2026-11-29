@@ -2,6 +2,7 @@ import PiTower.Verified.Defs
 import PiTower.Verified.MinimalHypotheses
 import PiTower.Verified.FrozenRound3
 import PiTower.Verified.FrozenRound4
+import PiTower.Verified.FrozenRound5
 
 /-!
 # Lake Comparator Challenge Module (`PiTower.ComparatorChallenge`)
@@ -62,3 +63,575 @@ theorem frozen_R4_3a : T_R4_3a := sorry
 theorem frozen_R4_3b : T_R4_3b := sorry
 
 end PiTower.FrozenRound4
+
+namespace PiTower.FrozenRound5
+
+theorem frozen_R5_1b : T_R5_1b := sorry
+
+theorem frozen_R5_3a : T_R5_3a := sorry
+
+theorem frozen_R5_szzb_86 : T_R5_szzb_86 := sorry
+
+theorem frozen_R5_pi_trdeg2_six : T_R5_pi_trdeg2_six := sorry
+
+theorem frozen_R5_coupled_trdeg2 : T_R5_coupled_trdeg2 := sorry
+
+theorem frozen_R5_euler_gs_family : T_R5_euler_gs_family := sorry
+
+theorem frozen_R5_koebe_mu : T_R5_koebe_mu := sorry
+
+theorem frozen_R5_pi_trdeg2_five : T_R5_pi_trdeg2_five := sorry
+
+theorem frozen_R5_euler_geometric_trdeg2 : T_R5_euler_geometric_trdeg2 := sorry
+
+theorem frozen_R5_gelfond_quartic : T_R5_gelfond_quartic := sorry
+
+theorem frozen_R5_pnt_free_pi_lt_107_div_10 : T_R5_pnt_free_pi_lt_107_div_10 := sorry
+
+theorem frozen_R5_pi_mu_lt_8 : T_R5_pi_mu_lt_8 := sorry
+
+theorem frozen_R5_pi_mu_lt_711_div_100 : T_R5_pi_mu_lt_711_div_100 := sorry
+
+end PiTower.FrozenRound5
+
+namespace PiTower.ChebyshevSubThreeLcm
+
+theorem pi_rank2_margin_pos_149_div_50 :
+    ((149 : ℝ) / 50) ^ (3 : ℕ) < (4 + 2 * Real.sqrt 2) ^ (2 : ℕ) := sorry
+
+theorem zeta2_beukers_margin_pos_149_div_50 :
+    ((149 : ℝ) / 50) ^ (2 : ℕ) < ((1 + Real.sqrt 5) / 2) ^ (5 : ℕ) := sorry
+
+theorem zeta3_apery_margin_pos_149_div_50 :
+    ((149 : ℝ) / 50) ^ (3 : ℕ) < (1 + Real.sqrt 2) ^ (4 : ℕ) := sorry
+
+end PiTower.ChebyshevSubThreeLcm
+
+namespace PiTower.BeukersZetaTwoIrrationality
+
+theorem irrational_pi_sq_beukers : Irrational (Real.pi ^ 2) := sorry
+
+theorem irrational_pi_beukers : Irrational Real.pi := sorry
+
+theorem beukers_pi_sq_irrationality_measure_lt_22 :
+    ∃ B : ℝ, ∀ (a : ℤ) (b : ℕ), 0 < b →
+      |Real.pi ^ 2 - (a : ℝ) / (b : ℝ)| < (b : ℝ) ^ (-(22 : ℝ)) → (b : ℝ) ≤ B := sorry
+
+end PiTower.BeukersZetaTwoIrrationality
+
+namespace PiTower.BeukersZetaThreeIrrationality
+
+theorem beukers_zeta3_kernel_ratio_bound (n : ℕ) {x y z : ℝ}
+    (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1)
+    (hz0 : 0 ≤ z) (hz1 : z ≤ 1) (hden : 0 < 1 - (1 - x * y) * z) :
+    (x * (1 - x) * y * (1 - y) * z * (1 - z)) ^ n / (1 - (1 - x * y) * z) ^ (n + 1) ≤
+      ((Real.sqrt 2 - 1) ^ (4 : ℕ)) ^ n * (1 / (1 - (1 - x * y) * z)) := sorry
+
+theorem beukers_zeta3_decay_ratio_lt_one :
+    ((149 : ℝ) / 50) ^ (3 : ℕ) * (Real.sqrt 2 - 1) ^ (4 : ℕ) < 1 := sorry
+
+end PiTower.BeukersZetaThreeIrrationality
+
+namespace PiTower.PiHankelHolonomyIrrationality
+
+theorem holonomy_hankel_not_rat_pi : Irrational Real.pi := sorry
+
+theorem o3_pi_enclosure : (160 : ℝ) / 51 < Real.pi ∧ Real.pi < 1744 / 555 := sorry
+
+end PiTower.PiHankelHolonomyIrrationality
+
+namespace PiTower.EffectivePiAndLogTwoMeasures
+
+theorem beukers_pi_irrationality_measure_lt_434_div_10 :
+    ∃ B : ℝ, ∀ (a : ℤ) (b : ℕ), 0 < b →
+      |Real.pi - (a : ℝ) / (b : ℝ)| < (b : ℝ) ^ (-((434 : ℝ) / 10)) → (b : ℝ) ≤ B := sorry
+
+theorem beukers_pi_irrationality_measure_lt_44 :
+    ∃ B : ℝ, ∀ (a : ℤ) (b : ℕ), 0 < b →
+      |Real.pi - (a : ℝ) / (b : ℝ)| < (b : ℝ) ^ (-(44 : ℝ)) → (b : ℝ) ≤ B := sorry
+
+theorem beukers_irrational_log_two : Irrational (Real.log 2) := sorry
+
+theorem beukers_log_two_irrationality_measure_lt_53_div_10 :
+    ∃ B : ℝ, ∀ (a : ℤ) (b : ℕ), 0 < b →
+      |Real.log 2 - (a : ℝ) / (b : ℝ)| < (b : ℝ) ^ (-((53 : ℝ) / 10)) → (b : ℝ) ≤ B := sorry
+
+end PiTower.EffectivePiAndLogTwoMeasures
+
+namespace PiTower.RiemannZetaThreeAndDstepMeasure
+
+open Filter
+
+theorem dstep_noncollinear_det_ne_zero {d : ℕ} (θ : ℝ) (p q : ℕ → ℤ)
+    (c : ℕ → Fin (d + 1) → ℝ)
+    (hc_lead : ∀ n, c n (Fin.last d) ≠ 0)
+    (hp : ∀ n, ∑ j : Fin (d + 1), c n j * (p (n + j) : ℝ) = 0)
+    (hq : ∀ n, ∑ j : Fin (d + 1), c n j * (q (n + j) : ℝ) = 0)
+    (hne : ∀ N : ℕ, ∃ m ≥ N, (q m : ℝ) * θ - (p m : ℝ) ≠ 0)
+    (hlim : Tendsto (fun m => |(q m : ℝ) * θ - (p m : ℝ)|) atTop (nhds 0))
+    (n : ℕ) :
+    ∃ i j : Fin d, i < j ∧ p (n + i) * q (n + j) - q (n + i) * p (n + j) ≠ 0 := sorry
+
+theorem dstep_irrationality_measure_le {d : ℕ} (θ : ℝ) (p q : ℕ → ℤ)
+    (c : ℕ → Fin (d + 1) → ℝ) (σ τ C_q C_r : ℝ)
+    (hσ : 0 < σ) (hτ : 0 < τ) (hCq : 1 ≤ C_q) (hCr : 0 < C_r)
+    (hc_lead : ∀ n, c n (Fin.last d) ≠ 0)
+    (hp : ∀ n, ∑ j : Fin (d + 1), c n j * (p (n + j) : ℝ) = 0)
+    (hq : ∀ n, ∑ j : Fin (d + 1), c n j * (q (n + j) : ℝ) = 0)
+    (hne : ∀ N : ℕ, ∃ m ≥ N, (q m : ℝ) * θ - (p m : ℝ) ≠ 0)
+    (hden : ∀ n, |(q n : ℝ)| ≤ C_q * Real.exp (σ * n))
+    (hrem : ∀ n, |(q n : ℝ) * θ - (p n : ℝ)| ≤ C_r * Real.exp (-τ * n))
+    (ε : ℝ) (hε : 0 < ε) :
+    ∃ B : ℝ, ∀ (a : ℤ) (b : ℕ), 0 < b →
+      |θ - (a : ℝ) / (b : ℝ)| < (b : ℝ) ^ (-(1 + σ / τ + ε)) → (b : ℝ) ≤ B := sorry
+
+end PiTower.RiemannZetaThreeAndDstepMeasure
+
+namespace PiTower.ZudilinNonInjectiveAndLogThree
+
+theorem irrational_of_moment_forms_nonconst {θ : ℝ} {w u : ℝ → ℝ} {a b c d : ℝ}
+    (hab : a < b) (hcd : c < d) (hw : ContinuousOn w (Set.Icc a b))
+    (hpos : ∀ t ∈ Set.Icc a b, 0 < w t) (hu : ContinuousOn u (Set.Icc a b))
+    (hnc : ∃ s ∈ Set.Icc a b, ∃ t ∈ Set.Icc a b, u s ≠ u t)
+    (hmaps : Set.MapsTo u (Set.Icc a b) (Set.Icc c d))
+    {α : ℝ} (hα : α ≠ 0) (γ δ : ℕ → ℝ)
+    (hg : ∀ k, ∫ t in a..b, w t * u t ^ k = α * (θ * γ k - δ k))
+    (Den : ℕ → ℕ) (hDpos : ∀ k, 0 < Den k) (hDdvd : ∀ k l, k ≤ l → Den k ∣ Den l)
+    (hγ : ∀ k, ∃ z : ℤ, (Den k : ℝ) * γ k = z) (hδ : ∀ k, ∃ z : ℤ, (Den k : ℝ) * δ k = z)
+    {K B : ℝ} (hB : 0 ≤ B) (hDle : ∀ k, (Den k : ℝ) ≤ K * B ^ k)
+    (hmargin : B ^ 3 * ((d - c) / 4) ^ 2 < 1) : Irrational θ := sorry
+
+theorem hankel_not_rat_log_three : Irrational (Real.log 3) := sorry
+
+end PiTower.ZudilinNonInjectiveAndLogThree
+
+namespace PiTower.TijdemanZeroEstimate
+
+open scoped Polynomial
+
+theorem tijdeman_fintype_simple_zero_count_bound {ι : Type*} [Fintype ι]
+    (P : ι → ℂ[X]) (ω : ι → ℂ) (d : ι → ℕ) (hd : ∀ i : ι, (P i).natDegree ≤ d i)
+    (hne : ∃ z : ℂ, (∑ i : ι, (P i).eval z * Complex.exp (ω i * z)) ≠ 0)
+    {Ω r : ℝ} (hr : 0 ≤ r) (hω : ∀ i : ι, ‖ω i‖ ≤ Ω)
+    (S : Finset ℂ) (hS : ∀ c ∈ S, ‖c‖ ≤ r)
+    (hzero : ∀ c ∈ S, (∑ i : ι, (P i).eval c * Complex.exp (ω i * c)) = 0) :
+    (S.card : ℝ) ≤
+      (Real.log 5 / Real.log 2) * ((∑ i : ι, (d i + 1) : ℕ) : ℝ) +
+        (6 / Real.log 2) * r * Ω := sorry
+
+theorem tijdeman_fintype_mult_zero_count_bound {ι : Type*} [Fintype ι]
+    (P : ι → ℂ[X]) (ω : ι → ℂ) (d : ι → ℕ) (hd : ∀ i : ι, (P i).natDegree ≤ d i)
+    (hne : ∃ z : ℂ, (∑ i : ι, (P i).eval z * Complex.exp (ω i * z)) ≠ 0)
+    {Ω r : ℝ} (hr : 0 ≤ r) (hω : ∀ i : ι, ‖ω i‖ ≤ Ω)
+    (Z : Finset ℂ) (mult : ℂ → ℕ)
+    (hZ : ∀ c ∈ Z, ‖c‖ ≤ r)
+    (hzero : ∀ c ∈ Z, ∀ j < mult c,
+      iteratedDeriv j (fun z => ∑ i : ι, (P i).eval z * Complex.exp (ω i * z)) c = 0) :
+    ((∑ c ∈ Z, mult c : ℕ) : ℝ) ≤
+      (Real.log 5 / Real.log 2) * ((∑ i : ι, (d i + 1) : ℕ) : ℝ) +
+        (6 / Real.log 2) * r * Ω := sorry
+
+theorem tijdeman_pure_exp_sum_zero_count_bound {k : ℕ} {c ω : Fin k → ℂ}
+    (hne : ∃ z : ℂ, (∑ j : Fin k, c j * Complex.exp (ω j * z)) ≠ 0)
+    {Ω r : ℝ} (hr : 0 ≤ r) (hω : ∀ j : Fin k, ‖ω j‖ ≤ Ω)
+    (S : Finset ℂ) (hS : ∀ z ∈ S, ‖z‖ ≤ r)
+    (hzero : ∀ z ∈ S, (∑ j : Fin k, c j * Complex.exp (ω j * z)) = 0) :
+    (S.card : ℝ) ≤ (5 / 2 : ℝ) * (k : ℝ) + 9 * r * Ω := sorry
+
+end PiTower.TijdemanZeroEstimate
+
+namespace PiTower.MatsuokaFourierFreeBasel
+
+theorem hasSum_zeta_two_matsuoka :
+    HasSum (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2) (Real.pi ^ 2 / 6) := sorry
+
+theorem matsuoka_beukers_irrational_pi_sq : Irrational (Real.pi ^ 2) := sorry
+
+theorem irrational_pi_mul_sqrt_pos_rat (q : ℚ) (hq : 0 < q) :
+    Irrational (Real.pi * Real.sqrt (q : ℝ)) := sorry
+
+end PiTower.MatsuokaFourierFreeBasel
+
+namespace PiTower.BarrierModelsSatisfyAil
+
+open PiTower.FrozenRound4
+
+variable {K : Type} [Field K] [CharZero K]
+
+theorem satisfiesAIL_of_predim_avoiding_subspace (E : K → Kˣ) (h0 : E 0 = 1)
+    (hadd : ∀ a b : K, E (a + b) = E a * E b) (D₀ : Submodule ℚ K)
+    (hanchor : ∃ d₀ ∈ D₀, Transcendental ℚ ((E d₀ : Kˣ) : K))
+    (hpredim : ∀ V : Submodule ℚ K, FiniteDimensional ℚ V → ¬ D₀ ≤ V →
+      ZilberPredimNonnegOverQBar (D := ⊤) (fun x => E x.1) V le_top) :
+    SatisfiesAIL K E := sorry
+
+end PiTower.BarrierModelsSatisfyAil
+
+namespace PiTower.SzzbPiMeasurePntFree
+
+theorem szzb_irrational_pi : Irrational Real.pi := sorry
+
+theorem szzb_pi_enclosure_from_n2 :
+    (6283 : ℝ) / 2000 < Real.pi ∧ Real.pi < 31417 / 10000 := sorry
+
+end PiTower.SzzbPiMeasurePntFree
+
+namespace PiTower.WeakPntClassicalMeasures
+
+theorem logTwo_measure_le (δ : ℝ) (hδ : 0 < δ)
+    (hw : 1 * (1 + δ) < 2 * Real.log (1 + Real.sqrt 2)) (ε : ℝ) (hε : 0 < ε) :
+    ∃ B : ℝ, ∀ (a : ℤ) (b : ℕ), 0 < b →
+      |Real.log 2 - (a : ℝ) / (b : ℝ)| <
+        (b : ℝ) ^ (-(1 + (2 * Real.log (1 + Real.sqrt 2) + 1 * (1 + δ)) /
+          (2 * Real.log (1 + Real.sqrt 2) - 1 * (1 + δ)) + ε)) →
+        (b : ℝ) ≤ B := sorry
+
+end PiTower.WeakPntClassicalMeasures
+
+namespace PiTower.WeakPntSzzbAndPrimeWindow
+
+open Filter Topology
+
+theorem tendsto_log_prime_prod_window_div (α β : ℝ) (h0 : 0 ≤ α) (hαβ : α < β) :
+    Tendsto (fun n : ℕ =>
+      Real.log (∏ p ∈ (Finset.Ioc ⌊α * (n : ℝ)⌋₊ ⌊β * (n : ℝ)⌋₊).filter Nat.Prime, (p : ℝ)) / (n : ℝ))
+      atTop (𝓝 (β - α)) := sorry
+
+end PiTower.WeakPntSzzbAndPrimeWindow
+
+namespace PiTower.UniformAlladiRobinsonRatLogs
+
+theorem alladi_robinson_irrational_log_succ_div (a : ℕ) (ha : 1 ≤ a) :
+    Irrational (Real.log (((a : ℝ) + 1) / a)) := sorry
+
+theorem alladi_robinson_irrational_log_succ_div_iff (a : ℕ) :
+    Irrational (Real.log (((a : ℝ) + 1) / a)) ↔ 1 ≤ a := sorry
+
+end PiTower.UniformAlladiRobinsonRatLogs
+
+namespace PiTower.PiTowerTrdegTwo
+
+open IntermediateField
+
+theorem pi_tower_exists_transcendental_over_pi :
+    ∃ k ∈ Finset.Icc 1 6,
+      Transcendental ℚ⟮(Real.pi : ℂ)⟯ ((Real.pi ^ (Real.pi ^ k) : ℝ) : ℂ) := sorry
+
+theorem pi_tower_exists_algebraicIndependent :
+    ∃ k ∈ Finset.Icc 1 6, AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ k)] := sorry
+
+theorem pi_tower_algebraicIndependent_disjunction :
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ Real.pi] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 2)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 3)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 4)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 5)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 6)] := sorry
+
+end PiTower.PiTowerTrdegTwo
+
+namespace PiTower.AsymmetricGelfondAndBarrierLw
+
+open scoped Polynomial
+open Polynomial Filter
+
+theorem isAlgebraic_of_aeval_int_eq_zero {ω : ℂ} {Q : ℤ[X]} (hQ : Q ≠ 0)
+    (heval : aeval ω Q = 0) : IsAlgebraic ℚ ω := sorry
+
+theorem asymmetric_threshold_eventually_weaker {K K' : ℝ} (hK' : 0 < K') :
+    ∀ᶠ N : ℕ in atTop,
+      Real.exp (-K' * (((N : ℝ) + 1) ^ 2) ^ 2) < Real.exp (-K * ((N : ℝ) + 1) * ((N : ℝ) + 1) ^ 2) := sorry
+
+end PiTower.AsymmetricGelfondAndBarrierLw
+
+namespace PiTower.BarrierSchanuelDefectAndEulerGs
+
+theorem transcendental_exp_pi_mul {β : ℂ} (hβ : IsAlgebraic ℚ β)
+    (hβI : ¬ ∃ q : ℚ, β = (q : ℂ) * Complex.I) :
+    Transcendental ℚ (Complex.exp ((Real.pi : ℂ) * β)) := sorry
+
+theorem transcendental_exp_pi_mul_sqrt_two :
+    Transcendental ℚ (Real.exp (Real.pi * Real.sqrt 2)) := sorry
+
+end PiTower.BarrierSchanuelDefectAndEulerGs
+
+namespace PiTower.CoupledPiTowerTrdegTwo
+
+theorem coupled_pi_tower_exists_algebraicIndependent :
+    ∃ u ∈ ({Real.log Real.pi, Real.pi ^ Real.pi, Real.pi ^ (Real.pi ^ 2),
+        Real.pi ^ (Real.pi ^ 3)} : Finset ℝ),
+      AlgebraicIndependent ℚ ![Real.pi, u] := sorry
+
+theorem coupled_pi_tower_algebraicIndependent_disjunction :
+    AlgebraicIndependent ℚ ![Real.pi, Real.log Real.pi] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ Real.pi] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 2)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 3)] := sorry
+
+theorem coupled_pi_tower_exists_transcendental :
+    ∃ u ∈ ({Real.log Real.pi, Real.pi ^ Real.pi, Real.pi ^ (Real.pi ^ 2),
+        Real.pi ^ (Real.pi ^ 3)} : Finset ℝ), Transcendental ℚ u := sorry
+
+theorem cbrt_two_tower_exists_algebraicIndependent :
+    ∃ u ∈ ({(2 : ℝ) ^ ((2 : ℝ) ^ ((1 : ℝ) / 3)), (2 : ℝ) ^ ((4 : ℝ) ^ ((1 : ℝ) / 3))} :
+        Finset ℝ),
+      AlgebraicIndependent ℚ ![Real.log 2, u] := sorry
+
+theorem cbrt_pi_tower_exists_algebraicIndependent :
+    ∃ u ∈ ({Real.log Real.pi, Real.pi ^ ((2 : ℝ) ^ ((1 : ℝ) / 3)),
+        Real.pi ^ ((4 : ℝ) ^ ((1 : ℝ) / 3))} : Finset ℝ),
+      AlgebraicIndependent ℚ ![Real.pi, u] := sorry
+
+end PiTower.CoupledPiTowerTrdegTwo
+
+namespace PiTower.HeightUniformBarrierAndNivenExp
+
+theorem niven_irrational_exp_one : Irrational (Real.exp 1) := sorry
+
+theorem niven_irrational_exp_rat {q : ℚ} (hq : q ≠ 0) : Irrational (Real.exp q) := sorry
+
+theorem niven_irrational_log_pos_nat {m : ℕ} (hm : 2 ≤ m) : Irrational (Real.log m) := sorry
+
+theorem niven_irrational_log_rat {q : ℚ} (hq : 0 < q) (hq1 : q ≠ 1) :
+    Irrational (Real.log q) := sorry
+
+end PiTower.HeightUniformBarrierAndNivenExp
+
+namespace PiTower.ZudilinZzTwoTwoThreeIntegrality
+
+theorem rat_den_dvd_of_exists_int_mul {q : ℚ} {D : ℕ} (h : ∃ A : ℤ, (A : ℚ) = (D : ℚ) * q) :
+    q.den ∣ D := sorry
+
+theorem zzWindowSet_floor_eq_real (k n : ℕ) :
+    ⌊((3 : ℝ) / ((3 * k + 2 : ℕ) : ℝ)) * (n : ℝ)⌋₊ = (3 * n) / (3 * k + 2) ∧
+    ⌊((2 : ℝ) / ((2 * k + 1 : ℕ) : ℝ)) * (n : ℝ)⌋₊ = (2 * n) / (2 * k + 1) := sorry
+
+end PiTower.ZudilinZzTwoTwoThreeIntegrality
+
+namespace PiTower.OrderedTheoremBLemma51AndClaim1
+
+theorem quadratic_coeffs_eq_zero {c₂ c₁ c₀ t₁ t₂ t₃ : ℝ} (h12 : t₁ ≠ t₂) (h13 : t₁ ≠ t₃)
+    (h23 : t₂ ≠ t₃) (e₁ : c₂ * t₁ ^ 2 + c₁ * t₁ + c₀ = 0) (e₂ : c₂ * t₂ ^ 2 + c₁ * t₂ + c₀ = 0)
+    (e₃ : c₂ * t₃ ^ 2 + c₁ * t₃ + c₀ = 0) : c₂ = 0 ∧ c₁ = 0 ∧ c₀ = 0 := sorry
+
+end PiTower.OrderedTheoremBLemma51AndClaim1
+
+namespace PiTower.SzzbAndHansonPntFreeSharp
+
+theorem szzb_pntFree_not_liouvilleWith_32_div_3_pi :
+    ¬ LiouvilleWith ((32 : ℝ) / 3) Real.pi := sorry
+
+theorem szzb_pntFree_not_liouvilleWith_105_div_10_pi :
+    ¬ LiouvilleWith ((105 : ℝ) / 10) Real.pi := sorry
+
+end PiTower.SzzbAndHansonPntFreeSharp
+
+namespace PiTower.ZudilinZzTwoTwoThreeMeasure
+
+theorem zz_not_liouvilleWith_15_div_2_pi :
+    ¬ LiouvilleWith ((15 : ℝ) / 2) Real.pi := sorry
+
+theorem zz_not_liouvilleWith_1421_div_200_pi :
+    ¬ LiouvilleWith ((1421 : ℝ) / 200) Real.pi := sorry
+
+theorem zz_not_liouville_pi : ¬ Liouville Real.pi := sorry
+
+end PiTower.ZudilinZzTwoTwoThreeMeasure
+
+namespace PiTower.GeometricGridGelfondQuartic
+
+theorem pi_tower_algebraicIndependent_disjunction_five :
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ Real.pi] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 2)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 3)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 4)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 5)] := sorry
+
+theorem exp_tower_exists_algebraicIndependent :
+    ∃ s ∈ Finset.Icc 1 5,
+      AlgebraicIndependent ℚ ![Real.exp 1, Real.exp (Real.exp 1 ^ s)] := sorry
+
+end PiTower.GeometricGridGelfondQuartic
+
+namespace PiTower.EulerGeometricCubicGrid
+
+theorem log_alg_exists_algIndep_pow (w : ℂ) (hw0 : w ≠ 0)
+    (hα : IsAlgebraic ℚ (Complex.exp w)) :
+    ∃ k ∈ Finset.Icc 2 4, AlgebraicIndependent ℚ ![w, Complex.exp (w ^ k)] := sorry
+
+theorem euler_geometric_exists_algIndep_Icc_two_four :
+    ∃ k ∈ Finset.Icc 2 4,
+      AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp (Complex.I * (Real.pi : ℂ) ^ k)] := sorry
+
+theorem alternating_real_imag_pi_exists_algIndep :
+    AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp ((Real.pi : ℂ) ^ 2)] ∨
+    AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp (Complex.I * (Real.pi : ℂ) ^ 3)] ∨
+    AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp ((Real.pi : ℂ) ^ 4)] := sorry
+
+theorem log_two_exists_algIndep_rpow :
+    ∃ k ∈ Finset.Icc 2 4,
+      AlgebraicIndependent ℚ ![Real.log 2, (2 : ℝ) ^ ((Real.log 2) ^ (k - 1))] := sorry
+
+end PiTower.EulerGeometricCubicGrid
+
+namespace PiTower.CdtKoebeRankTwoHankel
+
+theorem complex_log_one_sub_one_sub_I :
+    Complex.log (1 - (1 - Complex.I)) = Complex.I * (Real.pi : ℂ) / 2 := sorry
+
+theorem complex_log_one_sub_one_sub_I_re_im :
+    (Complex.log (1 - (1 - Complex.I))).re = 0 ∧
+    (Complex.log (1 - (1 - Complex.I))).im = Real.pi / 2 := sorry
+
+theorem o3_complex_log_one_sub_I_re :
+    (Complex.log (1 - Complex.I)).re = Real.log 2 / 2 ∧
+    (Complex.log (1 - Complex.I)).re ≠ 0 := sorry
+
+end PiTower.CdtKoebeRankTwoHankel
+
+namespace PiTower.IteratedExpGrowthWallClosure
+
+theorem prod_abs_sub_fin_eq_factorial (d : ℕ) (i : Fin (d + 1)) :
+    ∏ j ∈ Finset.univ.erase i, |(i.1 : ℝ) - (j.1 : ℝ)| =
+      (i.1.factorial : ℝ) * ((d - i.1).factorial : ℝ) := sorry
+
+theorem sum_inv_factorial_mul_sub_factorial (d : ℕ) :
+    ∑ i : Fin (d + 1), ((i.1.factorial : ℝ) * ((d - i.1).factorial : ℝ))⁻¹ =
+      (2 : ℝ) ^ d / (d.factorial : ℝ) := sorry
+
+theorem exists_eval_norm_ge_lagrange (P : Polynomial ℂ) {a b : ℝ} (hab : a < b) :
+    ∃ x : ℝ, a ≤ x ∧ x ≤ b ∧
+      ‖P.leadingCoeff‖ * ((P.natDegree.factorial : ℝ) / (2 : ℝ) ^ P.natDegree) *
+        ((b - a) / (max P.natDegree 1 : ℕ)) ^ P.natDegree ≤ ‖P.eval (x : ℂ)‖ := sorry
+
+end PiTower.IteratedExpGrowthWallClosure
+
+namespace PiTower.RukhadzeHataLogTwoMeasure
+
+theorem not_liouvilleWith_41_div_10_log_two :
+    ¬ LiouvilleWith ((41 : ℝ) / 10) (Real.log 2) := sorry
+
+theorem not_liouvilleWith_81_div_20_log_two :
+    ¬ LiouvilleWith ((81 : ℝ) / 20) (Real.log 2) := sorry
+
+theorem o3_log_three_scheme_diverges (Λ : ℝ) (hΛ : 3 ≤ Λ) :
+    1 < (2 : ℝ) ^ 6 * Real.exp Λ *
+      ((2 : ℝ) ^ 4 * (393 / 1000 : ℝ) ^ 5 * (607 / 1000 : ℝ) ^ 5 / (1 + 2 * (393 / 1000 : ℝ)) ^ 4) := sorry
+
+end PiTower.RukhadzeHataLogTwoMeasure
+
+namespace PiTower.RamanujanDarbouxUniqueness
+
+theorem ode_at_one_forces_zero :
+    ∀ (n : ℕ) (g : Polynomial ℚ) (α β : ℚ),
+      g ≠ 0 → g.natDegree ≤ n →
+      (Polynomial.X - 1) * (Polynomial.C α * g - (Polynomial.X - 1) * g.derivative) =
+        Polynomial.C β * Polynomial.X * g →
+      β = 0 ∧ ∃ r ≤ g.natDegree, α = (r : ℚ) := sorry
+
+end PiTower.RamanujanDarbouxUniqueness
+
+namespace PiTower.FiveExpReductionAndObstruction
+
+theorem transcendental_exp_of_dependent {Y₁ Y₂ γ : ℂ}
+    (hY : LinearIndependent ℚ ![Y₁, Y₂]) (hγ : IsAlgebraic ℚ γ) (hγ0 : γ ≠ 0)
+    (hdep : ¬ LinearIndependent ℚ ![Y₁, Y₂, γ]) :
+    Transcendental ℚ (Complex.exp Y₁) ∨ Transcendental ℚ (Complex.exp Y₂) := sorry
+
+theorem fiveExp_dependent_case {x₁ x₂ y₁ y₂ γ : ℂ}
+    (hx : LinearIndependent ℚ ![x₁, x₂]) (hy : LinearIndependent ℚ ![y₁, y₂])
+    (hγ : IsAlgebraic ℚ γ) (hγ0 : γ ≠ 0)
+    (hdep : ¬ LinearIndependent ℚ ![y₁, y₂, γ / x₁]) :
+    Transcendental ℚ (Complex.exp (x₁ * y₁)) ∨ Transcendental ℚ (Complex.exp (x₁ * y₂)) := sorry
+
+theorem o3_fiveExp_torsion_obstruction :
+    (∀ k : ℤ, Complex.exp (Complex.I * ((Real.pi : ℂ) * k)) ^ 2 = 1) ∧
+      Complex.exp (Complex.I * (Real.pi : ℂ)) ≠ 1 := sorry
+
+end PiTower.FiveExpReductionAndObstruction
+
+namespace PiTower.CdtKoebeArcsineAndPadeNormality
+
+theorem dotProduct_mulVec_eq_sum_sq_of_gram {R : Type*} [CommRing R] {L : ℕ}
+    (M : Matrix (Fin L) (Fin L) R) (V : Fin L → Fin L → R) (d : Fin L → R)
+    (hM : ∀ i j : Fin L, M i j = ∑ k : Fin L, d k * V i k * V j k) (v : Fin L → R) :
+    dotProduct v (Matrix.mulVec M v) = ∑ k : Fin L, d k * (∑ i : Fin L, V i k * v i) ^ 2 := sorry
+
+end PiTower.CdtKoebeArcsineAndPadeNormality
+
+namespace PiTower.HataZetaTwoPrimeWindowMeasure
+
+theorem beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq :
+    ¬ LiouvilleWith ((41 : ℝ) / 2) (Real.pi ^ 2) := sorry
+
+theorem beukers_pntFree_not_liouvilleWith_41_pi :
+    ¬ LiouvilleWith (41 : ℝ) Real.pi := sorry
+
+theorem rv_not_liouvilleWith_28_div_5_pi_sq :
+    ¬ LiouvilleWith ((28 : ℝ) / 5) (Real.pi ^ 2) := sorry
+
+theorem rv_not_liouvilleWith_56_div_5_pi :
+    ¬ LiouvilleWith ((56 : ℝ) / 5) Real.pi := sorry
+
+end PiTower.HataZetaTwoPrimeWindowMeasure
+
+namespace PiTower.ZeroEstimateGaGm3TwoVar
+
+theorem linearIndependent_triple_of_isAlgebraic_exp {a b γ : ℂ}
+    (hab : LinearIndependent ℚ ![a, b]) (ha : IsAlgebraic ℚ (Complex.exp a))
+    (hb : IsAlgebraic ℚ (Complex.exp b)) (hγ : IsAlgebraic ℚ γ) (hγ0 : γ ≠ 0) :
+    LinearIndependent ℚ ![a, b, γ] := sorry
+
+theorem lattice_sum_ne_zero {τ : ℂ} (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ)) {k₁ k₂ : ℤ}
+    (hk : k₁ ≠ 0 ∨ k₂ ≠ 0) : (k₁ : ℂ) + (k₂ : ℂ) * τ ≠ 0 := sorry
+
+theorem lattice_rank_two_mod_subtorus {a b γ τ : ℂ} (h3 : LinearIndependent ℚ ![a, b, γ])
+    (hτ0 : τ ≠ 0) {n n' : Fin 3 → ℤ} (hnn' : ∀ r r' : ℤ, r • n = r' • n' → r = 0 ∧ r' = 0)
+    {k₂ : ℤ} (hk₂ : k₂ ≠ 0) :
+    ¬ (Complex.exp ((k₂ : ℂ) * τ * ((n 0 : ℂ) * a + (n 1 : ℂ) * b + (n 2 : ℂ) * γ)) = 1 ∧
+      Complex.exp ((k₂ : ℂ) * τ * ((n' 0 : ℂ) * a + (n' 1 : ℂ) * b + (n' 2 : ℂ) * γ)) = 1) := sorry
+
+end PiTower.ZeroEstimateGaGm3TwoVar
+
+namespace PiTower.RukhadzeZudilinLogTwoSharpMeasure
+
+theorem rz_pntFree_not_liouvilleWith_52_div_7_log_two :
+    ¬ LiouvilleWith ((52 : ℝ) / 7) (Real.log 2) := sorry
+
+theorem not_liouvilleWith_39_div_10_log_two :
+    ¬ LiouvilleWith ((39 : ℝ) / 10) (Real.log 2) := sorry
+
+theorem not_liouvilleWith_74_div_19_log_two :
+    ¬ LiouvilleWith ((74 : ℝ) / 19) (Real.log 2) := sorry
+
+end PiTower.RukhadzeZudilinLogTwoSharpMeasure
+
+namespace PiTower.OrderedExpBarrierTheoremB
+
+open Filter Topology
+
+theorem tendsto_exp_neg_mul_eval (r : Polynomial ℝ) :
+    Tendsto (fun u => Real.exp (-u) * r.eval u) atTop (𝓝 0) := sorry
+
+end PiTower.OrderedExpBarrierTheoremB
+
+namespace PiTower.RamanujanHomogeneousInvariantPrimes
+
+theorem exists_C_leadingCoeff_pow_mul_eq_add
+    {A : Type*} [CommRing A] (f : Polynomial A) :
+    ∀ (n : ℕ) (g : Polynomial A), g.natDegree ≤ n →
+      ∃ (k : ℕ) (q r : Polynomial A),
+        Polynomial.C (f.leadingCoeff ^ k) * g = q * f + r ∧
+          (r = 0 ∨ r.natDegree < f.natDegree) := sorry
+
+end PiTower.RamanujanHomogeneousInvariantPrimes
+
+namespace PiTower.GaGm3TorusAndSubgroupZeroEstimate
+
+theorem freq_injective {a b : ℂ} (hab : LinearIndependent ℚ ![a, b]) {l m l' m' : ℕ}
+    (h : a * (l : ℂ) + b * (m : ℂ) = a * (l' : ℂ) + b * (m' : ℂ)) : l = l' ∧ m = m' := sorry
+
+theorem latticePoint_injective {τ : ℂ} (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ)) {k₁ k₂ k₁' k₂' : ℕ}
+    (h : (k₁ : ℂ) + (k₂ : ℂ) * τ = (k₁' : ℂ) + (k₂' : ℂ) * τ) : k₁ = k₁' ∧ k₂ = k₂' := sorry
+
+end PiTower.GaGm3TorusAndSubgroupZeroEstimate

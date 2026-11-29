@@ -131,8 +131,791 @@ private def isAllowedCompilerNonSafeHelper (env : Environment) (declName : Name)
     | _ => false
   | _ => false
 
+/-- Look up the defining module name for `declName` via `env.getModuleIdxFor?`
+    (with fallback to `env.const2ModIdx`). -/
+private def getDefiningModule? (env : Environment) (declName : Name) : Option Name :=
+  match env.getModuleIdxFor? declName <|> env.const2ModIdx[declName]? with
+  | some modIdx => env.header.moduleNames[modIdx.toNat]?
+  | none => none
+
+/-- True when `declName` is defined in a module matching any prefix in `modPrefixes`. -/
+private def isDefinedInModPrefix (env : Environment) (modPrefixes : List Name) (declName : Name) : Bool :=
+  match getDefiningModule? env declName with
+  | some mName => modPrefixes.any (fun p => hasPrefixOrEq p mName)
+  | none => false
+
+/-- True when `declName` equals or has a prefix in `constPrefixes`. -/
+private def hasConstPrefixOrEq (constPrefixes : List Name) (declName : Name) : Bool :=
+  constPrefixes.any (fun p => hasPrefixOrEq p declName)
+
+/-- Memoized / fast BFS transitive constant-closure walker (`collectTransitiveConstsAux`).
+    Walks BOTH `cinfo.type` and `cinfo.value?` (plus `.opaqueInfo` values, `.inductInfo`
+    constructors, and `.recInfo` rules), skipping any constant already in `alreadyClean`
+    and deduplicating with `Std.HashSet Name`. -/
+private def collectTransitiveConstsAux (env : Environment) (root : Name)
+    (alreadyClean : Std.HashSet Name := {}) : Std.HashSet Name := Id.run do
+  let mut visited : Std.HashSet Name := {}
+  let mut worklist : Array Name := #[root]
+  while _ : worklist.size > 0 do
+    let c := worklist.back!
+    worklist := worklist.pop
+    if !visited.contains c && !alreadyClean.contains c then
+      visited := visited.insert c
+      if let some cinfo := env.find? c then
+        worklist := cinfo.type.getUsedConstants.foldl Array.push worklist
+        for dep in (cinfo.value?.map Expr.getUsedConstants).getD #[] do
+          worklist := worklist.push dep
+        match cinfo with
+        | .thmInfo v =>
+          -- In Lean 4.36+, `ConstantInfo.value?` returns `none` on `.thmInfo`,
+          -- so we MUST also walk `v.value` on `.thmInfo` to traverse theorem proof bodies!
+          worklist := v.value.getUsedConstants.foldl Array.push worklist
+        | .opaqueInfo v =>
+          worklist := v.value.getUsedConstants.foldl Array.push worklist
+        | .inductInfo v =>
+          for ctor in v.ctors do
+            worklist := worklist.push ctor
+        | .recInfo v =>
+          for rule in v.rules do
+            worklist := rule.rhs.getUsedConstants.foldl Array.push worklist
+        | _ => pure ()
+  return visited
+
+/-- Full transitive constant-closure walker (`collectTransitiveConsts`) from `root`
+    across BOTH `cinfo.type` and `cinfo.value?`. -/
+private def collectTransitiveConsts (env : Environment) (root : Name) : Std.HashSet Name :=
+  collectTransitiveConstsAux env root {}
+
+/-- Statement/type-only transitive constant-closure walker (`collectTypeTransitiveConstsAux`).
+    Starts strictly from `(env.find? root) |>.map (·.type.getUsedConstants)` (NEVER traversing
+    `root`'s proof `.thmInfo v => v.value`) and for every constant `c` reached from `.type`,
+    walks `.type` and `.value?` on `.defnInfo` / `.inductInfo` / `.ctorInfo` / `.opaqueInfo` /
+    `.axiomInfo` / `.recInfo` (catching wrapper `def` laundering) while never traversing
+    `.thmInfo` proof terms (so `by_cases` on a conjecture inside a proof is never falsely flagged). -/
+private def collectTypeTransitiveConstsAux (env : Environment) (root : Name)
+    (alreadyClean : Std.HashSet Name := {}) : Std.HashSet Name := Id.run do
+  let mut visited : Std.HashSet Name := {}
+  let mut worklist : Array Name :=
+    ((env.find? root).map (·.type.getUsedConstants)).getD #[]
+  while _ : worklist.size > 0 do
+    let c := worklist.back!
+    worklist := worklist.pop
+    if !visited.contains c && !alreadyClean.contains c then
+      visited := visited.insert c
+      if let some cinfo := env.find? c then
+        worklist := cinfo.type.getUsedConstants.foldl Array.push worklist
+        match cinfo with
+        | .defnInfo v =>
+          for dep in (cinfo.value?.map Expr.getUsedConstants).getD (v.value.getUsedConstants) do
+            worklist := worklist.push dep
+        | .opaqueInfo v =>
+          worklist := v.value.getUsedConstants.foldl Array.push worklist
+        | .inductInfo v =>
+          for ctor in v.ctors do
+            worklist := worklist.push ctor
+        | .ctorInfo _ | .axiomInfo _ | .quotInfo _ =>
+          for dep in (cinfo.value?.map Expr.getUsedConstants).getD #[] do
+            worklist := worklist.push dep
+        | .recInfo v =>
+          for rule in v.rules do
+            worklist := rule.rhs.getUsedConstants.foldl Array.push worklist
+        | .thmInfo _ =>
+          -- Do NOT traverse `.thmInfo` proof bodies (`v.value`).
+          pure ()
+  return visited
+
+/-- Statement/type-only transitive constant-closure walker (`collectTypeTransitiveConsts`) from
+    `root`'s `.type` across all reachable statement/definition types and definition values. -/
+private def collectTypeTransitiveConsts (env : Environment) (root : Name) : Std.HashSet Name :=
+  collectTypeTransitiveConstsAux env root {}
+
+/-! ### Clean-Room Transitive Constant-Closure Ban Rules (`C1`, `C2`, `C3`) -/
+
+private def c1BannedConstPrefixes : List Name :=
+  [`Real.irrational_pi,
+   `irrational_pi,
+   `PiTower.transcendental_pi,
+   `PiTower.PiTranscendental.transcendental_pi,
+   `PiTower.Defs.transcendental_pi,
+   `PiTower.transcendental_pi_of_hermite_lindemann,
+   `PiTower.HermiteLindemann.transcendental_pi_of_hermite_lindemann,
+   `LindemannWeierstrass]
+
+private def c1BannedModPrefixes : List Name :=
+  [`Mathlib.Analysis.Real.Pi.Irrational,
+   `Mathlib.NumberTheory.Transcendental.Lindemann,
+   `PiTower.Verified.PiTranscendental,
+   `PiTower.Verified.HermiteLindemann]
+
+/-- Rule C1 (`NoShortcutPi`): bans `Real.irrational_pi`, `transcendental_pi`,
+    `Mathlib.Analysis.Real.Pi.Irrational.*`, and `Mathlib.NumberTheory.Transcendental.Lindemann.*`. -/
+private def isBannedC1 (env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c1BannedConstPrefixes declName ||
+    isDefinedInModPrefix env c1BannedModPrefixes declName
+
+private def isBannedLindemannMod (env : Environment) (declName : Name) : Bool :=
+  isDefinedInModPrefix env [`Mathlib.NumberTheory.Transcendental.Lindemann] declName
+
+private def c1MandatoryRoots : List Name :=
+  [`PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_sq_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_pi_sq_irrationality_measure_lt_22,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_pi_irrationality_measure_lt_44,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_434_div_10_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_44_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouville_pi,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_107_div_10_pi,
+   `PiTower.SzzbAndHansonPntFreeSharp.lcmUpto_mul_25_pow_le_74_pow,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_105_div_10_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_8_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_15_div_2_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_711_div_100_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes]
+
+private def c1StagedRoots : List Name :=
+  [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
+
+private def c2BannedConstPrefixes : List Name :=
+  [`hasSum_zeta_two,
+   `Real.hasSum_zeta_two,
+   `Complex.hasSum_zeta_two,
+   `hasSum_zeta_two_mul,
+   `PiTower.BeukersZetaTwoIrrationality.zetaTwo_eq_pi_sq_div_six]
+
+/-- Rule C2 (`HolonomyAndZetaNoFourierPiSq`): bans `hasSum_zeta_two` / `Real.hasSum_zeta_two` /
+    `Complex.hasSum_zeta_two` from holonomy `π` and pure `ζ(2)` / `ζ(3)` proofs. -/
+private def isBannedC2 (_env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c2BannedConstPrefixes declName
+
+private def c2MandatoryRoots : List Name :=
+  [`PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_irrational_zeta_two,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_zeta_two_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_irrational_zeta_three,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_zeta_three_irrationality_measure_lt_29,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_107_div_10_pi,
+   `PiTower.SzzbAndHansonPntFreeSharp.lcmUpto_mul_25_pow_le_74_pow,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_105_div_10_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_8_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_15_div_2_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_711_div_100_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes]
+
+private def c2StagedRoots : List Name :=
+  [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
+private def c3BannedConstPrefixes : List Name :=
+  [`Nat.tendsto_log_lcmUpto_div_atTop,
+   `WeakPNT,
+   `WienerIkehara]
+
+private def c3BannedModPrefixes : List Name :=
+  [`Mathlib.NumberTheory.LSeries.WeakPNT,
+   `Mathlib.NumberTheory.LSeries.WienerIkehara,
+   `Mathlib.NumberTheory.LSeries.PrimesInAP,
+   `PiTower.Verified.WeakPntClassicalMeasures,
+   `PiTower.Verified.WeakPntSzzbAndPrimeWindow]
+
+/-- Rule C3 (`PntFree`): bans any constant defined in `Mathlib.NumberTheory.LSeries.WeakPNT`,
+    `Mathlib.NumberTheory.LSeries.WienerIkehara`, or `Mathlib.NumberTheory.LSeries.PrimesInAP`. -/
+private def isBannedC3 (env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c3BannedConstPrefixes declName ||
+    isDefinedInModPrefix env c3BannedModPrefixes declName
+
+private def c3MandatoryRoots : List Name :=
+  [`PiTower.ChebyshevSubThreeLcm.lcmUpto_mul_50_pow_le,
+   `PiTower.ChebyshevSubThreeLcm.chebyshev_sub_three_master_package,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_irrational_zeta_two,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_zeta_two_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_sq_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_pi_sq_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_irrational_zeta_three,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_zeta_three_irrationality_measure_lt_29,
+   `PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_pi_irrationality_measure_lt_44,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_434_div_10_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_44_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouville_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_irrational_log_two,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_irrational_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_not_liouvilleWith_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.tendsto_arPntFreeExponent_atTop,
+   `PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_piTowerSet,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_field_piTowerSet,
+   `PiTower.AsymmetricGelfondAndBarrierLw.gelfond_criterion_asymmetric,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_le_three_pow,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_mul_50_pow_le_149_pow,
+   `PiTower.HansonConstantFreeLcm.cdtRank7Denom_le_pow15,
+   `PiTower.HansonConstantFreeLcm.chebAlt30_dvd_lcmUpto,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.t4_2_barrier_schanuel_defect_one,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul,
+   `PiTower.LaurentAnisotropicCeiling.free_tower_height_matrix_det_ne_zero,
+   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep,
+   `PiTower.CoupledPiTowerTrdegTwo.ga2_gm2_trdeg_two_three_two,
+   `PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_exists_algebraicIndependent,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_field_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_log2_cbrt_powers,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086,
+   `PiTower.HeightUniformBarrierAndNivenExp.height_uniform_barrier_schanuel_defect_one,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_superroot_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.pairR_kerVec_pos,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.affine_fPow_classification,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.fQ_no_double_pole_iff,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_107_div_10_pi,
+   `PiTower.SzzbAndHansonPntFreeSharp.lcmUpto_mul_25_pow_le_74_pow,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_105_div_10_pi,
+   `PiTower.GeometricGridGelfondQuartic.pi_tower_exists_algebraicIndependent_five,
+   `PiTower.GeometricGridGelfondQuartic.euler_geometric_exists_algebraicIndependent,
+   `PiTower.GeometricGridGelfondQuartic.gelfond_quartic_two_pow_exists_algebraicIndependent,
+   `PiTower.GeometricGridGelfondQuartic.exp_tower_exists_algebraicIndependent,
+   `PiTower.EulerGeometricCubicGrid.log_alg_exists_algIndep_pow,
+   `PiTower.EulerGeometricCubicGrid.euler_geometric_exists_algIndep_Icc_two_four,
+   `PiTower.EulerGeometricCubicGrid.alternating_real_imag_pi_exists_algIndep,
+   `PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.IteratedExpGrowthWallClosure.exists_eval_norm_ge_lagrange,
+   `PiTower.IteratedExpGrowthWallClosure.multiTermTet_growth_wall_uniform,
+   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.FiveExpReductionAndObstruction.fiveExp_dependent_case,
+   `PiTower.FiveExpReductionAndObstruction.finrank_ker_fiveExpCharForm_le_one,
+   `PiTower.FiveExpReductionAndObstruction.o3_charKernel_can_be_nonzero,
+   `PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction,
+   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.ZeroEstimateGaGm3TwoVar.norm_det_add_le,
+   `PiTower.ZeroEstimateGaGm3TwoVar.exists_minor_det_ne_zero,
+   `PiTower.ZeroEstimateGaGm3TwoVar.iteratedDeriv_eval_curve_gridPoint,
+   `PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp,
+   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.OrderedExpBarrierTheoremB.orderedGenericTowerGerm_nonempty,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_superroot,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_theoremB_base_step_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.o3_ordered_germ_requires_tet4_eq_N,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.pureTorus_eq_zero_onScale,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.dW_dvd_iff,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.isRelPrime_dW_of_irreducible,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torus_poly_mem_of_dW_stable,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness]
+
+private def c3StagedRoots : List Name :=
+  [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
+private def logBannedHermiteConstPrefixes : List Name :=
+  [`HermiteLindemann,
+   `PiTower.HermiteLindemann,
+   `PiTower.transcendental_log_of_isAlgebraic_pos_ne_one,
+   `PiTower.transcendental_log_nat,
+   `PiTower.transcendental_log_int,
+   `PiTower.transcendental_exp_of_isAlgebraic_ne_zero,
+   `PiTower.transcendental_real_exp_of_isAlgebraic_ne_zero,
+   `LindemannWeierstrass]
+
+private def logBannedHermiteModPrefixes : List Name :=
+  [`PiTower.Verified.HermiteLindemann,
+   `PiTower.Verified.LogTranscendence,
+   `PiTower.Verified.PiTranscendental,
+   `Mathlib.NumberTheory.Transcendental.Lindemann]
+
+/-- Additional ban on `HermiteLindemann` / `PiTower.HermiteLindemann` / `Lindemann` for elementary
+    Beukers/Hankel logarithm irrationality theorems (`beukers_irrational_log_two` and
+    staged `hankel_not_rat_log_three`). -/
+private def isBannedHermiteLindemannLog (env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq logBannedHermiteConstPrefixes declName ||
+    isDefinedInModPrefix env logBannedHermiteModPrefixes declName
+
+private def logMandatoryRoots : List Name :=
+  [`PiTower.EffectivePiAndLogTwoMeasures.beukers_irrational_log_two,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_irrational_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_not_liouvilleWith_log_succ_div,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
+
+private def logStagedRoots : List Name :=
+  [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
+private def c4BannedConstPrefixes : List Name :=
+  [`PiTower.SchanuelConjecture,
+   `PiTower.SchanuelImpliesTet4.SchanuelProp,
+   `PiTower.SchanuelImpliesTet4.SchanuelConjecture,
+   `PiTower.SchanuelAt,
+   `PiTower.MinimalHypotheses.SchanuelAt,
+   `PiTower.FrozenRound3.SchanuelAt,
+   `PiTower.SchanuelAtPiTower,
+   `PiTower.ConditionalReductions.SchanuelAtPiTower,
+   `PiTower.TowerSchanuelUpTo4,
+   `PiTower.ConditionalReductions.TowerSchanuelUpTo4,
+   `PiTower.CoupledComplexTowerRank4.Schanuel4Prop,
+   `PiTower.RealSuperRootBarrier.RealSchanuel,
+   `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement,
+   `PiTower.FrozenRound5.T_R5_five_exponentials,
+   `PiTower.FiveExpReductionAndObstruction.NormalizedFiveExpProp,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateAt,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimate,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateOnScale,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateStatement,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateOnScaleStatement,
+   `PiTower.FourExponentialsConjecture,
+   `PiTower.ObstructionTheory.FourExponentialsConjecture,
+   `PiTower.NesterenkoTheoremProp,
+   `PiTower.NesterenkoModular.NesterenkoTheoremProp,
+   `PiTower.NesterenkoModularTowerLift,
+   `PiTower.NesterenkoModular.NesterenkoModularTowerLift,
+   `PiTower.HolonomyCauchyAndVandermonde.CauchySphereRelationWeakOverconvergence,
+   `PiTower.HolonomyCauchyAndVandermonde.CauchySphereRelationWithoutOverconvergence,
+   `PiTower.HadamardDeterminantBound.HadamardEvalDetWeakThreshold]
+
+/-- Rule C4 (`UnconditionalTypeFreeOfConjectures`): bans named open conjecture `Prop` constants
+    from the `.type` transitive closure of all unconditional mandatory and staged roots. -/
+private def isBannedC4 (_env : Environment) (declName : Name) : Bool :=
+  hasConstPrefixOrEq c4BannedConstPrefixes declName
+
+private def c4MandatoryRoots : List Name :=
+  [`PiTower.ChebyshevSubThreeLcm.lcmUpto_mul_50_pow_le,
+   `PiTower.ChebyshevSubThreeLcm.chebyshev_sub_three_master_package,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_irrational_zeta_two,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_zeta_two_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_sq_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers,
+   `PiTower.BeukersZetaTwoIrrationality.beukers_pi_sq_irrationality_measure_lt_22,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_irrational_zeta_three,
+   `PiTower.BeukersZetaThreeIrrationality.beukers_zeta_three_irrationality_measure_lt_29,
+   `PiTower.PiHankelHolonomyIrrationality.piMomentIntegrality,
+   `PiTower.PiHankelHolonomyIrrationality.holonomy_hankel_not_rat_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_pi_irrationality_measure_lt_44,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_434_div_10_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_44_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouville_pi,
+   `PiTower.EffectivePiAndLogTwoMeasures.beukers_irrational_log_two,
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_riemannZeta_three_ne_rat,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.apery_irrational_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_re_riemannZeta_three,
+   `PiTower.RiemannZetaThreeAndDstepMeasure.not_liouvilleWith_pi,
+   `PiTower.MatsuokaFourierFreeBasel.hasSum_zeta_two_matsuoka,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_beukers_irrational_pi_sq,
+   `PiTower.MatsuokaFourierFreeBasel.matsuoka_not_liouvilleWith_434_div_10_pi,
+   `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
+   `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_irrational_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_not_liouvilleWith_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.tendsto_arPntFreeExponent_atTop,
+   `PiTower.PiTowerTrdegTwo.pi_tower_exists_algebraicIndependent,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_piTowerSet,
+   `PiTower.PiTowerTrdegTwo.two_le_trdeg_field_piTowerSet,
+   `PiTower.BarrierModelsSatisfyAil.t4_2_barrier_full_transcendence_suite,
+   `PiTower.AsymmetricGelfondAndBarrierLw.gelfond_criterion_asymmetric,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_le_three_pow,
+   `PiTower.HansonConstantFreeLcm.lcmUpto_mul_50_pow_le_149_pow,
+   `PiTower.HansonConstantFreeLcm.cdtRank7Denom_le_pow15,
+   `PiTower.HansonConstantFreeLcm.chebAlt30_dvd_lcmUpto,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.t4_2_barrier_schanuel_defect_one,
+   `PiTower.BarrierSchanuelDefectAndEulerGs.transcendental_exp_pi_mul,
+   `PiTower.LaurentAnisotropicCeiling.free_tower_height_matrix_det_ne_zero,
+   `PiTower.LaurentAnisotropicCeiling.product_grid_AxK_in_coupled_pi_tower_height_implies_algDep,
+   `PiTower.CoupledPiTowerTrdegTwo.ga2_gm2_trdeg_two_three_two,
+   `PiTower.CoupledPiTowerTrdegTwo.coupled_pi_tower_exists_algebraicIndependent,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_field_coupledPiTowerFive,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_log2_cbrt_powers,
+   `PiTower.CoupledPiTowerTrdegTwo.two_le_trdeg_pi_logpi_cbrt_powers,
+   `PiTower.CdtKoebeRankTwoPi.two_pow_half_mul_koebeQuadCoeff,
+   `PiTower.CdtKoebeRankTwoPi.koebeConformalL_eq_neg_two_log_sin_pi_div_eight,
+   `PiTower.CdtKoebeRankTwoPi.koebePenaltyAlpha_eq_neg_two_log_tan_pi_div_sixteen,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_lt_564_div_25_hanson_298,
+   `PiTower.CdtKoebeRankTwoPi.cdt_koebe_muHol_in_15084_to_15086,
+   `PiTower.HeightUniformBarrierAndNivenExp.height_uniform_barrier_schanuel_defect_one,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_int,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_exp_rat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_pos_nat,
+   `PiTower.HeightUniformBarrierAndNivenExp.niven_irrational_log_rat,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_eq,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzA_div_two_pow_den_dvd_lcmUpto,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zz_prime_window_not_dvd_den_div_two_pow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.exists_zz_cleared_form_multiWindow,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zzI_ne_zero_frequently,
+   `PiTower.ZudilinZzTwoTwoThreeIntegrality.zudilin_zz_two_two_three_stage1_master_package,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.finrank_vRel_superroot_le_one,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.pairR_kerVec_pos,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.affine_fPow_classification,
+   `PiTower.OrderedTheoremBLemma51AndClaim1.fQ_no_double_pole_iff,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_107_div_10_pi,
+   `PiTower.SzzbAndHansonPntFreeSharp.lcmUpto_mul_25_pow_le_74_pow,
+   `PiTower.SzzbAndHansonPntFreeSharp.szzb_pntFree_not_liouvilleWith_105_div_10_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.abs_zzFourB_le_21852_pow,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.abs_zzI_le_parabola,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_8_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_15_div_2_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_711_div_100_pi,
+   `PiTower.ZudilinZzTwoTwoThreeMeasure.zz_not_liouvilleWith_1421_div_200_pi,
+   `PiTower.GeometricGridGelfondQuartic.pi_tower_exists_algebraicIndependent_five,
+   `PiTower.GeometricGridGelfondQuartic.euler_geometric_exists_algebraicIndependent,
+   `PiTower.GeometricGridGelfondQuartic.gelfond_quartic_two_pow_exists_algebraicIndependent,
+   `PiTower.GeometricGridGelfondQuartic.exp_tower_exists_algebraicIndependent,
+   `PiTower.EulerGeometricCubicGrid.log_alg_exists_algIndep_pow,
+   `PiTower.EulerGeometricCubicGrid.euler_geometric_exists_algIndep_Icc_two_four,
+   `PiTower.EulerGeometricCubicGrid.alternating_real_imag_pi_exists_algIndep,
+   `PiTower.EulerGeometricCubicGrid.log_two_exists_algIndep_rpow,
+   `PiTower.CdtKoebeRankTwoHankel.splitTaylorMat_det,
+   `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
+   `PiTower.IteratedExpGrowthWallClosure.exists_eval_norm_ge_lagrange,
+   `PiTower.IteratedExpGrowthWallClosure.multiTermTet_growth_wall_uniform,
+   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.FiveExpReductionAndObstruction.fiveExp_dependent_case,
+   `PiTower.FiveExpReductionAndObstruction.finrank_ker_fiveExpCharForm_le_one,
+   `PiTower.FiveExpReductionAndObstruction.o3_charKernel_can_be_nonzero,
+   `PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction,
+   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadCoeff_zero_det,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.hankel_koebeQuadLogCoeff_det_pos,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.splitTaylorMat_koebe_det_ne_zero,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.koebe_pade_vanishing_order_le,
+   `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
+   `PiTower.ZeroEstimateGaGm3TwoVar.norm_det_add_le,
+   `PiTower.ZeroEstimateGaGm3TwoVar.exists_minor_det_ne_zero,
+   `PiTower.ZeroEstimateGaGm3TwoVar.iteratedDeriv_eval_curve_gridPoint,
+   `PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp,
+   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two,
+   `PiTower.OrderedExpBarrierTheoremB.orderedGenericTowerGerm_nonempty,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_superroot,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_theoremB_base_step_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.o3_ordered_germ_requires_tet4_eq_N,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.pureTorus_eq_zero_onScale,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.dW_dvd_iff,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.isRelPrime_dW_of_irreducible,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torus_poly_mem_of_dW_stable,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness]
+
+private def c4StagedRoots : List Name :=
+  [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,
+   `PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
+
 private def failAudit (msg : String) : IO α :=
   throw (IO.userError s!"[GATE 5 FAIL] {msg}")
+
+/-- Verify statement/type-only clean-room ban rule `ruleName` (Rule `C4`) across `mandatoryRoots`
+    and `stagedRoots` using `collectTypeTransitiveConstsAux`. -/
+private def verifyTypeCleanRoomRule (env : Environment) (ruleName : String)
+    (isBanned : Environment → Name → Bool)
+    (mandatoryRoots : List Name) (stagedRoots : List Name) : IO Unit := do
+  let mut typeClean : Std.HashSet Name := {}
+  for root in mandatoryRoots do
+    if (env.find? root).isNone then
+      failAudit s!"{ruleName}: mandatory root declaration `{root}` not found in PiTower environment"
+    let deltaClosure := collectTypeTransitiveConstsAux env root typeClean
+    for c in deltaClosure do
+      if isBanned env c then
+        let defMod := (getDefiningModule? env c).getD .anonymous
+        failAudit s!"{ruleName} VIOLATION: mandatory root `{root}` statement type transitively depends on banned conjecture `{c}` (defined in `{defMod}`)"
+    for c in deltaClosure do
+      typeClean := typeClean.insert c
+  for root in stagedRoots do
+    if env.contains root then
+      let deltaClosure := collectTypeTransitiveConstsAux env root typeClean
+      for c in deltaClosure do
+        if isBanned env c then
+          let defMod := (getDefiningModule? env c).getD .anonymous
+          failAudit s!"{ruleName} VIOLATION: staged root `{root}` statement type transitively depends on banned conjecture `{c}` (defined in `{defMod}`)"
+      for c in deltaClosure do
+        typeClean := typeClean.insert c
+
+/-- True when `declName` is clean under all clean-room rules (`C1`, `C2`, `C3`, `C3b`, and `Lindemann`).
+    Any constant whose transitive closure is `isUniversallyCleanConst` can never reach a banned
+    constant under any rule, allowing a single shared `universallyClean` memo table across all
+    rules and positive controls (~1.2s total across 55,000+ transitive constants). -/
+private def isUniversallyCleanConst (env : Environment) (declName : Name) : Bool :=
+  !isBannedC1 env declName &&
+    !isBannedC2 env declName &&
+    !isBannedC3 env declName &&
+    !isBannedHermiteLindemannLog env declName &&
+    !isBannedLindemannMod env declName
+
+/-- Verify a clean-room ban rule `ruleName` across `mandatoryRoots` (which MUST exist in `env`)
+    and `stagedRoots` (which are audited automatically whenever `env.contains root`), updating and
+    reusing the shared `universallyClean` set alongside rule-specific `verifiedClean`. -/
+private def verifyCleanRoomRule (env : Environment) (ruleName : String)
+    (isBanned : Environment → Name → Bool)
+    (mandatoryRoots : List Name) (stagedRoots : List Name)
+    (universallyClean : Std.HashSet Name) : IO (Std.HashSet Name) := do
+  let mut uClean := universallyClean
+  let mut ruleClean : Std.HashSet Name := uClean
+  let mut ruleEqualsUniv : Bool := true
+  for root in mandatoryRoots do
+    if (env.find? root).isNone then
+      failAudit s!"{ruleName}: mandatory root declaration `{root}` not found in PiTower environment"
+    let deltaClosure := collectTransitiveConstsAux env root ruleClean
+    let mut allUnivClean := ruleEqualsUniv
+    for c in deltaClosure do
+      if isBanned env c then
+        let defMod := (getDefiningModule? env c).getD .anonymous
+        failAudit s!"{ruleName} VIOLATION: mandatory root `{root}` transitively depends on banned constant `{c}` (defined in `{defMod}`)"
+      if allUnivClean && !isUniversallyCleanConst env c then
+        allUnivClean := false
+    if !allUnivClean then
+      ruleEqualsUniv := false
+    for c in deltaClosure do
+      ruleClean := ruleClean.insert c
+      if allUnivClean then
+        uClean := uClean.insert c
+  for root in stagedRoots do
+    if env.contains root then
+      let deltaClosure := collectTransitiveConstsAux env root ruleClean
+      let mut allUnivClean := ruleEqualsUniv
+      for c in deltaClosure do
+        if isBanned env c then
+          let defMod := (getDefiningModule? env c).getD .anonymous
+          failAudit s!"{ruleName} VIOLATION: staged root `{root}` transitively depends on banned constant `{c}` (defined in `{defMod}`)"
+        if allUnivClean && !isUniversallyCleanConst env c then
+          allUnivClean := false
+      if !allUnivClean then
+        ruleEqualsUniv := false
+      for c in deltaClosure do
+        ruleClean := ruleClean.insert c
+        if allUnivClean then
+          uClean := uClean.insert c
+  return uClean
+
+/-- Built-in positive-control self-checks ensuring our C1 (`Lindemann`) and C2 (`hasSum_zeta_two`)
+    transitive-closure detectors are live and never go blind. -/
+private def runClosurePositiveControls (env : Environment)
+    (universallyClean : Std.HashSet Name := {}) : IO Unit := do
+  -- Positive Control 1: `PiTower.transcendental_pi` (or `PiTower.PiTranscendental.transcendental_pi`)
+  -- MUST trigger the `Lindemann` detector (`Mathlib.NumberTheory.Transcendental.Lindemann.*`).
+  let transPiRoot ←
+    if env.contains `PiTower.transcendental_pi then
+      pure `PiTower.transcendental_pi
+    else if env.contains `PiTower.PiTranscendental.transcendental_pi then
+      pure `PiTower.PiTranscendental.transcendental_pi
+    else
+      failAudit "Positive-control root `PiTower.transcendental_pi` missing from environment"
+  let transPiClosure := collectTransitiveConstsAux env transPiRoot universallyClean
+  let mut caughtLindemann := false
+  for c in transPiClosure do
+    if isBannedLindemannMod env c && isBannedC1 env c then
+      caughtLindemann := true
+  if !caughtLindemann then
+    failAudit s!"Positive-control self-check FAILED: `{transPiRoot}` did NOT trigger the C1 `Lindemann` detector (`Mathlib.NumberTheory.Transcendental.Lindemann.*`)"
+
+  -- Positive Control 2: `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers`
+  -- MUST trigger the `hasSum_zeta_two` detector (`Rule C2`).
+  let beukersPiRoot := `PiTower.BeukersZetaTwoIrrationality.irrational_pi_beukers
+  if (env.find? beukersPiRoot).isNone then
+    failAudit s!"Positive-control root `{beukersPiRoot}` missing from environment"
+  let beukersPiClosure := collectTransitiveConstsAux env beukersPiRoot universallyClean
+  let mut caughtZetaTwo := false
+  for c in beukersPiClosure do
+    if isBannedC2 env c then
+      caughtZetaTwo := true
+  if !caughtZetaTwo then
+    failAudit s!"Positive-control self-check FAILED: `{beukersPiRoot}` did NOT trigger the C2 `hasSum_zeta_two` detector"
+
+  -- Positive Control 3: `PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi` (when present)
+  -- MUST trigger the `WeakPNT` / `WienerIkehara` detector (`Rule C3`).
+  let weakPntRoot := `PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi
+  if env.contains weakPntRoot then
+    let weakPntClosure := collectTransitiveConstsAux env weakPntRoot universallyClean
+    let mut caughtWeakPnt := false
+    for c in weakPntClosure do
+      if isDefinedInModPrefix env [`Mathlib.NumberTheory.LSeries.WeakPNT] c && isBannedC3 env c then
+        caughtWeakPnt := true
+    if !caughtWeakPnt then
+      failAudit s!"Positive-control self-check FAILED: `{weakPntRoot}` did NOT trigger the C3 `WeakPNT` module detector"
+
+  -- Positive Control 4: `PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials`
+  -- MUST trigger the `Rule C4` conditional-type detector (`PiTower.FiveExponentialsTheorem.FiveExponentialsStatement`).
+  let fiveExpRoot := `PiTower.FiveExponentialsTheorem.pi_three_value_of_fiveExponentials
+  if (env.find? fiveExpRoot).isNone then
+    failAudit s!"Positive-control root `{fiveExpRoot}` missing from environment"
+  let fiveExpTypeClosure := collectTypeTransitiveConsts env fiveExpRoot
+  let mut caughtFiveExp := false
+  for c in fiveExpTypeClosure do
+    if c == `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement && isBannedC4 env c then
+      caughtFiveExp := true
+  if !caughtFiveExp then
+    failAudit s!"Positive-control self-check FAILED: `collectTypeTransitiveConsts env {fiveExpRoot}` did NOT detect `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement`"
 
 def runAudit : IO Unit := do
   Lean.initSearchPath (← Lean.findSysroot)
@@ -499,14 +1282,141 @@ def runAudit : IO Unit := do
             | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
           | _ => failAudit s!"{wThmName} in O3WitnessesRound4.lean must be a `theorem`"
 
+  -- Canonical O1 & O3 manifest check for Round 5 when `../contracts/frozen_round5.json` exists
+  let manifestR5Path : System.FilePath := "../contracts/frozen_round5.json"
+  let mut verifiedR5ProvedIds : Array String := #[]
+  let mut verifiedR5ProvedWitnesses : Array String := #[]
+  if ← manifestR5Path.pathExists then
+    let raw5 ← IO.FS.readFile manifestR5Path
+    let json5 ← match Json.parse raw5 with
+      | .ok j => pure j
+      | .error err => failAudit s!"Failed to parse ../contracts/frozen_round5.json: {err}"
+
+    let frozen5ModName := `PiTower.Verified.FrozenRound5
+    let check5ModName := `PiTower.Verified.FrozenRound5Check
+    let some frozen5ModIdx := modNameToIdx[frozen5ModName]?
+      | failAudit "frozen_round5.json exists, so PiTower.Verified.FrozenRound5 MUST be imported by PiTower.lean"
+    let some check5ModIdx := modNameToIdx[check5ModName]?
+      | failAudit "frozen_round5.json exists, so PiTower.Verified.FrozenRound5Check MUST be imported by PiTower.lean"
+
+    let frozen5ModData := env.header.moduleData[frozen5ModIdx.toNat]!
+    for imp in frozen5ModData.imports do
+      if !isAllowedDirectImportForFrozen imp.module then
+        failAudit s!"FrozenRound5.lean has non-Mathlib direct import `{imp.module}` (O1 requires Mathlib-only imports)"
+
+    let targets5Json ← match json5.getObjValAs? (Array Json) "targets" with
+      | .ok arr => pure arr
+      | .error err => failAudit s!"frozen_round5.json missing `targets` array: {err}"
+
+    let mut allowedCheck5Decls : Std.HashSet Name := {}
+    for item in targets5Json do
+      let tid ← match item.getObjValAs? String "id" with
+        | .ok s => pure s
+        | .error err => failAudit s!"R5 Target missing `id`: {err}"
+      let evClass ← match item.getObjValAs? String "evidence_class" with
+        | .ok s => pure s
+        | .error err => failAudit s!"R5 Target {tid} missing `evidence_class`: {err}"
+      let status ← match item.getObjValAs? String "status" with
+        | .ok s => pure s
+        | .error err => failAudit s!"R5 Target {tid} missing `status`: {err}"
+
+      if evClass == "Lean kernel" && status != "staged_freeze" then
+        let tFullName := (`PiTower.FrozenRound5).str s!"T_{tid}"
+        if env.const2ModIdx[tFullName]? != some frozen5ModIdx then
+          failAudit s!"R5 Lean target {tid} (status={status}) missing exact `def {tFullName} : Prop` in FrozenRound5.lean"
+        let some tInfo := replayedEnv.find? tFullName
+          | failAudit s!"Declaration {tFullName} missing from C++-replayed kernel environment"
+        match tInfo with
+        | .defnInfo dVal =>
+          match Kernel.isDefEq replayedEnv {} dVal.type (.sort .zero) with
+          | .ok true => pure ()
+          | _ => failAudit s!"{tFullName} in FrozenRound5.lean does not have type `Prop`"
+        | _ => failAudit s!"{tFullName} in FrozenRound5.lean must be a `def`"
+
+        if status == "proved" then
+          let fFullName := (`PiTower.FrozenRound5).str s!"frozen_{tid}"
+          allowedCheck5Decls := allowedCheck5Decls.insert fFullName
+          if env.const2ModIdx[fFullName]? != some check5ModIdx then
+            failAudit s!"Proved R5 Lean target {tid} missing exact `theorem {fFullName}` in FrozenRound5Check.lean"
+          let some fInfo := replayedEnv.find? fFullName
+            | failAudit s!"Declaration {fFullName} missing from C++-replayed kernel environment"
+          match fInfo with
+          | .thmInfo thmVal =>
+            let expectedType := mkConst tFullName []
+            match Kernel.isDefEq replayedEnv {} thmVal.type expectedType with
+            | .ok true =>
+              verifiedR5ProvedIds := verifiedR5ProvedIds.push tid
+            | .ok false =>
+              failAudit s!"Type mismatch: {fFullName} is not kernel-defeq to `{tFullName}`"
+            | .error _ =>
+              failAudit s!"Kernel exception while checking {fFullName} : {tFullName}"
+          | _ => failAudit s!"{fFullName} in FrozenRound5Check.lean must be a `theorem`"
+
+    for cInfo in env.header.moduleData[check5ModIdx.toNat]!.constants do
+      let declName := cInfo.name
+      if !allowedCheck5Decls.contains declName && !isCompilerAuxChildOf allowedCheck5Decls declName then
+        failAudit s!"FrozenRound5Check.lean defines unauthorized declaration `{declName}`"
+
+    if let .ok wit5Arr := json5.getObjValAs? (Array Json) "o3_witnesses" then
+      let o3Mod5Idx? := modNameToIdx[`PiTower.Verified.O3WitnessesRound5]?
+      for witem in wit5Arr do
+        let wname ← match witem.getObjValAs? String "name" with
+          | .ok s => pure s
+          | .error err => failAudit s!"R5 O3 witness missing `name`: {err}"
+        let wstatus ← match witem.getObjValAs? String "status" with
+          | .ok s => pure s
+          | .error err => failAudit s!"R5 O3 witness {wname} missing `status`: {err}"
+        let wDefName := (`PiTower.FrozenRound5).str wname
+        if env.const2ModIdx[wDefName]? != some frozen5ModIdx then
+          failAudit s!"R5 O3 witness `{wname}` missing exact `def {wDefName} : Prop` in FrozenRound5.lean"
+        let some wDefInfo := replayedEnv.find? wDefName
+          | failAudit s!"{wDefName} missing from C++-replayed kernel environment"
+        match wDefInfo with
+        | .defnInfo dVal =>
+          match Kernel.isDefEq replayedEnv {} dVal.type (.sort .zero) with
+          | .ok true => pure ()
+          | _ => failAudit s!"{wDefName} does not have type `Prop`"
+        | _ => failAudit s!"{wDefName} in FrozenRound5.lean must be a `def`"
+
+        if wstatus == "proved" then
+          let some o3Mod5Idx := o3Mod5Idx?
+            | failAudit s!"R5 O3 witness `{wname}` is `proved`, so PiTower.Verified.O3WitnessesRound5 MUST be imported"
+          let wThmName := (`PiTower.O3WitnessesRound5).str s!"o3_{wname}"
+          if env.const2ModIdx[wThmName]? != some o3Mod5Idx then
+            failAudit s!"Proved R5 O3 witness `{wname}` missing exact `theorem {wThmName}` in O3WitnessesRound5.lean"
+          let some wThmInfo := replayedEnv.find? wThmName
+            | failAudit s!"{wThmName} missing from C++-replayed kernel environment"
+          match wThmInfo with
+          | .thmInfo thmVal =>
+            match Kernel.isDefEq replayedEnv {} thmVal.type (mkConst wDefName []) with
+            | .ok true => verifiedR5ProvedWitnesses := verifiedR5ProvedWitnesses.push wname
+            | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
+          | _ => failAudit s!"{wThmName} in O3WitnessesRound5.lean must be a `theorem`"
+
+  -- Mechanical Transitive Constant-Closure Clean-Room Rules (`C1`, `C2`, `C3`, `C4`) & Positive Controls
+  let mut uClean : Std.HashSet Name := {}
+  uClean ← verifyCleanRoomRule env "Rule C2 (HolonomyAndZetaNoFourierPiSq)" isBannedC2 c2MandatoryRoots c2StagedRoots uClean
+  uClean ← verifyCleanRoomRule env "Rule C3b (NoShortcutHermiteLindemannLog)"
+    isBannedHermiteLindemannLog logMandatoryRoots logStagedRoots uClean
+  uClean ← verifyCleanRoomRule env "Rule C1 (NoShortcutPi)" isBannedC1 c1MandatoryRoots c1StagedRoots uClean
+  uClean ← verifyCleanRoomRule env "Rule C3 (PntFree)" isBannedC3 c3MandatoryRoots c3StagedRoots uClean
+  verifyTypeCleanRoomRule env "Rule C4 (UnconditionalTypeFreeOfConjectures)" isBannedC4
+    (c4MandatoryRoots ++ c1MandatoryRoots ++ c2MandatoryRoots ++ c3MandatoryRoots ++ logMandatoryRoots)
+    (c4StagedRoots ++ c1StagedRoots ++ c2StagedRoots ++ c3StagedRoots ++ logStagedRoots)
+  runClosurePositiveControls env uClean
+
   let sortedProved := verifiedProvedIds.qsort (· < ·)
   let sortedWits := verifiedProvedWitnesses.qsort (· < ·)
   let sortedR4Proved := verifiedR4ProvedIds.qsort (· < ·)
   let sortedR4Wits := verifiedR4ProvedWitnesses.qsort (· < ·)
+  let sortedR5Proved := verifiedR5ProvedIds.qsort (· < ·)
+  let sortedR5Wits := verifiedR5ProvedWitnesses.qsort (· < ·)
   IO.println s!"[GATE 5 PASS] Audited {auditedCount} declarations across {diskVerifiedList.size} Verified modules; strict module/meta whitelist passed; zero forbidden axioms."
   IO.println s!"GATE5_VERIFIED_PROVED_IDS_JSON={(Json.arr (sortedProved.map Json.str)).compress}"
   IO.println s!"GATE5_VERIFIED_WITNESSES_JSON={(Json.arr (sortedWits.map Json.str)).compress}"
   IO.println s!"GATE5_VERIFIED_R4_PROVED_IDS_JSON={(Json.arr (sortedR4Proved.map Json.str)).compress}"
   IO.println s!"GATE5_VERIFIED_R4_WITNESSES_JSON={(Json.arr (sortedR4Wits.map Json.str)).compress}"
+  IO.println s!"GATE5_VERIFIED_R5_PROVED_IDS_JSON={(Json.arr (sortedR5Proved.map Json.str)).compress}"
+  IO.println s!"GATE5_VERIFIED_R5_WITNESSES_JSON={(Json.arr (sortedR5Wits.map Json.str)).compress}"
 
 #eval runAudit

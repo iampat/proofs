@@ -1,0 +1,2292 @@
+{
+ "L2_chi_minus3": {
+  "dual_3f2_packaging_at_3_over_4": {
+   "certified": {
+    "deficit_against_numerical_slope_interval": [
+     "0.583736288979159042",
+     "0.583736288979159045"
+    ],
+    "numerical_slope_limit_4_plus_4log2_interval": [
+     "6.772588722239781236",
+     "6.772588722239781239"
+    ],
+    "sup_log_conformal_radius_upper_bound_interval": [
+     "6.188852433260622192",
+     "6.188852433260622195"
+    ]
+   },
+   "chart": "x = sin^2(u): F1 + F2 = (1/sin u) int_0^u w cot(w/2) dw;  3/4 <-> u = pi/3",
+   "chart_residual": 3.624728475597612e-46,
+   "denominator_rows": [
+    {
+     "N": 100,
+     "log_den_over_N": 6.661065058703397,
+     "odd_part_over_N": 3.9092707518804137,
+     "two_adic_part_over_N": 2.751794306822983
+    },
+    {
+     "N": 200,
+     "log_den_over_N": 6.695550258710981,
+     "odd_part_over_N": 3.9333587441795994,
+     "two_adic_part_over_N": 2.762191514531382
+    }
+   ],
+   "evidence_class": "LLM-audited (unrefereed) for the lifting lemma; numerical for the slope",
+   "identity": "L(2,chi_-3) = (1/3)[3F2(1,1,1/2;3/2,3/2;3/4) + 3F2(1/2,1/2,1/2;3/2,3/2;3/4)]",
+   "identity_residual": 1.7516230804060213e-46,
+   "log_punctures": "U = u^2 = 4 pi^2 n^2 (n >= 1): the odd poles of w/sin(w) and w cot(w) cancel in the sum",
+   "packaging": "X = 4x/3, A = 1/(1 - X), B = partial sums of sum c_n (3/4)^n X^n",
+   "proved_slope_lower_bound": 5.439255388906448,
+   "repo_string_with_lower_parameters_1_and_3_over_2_residual": 0.011649801823657583,
+   "verdict": "numerical obstruction: measured slope 6.7 (limit 4 + 4 log 2 = 6.77) exceeds the conformal bound 6.189; only slope >= 5.44 is proved, so this row is numerical, not a theorem"
+  },
+  "legendre_chi_packaging_at_minus_one_third": "same function and same bound as the Catalan row",
+  "thm_5_1_sensitivity": {
+   "E": 0.5,
+   "I_printed": 11.845,
+   "L": 5.081908316246099,
+   "alpha": 9.359966545931995,
+   "break_even_energy_m_times_L_minus_tau": 11.85028785601682,
+   "energy_margin_fraction": 0.0004464209385242083,
+   "gamma": 0.5,
+   "genuine_functions": 7,
+   "leading_order": "mu ~ 2*E*alpha/S",
+   "m": 14,
+   "quoted_from_source": "'Precisely 7 of our m = 14 functions are genuine, and so gamma = 1/2'; 'the same theorem (and proof) holds with L(2,chi_-3) replaced by any Q-linear combination of L(2,chi_-3) and pi^2'",
+   "reading": "The exponent is large because the qualitative quotient is 13.9938 against m = 14: the slack is 0.045 percent of the energy.  A one percent smaller Bost-Charles energy at the same conformal size would already give an exponent near 10^3.  Re-optimising the template needs the 14 functions and the contour of arXiv:2408.15403 Appendix A, which were not consulted here; no sharpened exponent is claimed.",
+   "sensitivity_rows": [
+    {
+     "energy_reduction_fraction": 0.0,
+     "mu_functional": 24780.971578860455,
+     "slack_S": 0.00037770400120140657
+    },
+    {
+     "energy_reduction_fraction": 0.0001,
+     "mu_functional": 20245.782709306917,
+     "slack_S": 0.0004623111440584804
+    },
+    {
+     "energy_reduction_fraction": 0.001,
+     "mu_functional": 7648.184760351555,
+     "slack_S": 0.0012237754297727
+    },
+    {
+     "energy_reduction_fraction": 0.01,
+     "mu_functional": 1058.7591711229759,
+     "slack_S": 0.008838418286915561
+    },
+    {
+     "energy_reduction_fraction": 0.05,
+     "mu_functional": 219.04884380809236,
+     "slack_S": 0.04268127542977285
+    }
+   ],
+   "slack_S": 0.00037770400120140657,
+   "slack_over_alpha": 4.03531358096107e-05,
+   "tau_total": 4.235459183673469
+  }
+ },
+ "agent": "fable52-r4-big-conformal-holonomy-003",
+ "breakthrough_claimed": false,
+ "catalan": {
+  "cdt_footnote_ode": {
+   "A_first_coefficients": [
+    1,
+    4,
+    -28,
+    272,
+    -3036,
+    36624
+   ],
+   "A_in_Z[[x]]": true,
+   "A_of_x(Q)_minus_theta3(Q)^2": 8.156630584998156e-56,
+   "B_first_coefficients": [
+    "0",
+    "1",
+    "-3",
+    "116/9",
+    "-331/9"
+   ],
+   "B_has_type_[1..n]^2": true,
+   "apery_combination": "H = B + (G/2) A = D + (pi^2/16) C",
+   "conformal_size_of_modular_disc": 0.0,
+   "conformal_size_of_s_plane_slit_domain": 0.0,
+   "denominator_slope_of_B": 2,
+   "diagnosis": "A(x(Q)) = theta_3(Q)^2 and B(x(Q)) are holomorphic on |Q| < 1 with x'(0) = 1, and the s-plane slit domain C minus (-inf, -1] based at s = 1 also has conformal radius 1 in x-units: log-size 0 against the slope 2 of [1..n]^2.  Over R the combination H carries the extra period pi^2 (through C); 2-adically pi^2 is 0, which is the paper's own explanation of why G_2 is accessible and G is not.  A bound over all multivalent maps is not proved here for this realisation.",
+   "evidence_class": "certified computation (exact recurrences) + numerical identities at 40 digits",
+   "local_structure_at_minus_1_over_16": "D is holomorphic in s^2 = 1+16x and C = s * 2F1(1/2,1/2;1;s^2) is odd in s: H has a square-root singularity with coefficient pi^2/16, not a regular point",
+   "modular_parameter": "x(Q) = -lambda/16 = Q + 8 Q^2 + ..., nome of lambda equal to -Q",
+   "note_on_printed_sign": "Eq. (5.10) prints D = B - (G/2) A - (pi^2/16) C (checked in the raw arXiv HTML, both the LaTeX source and the MathML).  With L, A, C, D and the normalisation B(0) = 0, B'(0) = 1 exactly as printed, our numerics give + (G/2) A.  The cause of the difference is undetermined (a misprint, or a convention not visible in the text); the role of pi^2 C, which is what the paper's remark uses, is unaffected.",
+   "relation_residual_as_printed_minus_G_over_2": 0.829847073925713,
+   "relation_residual_with_plus_G_over_2": 5.775149348884475e-53,
+   "relation_verified": "D = B + (G/2) A - (pi^2/16) C  with B(0) = 0, B'(0) = 1",
+   "x(Q)_minus_(Q + 8Q^2)_over_Q^3": 48.14764730872265
+  },
+  "chart_checks": {
+   "brief_formula_half_int_arcsin_over_x": {
+    "correct_integral": "G = int_0^1 arctan(x)/x dx = (1/2) int_0^{pi/2} t/sin(t) dt",
+    "equals": "(pi/4) log 2",
+    "is_catalan": false,
+    "value": 0.5443965225759005
+   },
+   "catalan_at_P_minus_pi2_over_16": 0.0,
+   "max_abs_chart_minus_series": 8.758115402030107e-47,
+   "mixed_period_at_P_minus_pi2_over_36": 2.627434620609032e-46,
+   "precision_dps": 30,
+   "residue_formula": "Res_{s = i pi n/2} 2s/sinh(2s) = (-1)^n i pi n/2 (non-zero for n != 0)",
+   "residue_formula_max_abs_error": 3.5032540292456664e-46
+  },
+  "hypergeometric_packaging": {
+   "certified": {
+    "deficit_lower_bound_interval": [
+     "0.871418361430939970",
+     "0.871418361430939973"
+    ],
+    "explicit_map_log_radius_P_slit_interval": [
+     "2.289459771698800347",
+     "2.289459771698800350"
+    ],
+    "explicit_map_log_radius_principal_sheet_interval": [
+     "1.386294361119890617",
+     "1.386294361119890620"
+    ],
+    "hyperbolic_radius_01_at_minus_one_third_interval": [
+     "3.085778388043571027",
+     "3.085778388043571030"
+    ],
+    "sup_conformal_radius_upper_bound_interval": [
+     "22.841558969565941470",
+     "22.841558969565941473"
+    ],
+    "sup_log_conformal_radius_upper_bound_interval": [
+     "3.128581638569060027",
+     "3.128581638569060030"
+    ]
+   },
+   "chart": "x = tanh^2(sqrt P), f = F(sqrt P)/tanh(sqrt P), F(p) = int_0^p 2s/sinh(2s) ds",
+   "denominators": {
+    "argument": "For a prime p > 3 in ((2N+1)/5, 2N+1] the only terms with p | 2n+1 are 2n+1 = p and 3p; their sum is +-8/(9 p^2) at x0 = -1 and +-(1 - 3^-(p+2))/p^2 at x0 = -1/3 (divisible by p only for p = 13), so v_p(den) = 2.  Hence slope >= 4(1 - 1/5) = 3.2 > 3.1286; the same argument with (2N+1)/J gives 4(1 - 1/J) for every J.",
+    "exact_slope": 4,
+    "x0 = -1": {
+     "rows": [
+      {
+       "N": 100,
+       "log_den_over_N": 4.025876531222703,
+       "primes_checked": 34,
+       "primes_with_valuation_not_2": [],
+       "two_log_lcm_odd_over_N": 4.025876531222703,
+       "v2_of_denominator": 0
+      },
+      {
+       "N": 200,
+       "log_den_over_N": 3.9827962971696644,
+       "primes_checked": 57,
+       "primes_with_valuation_not_2": [],
+       "two_log_lcm_odd_over_N": 3.9827962971696644,
+       "v2_of_denominator": 0
+      },
+      {
+       "N": 400,
+       "log_den_over_N": 3.9264587628276058,
+       "primes_checked": 102,
+       "primes_with_valuation_not_2": [],
+       "two_log_lcm_odd_over_N": 3.932453501009602,
+       "v2_of_denominator": 0
+      }
+     ],
+     "x0": "-1"
+    },
+    "x0 = -1/3": {
+     "rows": [
+      {
+       "N": 100,
+       "log_den_over_N": 3.959959793902616,
+       "primes_checked": 34,
+       "primes_with_valuation_not_2": [],
+       "two_log_lcm_odd_over_N": 4.025876531222703,
+       "v2_of_denominator": 0
+      },
+      {
+       "N": 200,
+       "log_den_over_N": 3.9333587441795994,
+       "primes_checked": 57,
+       "primes_with_valuation_not_2": [],
+       "two_log_lcm_odd_over_N": 3.9827962971696644,
+       "v2_of_denominator": 0
+      },
+      {
+       "N": 400,
+       "log_den_over_N": 3.904068881842586,
+       "primes_checked": 102,
+       "primes_with_valuation_not_2": [],
+       "two_log_lcm_odd_over_N": 3.932453501009602,
+       "v2_of_denominator": 0
+      }
+     ],
+     "x0": "1/(-3)"
+    }
+   },
+   "evaluation_points_in_chart": {
+    "x0 = -1": "P = -pi^2/16",
+    "x0 = -1/3": "P = -pi^2/36"
+   },
+   "evidence_class": "LLM-audited (unrefereed) for the lifting lemma; certified computation for the constants",
+   "function": "f(x) = 3F2(1/2,1/2,1; 3/2,3/2; x) = sum x^n/(2n+1)^2",
+   "holonomy_quotient_Q": null,
+   "independent_checks": {
+    "R01(-1) = Gamma(1/4)^4/(2 pi^2) (sharp Landau constant, published)": 8.753758460905905,
+    "R01(-1) by K K' formula": 8.753758460905907,
+    "R01(-1/3) by K K' formula": 3.0857783880435714,
+    "R01(-1/3) by modular lambda root-finding": 3.085778388043571
+   },
+   "log_punctures": "P_n = -pi^2 n^2/4 (n >= 1), never filled on any sheet",
+   "packaging": "A = 1/(1 - x/x0) in Z[[x]], B = f/(1 - x/x0) (partial sums), H = B - f(x0) A regular at x0",
+   "required_conformal_size": {
+    "denominator_slope_of_H": 4.0,
+    "lemma": "If H (exact slope sigma) sits at position u+1 of a system whose earlier members exist unconditionally and whose later members have slope >= sigma, then m > I/(L - tau) forces L > sigma + u(sigma - tau_<)/m >= sigma  (use Thm 2.1 for the unconditional prefix, I >= L when u = 0).",
+    "rows": [
+     {
+      "m": 2,
+      "required_L": 6.0,
+      "system": "{1, H, ..., H^1}",
+      "tau": "3"
+     },
+     {
+      "m": 3,
+      "required_L": 7.0,
+      "system": "{1, H, ..., H^2}",
+      "tau": "14/3"
+     },
+     {
+      "m": 4,
+      "required_L": 7.777777777777778,
+      "system": "{1, H, ..., H^3}",
+      "tau": "35/6"
+     },
+     {
+      "m": 5,
+      "required_L": 8.416666666666666,
+      "system": "{1, H, ..., H^4}",
+      "tau": "101/15"
+     },
+     {
+      "m": 3,
+      "required_L": 5.333333333333333,
+      "system": "{1, H, H'}",
+      "tau": "32/9"
+     }
+    ],
+    "universal_lower_bound": 4.0
+   },
+   "scope": "Thm 2.1/2.6 of arXiv:2510.04156 as printed with lcm-type denominators, and this partial-sum packaging. The refined denominator theory of arXiv:2408.15403 (n^e types) and other Apery-limit realisations are not covered.",
+   "sup_conformal_radius_upper_bound": 22.84155896956594,
+   "theorem": "For every holomorphic phi on the closed unit disc with phi(0) = 0 and phi^*H meromorphic, the lift P(z) is holomorphic, omits every P_n and has P'(0) = phi'(0); hence by Schwarz-Pick |phi'(0)| <= R_{C minus {-pi^2/4, -pi^2}}(0) = 2 pi K(1/2) K(sqrt(3)/2) (moduli) = 22.84..., while a holonomy contradiction needs log|phi'(0)| > 4 (the exact denominator slope).",
+   "values": {
+    "x0 = -1": "G (Catalan)",
+    "x0 = -1/3": "(15/8) L(2,chi_-3) - pi sqrt(3) log(3)/12"
+   },
+   "verdict": "obstructed: sup log|phi'(0)| <= 3.1286 over ALL admissible maps, while any holonomy contradiction needs log|phi'(0)| > 4, the exact denominator slope (lemma in required_conformal_size); for {1, H} the need is 6"
+  },
+  "irrationality_status": "external claim (unreplayed); not established or used here"
+ },
+ "certified_interval_count": 96,
+ "certified_interval_max_width": 3.637978807091713e-12,
+ "claims_ledger": [
+  {
+   "claim": "Single-place functional mu_hol = E/(1 - sqrt(1 - S/alpha)) from Thm 2.6; reproduces the printed 24781, 22.0724, 19.7439 from printed inputs",
+   "evidence": "certified computation",
+   "external_gate": "no",
+   "id": "CH1",
+   "literature_check": "2026-11-28",
+   "novelty": "numerical"
+  },
+  {
+   "claim": "The printed mu(pi) <= 15.086 is matched to all printed digits by (1/2)/(1 - sqrt(1 - S/alpha)) = 15.0857307..., S = (1/2) log(4 + 2 sqrt 2) - 3/4, alpha = -2 log tan(pi/16): system {1, H}, univalent Koebe slit map, a = i normalisation (the closed form is certified; that it is the paper's route is an inference)",
+   "evidence": "certified computation",
+   "external_gate": "no",
+   "id": "CH2",
+   "literature_check": "2026-11-28",
+   "novelty": "numerical"
+  },
+  {
+   "claim": "Closed forms A(phi) = sin(theta/2)/sin(2v), H(phi) = -4iv sin(theta/2)/sin(2v) for the Lemma 3.2 map at a = exp(i theta); x = 2 after one quadratic step is the a = i system",
+   "evidence": "certified computation",
+   "external_gate": "no",
+   "id": "CH3",
+   "literature_check": "2026-11-28",
+   "novelty": "routine"
+  },
+  {
+   "claim": "Strip (parabola) family: exact L, I, alpha; two closed forms of the Bost-Charles energy agree; vertical strip family with closed-form L, alpha",
+   "evidence": "certified computation",
+   "external_gate": "no",
+   "id": "CH4",
+   "literature_check": "2026-11-28",
+   "novelty": "numerical"
+  },
+  {
+   "claim": "Across disc, shifted-disc, strip and vertical-strip families and all k, the best holonomy exponent for pi is the Koebe value 15.0857; multivalent maps give 25.11 (k = 2) at a = i and 110.96 (k = 12) at a = -1",
+   "evidence": "LLM-audited (unrefereed)",
+   "external_gate": "no",
+   "id": "CH5",
+   "literature_check": "2026-11-28",
+   "novelty": "numerical"
+  },
+  {
+   "claim": "3F2 evaluation packaging of Catalan's G and of f(-1/3): every admissible map has log|phi'(0)| <= 3.1286 < 4",
+   "evidence": "LLM-audited (unrefereed)",
+   "external_gate": "no",
+   "id": "CH6",
+   "literature_check": "2026-11-28",
+   "novelty": "numerical"
+  },
+  {
+   "claim": "Dual-3F2 packaging of L(2,chi_-3) at 3/4: conformal bound 6.189 below the measured denominator slope 6.7",
+   "evidence": "LLM-audited (unrefereed)",
+   "external_gate": "no",
+   "id": "CH7",
+   "literature_check": "2026-11-28",
+   "novelty": "numerical"
+  },
+  {
+   "claim": "CDT footnote ODE for Catalan: relation D = B + (G/2)A - (pi^2/16)C and A(x(Q)) = theta_3(Q)^2 verified",
+   "evidence": "certified computation",
+   "external_gate": "no",
+   "id": "CH8",
+   "literature_check": "2026-11-28",
+   "novelty": "routine"
+  }
+ ],
+ "created_at": "2026-11-29T05:01:08.537767+00:00",
+ "deliverable_id": "R4.P3-conformal-holonomy",
+ "dihedral_series_types": {
+  "checked_up_to_n": 18,
+  "violations": {
+   "A_not_integral": [],
+   "B_not_type_1": [],
+   "B_squared_not_type_1_and_half": []
+  }
+ },
+ "functional": {
+  "E": "sum_nu nu*m_nu/m  (1 - gamma in Prop 2.4; k/2 for {1, H, ..., H^k})",
+  "S": "sum_v log|phi_v'(0)|_v - tau(b) - I/m",
+  "alpha": "log(1/rho), rho = radius on which every individual pulled-back coefficient function converges",
+  "derivation": "Thm 2.6 with S = {one place}: kappa admissible iff alpha*(2E/kappa - E^2/kappa^2) < S",
+  "formula": "mu_hol = E / (1 - sqrt(1 - S/alpha))"
+ },
+ "generated_by": "python -m prm_search.fable_conformal_holonomy --write-contract --write-snapshot",
+ "imported_theorem": "Thm 2.6 of arXiv:2510.04156 (not re-proved, not formalised); every exponent is conditional on it",
+ "model": "claude-fable-5-2",
+ "new_mathematics_claimed": false,
+ "pi": {
+  "answer": "Best exponent found: 15.0857 (k = 1, univalent Koebe slit map, a = i), which matches the paper's printed 15.086 to all printed digits. No deformation in the disc, shifted-disc, strip or vertical-strip families improves it.",
+  "best": {
+   "certificate": {
+    "E": "1/2",
+    "L_interval": [
+     "1.921094357859460988",
+     "1.921094357859460991"
+    ],
+    "Q_interval": [
+     "1.640426618885652",
+     "1.640426618885655"
+    ],
+    "S_interval": [
+     "0.210547178929730493",
+     "0.210547178929730496"
+    ],
+    "alpha_interval": [
+     "3.229781832346190571",
+     "3.229781832346190574"
+    ],
+    "closed_forms": {
+     "I": "L (univalent)",
+     "L": "-2*log(sin(theta/4)) = log(4|beta|)",
+     "S": "L*k/(k+1) - tau_k",
+     "alpha": "-2*log(tan(theta/8))"
+    },
+    "k": 1,
+    "m": 2,
+    "map": "Koebe slit map onto C minus beta*[1, inf) (vertical strip d = pi/2)",
+    "methods_agree": true,
+    "mu": 15.085730714259132,
+    "mu_by_bisection": "15.0857307142591317",
+    "mu_interval": [
+     "15.085730714259130",
+     "15.085730714259133"
+    ],
+    "n_root": 4,
+    "precision_dps": 110,
+    "slack_certified_positive": true,
+    "tau": "3/4",
+    "theta": "2*pi/4",
+    "univalent": true
+   },
+   "family": "vertical_strip",
+   "is_koebe_slit_map": true,
+   "k": 1,
+   "mu": 15.085730714259146,
+   "number_field": "Q(i)",
+   "specialisation": "exp(2*pi*i/4)"
+  },
+  "external_claim_unreplayed": "mu(pi) = 2 (openai/math family 017, see HOLONOMY_TRANSCENDENCE_BLUEPRINT.md section 4)",
+  "koebe_local_optimality_k1": {
+   "first_variation": "Pushing the boundary of the principal sheet outward by dn across the cut raises L by dL and the energy by 3 dL (the fibre of a boundary point re-enters at distance 2 dn from the opposite side), so dS = dL (1 - 3/m): negative for m = 2, zero for m = 3, positive for m >= 4.  Pushing it inward lowers S by |dL|/2 while alpha drops by at most a Harnack factor (1+rho)/(1-rho) = 1.08 times as much, far too little to compensate since alpha/(2S) = 7.7.  Argument is LLM-audited, not formalised.",
+   "koebe_is_minimum_of_both_sweeps": true,
+   "tilted_slit_sweep": [
+    {
+     "delta": -0.6,
+     "mu_k1": 16.71019951249118
+    },
+    {
+     "delta": -0.3,
+     "mu_k1": 15.453513436843883
+    },
+    {
+     "delta": -0.1,
+     "mu_k1": 15.125484850230386
+    },
+    {
+     "delta": 0.0,
+     "mu_k1": 15.085730714259146
+    },
+    {
+     "delta": 0.1,
+     "mu_k1": 15.125484850230386
+    },
+    {
+     "delta": 0.3,
+     "mu_k1": 15.453513436843883
+    },
+    {
+     "delta": 0.6,
+     "mu_k1": 16.71019951249118
+    }
+   ],
+   "vertical_strip_sweep": [
+    {
+     "I_minus_L": 0.0,
+     "L": 1.6972699072487023,
+     "S": 0.09863495362435115,
+     "d_over_pi": 0.45,
+     "mu_k1": 30.293972245423394
+    },
+    {
+     "I_minus_L": 0.0,
+     "L": 1.8566902670475773,
+     "S": 0.17834513352378867,
+     "d_over_pi": 0.485,
+     "mu_k1": 17.50530681293663
+    },
+    {
+     "I_minus_L": 0.0,
+     "L": 1.9210943578594613,
+     "S": 0.21054717892973063,
+     "d_over_pi": 0.5,
+     "mu_k1": 15.085730714259146
+    },
+    {
+     "I_minus_L": 0.12262498298779412,
+     "L": 1.9833829223695092,
+     "S": 0.18037896969085754,
+     "d_over_pi": 0.515,
+     "mu_k1": 17.98807664606269
+    },
+    {
+     "I_minus_L": 0.3820555542746167,
+     "L": 2.1212595101561926,
+     "S": 0.11960197794078797,
+     "d_over_pi": 0.55,
+     "mu_k1": 28.38390426204396
+    },
+    {
+     "I_minus_L": 0.8485221146541146,
+     "L": 2.387041537852058,
+     "S": 0.019259711598971663,
+     "d_over_pi": 0.625,
+     "mu_k1": 191.1056048559581
+    }
+   ]
+  },
+  "literature_record": {
+   "mu": 7.103205334137,
+   "source": "Zeilberger-Zudilin 2020"
+  },
+  "multivalent_families": {
+   "exp(2*pi*i/2)": {
+    "disc": {
+     "k": 14,
+     "mu": 121.26733834301574
+    },
+    "mobius_shifted_disc": {
+     "k": 13,
+     "mu": 112.87866839198323
+    },
+    "strip": {
+     "k": 12,
+     "mu": 110.96132241250376
+    },
+    "vertical_strip": {
+     "k": 16,
+     "mu": 138.97646965346874
+    }
+   },
+   "exp(2*pi*i/4)": {
+    "disc": {
+     "k": 2,
+     "mu": 26.866145869157876
+    },
+    "mobius_shifted_disc": {
+     "k": 1,
+     "mu": 17.39269452647491
+    },
+    "strip": {
+     "k": 2,
+     "mu": 25.11055624932742
+    }
+   }
+  },
+  "reading_caveats": [
+   "E = k/2 for the power system and rho from the branch point of the individual pullbacks are our reading of Thm 2.6; the k = 1 case is Prop 2.4 with gamma = 1/2",
+   "the a = i rows apply Thm 2.6 over K = Q(i) (one complex place); this application is unrefereed",
+   "all admissible maps considered are pre-compositions phi o g of the Lemma 3.2 map"
+  ],
+  "section_3_3_audit": {
+   "exact_tau": {
+    "I": 25.054574240457885,
+    "L": 5.135798139048684,
+    "R": 13.03840286767284,
+    "S": 0.6805975297891649,
+    "S_over_alpha": 0.11211538285685567,
+    "alpha": 6.070509794879119,
+    "k": 14,
+    "mu": 121.26733836482632,
+    "tau": 2.78489565989566
+   },
+   "paper_tau_Hk": {
+    "I": 45.34115559508497,
+    "L": 6.272058106151579,
+    "R": 23.012304544543156,
+    "S": 0.7122093285871123,
+    "S_over_alpha": 0.09882504257930387,
+    "alpha": 7.206769761982015,
+    "k": 25,
+    "mu": 246.5597663973531,
+    "tau": 3.8159581777535068
+   },
+   "printed_15_086": {
+    "falsifier_log_2": {
+     "L": 3.1490415351589762,
+     "S": 0.8245207675794881,
+     "a": 2.0,
+     "alpha_penalty": 4.896904895355158,
+     "mu_classical_same_approximants": 4.622100832454233,
+     "mu_holonomy_k1": 5.67757697616277
+    },
+    "ingredients": {
+     "map": "univalent Koebe slit map onto C minus beta*[1, inf), conformal radius 4|beta| = 4 + 2 sqrt 2",
+     "normalisation": "a = i over Q(i); equivalently x = 2 over Q after the quadratic map h(w) = w - w^2/2 with 2-adic radius 2^(-1/2)",
+     "rho": "Koebe preimage of alpha: rho = tan^2(pi/16)",
+     "system": "{1, H}: m = 2, one genuine function, gamma = 1/2, E = 1/2, tau = 3/4 (Prop 2.4)"
+    },
+    "mu": 15.085730714259132,
+    "mu_closed_form": "(1/2) / (1 - sqrt(1 - S/alpha)),  S = (1/2) log(4 + 2 sqrt 2) - 3/4,  alpha = -2 log tan(pi/16)",
+    "mu_interval": [
+     "15.085730714259130",
+     "15.085730714259133"
+    ],
+    "quadratic_step_identity": {
+     "abs_lambda": 0.7071067811865476,
+     "consequence": "the x = 2 system after the quadratic map h(w) = w - w^2/2 is the a = i system; over Q its coefficients carry 2-adic denominators at most 2^(n/2) (exact check in quadratic_step_two_adic_check), i.e. the same total conformal size log(4 + 2 sqrt 2)",
+     "identity": "H_{a=-1}(i(w - w^2/2)) = 2 H_{a=i}(lambda w)/(1 - w), lambda = -(1-i)/2",
+     "max_abs_residual": 1.2234945877497233e-55
+    },
+    "quadratic_step_two_adic_check": {
+     "N": 400,
+     "attained_at_n": 256,
+     "first_coefficients": [
+      "1",
+      "-1",
+      "2",
+      "-4",
+      "17/2",
+      "-37/2"
+     ],
+     "max_of_minus_v2_over_half_n_for_n_ge_N_over_2": 0.9921875,
+     "violations_of_v2_ge_minus_n_over_2": []
+    },
+    "reproduced": true,
+    "statement": "The printed constant is reproduced to all printed digits (15.0857...) by the k = 1 system with a univalent slit map.  It does not come from the power system with E = k/2, nor from the multivalent map phi(R^2 z); those give 121.27 (exact tau) and 246.56 (tau = H_k) at x = 2.  The identification of the paper's own route is an inference from this numerical match; the ICM text gives no derivation."
+   },
+   "transcendence_recipe_note": "phi_{-1/2,1/2}(R^2 z) with {1, H, ..., H^k} over K = Q (E = k/2, rho = pi/(8R^2)): the smallest k with a contradiction is 6; these maps serve the transcendence proof"
+  },
+  "specialisations": {
+   "2": {
+    "a": "exp(2*pi*i/2)",
+    "abs_alpha": 0.5,
+    "abs_beta": 0.5000000000000001,
+    "apery_limit": "log(a) = 2*pi*i/2",
+    "best_mu": 110.96132241250376,
+    "certificates": {
+     "koebe_slit_k1": {
+      "E": "1/2",
+      "L_interval": [
+       "0.693147180559945308",
+       "0.693147180559945311"
+      ],
+      "S_interval": [
+       "-0.403426409720027347",
+       "-0.403426409720027344"
+      ],
+      "alpha_interval": [
+       "1.762747174039086049",
+       "1.762747174039086052"
+      ],
+      "closed_forms": {
+       "I": "L (univalent)",
+       "L": "-2*log(sin(theta/4)) = log(4|beta|)",
+       "S": "L*k/(k+1) - tau_k",
+       "alpha": "-2*log(tan(theta/8))"
+      },
+      "k": 1,
+      "m": 2,
+      "map": "Koebe slit map onto C minus beta*[1, inf) (vertical strip d = pi/2)",
+      "n_root": 2,
+      "precision_dps": 110,
+      "slack_certified_positive": false,
+      "tau": "3/4",
+      "theta": "2*pi/2",
+      "univalent": true
+     },
+     "strip": {
+      "E": "6",
+      "I_fourier_interval": [
+       "21.785305638880109380",
+       "21.785305638880109383"
+      ],
+      "I_green_interval": [
+       "21.785305638880109380",
+       "21.785305638880109383"
+      ],
+      "L_interval": [
+       "4.934876301063934812",
+       "4.934876301063934815"
+      ],
+      "Q_interval": [
+       "9.499941931534955",
+       "9.499941931534958"
+      ],
+      "S_interval": [
+       "0.617411342939402033",
+       "0.617411342939402036"
+      ],
+      "alpha_interval": [
+       "5.867706874328109353",
+       "5.867706874328109356"
+      ],
+      "branch_point_is_nearest_certified": true,
+      "c": "57929/5000",
+      "k": 12,
+      "m": 13,
+      "mu": 110.96132241303158,
+      "mu_interval": [
+       "110.961322413030",
+       "110.961322413033"
+      ],
+      "n_root": 2,
+      "precision_dps": 110,
+      "series_terms": {
+       "fourier": 5,
+       "green": 227
+      },
+      "slack_certified_positive": true,
+      "tau": "951953/360360",
+      "theta": "2*pi/2",
+      "two_methods_overlap": true
+     }
+    },
+    "families": {
+     "disc": {
+      "E": 7.0,
+      "I": 25.05459155982181,
+      "L": 5.135799439603971,
+      "Q": 10.65742961327429,
+      "S": 0.6805976757201899,
+      "S_over_alpha": 0.11211538287642094,
+      "alpha": 6.070511095434406,
+      "b": 0.0,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "dual_quadrature": {
+       "final_abs_diff_I": 1.9373093351759962e-08,
+       "final_nodes": [
+        4096,
+        8192
+       ],
+       "scan_abs_diff_I": 0.0008851160735119379,
+       "scan_nodes": [
+        128,
+        256
+       ]
+      },
+      "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+      "family": "disc",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 5.1676191301221065e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.9
+       ],
+       "singular_preimages_tested": 11
+      },
+      "k": 14,
+      "m": 15,
+      "mu": 121.26733834301574,
+      "rejected_reasons": [],
+      "reward": -4.7979975162379755,
+      "reward_is_minus_infinity": false,
+      "rho": 340.00034086843186,
+      "tau": 2.78489565989566
+     },
+     "mobius_shifted_disc": {
+      "E": 6.5,
+      "I": 23.397758892094075,
+      "L": 5.057150426226549,
+      "Q": 9.993480140888106,
+      "S": 0.6700338930860745,
+      "S_over_alpha": 0.11185199543580002,
+      "alpha": 5.9903615530100724,
+      "b": -0.6,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "dual_quadrature": {
+       "final_abs_diff_I": 1.6054940488174907e-08,
+       "final_nodes": [
+        4096,
+        8192
+       ],
+       "scan_abs_diff_I": 0.0010594461465949223,
+       "scan_nodes": [
+        128,
+        256
+       ]
+      },
+      "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+      "family": "mobius_shifted_disc",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 2.0183631082301075e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.9
+       ],
+       "singular_preimages_tested": 16
+      },
+      "k": 13,
+      "m": 14,
+      "mu": 112.87866839198323,
+      "rejected_reasons": [],
+      "reward": -4.7263135108058,
+      "reward_is_minus_infinity": false,
+      "rho": 314.28417947373055,
+      "tau": 2.7158480408480408
+     },
+     "strip": {
+      "E": 6.0,
+      "I": 21.785347750352454,
+      "I_green": 21.785347750352468,
+      "L": 4.934879922143882,
+      "Q": 9.499945294258316,
+      "S": 0.6174117246753223,
+      "alpha": 5.867710502213721,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "c": 11.585821055736172,
+      "evidence": "closed form (Green function and Fourier series agree); certified at a rational c below",
+      "family": "strip",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 7.886474563862544e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.85
+       ],
+       "singular_preimages_tested": 18
+      },
+      "k": 12,
+      "m": 13,
+      "mu": 110.96132241250376,
+      "per_k": [
+       {
+        "c": null,
+        "k": 1,
+        "max_S": -0.5071698014053474,
+        "mu": null
+       },
+       {
+        "c": null,
+        "k": 2,
+        "max_S": -0.41845518100725343,
+        "mu": null
+       },
+       {
+        "c": null,
+        "k": 3,
+        "max_S": -0.2756161555964065,
+        "mu": null
+       },
+       {
+        "c": null,
+        "k": 4,
+        "max_S": -0.13523427657135256,
+        "mu": null
+       },
+       {
+        "c": null,
+        "k": 5,
+        "max_S": -0.006399824389210496,
+        "mu": null
+       },
+       {
+        "c": 6.765547495636491,
+        "k": 6,
+        "max_S": 0.11036556974111833,
+        "mu": 260.46464995134994
+       },
+       {
+        "c": 7.596398606651656,
+        "k": 7,
+        "max_S": 0.2163038944535114,
+        "mu": 162.27774704580773
+       },
+       {
+        "c": 8.425919424618252,
+        "k": 8,
+        "max_S": 0.3128888401401042,
+        "mu": 133.2294259790944
+       }
+      ],
+      "rejected_reasons": [],
+      "reward": -4.709181693856465,
+      "reward_is_minus_infinity": false,
+      "smallest_k_with_contradiction": 6,
+      "tau": 2.641672216672217
+     },
+     "vertical_strip": {
+      "E": 8.0,
+      "I": 29.1759360324619,
+      "L": 5.326617838360553,
+      "Q": 12.073748296144558,
+      "S": 0.7002455491043893,
+      "alpha": 6.262602689657726,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "d": 14.137167129747706,
+      "d_over_pi": 4.500000060031219,
+      "dual_quadrature": {
+       "final_abs_diff_I": 5.309837192157829e-07,
+       "final_nodes": [
+        2048,
+        4096
+       ]
+      },
+      "evidence": "closed-form L and alpha; energy numerical (Jensen formula)",
+      "family": "vertical_strip",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 4.08554139384469e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.85
+       ],
+       "singular_preimages_tested": 9
+      },
+      "is_koebe_slit_map": false,
+      "k": 16,
+      "m": 17,
+      "mu": 138.97646965346874,
+      "rejected_reasons": [],
+      "reward": -4.934304635732126,
+      "reward_is_minus_infinity": false,
+      "tau": 2.9101407579348755,
+      "univalent": false
+     }
+    },
+    "literature_record_guard": 7.103205334137,
+    "n_root": 2,
+    "number_field": "Q",
+    "o3_decoys": {
+     "all_decoys_rejected": true,
+     "evenness_defect_decoy_22_over_7": 0.0036219349161903626,
+     "evenness_defect_true": 2.220446049250313e-16,
+     "gates": {
+      "decoy_22_over_7": {
+       "admissible": false,
+       "max_defect": 0.0021197678346035007
+      },
+      "naive_disc_crossing_branch_cut": {
+       "admissible": false,
+       "max_defect": 2.999747716858972
+      },
+      "post_composition_perturbation": {
+       "admissible": false,
+       "max_defect": 2.1741168968935205
+      },
+      "true_constant_disc_map": {
+       "admissible": true,
+       "max_defect": 5.286552663334874e-15
+      }
+     },
+     "reward_is_minus_infinity": {
+      "decoy_22_over_7": true,
+      "naive_disc_crossing_branch_cut": true,
+      "post_composition_perturbation": true,
+      "true_constant_disc_map": false
+     }
+    },
+    "target": "pi",
+    "theta": 3.141592653589793,
+    "winner": "strip",
+    "winner_certificate": {
+     "E": "6",
+     "I_fourier_interval": [
+      "21.785305638880109380",
+      "21.785305638880109383"
+     ],
+     "I_green_interval": [
+      "21.785305638880109380",
+      "21.785305638880109383"
+     ],
+     "L_interval": [
+      "4.934876301063934812",
+      "4.934876301063934815"
+     ],
+     "Q_interval": [
+      "9.499941931534955",
+      "9.499941931534958"
+     ],
+     "S_interval": [
+      "0.617411342939402033",
+      "0.617411342939402036"
+     ],
+     "alpha_interval": [
+      "5.867706874328109353",
+      "5.867706874328109356"
+     ],
+     "branch_point_is_nearest_certified": true,
+     "c": "57929/5000",
+     "k": 12,
+     "m": 13,
+     "mu": 110.96132241303158,
+     "mu_interval": [
+      "110.961322413030",
+      "110.961322413033"
+     ],
+     "n_root": 2,
+     "precision_dps": 110,
+     "series_terms": {
+      "fourier": 5,
+      "green": 227
+     },
+     "slack_certified_positive": true,
+     "tau": "951953/360360",
+     "theta": "2*pi/2",
+     "two_methods_overlap": true
+    }
+   },
+   "4": {
+    "a": "exp(2*pi*i/4)",
+    "abs_alpha": 0.2928932188134525,
+    "abs_beta": 1.707106781186548,
+    "apery_limit": "log(a) = 2*pi*i/4",
+    "best_mu": 15.085730714259146,
+    "certificates": {
+     "koebe_slit_k1": {
+      "E": "1/2",
+      "L_interval": [
+       "1.921094357859460988",
+       "1.921094357859460991"
+      ],
+      "Q_interval": [
+       "1.640426618885652",
+       "1.640426618885655"
+      ],
+      "S_interval": [
+       "0.210547178929730493",
+       "0.210547178929730496"
+      ],
+      "alpha_interval": [
+       "3.229781832346190571",
+       "3.229781832346190574"
+      ],
+      "closed_forms": {
+       "I": "L (univalent)",
+       "L": "-2*log(sin(theta/4)) = log(4|beta|)",
+       "S": "L*k/(k+1) - tau_k",
+       "alpha": "-2*log(tan(theta/8))"
+      },
+      "k": 1,
+      "m": 2,
+      "map": "Koebe slit map onto C minus beta*[1, inf) (vertical strip d = pi/2)",
+      "methods_agree": true,
+      "mu": 15.085730714259132,
+      "mu_by_bisection": "15.0857307142591317",
+      "mu_interval": [
+       "15.085730714259130",
+       "15.085730714259133"
+      ],
+      "n_root": 4,
+      "precision_dps": 110,
+      "slack_certified_positive": true,
+      "tau": "3/4",
+      "theta": "2*pi/4",
+      "univalent": true
+     },
+     "strip": {
+      "E": "1",
+      "I_fourier_interval": [
+       "4.741414748978154726",
+       "4.741414748978154729"
+      ],
+      "I_green_interval": [
+       "4.741414748978154726",
+       "4.741414748978154729"
+      ],
+      "L_interval": [
+       "3.087518517375097787",
+       "3.087518517375097790"
+      ],
+      "Q_interval": [
+       "2.468391691545325",
+       "2.468391691545328"
+      ],
+      "S_interval": [
+       "0.340380267715712878",
+       "0.340380267715712881"
+      ],
+      "alpha_interval": [
+       "4.360392829184415962",
+       "4.360392829184415965"
+      ],
+      "branch_point_is_nearest_certified": true,
+      "c": "27173/10000",
+      "k": 2,
+      "m": 3,
+      "mu": 25.110556250947457,
+      "mu_interval": [
+       "25.110556250946",
+       "25.110556250949"
+      ],
+      "n_root": 4,
+      "precision_dps": 110,
+      "series_terms": {
+       "fourier": 11,
+       "green": 54
+      },
+      "slack_certified_positive": true,
+      "tau": "7/6",
+      "theta": "2*pi/4",
+      "two_methods_overlap": true
+     }
+    },
+    "families": {
+     "disc": {
+      "E": 1.0,
+      "I": 4.473990962481636,
+      "L": 2.968474606117628,
+      "Q": 2.4830565259052695,
+      "S": 0.31047761862374923,
+      "S_over_alpha": 0.07305768547391543,
+      "alpha": 4.249759852228037,
+      "b": 0.0,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "dual_quadrature": {
+       "final_abs_diff_I": 1.7250080475150753e-08,
+       "final_nodes": [
+        4096,
+        8192
+       ],
+       "scan_abs_diff_I": 3.4255564934859706e-05,
+       "scan_nodes": [
+        128,
+        256
+       ]
+      },
+      "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+      "family": "disc",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 4.8033757405976745e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.9
+       ],
+       "singular_preimages_tested": 3
+      },
+      "k": 2,
+      "m": 3,
+      "mu": 26.866145869157876,
+      "rejected_reasons": [],
+      "reward": -3.290866976133931,
+      "reward_is_minus_infinity": false,
+      "rho": 66.44813931028816,
+      "tau": 1.1666666666666667
+     },
+     "mobius_shifted_disc": {
+      "E": 0.5,
+      "I": 2.01674716312403,
+      "L": 1.9427425104444356,
+      "Q": 1.6908487334559381,
+      "S": 0.18436892888242062,
+      "S_over_alpha": 0.056668973716372036,
+      "alpha": 3.2534368772087934,
+      "b": 0.75,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "dual_quadrature": {
+       "final_abs_diff_I": 2.198597082170295e-08,
+       "final_nodes": [
+        4096,
+        8192
+       ],
+       "scan_abs_diff_I": 2.6569727704206514e-05,
+       "scan_nodes": [
+        128,
+        256
+       ]
+      },
+      "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+      "family": "mobius_shifted_disc",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 2.1425461804058587e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.9
+       ],
+       "singular_preimages_tested": 1
+      },
+      "k": 1,
+      "m": 2,
+      "mu": 17.39269452647491,
+      "rejected_reasons": [],
+      "reward": -2.8560502632564857,
+      "reward_is_minus_infinity": false,
+      "rho": 23.82390975014889,
+      "tau": 0.75
+     },
+     "strip": {
+      "E": 1.0,
+      "I": 4.741387932439384,
+      "I_green": 4.7413879324393875,
+      "L": 3.0875088148056857,
+      "Q": 2.468390199076489,
+      "S": 0.3403795039925577,
+      "alpha": 4.360383045342363,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "c": 2.7172865927514627,
+      "evidence": "closed form (Green function and Fourier series agree); certified at a rational c below",
+      "family": "strip",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 3.0524336519239512e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.85
+       ],
+       "singular_preimages_tested": 5
+      },
+      "k": 2,
+      "m": 3,
+      "mu": 25.11055624932742,
+      "per_k": [
+       {
+        "c": 1.880626476021064,
+        "k": 1,
+        "max_S": 0.0865812730331681,
+        "mu": 42.022789137736304
+       },
+       {
+        "c": 2.7111890603500153,
+        "k": 2,
+        "max_S": 0.34702927540096073,
+        "mu": 25.11088832326618
+       },
+       {
+        "c": 3.502352737788955,
+        "k": 3,
+        "max_S": 0.5667469509813212,
+        "mu": 25.65673865640427
+       },
+       {
+        "c": 4.282835317572706,
+        "k": 4,
+        "max_S": 0.7505129477088022,
+        "mu": 27.83149156880446
+       },
+       {
+        "c": 5.018449060960687,
+        "k": 5,
+        "max_S": 0.9071678966575918,
+        "mu": 30.460153548130197
+       },
+       {
+        "c": 5.773840763361397,
+        "k": 6,
+        "max_S": 1.0432692744410776,
+        "mu": 33.25945765891897
+       },
+       {
+        "c": 6.52254706413077,
+        "k": 7,
+        "max_S": 1.163418312371236,
+        "mu": 36.13070186033656
+       },
+       {
+        "c": 7.234804129093855,
+        "k": 8,
+        "max_S": 1.2708790705138164,
+        "mu": 39.031073212511814
+       }
+      ],
+      "rejected_reasons": [],
+      "reward": -3.223288325426218,
+      "reward_is_minus_infinity": false,
+      "smallest_k_with_contradiction": 1,
+      "tau": 1.1666666666666667
+     },
+     "vertical_strip": {
+      "E": 0.5,
+      "I": 1.9210943578594613,
+      "L": 1.9210943578594613,
+      "Q": 1.6404266188856533,
+      "S": 0.21054717892973063,
+      "alpha": 3.2297818323461907,
+      "boundary_hit": false,
+      "branch_point_is_nearest": true,
+      "d": 1.5707963267948966,
+      "d_over_pi": 0.5,
+      "dual_quadrature": {
+       "final_abs_diff_I": 0.0,
+       "final_nodes": [
+        2048,
+        4096
+       ]
+      },
+      "evidence": "closed form (univalent Koebe slit map); certified below",
+      "family": "vertical_strip",
+      "feasible": true,
+      "gate": {
+       "admissible": true,
+       "max_defect": 3.2619869932958602e-15,
+       "radii": [
+        0.31,
+        0.62,
+        0.85
+       ],
+       "singular_preimages_tested": 1
+      },
+      "is_koebe_slit_map": true,
+      "k": 1,
+      "m": 2,
+      "mu": 15.085730714259146,
+      "rejected_reasons": [],
+      "reward": -2.713749311229645,
+      "reward_is_minus_infinity": false,
+      "tau": 0.75,
+      "univalent": true
+     }
+    },
+    "literature_record_guard": 7.103205334137,
+    "n_root": 4,
+    "number_field": "Q(i)",
+    "o3_decoys": {
+     "all_decoys_rejected": true,
+     "evenness_defect_decoy_22_over_7": 0.0012805473701272068,
+     "evenness_defect_true": 2.482534153247273e-16,
+     "gates": {
+      "decoy_22_over_7": {
+       "admissible": false,
+       "max_defect": 0.001272242322760105
+      },
+      "naive_disc_crossing_branch_cut": {
+       "admissible": false,
+       "max_defect": 3.454688982376706
+      },
+      "post_composition_perturbation": {
+       "admissible": false,
+       "max_defect": 2.1333773716470112
+      },
+      "true_constant_disc_map": {
+       "admissible": true,
+       "max_defect": 2.9831290081895057e-15
+      }
+     },
+     "reward_is_minus_infinity": {
+      "decoy_22_over_7": true,
+      "naive_disc_crossing_branch_cut": true,
+      "post_composition_perturbation": true,
+      "true_constant_disc_map": false
+     }
+    },
+    "target": "pi",
+    "theta": 1.5707963267948966,
+    "winner": "vertical_strip",
+    "winner_certificate": {
+     "E": "1/2",
+     "L_interval": [
+      "1.921094357859460988",
+      "1.921094357859460991"
+     ],
+     "Q_interval": [
+      "1.640426618885652",
+      "1.640426618885655"
+     ],
+     "S_interval": [
+      "0.210547178929730493",
+      "0.210547178929730496"
+     ],
+     "alpha_interval": [
+      "3.229781832346190571",
+      "3.229781832346190574"
+     ],
+     "closed_forms": {
+      "I": "L (univalent)",
+      "L": "-2*log(sin(theta/4)) = log(4|beta|)",
+      "S": "L*k/(k+1) - tau_k",
+      "alpha": "-2*log(tan(theta/8))"
+     },
+     "k": 1,
+     "m": 2,
+     "map": "Koebe slit map onto C minus beta*[1, inf) (vertical strip d = pi/2)",
+     "methods_agree": true,
+     "mu": 15.085730714259132,
+     "mu_by_bisection": "15.0857307142591317",
+     "mu_interval": [
+      "15.085730714259130",
+      "15.085730714259133"
+     ],
+     "n_root": 4,
+     "precision_dps": 110,
+     "slack_certified_positive": true,
+     "tau": "3/4",
+     "theta": "2*pi/4",
+     "univalent": true
+    }
+   }
+  }
+ },
+ "pi_over_sqrt3_side_rows": {
+  "3": {
+   "a": "exp(2*pi*i/3)",
+   "abs_alpha": 0.33333333333333337,
+   "abs_beta": 1.0000000000000002,
+   "apery_limit": "log(a) = 2*pi*i/3",
+   "best_mu": 52.65533076513443,
+   "certificates": {
+    "koebe_slit_k1": {
+     "E": "1/2",
+     "L_interval": [
+      "1.386294361119890617",
+      "1.386294361119890620"
+     ],
+     "S_interval": [
+      "-0.056852819440054692",
+      "-0.056852819440054689"
+     ],
+     "alpha_interval": [
+      "2.633915793849633416",
+      "2.633915793849633419"
+     ],
+     "closed_forms": {
+      "I": "L (univalent)",
+      "L": "-2*log(sin(theta/4)) = log(4|beta|)",
+      "S": "L*k/(k+1) - tau_k",
+      "alpha": "-2*log(tan(theta/8))"
+     },
+     "k": 1,
+     "m": 2,
+     "map": "Koebe slit map onto C minus beta*[1, inf) (vertical strip d = pi/2)",
+     "n_root": 3,
+     "precision_dps": 110,
+     "slack_certified_positive": false,
+     "tau": "3/4",
+     "theta": "2*pi/3",
+     "univalent": true
+    },
+    "strip": {
+     "E": "5/2",
+     "I_fourier_interval": [
+      "9.701387710915750568",
+      "9.701387710915750571"
+     ],
+     "I_green_interval": [
+      "9.701387710915750568",
+      "9.701387710915750571"
+     ],
+     "L_interval": [
+      "3.961341359824739579",
+      "3.961341359824739582"
+     ],
+     "Q_interval": [
+      "4.631453152417324",
+      "4.631453152417327"
+     ],
+     "S_interval": [
+      "0.477776741338781151",
+      "0.477776741338781154"
+     ],
+     "alpha_interval": [
+      "5.153847124845822364",
+      "5.153847124845822367"
+     ],
+     "branch_point_is_nearest_certified": true,
+     "c": "27/5",
+     "k": 5,
+     "m": 6,
+     "mu": 52.65533076803771,
+     "mu_interval": [
+      "52.655330768036",
+      "52.655330768039"
+     ],
+     "n_root": 3,
+     "precision_dps": 110,
+     "series_terms": {
+      "fourier": 7,
+      "green": 106
+     },
+     "slack_certified_positive": true,
+     "tau": "28/15",
+     "theta": "2*pi/3",
+     "two_methods_overlap": true
+    }
+   },
+   "families": {
+    "disc": {
+     "E": 3.0,
+     "I": 11.547516740539484,
+     "L": 4.218207034383011,
+     "Q": 5.256568623223513,
+     "S": 0.5471332143059418,
+     "S_over_alpha": 0.10104883059306964,
+     "alpha": 5.41454276209572,
+     "b": 0.0,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "dual_quadrature": {
+      "final_abs_diff_I": 8.716442145839665e-08,
+      "final_nodes": [
+       4096,
+       8192
+      ],
+      "scan_abs_diff_I": 5.5433874948107587e-05,
+      "scan_nodes": [
+       128,
+       256
+      ]
+     },
+     "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+     "family": "disc",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 6.992586217440893e-15,
+      "radii": [
+       0.31,
+       0.62,
+       0.9
+      ],
+      "singular_preimages_tested": 5
+     },
+     "k": 6,
+     "m": 7,
+     "mu": 57.837295391204385,
+     "rejected_reasons": [],
+     "reward": -4.0576338165774875,
+     "reward_is_minus_infinity": false,
+     "rho": 203.73483564135915,
+     "tau": 2.0214285714285714
+    },
+    "mobius_shifted_disc": {
+     "E": 3.0,
+     "I": 11.3216125444803,
+     "L": 4.22770666249035,
+     "Q": 5.131543747974099,
+     "S": 0.5889048704217357,
+     "S_over_alpha": 0.1086261107554896,
+     "alpha": 5.421393312583222,
+     "b": -0.6,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "dual_quadrature": {
+      "final_abs_diff_I": 4.635798589447404e-08,
+      "final_nodes": [
+       4096,
+       8192
+      ],
+      "scan_abs_diff_I": 0.00026018160796503764,
+      "scan_nodes": [
+       128,
+       256
+      ]
+     },
+     "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+     "family": "mobius_shifted_disc",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 2.4269683209433723e-15,
+      "radii": [
+       0.31,
+       0.62,
+       0.9
+      ],
+      "singular_preimages_tested": 8
+     },
+     "k": 6,
+     "m": 7,
+     "mu": 53.69222865653564,
+     "rejected_reasons": [],
+     "reward": -3.983268273286806,
+     "reward_is_minus_infinity": false,
+     "rho": 205.67946280584727,
+     "tau": 2.0214285714285714
+    },
+    "strip": {
+     "E": 2.5,
+     "I": 9.701446320919484,
+     "I_green": 9.701446320919487,
+     "L": 3.961352130472246,
+     "Q": 4.631457318319336,
+     "S": 0.47777774365233205,
+     "alpha": 5.153857936670457,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "c": 5.4000293050018415,
+     "evidence": "closed form (Green function and Fourier series agree); certified at a rational c below",
+     "family": "strip",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 4.723826008569675e-15,
+      "radii": [
+       0.31,
+       0.62,
+       0.85
+      ],
+      "singular_preimages_tested": 9
+     },
+     "k": 5,
+     "m": 6,
+     "mu": 52.65533076513443,
+     "per_k": [
+      {
+       "c": null,
+       "k": 1,
+       "max_S": -0.17593394355090042,
+       "mu": null
+      },
+      {
+       "c": 2.9169652471984877,
+       "k": 2,
+       "max_S": 0.0028563146242532866,
+       "mu": 2752.323253397894
+      },
+      {
+       "c": 3.7681773539769057,
+       "k": 3,
+       "max_S": 0.1839065141423395,
+       "mu": 72.41190871854157
+      },
+      {
+       "c": 4.607897679854552,
+       "k": 4,
+       "max_S": 0.3451608436809439,
+       "mu": 55.871803115306584
+      },
+      {
+       "c": 5.399343675342344,
+       "k": 5,
+       "max_S": 0.4870793377548026,
+       "mu": 52.655332376937785
+      },
+      {
+       "c": 6.174312873043775,
+       "k": 6,
+       "max_S": 0.612795740946414,
+       "mu": 52.75918636866899
+      },
+      {
+       "c": 6.9749492501852295,
+       "k": 7,
+       "max_S": 0.7252314938072235,
+       "mu": 54.165072130732604
+      },
+      {
+       "c": 7.736608281903609,
+       "k": 8,
+       "max_S": 0.8267383525859286,
+       "mu": 56.20307152121353
+      }
+     ],
+     "rejected_reasons": [],
+     "reward": -3.9637674825550095,
+     "reward_is_minus_infinity": false,
+     "smallest_k_with_contradiction": 2,
+     "tau": 1.8666666666666667
+    },
+    "vertical_strip": {
+     "E": 3.5,
+     "I": 12.319588216057504,
+     "L": 4.250872798900433,
+     "Q": 5.879024659409655,
+     "S": 0.5555671290361022,
+     "alpha": 5.450084400822728,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "d": 6.283187803550838,
+     "d_over_pi": 2.000000794619649,
+     "dual_quadrature": {
+      "final_abs_diff_I": 2.260351372740388e-07,
+      "final_nodes": [
+       2048,
+       4096
+      ]
+     },
+     "evidence": "closed-form L and alpha; energy numerical (Jensen formula)",
+     "family": "vertical_strip",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 3.957825491216939e-15,
+      "radii": [
+       0.31,
+       0.62,
+       0.85
+      ],
+      "singular_preimages_tested": 4
+     },
+     "is_koebe_slit_map": false,
+     "k": 7,
+     "m": 8,
+     "mu": 66.87260622582065,
+     "rejected_reasons": [],
+     "reward": -4.202789409821439,
+     "reward_is_minus_infinity": false,
+     "tau": 2.155357142857143,
+     "univalent": false
+    }
+   },
+   "literature_record_guard": 4.6016,
+   "n_root": 3,
+   "number_field": "Q(sqrt(-3))",
+   "o3_decoys": {
+    "all_decoys_rejected": true,
+    "evenness_defect_decoy_22_over_7": 0.002091125098851102,
+    "evenness_defect_true": 3.1401849173675503e-16,
+    "gates": {
+     "decoy_22_over_7": {
+      "admissible": false,
+      "max_defect": 0.0012984648341598894
+     },
+     "naive_disc_crossing_branch_cut": {
+      "admissible": false,
+      "max_defect": 3.437350639861247
+     },
+     "post_composition_perturbation": {
+      "admissible": false,
+      "max_defect": 2.1536357939203112
+     },
+     "true_constant_disc_map": {
+      "admissible": true,
+      "max_defect": 5.051842111635527e-14
+     }
+    },
+    "reward_is_minus_infinity": {
+     "decoy_22_over_7": true,
+     "naive_disc_crossing_branch_cut": true,
+     "post_composition_perturbation": true,
+     "true_constant_disc_map": false
+    }
+   },
+   "target": "pi/sqrt(3)",
+   "theta": 2.0943951023931953,
+   "winner": "strip",
+   "winner_certificate": {
+    "E": "5/2",
+    "I_fourier_interval": [
+     "9.701387710915750568",
+     "9.701387710915750571"
+    ],
+    "I_green_interval": [
+     "9.701387710915750568",
+     "9.701387710915750571"
+    ],
+    "L_interval": [
+     "3.961341359824739579",
+     "3.961341359824739582"
+    ],
+    "Q_interval": [
+     "4.631453152417324",
+     "4.631453152417327"
+    ],
+    "S_interval": [
+     "0.477776741338781151",
+     "0.477776741338781154"
+    ],
+    "alpha_interval": [
+     "5.153847124845822364",
+     "5.153847124845822367"
+    ],
+    "branch_point_is_nearest_certified": true,
+    "c": "27/5",
+    "k": 5,
+    "m": 6,
+    "mu": 52.65533076803771,
+    "mu_interval": [
+     "52.655330768036",
+     "52.655330768039"
+    ],
+    "n_root": 3,
+    "precision_dps": 110,
+    "series_terms": {
+     "fourier": 7,
+     "green": 106
+    },
+    "slack_certified_positive": true,
+    "tau": "28/15",
+    "theta": "2*pi/3",
+    "two_methods_overlap": true
+   }
+  },
+  "6": {
+   "a": "exp(2*pi*i/6)",
+   "abs_alpha": 0.26794919243112264,
+   "abs_beta": 3.732050807568878,
+   "apery_limit": "log(a) = 2*pi*i/6",
+   "best_mu": 6.480332003156875,
+   "certificates": {
+    "koebe_slit_k1": {
+     "E": "1/2",
+     "L_interval": [
+      "2.703252258044707326",
+      "2.703252258044707329"
+     ],
+     "Q_interval": [
+      "1.383974981680441",
+      "1.383974981680444"
+     ],
+     "S_interval": [
+      "0.601626129022353662",
+      "0.601626129022353665"
+     ],
+     "alpha_interval": [
+      "4.055178843600263737",
+      "4.055178843600263740"
+     ],
+     "closed_forms": {
+      "I": "L (univalent)",
+      "L": "-2*log(sin(theta/4)) = log(4|beta|)",
+      "S": "L*k/(k+1) - tau_k",
+      "alpha": "-2*log(tan(theta/8))"
+     },
+     "k": 1,
+     "m": 2,
+     "map": "Koebe slit map onto C minus beta*[1, inf) (vertical strip d = pi/2)",
+     "methods_agree": true,
+     "mu": 6.480332003156879,
+     "mu_by_bisection": "6.48033200315687906",
+     "mu_interval": [
+      "6.480332003156878",
+      "6.480332003156881"
+     ],
+     "n_root": 6,
+     "precision_dps": 110,
+     "slack_certified_positive": true,
+     "tau": "3/4",
+     "theta": "2*pi/6",
+     "univalent": true
+    },
+    "strip": {
+     "E": "1/2",
+     "I_fourier_interval": [
+      "3.478160639589119912",
+      "3.478160639589119915"
+     ],
+     "I_green_interval": [
+      "3.478160639589119912",
+      "3.478160639589119915"
+     ],
+     "L_interval": [
+      "2.950020265144657351",
+      "2.950020265144657354"
+     ],
+     "Q_interval": [
+      "1.580967545933227",
+      "1.580967545933230"
+     ],
+     "S_interval": [
+      "0.460939945350097395",
+      "0.460939945350097398"
+     ],
+     "alpha_interval": [
+      "4.281101326073555546",
+      "4.281101326073555549"
+     ],
+     "branch_point_is_nearest_certified": true,
+     "c": "3481/2000",
+     "k": 1,
+     "m": 2,
+     "mu": 9.030645845826161,
+     "mu_interval": [
+      "9.030645845825",
+      "9.030645845828"
+     ],
+     "n_root": 6,
+     "precision_dps": 110,
+     "series_terms": {
+      "fourier": 16,
+      "green": 36
+     },
+     "slack_certified_positive": true,
+     "tau": "3/4",
+     "theta": "2*pi/6",
+     "two_methods_overlap": true
+    }
+   },
+   "families": {
+    "disc": {
+     "E": 0.5,
+     "I": 2.82527541212497,
+     "L": 2.616363003492472,
+     "Q": 1.513786657171254,
+     "S": 0.4537252974299868,
+     "S_over_alpha": 0.11467729988837809,
+     "alpha": 3.9565397674310723,
+     "b": 0.0,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "dual_quadrature": {
+      "final_abs_diff_I": 2.2057665916008773e-08,
+      "final_nodes": [
+       4096,
+       8192
+      ],
+      "scan_abs_diff_I": 7.746716557122113e-08,
+      "scan_nodes": [
+       128,
+       256
+      ]
+     },
+     "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+     "family": "disc",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 5.2436139849892615e-14,
+      "radii": [
+       0.31,
+       0.62,
+       0.9
+      ],
+      "singular_preimages_tested": 2
+     },
+     "k": 1,
+     "m": 2,
+     "mu": 8.462511262223641,
+     "rejected_reasons": [],
+     "reward": -2.135645969076343,
+     "reward_is_minus_infinity": false,
+     "rho": 51.07631569431816,
+     "tau": 0.75
+    },
+    "mobius_shifted_disc": {
+     "E": 0.5,
+     "I": 2.6775817172408947,
+     "L": 2.670133417773956,
+     "Q": 1.394476911060202,
+     "S": 0.5813425591535089,
+     "S_over_alpha": 0.14457200614610072,
+     "alpha": 4.021128119132684,
+     "b": 0.6,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "dual_quadrature": {
+      "final_abs_diff_I": 6.199841973142384e-09,
+      "final_nodes": [
+       4096,
+       8192
+      ],
+      "scan_abs_diff_I": 5.909541202608892e-06,
+      "scan_nodes": [
+       128,
+       256
+      ]
+     },
+     "evidence": "numerical (Jensen formula with exact fibres; midpoint rule on a piecewise-smooth integrand)",
+     "family": "mobius_shifted_disc",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 2.1141113733691513e-15,
+      "radii": [
+       0.31,
+       0.62,
+       0.9
+      ],
+      "singular_preimages_tested": 1
+     },
+     "k": 1,
+     "m": 2,
+     "mu": 6.657213783543859,
+     "rejected_reasons": [],
+     "reward": -1.8957010461999395,
+     "reward_is_minus_infinity": false,
+     "rho": 53.897889143982226,
+     "tau": 0.75
+    },
+    "strip": {
+     "E": 0.5,
+     "I": 3.478178050500736,
+     "I_green": 3.478178050500737,
+     "L": 2.950030031691965,
+     "Q": 1.5809684415197698,
+     "S": 0.4609410064415971,
+     "alpha": 4.2811111810565645,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "c": 1.7405086563384708,
+     "evidence": "closed form (Green function and Fourier series agree); certified at a rational c below",
+     "family": "strip",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 3.537338113291486e-15,
+      "radii": [
+       0.31,
+       0.62,
+       0.85
+      ],
+      "singular_preimages_tested": 3
+     },
+     "k": 1,
+     "m": 2,
+     "mu": 9.030645845426251,
+     "per_k": [
+      {
+       "c": 1.7373346180937908,
+       "k": 1,
+       "max_S": 0.47431708691164287,
+       "mu": 9.030700099984184
+      },
+      {
+       "c": 2.474260882415061,
+       "k": 2,
+       "max_S": 0.8601385286185748,
+       "mu": 11.503056500346025
+      },
+      {
+       "c": 3.1768590630077265,
+       "k": 3,
+       "max_S": 1.141086443376687,
+       "mu": 14.231819432343212
+      },
+      {
+       "c": 3.884806931979647,
+       "k": 4,
+       "max_S": 1.3611045508690958,
+       "mu": 16.973741274035664
+      },
+      {
+       "c": 4.552055882189745,
+       "k": 5,
+       "max_S": 1.541724508144536,
+       "mu": 19.694907105642145
+      },
+      {
+       "c": 5.237244712543686,
+       "k": 6,
+       "max_S": 1.6948423717290475,
+       "mu": 22.39022448556066
+      },
+      {
+       "c": 5.916369453883056,
+       "k": 7,
+       "max_S": 1.827708227967651,
+       "mu": 25.060509693145328
+      },
+      {
+       "c": 6.562432395403831,
+       "k": 8,
+       "max_S": 1.9450348568546962,
+       "mu": 27.707912455121512
+      }
+     ],
+     "rejected_reasons": [],
+     "reward": -2.200623887066902,
+     "reward_is_minus_infinity": false,
+     "smallest_k_with_contradiction": 1,
+     "tau": 0.75
+    },
+    "vertical_strip": {
+     "E": 0.5,
+     "I": 2.703252258044708,
+     "L": 2.703252258044708,
+     "Q": 1.3839749816804428,
+     "S": 0.6016261290223539,
+     "alpha": 4.055178843600264,
+     "boundary_hit": false,
+     "branch_point_is_nearest": true,
+     "d": 1.5707963267948966,
+     "d_over_pi": 0.5,
+     "dual_quadrature": {
+      "final_abs_diff_I": 0.0,
+      "final_nodes": [
+       2048,
+       4096
+      ]
+     },
+     "evidence": "closed form (univalent Koebe slit map); certified below",
+     "family": "vertical_strip",
+     "feasible": true,
+     "gate": {
+      "admissible": true,
+      "max_defect": 3.818257924421539e-15,
+      "radii": [
+       0.31,
+       0.62,
+       0.85
+      ],
+      "singular_preimages_tested": 1
+     },
+     "is_koebe_slit_map": true,
+     "k": 1,
+     "m": 2,
+     "mu": 6.480332003156875,
+     "rejected_reasons": [],
+     "reward": -1.8687717441067861,
+     "reward_is_minus_infinity": false,
+     "tau": 0.75,
+     "univalent": true
+    }
+   },
+   "literature_record_guard": 4.6016,
+   "n_root": 6,
+   "number_field": "Q(sqrt(-3))",
+   "o3_decoys": {
+    "all_decoys_rejected": true,
+    "evenness_defect_decoy_22_over_7": 0.0006036558193653731,
+    "evenness_defect_true": 0.0,
+    "gates": {
+     "decoy_22_over_7": {
+      "admissible": false,
+      "max_defect": 0.001272242322760164
+     },
+     "naive_disc_crossing_branch_cut": {
+      "admissible": false,
+      "max_defect": 3.3980386033636565
+     },
+     "post_composition_perturbation": {
+      "admissible": false,
+      "max_defect": 2.105620424575369
+     },
+     "true_constant_disc_map": {
+      "admissible": true,
+      "max_defect": 1.4834287387056863e-15
+     }
+    },
+    "reward_is_minus_infinity": {
+     "decoy_22_over_7": true,
+     "naive_disc_crossing_branch_cut": true,
+     "post_composition_perturbation": true,
+     "true_constant_disc_map": false
+    }
+   },
+   "target": "pi/sqrt(3)",
+   "theta": 1.0471975511965976,
+   "winner": "vertical_strip",
+   "winner_certificate": {
+    "E": "1/2",
+    "L_interval": [
+     "2.703252258044707326",
+     "2.703252258044707329"
+    ],
+    "Q_interval": [
+     "1.383974981680441",
+     "1.383974981680444"
+    ],
+    "S_interval": [
+     "0.601626129022353662",
+     "0.601626129022353665"
+    ],
+    "alpha_interval": [
+     "4.055178843600263737",
+     "4.055178843600263740"
+    ],
+    "closed_forms": {
+     "I": "L (univalent)",
+     "L": "-2*log(sin(theta/4)) = log(4|beta|)",
+     "S": "L*k/(k+1) - tau_k",
+     "alpha": "-2*log(tan(theta/8))"
+    },
+    "k": 1,
+    "m": 2,
+    "map": "Koebe slit map onto C minus beta*[1, inf) (vertical strip d = pi/2)",
+    "methods_agree": true,
+    "mu": 6.480332003156879,
+    "mu_by_bisection": "6.48033200315687906",
+    "mu_interval": [
+     "6.480332003156878",
+     "6.480332003156881"
+    ],
+    "n_root": 6,
+    "precision_dps": 110,
+    "slack_certified_positive": true,
+    "tau": "3/4",
+    "theta": "2*pi/6",
+    "univalent": true
+   }
+  }
+ },
+ "precision_dps": 110,
+ "printed_benchmarks": {
+  "L2_chi_minus3_thm_5_1": {
+   "E": "1/2",
+   "alpha_interval": [
+    "9.359966545931995179",
+    "9.359966545931995182"
+   ],
+   "certifies": "the functional at the printed (rounded) inputs, not the inputs themselves",
+   "equation": "(5.1)",
+   "gamma": "1/2",
+   "m": 14,
+   "matches_printed": true,
+   "methods_agree": true,
+   "mu_by_bisection": "24780.9715788603",
+   "mu_functional": 24780.971578860288,
+   "mu_functional_interval": [
+    "24780.971578860288",
+    "24780.971578860291"
+   ],
+   "printed_exponent": "24781",
+   "qualitative_quotient_Q_interval": [
+    "13.993752895697",
+    "13.993752895700"
+   ],
+   "slack_S_interval": [
+    "0.000377704001200808",
+    "0.000377704001200811"
+   ],
+   "tau": "16603/3920"
+  },
+  "pi_section_3_3_printed_15_086": {
+   "E": "1/2",
+   "certifies": "a closed form; the identification with the paper's route is an inference from the numerical match",
+   "equation": "Section 3.3, last sentence",
+   "gamma": "1/2",
+   "m": 2,
+   "matches_printed": true,
+   "methods_agree": true,
+   "mu_functional": 15.085730714259132,
+   "mu_functional_interval": [
+    "15.085730714259130",
+    "15.085730714259133"
+   ],
+   "printed_exponent": "15.086",
+   "tau": "3/4"
+  },
+  "zeta2_5_circle_eq_5_7": {
+   "E": "5/6",
+   "alpha_interval": [
+    "8.317766166719343712",
+    "8.317766166719343715"
+   ],
+   "certifies": "the functional at the printed (rounded) inputs, not the inputs themselves",
+   "equation": "(5.7)",
+   "gamma": "1/6",
+   "m": 6,
+   "matches_printed": true,
+   "methods_agree": true,
+   "mu_by_bisection": "22.0723620796478",
+   "mu_functional": 22.072362079647764,
+   "mu_functional_interval": [
+    "22.072362079646",
+    "22.072362079649"
+   ],
+   "printed_exponent": "22.0724",
+   "qualitative_quotient_Q_interval": [
+    "4.432059635745",
+    "4.432059635748"
+   ],
+   "slack_S_interval": [
+    "0.616211739153565623",
+    "0.616211739153565626"
+   ],
+   "tau": "175/36"
+  },
+  "zeta2_5_lune": {
+   "E": "5/6",
+   "alpha_interval": [
+    "8.317766166719343712",
+    "8.317766166719343715"
+   ],
+   "certifies": "the functional at the printed (rounded) inputs, not the inputs themselves",
+   "equation": "lune display after (5.7)",
+   "gamma": "1/6",
+   "m": 6,
+   "matches_printed": true,
+   "methods_agree": true,
+   "mu_by_bisection": "19.7438975092113",
+   "mu_functional": 19.743897509211347,
+   "mu_functional_interval": [
+    "19.743897509210",
+    "19.743897509213"
+   ],
+   "printed_exponent": "19.7439",
+   "qualitative_quotient_Q_interval": [
+    "4.488528756069",
+    "4.488528756072"
+   ],
+   "slack_S_interval": [
+    "0.687320527450459902",
+    "0.687320527450459905"
+   ],
+   "tau": "175/36"
+  }
+ },
+ "report_id": "r4_fable_conformal_holonomy",
+ "runtime_seconds": 0.983,
+ "schema_version": "4.0",
+ "source": "arXiv:2510.04156 (Calegari-Dimitrov-Tang), Thm 2.1, Prop 2.4, Thm 2.6, Lemma 3.2, Sec 3.3, Sec 5",
+ "timings_seconds": {
+  "benchmarks": 0.003,
+  "catalan": 0.002,
+  "cdt_catalan_ode": 0.005,
+  "chart_checks": 0.061,
+  "dual_3f2": 0.007,
+  "koebe_local_optimality": 0.001,
+  "pi_section_3_3_audit": 0.144,
+  "series_types": 0.002,
+  "specialisation_N2": 0.278,
+  "specialisation_N3": 0.183,
+  "specialisation_N4": 0.152,
+  "specialisation_N6": 0.145
+ }
+}

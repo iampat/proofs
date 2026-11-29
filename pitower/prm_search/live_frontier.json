@@ -1,27 +1,33 @@
 {
-  "round": 4,
-  "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T21:35:00-07:00",
-  "milestone": 14,
-  "frozen_lean_targets_completed": "5/5",
-  "verified_lean_modules_round4": 19,
-  "total_verified_lean_modules_repo": 42,
-  "proved_theorems_round4": 310,
+  "round": 5,
+  "branch": "pitower/round-5",
+  "base_main_sha": "98083fe",
+  "updated_at": "2026-11-29T10:35:00-07:00",
+  "milestone": 44,
+  "verified_lean_modules_repo": 97,
+  "audited_kernel_declarations": 9862,
+  "pytest_checks_green": 493,
+  "comparator_challenge_theorems": 122,
+  "round5_freeze_tag": "freeze/pitower-round-5",
+  "round5_frozen_targets_proved": "13/18 (7/7 canonical + 6/7 pre-registered Wave-11 open targets proved!)",
+  "hourly_advisory_cycle": 11,
+  "hourly_advisory_doc": "pitower/curriculum_memory/HOURLY_TOP10_GUIDELINES.md",
+  "hourly_advisory_schedule_paused": true,
   "what_we_have_summary": {
-    "lean_all_19_modules_wired_and_built": true,
-    "holonomy_cauchy_schwarz_vandermonde_module_proved": true,
-    "wz_cmf_zeta3_oblique_6_68783_and_zeta2_5_44124_certified": true,
-    "cdt_thm_2_6_functional_reproduces_24781_22_0724_19_7439": true
+    "round5_final_97_modules_9862_kernel_decls": true,
+    "r5_17c_ordered_exp_barrier_theorem_b_landed": "95th Verified/ module: Unconditional Lock 2 Stage 2 in Mathlib.Analysis.Real.Hyperreal (zero Schanuel hypothesis!)",
+    "r5_18a_ramanujan_homogeneous_invariant_primes_landed": "96th Verified/ module: Nesterenko 1996 Lemma 3.2 (Delta in p) & infinite non-homogeneous cuspOrbitIdeal c family via (u-t)^2/t",
+    "r5_18c_ga_gm3_torus_and_subgroup_zero_estimate_landed": "97th Verified/ module: Stage 2A of T_R5_five_exponentials (unconditional D0=0 pure-torus zero estimate defeating 2-torsion, W-line regime, & dW-Darboux coprimality)",
+    "classical_side_tracks_parked": "ROUND5_PARK_MEMO.md written; hourly side-pillar schedule paused; purposes_round6.md pivoted 100% to moonshot zero-defect / pi^pi / ^4(22/7) mechanisms outside Lock 1"
   },
   "what_is_missing_right_now": {
-    "in_flight_deliverables": [
-      "fable52-r4-double-lock-laurent-004 (max): double_lock_laurent_probe.py + DOUBLE_LOCK_LAURENT_TRANSCENDENCE.md (rank-4 coupled i*pi + tower Laurent determinants & Waldschmidt subgroup trdeg bounds)",
-      "fable52-r4-big-conformal-holonomy-003 (max) + @hydrogen-conformal-r4 (1,564 lines written): conformal/strip/Koebe-4^(1/d) holonomy optimizers for pi, L(2, chi_-3), and Catalan G"
+    "active_engineering_closeout": [
+      "Commit signoff_gemini.json (--mode final), mark PR #6 ready_for_review, verify Linux CI (Gates 1-2 & Gates 3-6 incl. lake comparator), and merge PR #6 into main"
     ],
-    "deeper_open_mathematical_gaps": [
-      "Primary open problem ^4 pi notin Z: closing the analytic zero-estimate/multiplicity gap in the coupled Double-Lock (i*pi + real tower) determinant beyond Waldschmidt subgroup thresholds",
-      "Discharging hindep and haux (continuous boundary-integral Poisson-Jensen / subharmonic Fekete-Szego S5 + PNT lcm growth) in Lean 4",
-      "Catalan G irrationality: multi-cut modular/elliptic uniformization beyond rank-3 hypergeometric CMFs (c0/c2 <= 0.261 < 1)"
+    "moonshot_open_targets_100_percent_focus": [
+      "Moonshot M1: Complex-analytic derivative/metric/Arakelov/dbar zero-defect rigidity escaping Lock 1 (pi^pi notin Q & ^4 pi notin Z)",
+      "Moonshot M2: Rational-base height-4 arithmetic (^4(a/b) notin Z, ^4(22/7) notin Z, super-root t_2 notin Q, & multi-branch Galois-conjugate coupling)",
+      "Moonshot M3: Pointwise Strong Four Exponentials / minimal zero-defect Kronecker reductions for T_R5_4c & T_R5_4d"
     ]
   }
 }
