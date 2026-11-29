@@ -96,3 +96,4 @@ import PiTower.Verified.OrderedExpBarrierTheoremB
 import PiTower.Verified.RamanujanHomogeneousInvariantPrimes
 import PiTower.Verified.GaGm3TorusAndSubgroupZeroEstimate
 import PiTower.Verified.MoonshotFourExpAndTowerReductions
+import PiTower.Verified.MoonshotZeroDefectAnalyticRigidity

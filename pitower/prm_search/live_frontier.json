@@ -2,25 +2,25 @@
   "round": 6,
   "branch": "pitower/round-6",
   "base_main_sha": "bd0b563",
-  "updated_at": "2026-11-29T11:06:00-07:00",
-  "milestone": 2,
-  "verified_lean_modules_repo": 98,
-  "audited_kernel_declarations": 9982,
+  "updated_at": "2026-11-29T11:16:30-07:00",
+  "milestone": 3,
+  "verified_lean_modules_repo": 99,
+  "audited_kernel_declarations": 10088,
   "pytest_checks_green": 505,
-  "comparator_challenge_theorems": 125,
+  "comparator_challenge_theorems": 128,
   "classical_side_tracks_parked": true,
   "moonshot_only_mode": true,
   "what_we_have_summary": {
-    "r6_m3a_lean_module_98_landed": "MoonshotFourExpAndTowerReductions.lean + r6_moonshot_four_exp_and_tower_reductions.json (2,414 lines, 120 kernel constants, 0 C3/C4 hits! Proves AIL => Strong4EFull unconditionally, so even Waldschmidt-Roy Strong Four Exponentials fails Lock 1 on pi^pi, ^4(22/7), and ^4 pi [with cyclic kernel & n<=4 zero-defect Schanuel]; establishes sharp minimal zero-defect Schanuel ranks: RealSchanuel3 [zero i*pi] for 2^(2^sqrt2) & ^4(22/7), ComplexSchanuel3 for pi^pi, ComplexSchanuel5 for ^4 pi)",
-    "r6_m1b_moonshot_probe_landed": "moonshot_zero_defect_probe.py + test_moonshot_zero_defect.py + MOONSHOT_ZERO_DEFECT_REPORT.md (505 pytest checks green! Proves full p-branch Galois torus on ^4(a/p)=N collapses identically to delta=1 [Lock 1B], certifies q > 10^639 > 10^480 on t_2, s_2, pi^pi, 2^(2^sqrt2), certifies 68/68 rational height-4 enclosures 1 < a/b <= 5/2 up to 3,407 digits, and proves 2x2 Kronecker/Hormander Taylor drop 6 -> 4 & Arakelov LP gap)",
-    "classical_tracks_parked": "ROUND5_PARK_MEMO.md & moonshot-only purposes_round6.md live on main (0% classical side-track compute)"
+    "r6_m1a_lean_module_99_landed": "MoonshotZeroDefectAnalyticRigidity.lean + r6_moonshot_zero_defect_analytic_rigidity.json (718 lines, 106 kernel constants — CROSSING 10,000 KERNEL DECLARATIONS TO 10,088!! Proves discontinuous sigma(pi) = pi + 1 metric_separation_theorem preserving SatisfiesSchanuelDefect C E_sigma k at ALL k [even k = 0] vs. exp'(0) = 1 analytic_pinning, plus Lock 4A T <= 7 Kronecker Schwarz-vs-Cauchy deficit vs. T >= 8 escape)",
+    "r6_m3a_lean_module_98_landed": "MoonshotFourExpAndTowerReductions.lean + r6_moonshot_four_exp_and_tower_reductions.json (2,414 lines, 120 kernel constants! Proves AIL => Strong4EFull unconditionally, Lock-1 insufficiency of Ordinary & Strong Four Exponentials, and sharp RealSchanuel3 / ComplexSchanuel3 / ComplexSchanuel5 ranks)",
+    "r6_m1b_moonshot_probe_landed": "moonshot_zero_defect_probe.py + test_moonshot_zero_defect.py + MOONSHOT_ZERO_DEFECT_REPORT.md (505 pytest checks green! Proves Lock 1B full p-branch Galois torus delta = 1 up to degree 42, certifies q > 10^639 > 10^480 on t_2, s_2, pi^pi, 2^(2^sqrt2), certifies 68/68 rational height-4 enclosures 1 < a/b <= 5/2, and proves 2x2 Kronecker Taylor drop 6 -> 4)"
   },
   "what_is_missing_right_now": {
     "active_moonshot_provers": [
-      "R6.M1a (claude-opus-5-5 ultrathink, running): MoonshotZeroDefectAnalyticRigidity.lean (99th module) — zero-defect analytic/dbar/Arakelov rigidity vs. Lock 4 (2x2 Kronecker ceiling & Aut_cont(C) = {id, star})",
       "R6.M2a (claude-fable-5-2 max, running): MoonshotRationalTowerGaloisAndBounds.lean (100th module!) — multi-branch Galois product on ^4(a/p)=N, degree-p Eisenstein irreducibility of (a/p)^(a/p), & O2 sub-unit closure of T_R5_4a",
-      "R6.M2b (gemini-4-argon high, launching): MoonshotGaloisEquivariantBarrier.lean (101st module) — Lean 4 formalization of Lock 1B (full p-branch Galois-conjugate torus inside R4.1b stays at Schanuel defect delta = 1)",
-      "R6.M2c (gemini-4-neon xhigh, launching): MoonshotEffectiveSuperRootAndRationalFrontier.lean (102nd module) — Lean 4 kernel-certified rational-base height-4 non-integrality (1 < a/b <= 9/4) & effective super-root t_2 / s_2 denominator bounds"
+      "R6.M2b (gemini-4-argon high, running): MoonshotGaloisEquivariantBarrier.lean (101st module) — Lean 4 formalization of Lock 1B (full p-branch Galois-conjugate torus inside R4.1b has exact Schanuel defect delta = 1)",
+      "R6.M2c (gemini-4-neon xhigh, running): MoonshotSuperRootDichotomyAndBounds.lean (102nd module) — unconditional Irrational (superRoot3 N), unconditional transcendence dichotomy/trichotomy on s_N & t_N, & Lock-1 algebraic-base height-3 barrier",
+      "R6.M1c (claude-opus-5-5 ultrathink, launching): MoonshotDerivativeObstructionAndKroneckerDrop.lean (103rd module) — Lock 4B universal Gel'fond-Schneider tangent dichotomy on Gm^2 and Ga x Gm^2 + exact 2-var Kronecker Taylor drop (6 -> 4)"
     ],
     "open_moonshot_breakthroughs": [
       "Unconditional pi^pi notin Q or 2^(2^sqrt(2)) notin Q (T_R5_4c)",

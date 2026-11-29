@@ -551,7 +551,15 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.MoonshotFourExpAndTowerReductions.linearIndependent_log_primes,
    `PiTower.MoonshotFourExpAndTowerReductions.linIndep_twoTowerSqrt2Exponents,
    `PiTower.MoonshotFourExpAndTowerReductions.linIndep_ratTowerExponents,
-   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_piPowPiExponents]
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_piPowPiExponents,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.eq_exp_of_hom_of_hasDerivAt,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.analytic_pinning,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.satisfiesSchanuelDefect_twistUnit_iff,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.exists_ringEquiv_pi_add_one,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.metric_separation_theorem,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_stall,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_escape_of_eight_le,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.lock4_kronecker_exponent_balance]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -790,7 +798,15 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.MoonshotFourExpAndTowerReductions.linearIndependent_log_primes,
    `PiTower.MoonshotFourExpAndTowerReductions.linIndep_twoTowerSqrt2Exponents,
    `PiTower.MoonshotFourExpAndTowerReductions.linIndep_ratTowerExponents,
-   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_piPowPiExponents]
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_piPowPiExponents,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.eq_exp_of_hom_of_hasDerivAt,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.analytic_pinning,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.satisfiesSchanuelDefect_twistUnit_iff,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.exists_ringEquiv_pi_add_one,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.metric_separation_theorem,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_stall,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_escape_of_eight_le,
+   `PiTower.MoonshotZeroDefectAnalyticRigidity.lock4_kronecker_exponent_balance]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

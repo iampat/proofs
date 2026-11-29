@@ -126,7 +126,10 @@
     "PiTower.GaGm3TorusAndSubgroupZeroEstimate.latticePoint_injective",
     "PiTower.MoonshotFourExpAndTowerReductions.transcendental_two_rpow_sqrt_two",
     "PiTower.MoonshotFourExpAndTowerReductions.transcendental_two_rpow_sqrt_two_C",
-    "PiTower.MoonshotFourExpAndTowerReductions.qbar_linIndep_one_pair_of_transcendental"
+    "PiTower.MoonshotFourExpAndTowerReductions.qbar_linIndep_one_pair_of_transcendental",
+    "PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_stall",
+    "PiTower.MoonshotZeroDefectAnalyticRigidity.fourExp_no_derivative_stall",
+    "PiTower.MoonshotZeroDefectAnalyticRigidity.kronecker_escape_of_eight_le"
   ],
   "definition_names": [],
   "permitted_axioms": [

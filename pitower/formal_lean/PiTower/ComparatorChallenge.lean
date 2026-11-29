@@ -648,3 +648,19 @@ theorem qbar_linIndep_one_pair_of_transcendental {z : ℂ} (hz : Transcendental 
     LinearIndependent ↥(algebraicClosure ℚ ℂ) ![(1 : ℂ), z] := sorry
 
 end PiTower.MoonshotFourExpAndTowerReductions
+
+namespace PiTower.MoonshotZeroDefectAnalyticRigidity
+
+theorem kronecker_stall (T S L : ℕ) (hT : T ≤ 7) (hS : 1 ≤ S) (hL : 1 ≤ L) {ρ : ℝ}
+    (hρ : 0 < ρ) (hsieg : T * S ^ 2 ≤ L ^ 2) :
+    (T : ℝ) * S ^ 2 * Real.log ρ < (L : ℝ) * S * ρ := sorry
+
+theorem fourExp_no_derivative_stall (S L : ℕ) (hS : 1 ≤ S) (hL : 1 ≤ L) {ρ : ℝ} (hρ : 0 < ρ)
+    (hsieg : S ^ 2 ≤ L ^ 2) :
+    (S : ℝ) ^ 2 * Real.log ρ < (L : ℝ) * S * ρ := sorry
+
+theorem kronecker_escape_of_eight_le (T : ℕ) (hT : 8 ≤ T) :
+    ∃ S L : ℕ, 1 ≤ S ∧ T * S ^ 2 < L ^ 2 ∧
+      (L : ℝ) * S * Real.exp 1 < (T : ℝ) * S ^ 2 * Real.log (Real.exp 1) := sorry
+
+end PiTower.MoonshotZeroDefectAnalyticRigidity
