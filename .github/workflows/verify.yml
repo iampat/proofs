@@ -5,40 +5,76 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
   verify-python:
-    name: Python Tests & Red-Team Decoy Gate
+    name: Gates 1-2 — Python Suites & O3 Red-Team Self-Test
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: pitower
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
-      - name: Set up Python 3.12 & dependencies
+      - name: Set up Python 3.12 & strict dependencies (gmpy2 required)
         run: |
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python mpmath sympy numpy pydantic pytest
-          uv pip install --python .venv/bin/python gmpy2 || true
-      - name: Run pytest across all suites
-        run: .venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ -v
-      - name: Run Red-Team decoy & branch self-test
+          uv pip install --python .venv/bin/python mpmath sympy numpy pydantic pytest gmpy2
+      - name: Gate 1 — Run pytest across all 7 suites
+        run: .venv/bin/pytest witness_search/ redteam_filter/ curriculum_memory/ contracts/ diophantine_lab/ irrationality_lab/ compute_frontier/ -v
+      - name: Gate 2 — Run O3 Red-Team self-test
         run: .venv/bin/python -m redteam_filter.self_test
+      - name: Gate 6 hermetic self-test
+        run: .venv/bin/python scripts/verify_round_integrity.py --self-test
 
   verify-lean:
-    name: Lean 4 + Mathlib Build & Zero-Sorry Audit
+    name: Gates 3-6 — Lean 4 Build, Axiom/Comparator Audit & Round Integrity
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: pitower
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Fetch freeze tags explicitly
+        run: git fetch --force origin 'refs/tags/*:refs/tags/*'
+      - uses: astral-sh/setup-uv@v5
+      - name: Set up Python 3.12 venv for Gate 6
+        run: uv venv --python 3.12 .venv
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: pitower/formal_lean
           test: false
           lint: false
-      - name: Enforce zero sorry / axiom / admit / unsafe / native_decide in Verified/
+      - name: Gate 4 — Hardened forbidden-token grep in Verified/
         run: |
-          ! grep -rnE "\b(sorry|axiom|admit|unsafe|native_decide|implemented_by)\b" formal_lean/PiTower/Verified/
+          set +e
+          grep -rnE "\b(sorry|sorryAx|axiom|admit|admitGoal|unsafe|native_decide|implemented_by|ofReduceBool|skipKernelTC|extern|opaque|run_cmd|run_tac|by_elab|addDecl|addDeclCore|addDeclWithoutChecking|setEnv|modifyEnv)\b|^\s*(local\s+|scoped\s+)?(elab|elab_rules|macro|macro_rules|syntax|notation|infix|infixl|infixr|prefix|postfix|#eval|#eval!)\b|decide\s*\+\s*native" formal_lean/PiTower/Verified/
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+      - name: Gate 5a — Lean Environment & Manifest Proof-Type Audit
+        run: (cd formal_lean && lake env lean ../scripts/audit_axioms.lean)
+      - name: Gate 5b — Sandboxed Lake Comparator Kernel Replay
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          (cd formal_lean && lake comparator)
+      - name: Gate 6 — O1 Freeze Chain, Two Keys & Completeness Audit
+        env:
+          IS_DRAFT_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.draft == true }}
+        run: |
+          if [ "$IS_DRAFT_PR" = "true" ]; then
+            MODE="draft"
+          else
+            MODE="final"
+          fi
+          echo "Running Gate 6 in --mode $MODE"
+          .venv/bin/python scripts/verify_round_integrity.py --mode "$MODE"

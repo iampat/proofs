@@ -3,32 +3,45 @@
 Computes high-precision (500 to 2000+ dps) fake-pi decoy constants alpha across 8 families:
   1. T_power_T_eq_2: T solving T^T = 2 (transcendental by Gelfond-Schneider; tet2(T) = 2 in Z)
   2. third_super_root: s_M solving s_M^(s_M^s_M) = M for M in {2, 3, 10, 100}
-  3. fourth_super_root: t_N solving tet4(t_N) = N for N in {2, 3, 10, 100, 10^6, 10^12}
-  4. near_pi_fourth_super_root: t_{2^K} with |t_{2^K} - pi| ~ 3.93e-21
-  5. odd_multiple_pi: 3*pi, 5*pi, -pi, 7*pi where exp(i*(2k+1)*pi) + 1 == 0 identically
-  6. ultra_near_pi_fourth_super_root: t_ultra with 0 < |t_ultra - pi| < 1e-100
+  3. fourth_super_root: t_N solving tet4(t_N) = N for N in {2, 3, 10, 100, 10^6, 10^12} in (1, 3)
+     and N in {10^(10^13), 10^(10^50)} in (3, 4)
+  4. near_pi_fourth_super_root: t_{2^K} < pi < t_{2^(K+1)} in (3, 4) solving tet4(t) = 2^K, 2^(K+1)
+  5. odd_multiple_pi: positive odd multiples 3*pi, 5*pi, 7*pi where exp(i*(2k+1)*pi) + 1 == 0
+     (negative -pi is excluded: negative real bases have convention-only real powers;
+      Round 2 rung in {5..8} legacy compatibility requires branch pinning, whereas Round 3
+      rung >= 9 / round >= 3 retires inverted (2k+1)*pi rejection since tet4((2k+1)*pi) not in Z
+      is conjecturally true)
+  6. ultra_near_pi_fourth_super_root: exact fourth super-roots t_{N_-} < pi < t_{N_+} in (3, 4)
+     solving tet3(t)*ln(t) = ln(N) for N = M*2^K0 and (M+1)*2^K0 with 0 < |t - pi| < 1e-100
   7. algebraic_base: sqrt(2) and golden ratio (1 + sqrt(5))/2
   8. liouville_base: sum_{k=1}^6 10^(-k!) + 3
 
 Any candidate claiming non-integrality or conditional reduction for pi tetration must
 explicitly invoke a defining analytic identity of pi (vanishing at x=pi to < 1e-400 at
-500+ dps) that genuinely breaks on every fake-pi decoy, AND for Round 2 (rung >= 5) must
-break odd-multiple (2k+1)*pi decoys via branch_pinning_condition (e.g. "3 < x < 4") or a
-unique non-periodic identity (e.g. Gamma(1/2)^2 - x).
+500+ dps) that genuinely breaks on every fake-pi decoy (including O3 true-negative real
+fourth super-roots t_N in (1, 3) and (3, 4)).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Any, Literal
+from typing import Any, Literal, Sequence
 
 import mpmath as mp
 import sympy as sp
 from sympy.parsing.sympy_parser import parse_expr
 
-from contracts.schemas import CandidateRecord, DecoyTestOutcome
-from redteam_filter.interval_audit import evaluate_branch_pin_iv
+from contracts.schemas import CandidateRecord, DecoyTestOutcome, InequalityCheckSpec
+from redteam_filter.interval_audit import (
+    _build_iv_env,
+    _check_iv_relation,
+    _eval_ast_node,
+    _iter_sweep_points,
+    _rewrite_numeric_literals,
+    evaluate_branch_pin_iv,
+)
+from redteam_filter.prove_tet3_nonint import iv_workdps
 
 INTERNAL_DPS = 530
 HIGH_DPS_COMPUTE = 2050
@@ -37,7 +50,8 @@ DECOY_NONZERO_THRESHOLD = mp.mpf("1e-350")
 
 THIRD_SUPER_ROOT_TARGETS: tuple[int, ...] = (2, 3, 10, 100)
 FOURTH_SUPER_ROOT_TARGETS: tuple[int, ...] = (2, 3, 10, 100, 10**6, 10**12)
-ODD_MULTIPLE_PI_FACTORS: tuple[int, ...] = (3, 5, -1, 7)
+FOURTH_SUPER_ROOT_UNIT_EXPONENTS_10: tuple[int, ...] = (10**13, 10**50)
+ODD_MULTIPLE_PI_FACTORS: tuple[int, ...] = (3, 5, 7)
 
 DecoyFamily = Literal[
     "T_power_T_eq_2",
@@ -99,12 +113,43 @@ class DecoyConstant:
     euler_residual_abs_str: str
     equation_residual_str: str
     value_str_high: str = ""
+    log_target_str_520: str = ""
+    log_target_str_high: str = ""
 
     def value_mpf(self, dps: int = INTERNAL_DPS) -> mp.mpf:
         with mp.workdps(dps):
             if dps > 520 and self.value_str_high:
                 return mp.mpf(self.value_str_high)
             return mp.mpf(self.value_str_520)
+
+    def log_target_mpf(self, dps: int = INTERNAL_DPS) -> mp.mpf | None:
+        with mp.workdps(dps):
+            if dps > 520 and self.log_target_str_high:
+                return mp.mpf(self.log_target_str_high)
+            if self.log_target_str_520:
+                return mp.mpf(self.log_target_str_520)
+            if self.target_integer_N is not None:
+                return mp.log(mp.mpf(self.target_integer_N))
+            return None
+
+
+def is_round3_candidate(candidate: CandidateRecord) -> bool:
+    """Return True for Round 3+ candidates (rung >= 9, schema_version >= 3.0, or round >= 3 metadata)."""
+    if int(getattr(candidate, "rung", 0)) >= 9:
+        return True
+    schema_ver = str(getattr(candidate, "schema_version", "") or "").strip()
+    if schema_ver:
+        try:
+            if int(schema_ver.split(".", 1)[0]) >= 3:
+                return True
+        except ValueError:
+            pass
+    for mapping in (getattr(candidate, "parameters", None), getattr(candidate, "decoy_test_hook", None)):
+        if isinstance(mapping, dict):
+            rnd = mapping.get("round")
+            if isinstance(rnd, int) and not isinstance(rnd, bool) and rnd >= 3:
+                return True
+    return False
 
 
 def _solve_T_power_T_eq_2() -> mp.mpf:
@@ -155,20 +200,24 @@ def _solve_third_super_root(M: int) -> mp.mpf:
         return x
 
 
-def _solve_fourth_super_root_from_log_target(log_target: mp.mpf, initial_guess: mp.mpf | None = None) -> mp.mpf:
+def _solve_fourth_super_root_from_log_target(
+    log_target: mp.mpf,
+    initial_guess: mp.mpf | None = None,
+    dps: int = INTERNAL_DPS,
+) -> mp.mpf:
     """Solve x^(x^(x^x)) = exp(log_target), i.e. x^(x^x) * ln(x) = log_target, for x > 1."""
-    with mp.workdps(INTERNAL_DPS):
+    with mp.workdps(dps):
+        tol = mp.mpf(10) ** (-(dps - 15))
+        ll_target = mp.log(log_target)
         if initial_guess is not None:
-            x = initial_guess
+            x = mp.mpf(initial_guess)
         else:
             # Solve in double-log space: h(x) = x^x * ln(x) + ln(ln(x)) - ln(log_target) = 0
-            # Wait: log_target = ln(N) > 0, so ln(log_target) is well-defined for N >= 2.
-            ll_target = mp.log(log_target)
             lo = mp.mpf("1.000001")
             hi = mp.mpf("3.5")
             while (hi ** hi) * mp.log(hi) + mp.log(mp.log(hi)) < ll_target:
                 hi += mp.mpf("0.5")
-            for _ in range(70):
+            for _ in range(75):
                 mid = (lo + hi) / 2
                 val = (mid ** mid) * mp.log(mid) + mp.log(mp.log(mid))
                 if val < ll_target:
@@ -177,7 +226,20 @@ def _solve_fourth_super_root_from_log_target(log_target: mp.mpf, initial_guess: 
                     hi = mid
             x = (lo + hi) / 2
 
-        # Newton refinement on f(x) = x^(x^x) * ln(x) - log_target
+        # Newton refinement in double-log space first (smooth and overflow-free), then direct log space
+        for _ in range(15):
+            lx = mp.log(x)
+            t2 = x ** x
+            h = t2 * lx + mp.log(lx) - ll_target
+            dh = t2 * (lx * (lx + 1) + 1 / x) + 1 / (x * lx)
+            step = h / dh
+            x_next = x - step
+            if x_next <= 1:
+                break
+            x = x_next
+            if abs(step) < tol:
+                return x
+
         for _ in range(25):
             lx = mp.log(x)
             t2 = x ** x
@@ -186,15 +248,18 @@ def _solve_fourth_super_root_from_log_target(log_target: mp.mpf, initial_guess: 
             # d/dx(t3 * lx) = t3 * (t2 * (lx*(lx + 1) + 1/x) * lx + 1/x)
             df = t3 * (t2 * (lx * (lx + 1) + 1 / x) * lx + 1 / x)
             step = f / df
-            x -= step
-            if abs(step) < mp.mpf("1e-515"):
+            x_next = x - step
+            if x_next <= 1:
+                break
+            x = x_next
+            if abs(step) < tol:
                 break
         return x
 
 
 @lru_cache(maxsize=1)
 def get_decoy_suite() -> tuple[DecoyConstant, ...]:
-    """Compute and cache the full 500+ dps fake-pi decoy suite."""
+    """Compute and cache the full 500–2040+ dps fake-pi decoy suite."""
     decoys: list[DecoyConstant] = []
 
     with mp.workdps(INTERNAL_DPS):
@@ -235,7 +300,7 @@ def get_decoy_suite() -> tuple[DecoyConstant, ...]:
                 )
             )
 
-        # 3. Fourth super-roots t_N for N in {2, 3, 10, 100, 10^6, 10^12}
+        # 3. Fourth super-roots t_N in (1, 3) for N in {2, 3, 10, 100, 10^6, 10^12}
         for N in FOURTH_SUPER_ROOT_TARGETS:
             log_N = mp.log(mp.mpf(N))
             t_N = _solve_fourth_super_root_from_log_target(log_N)
@@ -254,48 +319,84 @@ def get_decoy_suite() -> tuple[DecoyConstant, ...]:
                     value_approx=mp.nstr(t_N, 22),
                     euler_residual_abs_str=mp.nstr(euler_res, 18),
                     equation_residual_str=mp.nstr(err, 10),
+                    log_target_str_520=mp.nstr(log_N, 520),
                 )
             )
 
-        # 4. High-N near-pi fourth super-root: N = 2^K where K = floor(tet3(pi)*ln(pi)/ln(2))
-        pi_val = mp.pi
-        log_tet4_pi = (pi_val ** (pi_val ** pi_val)) * mp.log(pi_val)
-        K = int(mp.floor(log_tet4_pi / mp.log(2)))
-        log_2powK = mp.mpf(K) * mp.log(2)
-        t_near = _solve_fourth_super_root_from_log_target(log_2powK, initial_guess=pi_val)
-        t3_near = mp.exp((t_near ** t_near) * mp.log(t_near))
-        err_near = abs(t3_near * mp.log(t_near) - log_2powK)
-        euler_near = abs(mp.exp(1j * t_near) + 1)
-        dist_pi = abs(t_near - pi_val)
-        decoys.append(
-            DecoyConstant(
-                name=f"near_pi_fourth_super_root_2pow{K}",
-                family="near_pi_fourth_super_root",
-                height=4,
-                target_integer_N=None,
-                target_description=(
-                    f"tet4(t) = 2^{K} in Z (|t - pi| = {mp.nstr(dist_pi, 8)}, "
-                    f"Euler residual = {mp.nstr(euler_near, 8)})"
-                ),
-                value_str_520=mp.nstr(t_near, 520),
-                value_approx=mp.nstr(t_near, 28),
-                euler_residual_abs_str=mp.nstr(euler_near, 18),
-                equation_residual_str=mp.nstr(err_near, 10),
-            )
-        )
-
-    # Compute high-precision (2050 dps) Round 2 decoy families
+    # Compute high-precision (2050 dps) Round 2/3 decoy families and (3, 4) fourth super-roots
     with mp.workdps(HIGH_DPS_COMPUTE):
         pi_hi = mp.pi
+        ln2_hi = mp.log(2)
+        ln10_hi = mp.log(10)
 
-        # 5. Odd-multiple period decoys: (2k+1)*pi where exp(i*(2k+1)*pi) + 1 == 0 identically
+        # 3b. Exact fourth super-roots t_N in (3, 4) away from pi: N = 10^(10^13) and 10^(10^50)
+        # (W_T2_3a_real_superroot / W_T2_3d_decoy witnesses covering (3, pi) and (pi, 4))
+        for exp10 in FOURTH_SUPER_ROOT_UNIT_EXPONENTS_10:
+            log_N = mp.mpf(exp10) * ln10_hi
+            t_N = _solve_fourth_super_root_from_log_target(
+                log_N, initial_guess=None, dps=HIGH_DPS_COMPUTE
+            )
+            t3 = mp.exp((t_N ** t_N) * mp.log(t_N))
+            err = abs(t3 * mp.log(t_N) - log_N)
+            euler_res = abs(mp.exp(1j * t_N) + 1)
+            exp_pow = int(round(mp.log10(exp10)))
+            decoys.append(
+                DecoyConstant(
+                    name=f"fourth_super_root_unit_10pow10e{exp_pow}",
+                    family="fourth_super_root",
+                    height=4,
+                    target_integer_N=None,
+                    target_description=f"tet4(t) = 10^(10^{exp_pow}) in Z (t in (3, 4))",
+                    value_str_520=mp.nstr(t_N, 520),
+                    value_str_high=mp.nstr(t_N, 2040),
+                    value_approx=mp.nstr(t_N, 22),
+                    euler_residual_abs_str=mp.nstr(euler_res, 18),
+                    equation_residual_str=mp.nstr(err, 10),
+                    log_target_str_520=mp.nstr(log_N, 520),
+                    log_target_str_high=mp.nstr(log_N, 2040),
+                )
+            )
+
+        # 4. Near-pi fourth super-roots in (3, 4): N = 2^K < tet4(pi) < 2^(K+1)
+        log_tet4_pi = (pi_hi ** (pi_hi ** pi_hi)) * mp.log(pi_hi)
+        K = int(mp.floor(log_tet4_pi / ln2_hi))
+        for k_exp in (K, K + 1):
+            log_2pow = mp.mpf(k_exp) * ln2_hi
+            t_near = _solve_fourth_super_root_from_log_target(
+                log_2pow, initial_guess=pi_hi, dps=HIGH_DPS_COMPUTE
+            )
+            t3_near = mp.exp((t_near ** t_near) * mp.log(t_near))
+            err_near = abs(t3_near * mp.log(t_near) - log_2pow)
+            euler_near = abs(mp.exp(1j * t_near) + 1)
+            dist_pi = abs(t_near - pi_hi)
+            decoys.append(
+                DecoyConstant(
+                    name=f"near_pi_fourth_super_root_2pow{k_exp}",
+                    family="near_pi_fourth_super_root",
+                    height=4,
+                    target_integer_N=None,
+                    target_description=(
+                        f"tet4(t) = 2^{k_exp} in Z (|t - pi| = {mp.nstr(dist_pi, 8)}, "
+                        f"Euler residual = {mp.nstr(euler_near, 8)})"
+                    ),
+                    value_str_520=mp.nstr(t_near, 520),
+                    value_str_high=mp.nstr(t_near, 2040),
+                    value_approx=mp.nstr(t_near, 28),
+                    euler_residual_abs_str=mp.nstr(euler_near, 18),
+                    equation_residual_str=mp.nstr(err_near, 10),
+                    log_target_str_520=mp.nstr(log_2pow, 520),
+                    log_target_str_high=mp.nstr(log_2pow, 2040),
+                )
+            )
+
+        # 5. Positive odd-multiple period decoys: (2k+1)*pi where exp(i*(2k+1)*pi) + 1 == 0
+        # (Negative -pi excluded: negative real bases have convention-only real powers.)
         for mult in ODD_MULTIPLE_PI_FACTORS:
             alpha = mp.mpf(mult) * pi_hi
             euler_res = abs(mp.exp(1j * alpha) + 1)
-            label = f"neg_pi" if mult == -1 else f"{mult}pi"
             decoys.append(
                 DecoyConstant(
-                    name=f"odd_multiple_pi_{label}",
+                    name=f"odd_multiple_pi_{mult}pi",
                     family="odd_multiple_pi",
                     height=4,
                     target_integer_N=None,
@@ -308,13 +409,21 @@ def get_decoy_suite() -> tuple[DecoyConstant, ...]:
                 )
             )
 
-        # 6. Ultra-near-pi fourth super-root decoys: 0 < |t_ultra - pi| < 1e-100
-        for label, offset_str in (
-            ("pos_1e120", "1e-120"),
-            ("neg_1e150", "-1e-150"),
-        ):
-            offset = mp.mpf(offset_str)
-            t_ultra = pi_hi + offset
+        # 6. Genuine ultra-near-pi fourth super-roots in (3, 4): 0 < |t - pi| < 1e-100
+        # Let L2 = tet3(pi)*log2(pi), B = 450 bits, K0 = floor(L2) - B, M = floor(2^(L2 - K0)).
+        # Then N_- = M * 2^K0 and N_+ = (M + 1) * 2^K0 are exact integers bracketing tet4(pi)
+        # to ~2^-450 in log-space, giving exact super-roots within ~1e-156 of pi.
+        l2_pi = log_tet4_pi / ln2_hi
+        shift_bits = 450
+        k0 = int(mp.floor(l2_pi)) - shift_bits
+        m_prefix = int(mp.floor(mp.mpf(2) ** (l2_pi - k0)))
+        for label, m_val in (("below", m_prefix), ("above", m_prefix + 1)):
+            log_target = mp.log(mp.mpf(m_val)) + mp.mpf(k0) * ln2_hi
+            t_ultra = _solve_fourth_super_root_from_log_target(
+                log_target, initial_guess=pi_hi, dps=HIGH_DPS_COMPUTE
+            )
+            t3_ultra = mp.exp((t_ultra ** t_ultra) * mp.log(t_ultra))
+            err_ultra = abs(t3_ultra * mp.log(t_ultra) - log_target)
             euler_ultra = abs(mp.exp(1j * t_ultra) + 1)
             dist_ultra = abs(t_ultra - pi_hi)
             decoys.append(
@@ -324,14 +433,17 @@ def get_decoy_suite() -> tuple[DecoyConstant, ...]:
                     height=4,
                     target_integer_N=None,
                     target_description=(
-                        f"ultra-near-pi fourth super-root proxy (|t - pi| = {mp.nstr(dist_ultra, 6)} < 1e-100, "
+                        f"exact tet4(t) = ({m_val})*2^{k0} in Z "
+                        f"(|t - pi| = {mp.nstr(dist_ultra, 6)} < 1e-100, "
                         f"Euler residual = {mp.nstr(euler_ultra, 6)})"
                     ),
                     value_str_520=mp.nstr(t_ultra, 520),
                     value_str_high=mp.nstr(t_ultra, 2040),
                     value_approx=mp.nstr(t_ultra, 28),
                     euler_residual_abs_str=mp.nstr(euler_ultra, 18),
-                    equation_residual_str="0.0",
+                    equation_residual_str=mp.nstr(err_ultra, 10),
+                    log_target_str_520=mp.nstr(log_target, 520),
+                    log_target_str_high=mp.nstr(log_target, 2040),
                 )
             )
 
@@ -633,6 +745,16 @@ def evaluate_decoy_gate(
                         f"Unique non-periodic pi-identity '{residual_str}' broke on {decoy.name} "
                         f"({decoy.target_description}): |residual(alpha)| = {res_str} > 0."
                     )
+                elif is_round3_candidate(candidate):
+                    # Round 3 O3 discipline: tet4((2k+1)*pi) not in Z is conjecturally true (sibling
+                    # true positive, not a true negative), so periodic identities are accepted
+                    # without Round 2 branch-pinning penalty.
+                    broke = True
+                    reason = (
+                        f"Round 3 O3 discipline: {decoy.name} ({decoy.target_description}) is a sibling "
+                        f"true positive rather than a true negative; periodic pi-identity accepted "
+                        f"without branch-pinning penalty."
+                    )
                 elif candidate.rung <= 4 and not branch_pin_str:
                     # Round 1 (rung <= 4) backward compatibility
                     broke = True
@@ -647,6 +769,7 @@ def evaluate_decoy_gate(
                         f"{decoy.name} ({decoy.target_description})."
                     )
                 elif not branch_pin_str:
+                    # Legacy Round 2 archive compatibility (rung in {5, 6, 7, 8})
                     broke = False
                     reason = (
                         f"Proof SURVIVED on odd-multiple period decoy {decoy.name} "
@@ -712,6 +835,7 @@ def evaluate_decoy_gate(
 
     only_odd_multiples_survived = (
         not structural_violations
+        and not is_round3_candidate(candidate)
         and all(item.decoy_family == "odd_multiple_pi" for item in surviving_decoys)
     )
 
@@ -747,6 +871,8 @@ def evaluate_decoy_gate(
             n_desc = "ultra-near-pi super-root"
         elif item.decoy_family in ("algebraic_base", "liouville_base"):
             n_desc = item.decoy_family
+        elif "unit_10pow" in item.decoy_name:
+            n_desc = "fourth super-root in (3, 4)"
         else:
             n_desc = "N=2^K (near-pi)"
         trace_lines.append(
@@ -756,3 +882,242 @@ def evaluate_decoy_gate(
     counterexample_trace = "\n".join(trace_lines)
 
     return False, outcomes, failure_mode, counterexample_trace
+
+
+@dataclass(frozen=True)
+class SuperRootFalsificationOutcome:
+    """Outcome of testing a proposed Track II non-integrality argument on one real fourth super-root."""
+
+    decoy_name: str
+    decoy_family: DecoyFamily
+    region: Literal["(1, 3)", "(3, 4)"]
+    value_approx: str
+    target_description: str
+    dist_to_pi_str: str
+    euler_residual_abs: str
+    equation_residual_abs: str
+    inequalities_all_hold: bool
+    pi_identity_broke: bool
+    falsified_claim: bool
+    reason: str
+
+
+@dataclass(frozen=True)
+class O3SuperRootFalsificationResult:
+    """Aggregate Round 3 O3 falsification report across real fourth super-roots in (1, 3) and (3, 4)."""
+
+    passed: bool
+    tested_count: int
+    region_1_3_count: int
+    region_3_4_count: int
+    surviving_superroots: tuple[SuperRootFalsificationOutcome, ...]
+    outcomes: tuple[SuperRootFalsificationOutcome, ...]
+    summary: str
+
+
+def check_o3_superroot_falsification(
+    candidate_or_inequalities: CandidateRecord | Sequence[InequalityCheckSpec | dict[str, Any]] | None = None,
+    *,
+    residual_expr_sympy: str | None = None,
+    branch_pinning_condition: str | None = None,
+    parameters: dict[str, Any] | None = None,
+    precision_dps: int = INTERNAL_DPS,
+    include_regions: tuple[Literal["(1, 3)", "(3, 4)"], ...] = ("(1, 3)", "(3, 4)"),
+) -> O3SuperRootFalsificationResult:
+    """Round 3 O3 falsification helper for Track II tet4(x) not in Z arguments.
+
+    Tests whether a proposed argument/inequality set (plus optional branch pin and exact
+    pi-identity residual) falsely holds on genuine real fourth super-roots t_N solving
+    tet4(t_N) = N in Z across both (1, 3) and (3, 4) (matching frozen Lean witnesses
+    W_T2_3a_real_superroot and W_T2_3d_decoy).
+
+    Returns `passed=True` iff EVERY tested real fourth super-root t_N breaks at least one
+    step of the argument (either an inequality/branch-pin fails at x=t_N, or a valid
+    defining pi-identity residual is certified nonzero at x=t_N).
+    """
+    inequalities: list[InequalityCheckSpec] = []
+    merged_params: dict[str, Any] = dict(parameters or {})
+    eff_residual = residual_expr_sympy
+    eff_branch_pin = branch_pinning_condition
+    pi_identity_enabled = residual_expr_sympy is not None and bool(residual_expr_sympy.strip())
+
+    if isinstance(candidate_or_inequalities, CandidateRecord):
+        cand = candidate_or_inequalities
+        inequalities = list(cand.inequalities)
+        for k, v in (cand.parameters or {}).items():
+            merged_params.setdefault(k, v)
+        if eff_branch_pin is None:
+            eff_branch_pin = (
+                (cand.branch_pinning_condition or "").strip()
+                or str((cand.decoy_test_hook or {}).get("branch_pinning_condition", "")).strip()
+                or None
+            )
+        hook = cand.decoy_test_hook or {}
+        if eff_residual is None:
+            cand_res = (
+                cand.pi_identity.residual_expr_sympy.strip()
+                or str(hook.get("explicit_pi_residual_expr", "")).strip()
+            )
+            pi_identity_enabled = (
+                bool(cand.pi_identity.uses_pi_identity)
+                and bool(cand.pi_identity.required_for_validity)
+                and not bool(hook.get("uses_only_transcendence", False))
+                and bool(hook.get("step_depends_on_euler_period", True))
+                and bool(cand_res)
+            )
+            eff_residual = cand_res if pi_identity_enabled else ""
+    elif candidate_or_inequalities is not None:
+        for item in candidate_or_inequalities:
+            if isinstance(item, InequalityCheckSpec):
+                inequalities.append(item)
+            else:
+                inequalities.append(InequalityCheckSpec.model_validate(item))
+
+    # Parse optional pi-identity residual and verify it vanishes at pi
+    parsed_residual: sp.Expr | None = None
+    if pi_identity_enabled and eff_residual:
+        parsed_cand, parse_err = _parse_residual_expr(eff_residual)
+        if parse_err is None and parsed_cand is not None:
+            try:
+                with mp.workdps(precision_dps):
+                    pi_err = abs(_eval_sympy_at_mpf(parsed_cand, mp.pi, precision_dps))
+                    if mp.isfinite(pi_err) and pi_err < PI_ZERO_THRESHOLD:
+                        parsed_residual = parsed_cand
+            except Exception:
+                parsed_residual = None
+
+    # Pre-parse inequalities once
+    parsed_ineqs: list[tuple[InequalityCheckSpec, Any, Any]] = []
+    for spec in inequalities:
+        lhs_tree = __import__("ast").parse(_rewrite_numeric_literals(spec.lhs_expr.strip()), mode="eval")
+        rhs_tree = __import__("ast").parse(_rewrite_numeric_literals(spec.rhs_expr.strip()), mode="eval")
+        parsed_ineqs.append((spec, lhs_tree, rhs_tree))
+
+    superroots = [
+        d
+        for d in get_decoy_suite()
+        if d.family in ("fourth_super_root", "near_pi_fourth_super_root", "ultra_near_pi_fourth_super_root")
+    ]
+
+    outcomes: list[SuperRootFalsificationOutcome] = []
+    surviving: list[SuperRootFalsificationOutcome] = []
+    r13_count = 0
+    r34_count = 0
+
+    for decoy in superroots:
+        with mp.workdps(precision_dps):
+            alpha = decoy.value_mpf(precision_dps)
+            region: Literal["(1, 3)", "(3, 4)"] = "(3, 4)" if (3 < alpha < 4) else "(1, 3)"
+            if region not in include_regions:
+                continue
+            if region == "(1, 3)":
+                r13_count += 1
+            else:
+                r34_count += 1
+            dist_str = mp.nstr(abs(alpha - mp.pi), 8)
+
+        # 1. Check optional branch_pinning_condition at x = alpha
+        branch_pin_holds = True
+        branch_break_reason = ""
+        if eff_branch_pin:
+            _, pin_false, pin_err = evaluate_branch_pin_iv(
+                eff_branch_pin, x_val=alpha, precision_dps=precision_dps
+            )
+            if pin_err is None and pin_false:
+                branch_pin_holds = False
+                branch_break_reason = f"branch pin '{eff_branch_pin}' falsified at x={decoy.value_approx}"
+
+        # 2. Check all inequalities at x = alpha in mpmath.iv
+        inequalities_all_hold = True
+        failed_ineq_reason = ""
+        if parsed_ineqs:
+            with iv_workdps(precision_dps):
+                for spec, lhs_tree, rhs_tree in parsed_ineqs:
+                    for point in _iter_sweep_points(spec.parameter_sweep):
+                        pts_params = dict(merged_params)
+                        pts_params.update(point)
+                        pts_params["x"] = alpha
+                        try:
+                            variables, functions = _build_iv_env(pts_params)
+                            lhs_val = _eval_ast_node(lhs_tree, variables, functions)
+                            rhs_val = _eval_ast_node(rhs_tree, variables, functions)
+                            ok, detail = _check_iv_relation(lhs_val, rhs_val, spec.relation)
+                            if not ok:
+                                inequalities_all_hold = False
+                                failed_ineq_reason = f"inequality '{spec.name}' failed ({detail})"
+                                break
+                        except Exception as exc:
+                            inequalities_all_hold = False
+                            failed_ineq_reason = f"inequality '{spec.name}' failed eval ({exc})"
+                            break
+                    if not inequalities_all_hold:
+                        break
+
+        # 3. Check whether a valid pi-identity residual breaks at x = alpha
+        pi_identity_broke = False
+        pi_res_detail = ""
+        if parsed_residual is not None:
+            try:
+                with mp.workdps(precision_dps):
+                    r_abs = abs(_eval_sympy_at_mpf(parsed_residual, alpha, precision_dps))
+                    if mp.isfinite(r_abs) and r_abs > DECOY_NONZERO_THRESHOLD:
+                        pi_identity_broke = True
+                        pi_res_detail = f"|residual(alpha)| = {mp.nstr(r_abs, 12)} > 0"
+            except Exception:
+                pi_identity_broke = False
+
+        falsified_claim = bool(branch_pin_holds and inequalities_all_hold and not pi_identity_broke)
+        if falsified_claim:
+            reason = (
+                f"O3 TRUE-NEGATIVE SURVIVAL in {region}: all conditions held on {decoy.name} "
+                f"({decoy.target_description}) where tet4(t_N) in Z."
+            )
+        elif not branch_pin_holds:
+            reason = f"Excluded in {region}: {branch_break_reason}."
+        elif not inequalities_all_hold:
+            reason = f"Excluded in {region}: {failed_ineq_reason}."
+        else:
+            reason = f"Broke via pi-identity in {region}: {pi_res_detail}."
+
+        out = SuperRootFalsificationOutcome(
+            decoy_name=decoy.name,
+            decoy_family=decoy.family,
+            region=region,
+            value_approx=decoy.value_approx,
+            target_description=decoy.target_description,
+            dist_to_pi_str=dist_str,
+            euler_residual_abs=decoy.euler_residual_abs_str,
+            equation_residual_abs=decoy.equation_residual_str,
+            inequalities_all_hold=inequalities_all_hold,
+            pi_identity_broke=pi_identity_broke,
+            falsified_claim=falsified_claim,
+            reason=reason,
+        )
+        outcomes.append(out)
+        if falsified_claim:
+            surviving.append(out)
+
+    passed = len(surviving) == 0
+    if passed:
+        summary = (
+            f"O3 super-root check PASSED across {len(outcomes)} true negatives "
+            f"({r13_count} in (1, 3), {r34_count} in (3, 4))."
+        )
+    else:
+        r34_surv = [s.decoy_name for s in surviving if s.region == "(3, 4)"]
+        r13_surv = [s.decoy_name for s in surviving if s.region == "(1, 3)"]
+        summary = (
+            f"O3 super-root FALSIFIED claim on {len(surviving)}/{len(outcomes)} real fourth super-roots "
+            f"((1, 3): {len(r13_surv)}, (3, 4): {len(r34_surv)}): "
+            + ", ".join(s.decoy_name for s in surviving[:4])
+        )
+
+    return O3SuperRootFalsificationResult(
+        passed=passed,
+        tested_count=len(outcomes),
+        region_1_3_count=r13_count,
+        region_3_4_count=r34_count,
+        surviving_superroots=tuple(surviving),
+        outcomes=tuple(outcomes),
+        summary=summary,
+    )

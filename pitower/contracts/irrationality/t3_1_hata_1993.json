@@ -1,0 +1,41 @@
+{
+  "benchmark_name": "Hata (1993) Complexified Beukers Integral",
+  "certified_upper_bound": "8.01604539062965065",
+  "created_at": "2026-11-29T00:47:39.961093+00:00",
+  "deliverable_id": "T3.1",
+  "exact_forms_verified_up_to_n": 200,
+  "mu_upper_bound": "8.01604539062965065",
+  "name": "Hata (1993) Complexified Beukers Integral",
+  "notes": "Reproduced Acta Arith. 63(4) (1993) Theorem 1.1 from integrand parameters alone; verified 3-term guard rejects unpaired Gamma_{1,1+i} while paired combination cancels ln 2.",
+  "padic_denominator_check_passed": true,
+  "parameters": {
+    "a1": [
+      1,
+      0
+    ],
+    "a2": [
+      2,
+      0
+    ],
+    "a3": [
+      1,
+      1
+    ],
+    "pole_order": 3
+  },
+  "precision_dps": 120,
+  "published_reference_bound": "8.0161",
+  "recurrence_root_exponent_interval": [
+    "3.42519268869078948873871",
+    "3.42519268869078948873871"
+  ],
+  "report_id": "t3_1_hata_1993",
+  "reproduced_within_tolerance": true,
+  "saddle_point_exponent_interval": [
+    "3.42519268869078948873871",
+    "3.42519268869078948873871"
+  ],
+  "schema_version": "3.0",
+  "target_constant": "pi",
+  "three_term_degeneracy_rejected": true
+}

@@ -1,0 +1,75 @@
+{
+  "adversarial_stress_metrics": {
+    "corollary8_branches_checked": 76,
+    "free_extension_subspaces_verified": 300,
+    "reducible_rational_subspaces_checked_r_9_4": 4476,
+    "roundtrip_script_passed": true,
+    "roundtrip_script_sha256_matched": true,
+    "singular_2d_spans_verified": 151,
+    "tested_rank1_2x2_pairs": 1927,
+    "theorem1_adversarial_subspaces_checked": 4796,
+    "theorem1_heights_verified": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "artifact_hashes": {
+    "exponential_field_barrier_full_sha256": "c2d24c29b69e86e15c88f160323abb3baa9f4300896e6826e0d8c8ebbd3c7066",
+    "exponential_field_barrier_sections_0_to_9_sha256": "b09535ca29d8984dc8eda0d93079690f88007835019565ed6f36798a5c1f2ceb",
+    "section_8_embedded_script_sha256": "de085edfbbc768ae08dd5d675bb53e51cb499a9ea0c8401642ad565bcda7b8a9"
+  },
+  "auditor": "redteam-critic-r3",
+  "auditor_model": "gemini-4-carbon-high",
+  "auditor_model_family": "gemini",
+  "author_model_family": "claude",
+  "blindness_attested": true,
+  "blindness_scope": "Read purposes_round3.md Part I T4.1 and curriculum_memory/EXPONENTIAL_FIELD_BARRIER.md lines 1-946 (Sections 0-9) ONLY; Appendix A (lines 948-1042) excluded.",
+  "checked_at": "2026-11-29T00:53:30Z",
+  "checklist": [
+    {
+      "detail": "Extracted Section 8 script (lines 686-915), verified exact SHA-256 match de085edfbbc768ae08dd5d675bb53e51cb499a9ea0c8401642ad565bcda7b8a9, and executed in .venv/bin/python: ALL CHECKS PASSED across 60,524 + 1,500 pi-tower subspaces, 3 x 1,119 rational-tower subspaces, and h=4 symbolic alpha/beta identities.",
+      "item_id": "1_roundtrip_section8_script",
+      "passed": true
+    },
+    {
+      "detail": "Verified Theorem 1(a), Fact 2.3, and Theorem 1(b) Step 1 & Step 2 line-by-line (Q(i)-linear independence of 1, w_1, ell; indices 0..h of alpha(v) and beta(v); 3 <= m_0 <= h => 2 <= m_0 - 1 <= h - 1; boundary span(y_0, y_h) where nabla(e)=0) plus 4,796 adversarial subspaces across h=2..6 with denominators up to 10^12.",
+      "item_id": "2_theorem1_subspace_predimension",
+      "passed": true
+    },
+    {
+      "detail": "Verified Q-subspace closure of Lambda, edge cases n=0, kernel elements in Lambda, and d=0 in Lemmas 1.6 & 1.8, and verified Lemma 1.7 (singular 2x2 subspaces over Q force common right or left kernel) symbolically and across 1,927 rank-1 matrix pairs (151 singular 2D spans).",
+      "item_id": "3_lemmas_1_6_to_1_8_classical_implications",
+      "passed": true
+    },
+    {
+      "detail": "Verified Lemma 2.1 monomial independence over Qbar, divisibility of Omega^*, canonical mapping 1/2 + Z -> -1 in Q/Z ~= mu giving surjective c_0 with ker c_0 = 2Z, and Lemma 2.2(i)-(iii) including N = 2^k and m-torsion preservation in E_0(q_0 y_0) = 1.",
+      "item_id": "4_lemmas_2_1_2_2_divisible_homomorphisms",
+      "passed": true
+    },
+    {
+      "detail": "Verified Lemma 3.1(e),(l) direct sums and kernel preservation for both p > 0 and p < 0 (using mu <= E(D)), Lemma 3.2 relative transcendence degree step for x = d + q*z (q in Q^*), and Proposition 3.3 countable omega*omega free ELA-closure; corroborated on 300 subspaces of a 2-step (e)+(l) extension.",
+      "item_id": "5_section3_free_ela_closure",
+      "passed": true
+    },
+    {
+      "detail": "Verified Theorem 3 direction td(S/L_0) >= td(S/Omega) from L_0 <= Omega, Theorem 5 induction, Corollary 8 for both varpi = +pi_K (c even) and varpi = -pi_K (c odd, 76 configurations), Theorem 6 irrationality of beta = c_r(r) across all root-of-unity choices including reducible r=9/4 (4,476 subspace checks over Q(i, sqrt(6))), and all 3 Section 6 true negatives.",
+      "item_id": "6_theorems_2_3_5_6_corollaries_and_true_negatives",
+      "passed": true
+    },
+    {
+      "detail": "Confirmed exact alignment with purposes_round3.md Part I T4.1: affirmative ELA-field barrier for (LW)+(Baker)+(AIL)+(4E)+(6E) with standard cyclic kernel 2*pi_K*i*Z and branch tet4(pi_K)=N in Z, honest O5 tag 'routine' (External / human gate: no), and explicit Section 7 scope caveats for order-theoretic and complex-analytic methods.",
+      "item_id": "7_part1_t4_1_statement_claim_alignment",
+      "passed": true
+    }
+  ],
+  "deliverable_id": "T4.1",
+  "expected_o5_novelty_tag": "routine",
+  "external_human_gate": false,
+  "protocol": "Protocol 2 (Blind Falsification Review)",
+  "schema_version": "3.0",
+  "target_path": "curriculum_memory/EXPONENTIAL_FIELD_BARRIER.md",
+  "verdict": "NO FLAW"
+}

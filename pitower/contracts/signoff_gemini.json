@@ -1,0 +1,16 @@
+{
+  "model_family": "gemini",
+  "model_id": "gemini-4-carbon-high",
+  "audited_commit_sha": "6febe4cbaa8a7dc11e5191f2f028aeb3bd6d21bb",
+  "frozen_manifest_sha256": "fb0bf52380f03d751d8021b4b22485213b9d290d6586d22b9b6bc251d29eb7a9",
+  "verdict": "NO FLAW",
+  "checked_at": "2026-11-28T19:06:00-07:00",
+  "artifact_checklist": [
+    "Gates 1-2 passed: 115 pytest tests (including O4 blind_audit cross-check PASS) + 23-decoy redteam_filter.self_test",
+    "Gate 3 passed: lake build (6466 jobs) across all 21 Verified modules and ComparatorChallenge",
+    "Gate 4 passed: zero forbidden tokens across PiTower/Verified/",
+    "Gate 5 passed: C++ kernel replay (Lean.Kernel.Environment.replay) across all declarations, 12 proved targets & 24 O3 witnesses verified in replayedEnv",
+    "Gate 6 passed: freeze/pitower-round-3 and freeze/pitower-round-3-staged-T4_2 prefix chain, SHA-256 hashes, comparator.json, ROUND3_DISCOVERY_REPORT.md, and purposes_round4.md verified",
+    "GelfondSchneider.lean verified 100% byte-identical to main"
+  ]
+}

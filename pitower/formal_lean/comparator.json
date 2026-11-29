@@ -1,0 +1,27 @@
+{
+  "challenge_module": "PiTower.ComparatorChallenge",
+  "solution_module": "PiTower",
+  "theorem_names": [
+    "PiTower.tet2_pi_not_int",
+    "PiTower.tet3_pi_not_int",
+    "PiTower.gelfond_schneider_real",
+    "PiTower.FrozenRound3.frozen_T1_1a",
+    "PiTower.FrozenRound3.frozen_T1_1b",
+    "PiTower.FrozenRound3.frozen_T1_1c",
+    "PiTower.FrozenRound3.frozen_T1_2",
+    "PiTower.FrozenRound3.frozen_T1_3",
+    "PiTower.FrozenRound3.frozen_T1_4a",
+    "PiTower.FrozenRound3.frozen_T1_4b",
+    "PiTower.FrozenRound3.frozen_T2_1a_i",
+    "PiTower.FrozenRound3.frozen_T2_1a_ii",
+    "PiTower.FrozenRound3.frozen_T2_1a_iii",
+    "PiTower.FrozenRound3.frozen_T2_2",
+    "PiTower.FrozenRound3.frozen_T4_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
