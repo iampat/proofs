@@ -105,7 +105,10 @@
     "PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two",
     "PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two",
     "PiTower.RukhadzeHataLogTwoMeasure.o3_log_three_scheme_diverges",
-    "PiTower.RamanujanDarbouxUniqueness.ode_at_one_forces_zero"
+    "PiTower.RamanujanDarbouxUniqueness.ode_at_one_forces_zero",
+    "PiTower.FiveExpReductionAndObstruction.transcendental_exp_of_dependent",
+    "PiTower.FiveExpReductionAndObstruction.fiveExp_dependent_case",
+    "PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction"
   ],
   "definition_names": [],
   "permitted_axioms": [

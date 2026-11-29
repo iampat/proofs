@@ -3,7 +3,7 @@
 **Date:** 2026-11-29  
 **Branch:** `pitower/round-5` ([PR #6](https://github.com/iampat/proofs/pull/6))  
 **Freeze Tag:** `freeze/pitower-round-5` (`FrozenRound5.lean` SHA-256: `947a8e0e6451e95d18c71cc2825891b86cd95676f2a69553b980e81926341573`)  
-**Round 5 Progress & Tier Attainment:** **Bronze + Silver + Gold + 6 / 7 Pre-Registered Wave-11 Open Extensions** (`13 / 18` Frozen O1 Round 5 Targets Proved + `5 / 5` O3 Witnesses Proved; **89+ Total `PiTower/Verified/*.lean` Modules** (`+47` new kernel-verified modules in Round 5, more than doubling Round 4's `42`), **8,287+ C++ Kernel-Replayed Declarations**, **104+ `lake comparator` Challenge Theorems**, **493+ Automated `pytest` Checks**; Primary Breakthrough Target `R5_4d` `${}^4\pi \notin \mathbb{Z}$` remains **open** — Outcome on Round 5 Completion: **`ADVANCE` to Round 6**).
+**Round 5 Progress & Tier Attainment:** **Bronze + Silver + Gold + 6 / 7 Pre-Registered Wave-11 Open Extensions** (`13 / 18` Frozen O1 Round 5 Targets Proved + `5 / 5` O3 Witnesses Proved; **90+ Total `PiTower/Verified/*.lean` Modules** (`+48` new kernel-verified modules in Round 5, more than doubling Round 4's `42`), **8,363+ C++ Kernel-Replayed Declarations**, **107+ `lake comparator` Challenge Theorems**, **493+ Automated `pytest` Checks**; Primary Breakthrough Target `R5_4d` `${}^4\pi \notin \mathbb{Z}$` remains **open** — Outcome on Round 5 Completion: **`ADVANCE` to Round 6**).
 
 ---
 

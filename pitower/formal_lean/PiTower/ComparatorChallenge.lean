@@ -530,3 +530,22 @@ theorem ode_at_one_forces_zero :
       β = 0 ∧ ∃ r ≤ g.natDegree, α = (r : ℚ) := sorry
 
 end PiTower.RamanujanDarbouxUniqueness
+
+namespace PiTower.FiveExpReductionAndObstruction
+
+theorem transcendental_exp_of_dependent {Y₁ Y₂ γ : ℂ}
+    (hY : LinearIndependent ℚ ![Y₁, Y₂]) (hγ : IsAlgebraic ℚ γ) (hγ0 : γ ≠ 0)
+    (hdep : ¬ LinearIndependent ℚ ![Y₁, Y₂, γ]) :
+    Transcendental ℚ (Complex.exp Y₁) ∨ Transcendental ℚ (Complex.exp Y₂) := sorry
+
+theorem fiveExp_dependent_case {x₁ x₂ y₁ y₂ γ : ℂ}
+    (hx : LinearIndependent ℚ ![x₁, x₂]) (hy : LinearIndependent ℚ ![y₁, y₂])
+    (hγ : IsAlgebraic ℚ γ) (hγ0 : γ ≠ 0)
+    (hdep : ¬ LinearIndependent ℚ ![y₁, y₂, γ / x₁]) :
+    Transcendental ℚ (Complex.exp (x₁ * y₁)) ∨ Transcendental ℚ (Complex.exp (x₁ * y₂)) := sorry
+
+theorem o3_fiveExp_torsion_obstruction :
+    (∀ k : ℤ, Complex.exp (Complex.I * ((Real.pi : ℂ) * k)) ^ 2 = 1) ∧
+      Complex.exp (Complex.I * (Real.pi : ℂ)) ≠ 1 := sorry
+
+end PiTower.FiveExpReductionAndObstruction

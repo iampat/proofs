@@ -476,7 +476,12 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit,
    `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
    `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
-   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.FiveExpReductionAndObstruction.fiveExp_dependent_case,
+   `PiTower.FiveExpReductionAndObstruction.finrank_ker_fiveExpCharForm_le_one,
+   `PiTower.FiveExpReductionAndObstruction.o3_charKernel_can_be_nonzero,
+   `PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction,
+   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -539,6 +544,8 @@ private def c4BannedConstPrefixes : List Name :=
    `PiTower.CoupledComplexTowerRank4.Schanuel4Prop,
    `PiTower.RealSuperRootBarrier.RealSchanuel,
    `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement,
+   `PiTower.FrozenRound5.T_R5_five_exponentials,
+   `PiTower.FiveExpReductionAndObstruction.NormalizedFiveExpProp,
    `PiTower.FourExponentialsConjecture,
    `PiTower.ObstructionTheory.FourExponentialsConjecture,
    `PiTower.NesterenkoTheoremProp,
@@ -654,7 +661,12 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
    `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
    `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
-   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant,
+   `PiTower.FiveExpReductionAndObstruction.fiveExp_dependent_case,
+   `PiTower.FiveExpReductionAndObstruction.finrank_ker_fiveExpCharForm_le_one,
+   `PiTower.FiveExpReductionAndObstruction.o3_charKernel_can_be_nonzero,
+   `PiTower.FiveExpReductionAndObstruction.o3_fiveExp_torsion_obstruction,
+   `PiTower.FiveExpReductionAndObstruction.le_degree_of_iteratedDeriv_charPow_eq_zero]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

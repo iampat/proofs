@@ -87,3 +87,4 @@ import PiTower.Verified.FrozenRound4Check
 import PiTower.Verified.FrozenRound5
 import PiTower.Verified.O3WitnessesRound5
 import PiTower.Verified.FrozenRound5Check
+import PiTower.Verified.FiveExpReductionAndObstruction

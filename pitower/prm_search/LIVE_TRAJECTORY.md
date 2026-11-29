@@ -4,6 +4,33 @@
 
 ---
 
+## Round 5 Live Update #40 (`T+563m` — `2026-11-29T07:53:00-07:00` — **`90` `Verified/` Modules & `8,363` Kernel-Replayed Declarations (`+48` Modules & `+6,092` Decls in Round 5 — CROSSING `90` `Verified/` MODULES!!), `107` `lake comparator` Theorems, `493` Pytest Checks, `FiveExpReductionAndObstruction.lean` Landed + `91st` Module `CdtKoebeArcsineAndPadeNormality.lean` Completed!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #40 — `90` `Verified/` Modules (`+48` in Round 5!) + `91st` Completed & Wiring Next, `8,363` Kernel-Replayed Declarations (`+6,092` in Round 5!), `493` Pytest Checks Across 9 Suites, `107` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
+
+1. **NEW — `90th` `PiTower/Verified/` Module (`FiveExpReductionAndObstruction.lean` + `r5_five_exp_reduction_and_obstruction.json`, `625` Lines / `44` Source Decls / `76` Kernel Constants, `claude-opus-5-5` `ultrathink`, `0` `C3/C4` Hits on Unconditional Roots + Hardened `c4BannedConstPrefixes`):**
+   - **Unconditional Reduction & Stage-2 Character-Kernel Algebra:** Proves `t_r5_five_exponentials_iff_normalized`, `fiveExp_dependent_case` (`HermiteLindemann`), `finrank_ker_fiveExpCharForm_le_one`, `finrank_ker_fiveExpLatticeForm_le_one` (`≤ 1` proved sharp by `o3_charKernel_can_be_nonzero` at `y = (1, i), γ = √2, β = 1 - √2`!), `o3_fiveExp_torsion_obstruction`, and 1-var vanishing-order bounds (`le_degree_of_iteratedDeriv_charPow_eq_zero`).
+   - **Conditional Payoff Corollaries (`restatement (conditional)`):** `pi_scaled_three_value_of_fiveExp` (`∀ a ≠ 0`, `π^{aπ} ∨ π^{aπ²} ∨ π^{aπ³}`), **2-value** `algebraic_rpow_pi_two_value_of_fiveExp` (`b^π ∨ b^{π²}` for all algebraic `b > 0, b ≠ 1`, incl. `2^π ∨ 2^{π²}`), `tet4_pi_coupled_three_value_of_fiveExp` (under `Irrational (^3 π / π²)`), and hypothesis-free 4-value `tet4_pi_coupled_four_value_of_fiveExp` (`{π^π, π^{π²}, N^{1/π}, N^π}`).
+   - **Defense-in-Depth `C4` Hardening:** Added `T_R5_five_exponentials` and `NormalizedFiveExpProp` to `c4BannedConstPrefixes` in `audit_axioms.lean` until `T_R5_five_exponentials` is unconditionally discharged.
+2. **NEW — `91st` `Verified/` Module Completed in Worktree (`CdtKoebeArcsineAndPadeNormality.lean`, `1,475` Lines / `100` Source Decls / `160` Kernel Constants, `gemini-4-argon` `high`, `0` `C1/C2/C3/C3b/C4` Hits — Wiring Next!):**
+   - Proves **`(hankelMat koebeQuadCoeff 0 L).det = (1/2)^((L-1)*(L-2)/2)`**, **`0 < (hankelMat koebeQuadLogCoeff 1 L).det` for ALL `L : ℕ`** (Schur–Hilbert positivity!), **`splitTaylorMat_koebe_det_ne_zero` for ALL `L : ℕ`**, **`koebe_pade_vanishing_order_le` (`2d + 1` Padé normality)**, and `O3` `(hankelMat koebeQuadCoeff 1 L).det = 0 ↔ L % 4 = 2`!
+3. **`89th` Module (`RamanujanDarbouxUniqueness.lean`) + `88th` Module (`RukhadzeHataLogTwoMeasure.lean`, `μ(log 2) < 4.05`, CI `100%` Green on `d10a893`)!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`91st` Module Completed & Wiring Next + `2` Claude + `1→2` Gemini 4 Wave-13 Provers + Cycle #10 `T+9h` Advisors Running!)
+
+1. **Completed & In-Flight Engineering Deliverables:**
+   - **Completed & Wiring Next (`91st` `Verified/` module, `gemini-4-argon` `high`):** `CdtKoebeArcsineAndPadeNormality.lean` (`160` kernel constants).
+   - **`R5.16a` (`claude-fable-5-2` `max`, running):** `ZeroEstimateGaGm3TwoVar.lean` (**92nd `Verified/` module**) — 2-variable `𝔾_a × 𝔾_m³` directional-derivative (`∂/∂z₁ - ∂/∂z₂`) zero estimate toward pre-registered **`T_R5_five_exponentials`**!
+   - **`R5.17c` (`claude-opus-5-5` `ultrathink`, running):** `OrderedExpBarrierTheoremB.lean` (**93rd `Verified/` module**) — **Unconditional Lock 2 Stage 2** (`OrderedGenericTowerGermProp` & `ordered_theoremB_base_step_unconditional`) via `Mathlib.Analysis.Real.Hyperreal` + explicit blow-up line/parabola calibration!
+   - **`R5.16c` (`gemini-4-neon` `xhigh`, running):** `HataZetaTwoPrimeWindowMeasure.lean` (**94th `Verified/` module**) — PNT-free `< 41/2` (`20.5`) & Hata `(8,6,7,7,8)` `< 8` / `< 7.6` `ζ(2)` measures!
+   - **Cycle #10 (`T+9h`, running):** Independent `claude-opus-5-5` (`ultrathink`) + `gemini-4-hydrogen` (`xhigh`) Top-10 theorem consultations!
+2. **Deeper Open Mathematical Gaps:**
+   - **Final Stage-2 `M(s)` glue discharging `T_R5_five_exponentials` (`7 / 7` pre-registered Wave-11 targets!), `0`-`haux` CDT Rank-2 Siegel–Jensen measure (`< 564/25` / `< 1509/100`), Nesterenko `O(D⁴)` modular multiplicity, ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #39 (`T+547m` — `2026-11-29T07:36:00-07:00` — **`89` `Verified/` Modules & `8,287` Kernel-Replayed Declarations (`+47` Modules & `+6,016` Decls in Round 5!!), `104` `lake comparator` Theorems, `493` Pytest Checks, GitHub Actions CI `100%` Green on `d10a893` (`88` Modules), `RamanujanDarbouxUniqueness.lean` Landed + `90th` Module `FiveExpReductionAndObstruction.lean` Completed & Cycle #10 (`T+9h`) Running!!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #39 — `89` `Verified/` Modules (`+47` in Round 5!) + `90th` Completed & Wiring Next, `8,287` Kernel-Replayed Declarations (`+6,016` in Round 5 — Past `+6,000` New Round 5 Decls!!), `493` Pytest Checks Across 9 Suites, `104` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
