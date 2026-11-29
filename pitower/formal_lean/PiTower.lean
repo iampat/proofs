@@ -58,5 +58,6 @@ import PiTower.Verified.RiemannZetaThreeAndDstepMeasure
 import PiTower.Verified.IteratedExpGrowthWall
 import PiTower.Verified.ZudilinNonInjectiveAndLogThree
 import PiTower.Verified.TijdemanZeroEstimate
+import PiTower.Verified.FiveExponentialsTheorem
 import PiTower.Verified.WeakPntClassicalMeasures
 import PiTower.Verified.FrozenRound4Check
