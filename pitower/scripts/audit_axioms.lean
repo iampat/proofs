@@ -230,7 +230,8 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
    `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
    `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
-   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi]
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -262,7 +263,8 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
    `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
    `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
-   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi]
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.WeakPntSzzbAndPrimeWindow.szzb_weakPnt_not_liouvilleWith_86_div_10_pi]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -276,7 +278,8 @@ private def c3BannedModPrefixes : List Name :=
   [`Mathlib.NumberTheory.LSeries.WeakPNT,
    `Mathlib.NumberTheory.LSeries.WienerIkehara,
    `Mathlib.NumberTheory.LSeries.PrimesInAP,
-   `PiTower.Verified.WeakPntClassicalMeasures]
+   `PiTower.Verified.WeakPntClassicalMeasures,
+   `PiTower.Verified.WeakPntSzzbAndPrimeWindow]
 
 /-- Rule C3 (`PntFree`): bans any constant defined in `Mathlib.NumberTheory.LSeries.WeakPNT`,
     `Mathlib.NumberTheory.LSeries.WienerIkehara`, or `Mathlib.NumberTheory.LSeries.PrimesInAP`. -/
@@ -312,7 +315,10 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.MatsuokaFourierFreeBasel.irrational_pi_mul_sqrt_pos_rat,
    `PiTower.SzzbPiMeasurePntFree.szzb_irrational_pi,
    `PiTower.SzzbPiMeasurePntFree.szzb_straight_not_liouvilleWith_22_pi,
-   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi]
+   `PiTower.SzzbPiMeasurePntFree.szzb_not_liouvilleWith_11_pi,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_irrational_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_not_liouvilleWith_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.tendsto_arPntFreeExponent_atTop]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -342,7 +348,9 @@ private def isBannedHermiteLindemannLog (env : Environment) (declName : Name) : 
 
 private def logMandatoryRoots : List Name :=
   [`PiTower.EffectivePiAndLogTwoMeasures.beukers_irrational_log_two,
-   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two]
+   `PiTower.EffectivePiAndLogTwoMeasures.not_liouvilleWith_53_div_10_log_two,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_irrational_log_succ_div,
+   `PiTower.UniformAlladiRobinsonRatLogs.alladi_robinson_not_liouvilleWith_log_succ_div]
 
 private def logStagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
