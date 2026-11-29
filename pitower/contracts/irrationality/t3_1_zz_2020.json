@@ -1,9 +1,11 @@
 {
   "benchmark_name": "Zeilberger-Zudilin (2020) Contour Integral",
   "certified_upper_bound": "7.10320533413700173",
-  "created_at": "2026-11-28T23:20:28.047176+00:00",
+  "created_at": "2026-11-29T00:47:44.175174+00:00",
   "deliverable_id": "T3.1",
   "exact_forms_verified_up_to_n": 200,
+  "mu_upper_bound": "7.10320533413700173",
+  "name": "Zeilberger-Zudilin (2020) Contour Integral",
   "notes": "Reproduced Moscow J. Comb. Number Theory 9(4) (2020) arXiv:1912.06345 from (a0,a1,b)=(2,2,3) alone; verified all 1 <= n <= 200 Proposition 1 linear forms.",
   "padic_denominator_check_passed": true,
   "parameters": {

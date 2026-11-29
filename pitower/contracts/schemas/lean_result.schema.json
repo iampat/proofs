@@ -42,7 +42,7 @@
       "type": "string"
     },
     "rung": {
-      "maximum": 8,
+      "maximum": 12,
       "minimum": 1,
       "title": "Rung",
       "type": "integer"

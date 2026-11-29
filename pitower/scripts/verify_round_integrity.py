@@ -665,12 +665,13 @@ def verify_gate5_proved_ids_and_comparator(
             f"Manifest `proved` Lean IDs {expected_lean_proved} != Gate 5 verified IDs {gate5_ids}"
         )
 
-    if matched_wits is not None:
-        gate5_wits = sorted(json.loads(matched_wits))
-        if gate5_wits != expected_wit_proved:
-            raise IntegrityFailure(
-                f"Manifest `proved` O3 witnesses {expected_wit_proved} != Gate 5 verified witnesses {gate5_wits}"
-            )
+    if matched_wits is None:
+        raise IntegrityFailure("Gate 5 output missing `GATE5_VERIFIED_WITNESSES_JSON=` line")
+    gate5_wits = sorted(json.loads(matched_wits))
+    if gate5_wits != expected_wit_proved:
+        raise IntegrityFailure(
+            f"Manifest `proved` O3 witnesses {expected_wit_proved} != Gate 5 verified witnesses {gate5_wits}"
+        )
 
     validate_comparator_config(expected_lean_proved, git_root=git_root)
 

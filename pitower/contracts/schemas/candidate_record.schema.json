@@ -291,8 +291,22 @@
       "title": "Proof Sketch Steps",
       "type": "array"
     },
+    "round": {
+      "anyOf": [
+        {
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Round"
+    },
     "rung": {
-      "maximum": 8,
+      "maximum": 12,
       "minimum": 1,
       "title": "Rung",
       "type": "integer"

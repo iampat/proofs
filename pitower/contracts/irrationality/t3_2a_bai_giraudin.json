@@ -1,9 +1,11 @@
 {
   "benchmark_name": "Bai (2026) & Giraudin (2026) Salikhov-ZZ-Bai Family Replication",
   "certified_upper_bound": "7.1018628323563508",
-  "created_at": "2026-11-28T23:28:59.036213+00:00",
+  "created_at": "2026-11-29T00:48:01.740419+00:00",
   "deliverable_id": "T3.2a",
   "exact_forms_verified_up_to_n": 200,
+  "mu_upper_bound": "7.1018628323563508",
+  "name": "Bai (2026) & Giraudin (2026) Salikhov-ZZ-Bai Family Replication",
   "notes": "Replicated Bai (arXiv:2609.11276) at (1857, 1857, 2785) via 2784-branch prime-valuation window and dual saddle/modular Poincar\u00e9-Perron certification in mpmath.iv, plus Giraudin (arXiv:2609.37459) scale invariance, Machin/symmetry necessity, and Q-ray local floor at Q=3714.",
   "padic_denominator_check_passed": true,
   "parameters": {

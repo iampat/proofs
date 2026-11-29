@@ -81,6 +81,22 @@ private def isCompilerAuxChildOf (allowedParents : Std.HashSet Name) (declName :
     | .num p _, fuel + 1 => go p fuel
   go declName 16
 
+/-- True when `declName` is a standard Lean elaborator/compiler runtime helper of a safe parent
+    declaration (`<Ind>.ctorIdx._impl` for inductive types or `<fn>._unsafe_rec` for well-founded
+    recursive definitions). Such helpers are excluded from kernel replay and cannot be referenced
+    by any safe definition or theorem in the C++ kernel. -/
+private def isAllowedCompilerNonSafeHelper (env : Environment) (declName : Name) : Bool :=
+  match declName with
+  | .str (.str indName "ctorIdx") "_impl" =>
+    match env.find? indName with
+    | some (.inductInfo _) => true
+    | _ => false
+  | .str fnName "_unsafe_rec" =>
+    match env.find? fnName with
+    | some (.defnInfo pVal) => pVal.safety == .safe
+    | _ => false
+  | _ => false
+
 private def failAudit (msg : String) : IO α :=
   throw (IO.userError s!"[GATE 5 FAIL] {msg}")
 
@@ -157,9 +173,12 @@ def runAudit : IO Unit := do
         badDecls := badDecls.push s!"{declName} (in {mName}) is a forbidden `quot` primitive"
       | .defnInfo dVal =>
         if dVal.safety != .safe then
-          badDecls := badDecls.push s!"{declName} (in {mName}) has non-safe DefinitionSafety"
-      | .thmInfo _ | .inductInfo _ | .ctorInfo _ | .recInfo _ => pure ()
-      toReplay := toReplay.insert declName cInfo
+          if !isAllowedCompilerNonSafeHelper env declName then
+            badDecls := badDecls.push s!"{declName} (in {mName}) has non-safe DefinitionSafety"
+        else
+          toReplay := toReplay.insert declName cInfo
+      | .thmInfo _ | .inductInfo _ | .ctorInfo _ | .recInfo _ =>
+        toReplay := toReplay.insert declName cInfo
 
       if verifiedIdxSet.contains modIdx then
         auditedCount := auditedCount + 1
@@ -179,13 +198,28 @@ def runAudit : IO Unit := do
   -- Full in-process C++ Kernel Replay (`Lean.Kernel.Environment.replay`) onto clean external-only `baseEnv`
   -- Blocks `run_cmd` / `addDeclCore ... (doCheck := false)` and circular self-references in seconds!
   let baseEnv ← Lean.importModules extImports {} 0
-  for (declName, _) in toReplay do
-    if baseEnv.contains declName then
-      failAudit s!"PiTower declaration `{declName}` collides with an external base-environment declaration"
-  try
-    let _ ← Lean.Kernel.Environment.replay toReplay baseEnv.toKernelEnv
-  catch ex =>
-    failAudit s!"C++ Kernel Replay (`Lean.Kernel.Environment.replay`) REJECTED Verified declarations: {ex.toString}"
+  let mut filteredReplay : Std.HashMap Name ConstantInfo := {}
+  for (declName, cInfo) in toReplay do
+    if let some baseInfo := baseEnv.find? declName then
+      match cInfo, baseInfo with
+      | .thmInfo cThm, .thmInfo bThm =>
+        if cThm.levelParams == bThm.levelParams then
+          match Kernel.isDefEq baseEnv {} cThm.type bThm.type with
+          | .ok true => pure () -- benign realized Mathlib equation lemma already verified in `baseEnv`
+          | _ => failAudit s!"PiTower theorem `{declName}` collides with external declaration of different type"
+        else
+          failAudit s!"PiTower theorem `{declName}` collides with external declaration of different universe parameters"
+      | _, _ =>
+        failAudit s!"PiTower declaration `{declName}` collides with an external base-environment declaration"
+    else
+      filteredReplay := filteredReplay.insert declName cInfo
+
+  let replayedKernelEnv ←
+    try
+      Lean.Kernel.Environment.replay filteredReplay baseEnv.toKernelEnv
+    catch ex =>
+      failAudit s!"C++ Kernel Replay (`Lean.Kernel.Environment.replay`) REJECTED Verified declarations: {ex.toString}"
+  let replayedEnv := Environment.ofKernelEnv replayedKernelEnv
 
   -- Canonical O1 & O3 manifest check when `../contracts/frozen_round3.json` exists
   let manifestPath : System.FilePath := "../contracts/frozen_round3.json"
@@ -230,11 +264,11 @@ def runAudit : IO Unit := do
         let tFullName := (`PiTower.FrozenRound3).str s!"T_{tid}"
         if env.const2ModIdx[tFullName]? != some frozenModIdx then
           failAudit s!"Lean target {tid} (status={status}) missing exact `def {tFullName} : Prop` in FrozenRound3.lean"
-        let some tInfo := env.find? tFullName
-          | failAudit s!"Declaration {tFullName} missing from environment"
+        let some tInfo := replayedEnv.find? tFullName
+          | failAudit s!"Declaration {tFullName} missing from C++-replayed kernel environment"
         match tInfo with
         | .defnInfo dVal =>
-          match Kernel.isDefEq env {} dVal.type (.sort .zero) with
+          match Kernel.isDefEq replayedEnv {} dVal.type (.sort .zero) with
           | .ok true => pure ()
           | _ => failAudit s!"{tFullName} in FrozenRound3.lean does not have type `Prop`"
         | _ => failAudit s!"{tFullName} in FrozenRound3.lean must be a `def`"
@@ -244,12 +278,12 @@ def runAudit : IO Unit := do
           allowedCheckDecls := allowedCheckDecls.insert fFullName
           if env.const2ModIdx[fFullName]? != some checkModIdx then
             failAudit s!"Proved Lean target {tid} missing exact `theorem {fFullName}` in FrozenRound3Check.lean"
-          let some fInfo := env.find? fFullName
-            | failAudit s!"Declaration {fFullName} missing from environment"
+          let some fInfo := replayedEnv.find? fFullName
+            | failAudit s!"Declaration {fFullName} missing from C++-replayed kernel environment"
           match fInfo with
           | .thmInfo thmVal =>
             let expectedType := mkConst tFullName []
-            match Kernel.isDefEq env {} thmVal.type expectedType with
+            match Kernel.isDefEq replayedEnv {} thmVal.type expectedType with
             | .ok true =>
               verifiedProvedIds := verifiedProvedIds.push tid
             | .ok false =>
@@ -277,11 +311,11 @@ def runAudit : IO Unit := do
         let wDefName := (`PiTower.FrozenRound3).str wname
         if env.const2ModIdx[wDefName]? != some frozenModIdx then
           failAudit s!"O3 witness `{wname}` missing exact `def {wDefName} : Prop` in FrozenRound3.lean"
-        let some wDefInfo := env.find? wDefName
-          | failAudit s!"{wDefName} missing from environment"
+        let some wDefInfo := replayedEnv.find? wDefName
+          | failAudit s!"{wDefName} missing from C++-replayed kernel environment"
         match wDefInfo with
         | .defnInfo dVal =>
-          match Kernel.isDefEq env {} dVal.type (.sort .zero) with
+          match Kernel.isDefEq replayedEnv {} dVal.type (.sort .zero) with
           | .ok true => pure ()
           | _ => failAudit s!"{wDefName} does not have type `Prop`"
         | _ => failAudit s!"{wDefName} in FrozenRound3.lean must be a `def`"
@@ -292,11 +326,11 @@ def runAudit : IO Unit := do
           let wThmName := (`PiTower.O3Witnesses).str s!"o3_{wname}"
           if env.const2ModIdx[wThmName]? != some o3ModIdx then
             failAudit s!"Proved O3 witness `{wname}` missing exact `theorem {wThmName}` in O3Witnesses.lean"
-          let some wThmInfo := env.find? wThmName
-            | failAudit s!"{wThmName} missing from environment"
+          let some wThmInfo := replayedEnv.find? wThmName
+            | failAudit s!"{wThmName} missing from C++-replayed kernel environment"
           match wThmInfo with
           | .thmInfo thmVal =>
-            match Kernel.isDefEq env {} thmVal.type (mkConst wDefName []) with
+            match Kernel.isDefEq replayedEnv {} thmVal.type (mkConst wDefName []) with
             | .ok true => verifiedProvedWitnesses := verifiedProvedWitnesses.push wname
             | _ => failAudit s!"{wThmName} type is not kernel-defeq to {wDefName}"
           | _ => failAudit s!"{wThmName} in O3Witnesses.lean must be a `theorem`"
