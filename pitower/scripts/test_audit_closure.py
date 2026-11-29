@@ -222,6 +222,8 @@ def test_rule_c4_unconditional_type_free_of_conjectures_configuration(audit_lean
         "PiTower.FourExponentialsConjecture",
         "PiTower.CoupledComplexTowerRank4.Schanuel4Prop",
         "PiTower.RealSuperRootBarrier.RealSchanuel",
+        "PiTower.MoonshotFourExpAndTowerReductions.StrongFourExponentialsFullProp",
+        "PiTower.MoonshotFourExpAndTowerReductions.RealSchanuelProp",
         "PiTower.NesterenkoTheoremProp",
     ):
         assert req_conjecture in c4_consts, f"C4 missing banned conjecture `{req_conjecture}`"

@@ -542,7 +542,16 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.GaGm3TorusAndSubgroupZeroEstimate.dW_dvd_iff,
    `PiTower.GaGm3TorusAndSubgroupZeroEstimate.isRelPrime_dW_of_irreducible,
    `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torus_poly_mem_of_dW_stable,
-   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness]
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness,
+   `PiTower.MoonshotFourExpAndTowerReductions.strongFourExpFull_of_ail,
+   `PiTower.MoonshotFourExpAndTowerReductions.lock1_strongFourExp_insufficient_for_tet2_pi,
+   `PiTower.MoonshotFourExpAndTowerReductions.lock1_strongFourExp_insufficient_for_tet4_pi_cyclic_kernel,
+   `PiTower.MoonshotFourExpAndTowerReductions.lock1_strongFourExp_insufficient_for_tet4_22_div_7,
+   `PiTower.MoonshotFourExpAndTowerReductions.transcendental_two_rpow_sqrt_two,
+   `PiTower.MoonshotFourExpAndTowerReductions.linearIndependent_log_primes,
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_twoTowerSqrt2Exponents,
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_ratTowerExponents,
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_piPowPiExponents]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -607,6 +616,11 @@ private def c4BannedConstPrefixes : List Name :=
    `PiTower.ConditionalReductions.TowerSchanuelUpTo4,
    `PiTower.CoupledComplexTowerRank4.Schanuel4Prop,
    `PiTower.RealSuperRootBarrier.RealSchanuel,
+   `PiTower.MoonshotFourExpAndTowerReductions.StrongFourExponentialsFullProp,
+   `PiTower.MoonshotFourExpAndTowerReductions.StrongFourExponentialsProp,
+   `PiTower.MoonshotFourExpAndTowerReductions.RealSchanuelAt,
+   `PiTower.MoonshotFourExpAndTowerReductions.RealSchanuelProp,
+   `PiTower.MoonshotFourExpAndTowerReductions.ComplexSchanuelProp,
    `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement,
    `PiTower.FrozenRound5.T_R5_five_exponentials,
    `PiTower.FiveExpReductionAndObstruction.NormalizedFiveExpProp,
@@ -767,7 +781,16 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.GaGm3TorusAndSubgroupZeroEstimate.dW_dvd_iff,
    `PiTower.GaGm3TorusAndSubgroupZeroEstimate.isRelPrime_dW_of_irreducible,
    `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torus_poly_mem_of_dW_stable,
-   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness]
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness,
+   `PiTower.MoonshotFourExpAndTowerReductions.strongFourExpFull_of_ail,
+   `PiTower.MoonshotFourExpAndTowerReductions.lock1_strongFourExp_insufficient_for_tet2_pi,
+   `PiTower.MoonshotFourExpAndTowerReductions.lock1_strongFourExp_insufficient_for_tet4_pi_cyclic_kernel,
+   `PiTower.MoonshotFourExpAndTowerReductions.lock1_strongFourExp_insufficient_for_tet4_22_div_7,
+   `PiTower.MoonshotFourExpAndTowerReductions.transcendental_two_rpow_sqrt_two,
+   `PiTower.MoonshotFourExpAndTowerReductions.linearIndependent_log_primes,
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_twoTowerSqrt2Exponents,
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_ratTowerExponents,
+   `PiTower.MoonshotFourExpAndTowerReductions.linIndep_piPowPiExponents]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

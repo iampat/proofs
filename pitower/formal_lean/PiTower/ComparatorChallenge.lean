@@ -635,3 +635,16 @@ theorem latticePoint_injective {τ : ℂ} (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ))
     (h : (k₁ : ℂ) + (k₂ : ℂ) * τ = (k₁' : ℂ) + (k₂' : ℂ) * τ) : k₁ = k₁' ∧ k₂ = k₂' := sorry
 
 end PiTower.GaGm3TorusAndSubgroupZeroEstimate
+
+namespace PiTower.MoonshotFourExpAndTowerReductions
+
+theorem transcendental_two_rpow_sqrt_two :
+    Transcendental ℚ ((2 : ℝ) ^ Real.sqrt 2) := sorry
+
+theorem transcendental_two_rpow_sqrt_two_C :
+    Transcendental ℚ (((2 : ℝ) ^ Real.sqrt 2 : ℝ) : ℂ) := sorry
+
+theorem qbar_linIndep_one_pair_of_transcendental {z : ℂ} (hz : Transcendental ℚ z) :
+    LinearIndependent ↥(algebraicClosure ℚ ℂ) ![(1 : ℂ), z] := sorry
+
+end PiTower.MoonshotFourExpAndTowerReductions

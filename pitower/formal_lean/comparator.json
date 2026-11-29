@@ -123,7 +123,10 @@
     "PiTower.OrderedExpBarrierTheoremB.tendsto_exp_neg_mul_eval",
     "PiTower.RamanujanHomogeneousInvariantPrimes.exists_C_leadingCoeff_pow_mul_eq_add",
     "PiTower.GaGm3TorusAndSubgroupZeroEstimate.freq_injective",
-    "PiTower.GaGm3TorusAndSubgroupZeroEstimate.latticePoint_injective"
+    "PiTower.GaGm3TorusAndSubgroupZeroEstimate.latticePoint_injective",
+    "PiTower.MoonshotFourExpAndTowerReductions.transcendental_two_rpow_sqrt_two",
+    "PiTower.MoonshotFourExpAndTowerReductions.transcendental_two_rpow_sqrt_two_C",
+    "PiTower.MoonshotFourExpAndTowerReductions.qbar_linIndep_one_pair_of_transcendental"
   ],
   "definition_names": [],
   "permitted_axioms": [
