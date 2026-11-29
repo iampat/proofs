@@ -318,7 +318,10 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
    `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
    `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
-   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -391,7 +394,10 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
    `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
    `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
-   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -523,7 +529,20 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.ZeroEstimateGaGm3TwoVar.iteratedDeriv_eval_curve_gridPoint,
    `PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp,
    `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus,
-   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two]
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
+   `PiTower.OrderedExpBarrierTheoremB.orderedGenericTowerGerm_nonempty,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_superroot,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_theoremB_base_step_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.o3_ordered_germ_requires_tet4_eq_N,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.pureTorus_eq_zero_onScale,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.dW_dvd_iff,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.isRelPrime_dW_of_irreducible,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torus_poly_mem_of_dW_stable,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -735,7 +754,20 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus,
    `PiTower.RukhadzeZudilinLogTwoSharpMeasure.rz_pntFree_not_liouvilleWith_52_div_7_log_two,
    `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_39_div_10_log_two,
-   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two]
+   `PiTower.RukhadzeZudilinLogTwoSharpMeasure.not_liouvilleWith_74_div_19_log_two,
+   `PiTower.OrderedExpBarrierTheoremB.orderedGenericTowerGerm_nonempty,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_generic_tower_germ_superroot,
+   `PiTower.OrderedExpBarrierTheoremB.ordered_theoremB_base_step_unconditional,
+   `PiTower.OrderedExpBarrierTheoremB.o3_ordered_germ_requires_tet4_eq_N,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.exists_mem_QR_of_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.delta_mem_of_homogeneous_invariant_prime,
+   `PiTower.RamanujanHomogeneousInvariantPrimes.o3_infinite_nonhomogeneous_invariant_primes,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.pureTorus_eq_zero_onScale,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.dW_dvd_iff,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.isRelPrime_dW_of_irreducible,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torus_poly_mem_of_dW_stable,
+   `PiTower.GaGm3TorusAndSubgroupZeroEstimate.exists_torsion_witness]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

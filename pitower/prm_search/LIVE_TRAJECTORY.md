@@ -4,7 +4,31 @@
 
 ---
 
-## Round 5 Live Update #43 (`T+613m` — `2026-11-29T08:44:00-07:00` — **`94` `Verified/` Modules & `9,425` Kernel-Replayed Declarations (`+52` Modules & `+7,154` Decls in Round 5!!), `118` `lake comparator` Theorems, `493` Pytest Checks, `RukhadzeZudilinLogTwoSharpMeasure.lean` (`μ(log 2) < 39/10` & `< 74/19 ≈ 3.8947`) Landed & `2` Claude + `2` Gemini 4 Wave-14 Provers Running!!**)
+## Round 5 Final Update #44 (`2026-11-29T10:35:00-07:00` — **`97` `Verified/` Modules & `9,862` Kernel-Replayed Declarations (`+55` Modules & `+7,591` Decls in Round 5!!), `122` `lake comparator` Theorems, `493` Pytest Checks — All Completed Modules Wired, Classical Side-Tracks PARKED (`ROUND5_PARK_MEMO.md`), Closing [PR #6](https://github.com/iampat/proofs/pull/6) in `--mode final` & Pivoting 100% to Moonshot Search Outside Lock 1!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (Round 5 Final Baseline — `97` `Verified/` Modules (`+55` in Round 5!), `9,862` Kernel-Replayed Declarations (`+7,591` in Round 5!), `493` Pytest Checks Across 9 Suites, `122` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
+
+1. **`95th` `PiTower/Verified/` Module (`OrderedExpBarrierTheoremB.lean`, `1,514` Lines / `90` Source Decls / `125` Kernel Constants, `claude-opus-5-5` `ultrathink`):**
+   - **Unconditional Lock 2 Stage 2 in `Mathlib.Analysis.Real.Hyperreal`:** Discharges `OrderedGenericTowerGermProp` and `ordered_theoremB_base_step_unconditional` at $t_N \in (3, 4)$ (${}^4 t_N = N$) with **zero Schanuel hypothesis**, plus `o3_ordered_germ_requires_tet4_eq_N` and `o3_proportional_jac_instance`.
+2. **`96th` `PiTower/Verified/` Module (`RamanujanHomogeneousInvariantPrimes.lean`, `1,289` Lines / `97` Source Decls / `131` Kernel Constants, `gemini-4-argon` `high`, `0` `C1/C2/C3/C4` Hits):**
+   - **Nesterenko 1996 Lemma 3.2 & Cuspidal First Integral `(u - t)² / t`:** Proves `exists_mem_QR_of_invariant_prime`, `delta_mem_of_homogeneous_invariant_prime` (`Δ ∈ 𝔭`), and the infinite non-homogeneous `cuspOrbitIdeal c` family (`o3_infinite_nonhomogeneous_invariant_primes`).
+3. **`97th` `PiTower/Verified/` Module (`GaGm3TorusAndSubgroupZeroEstimate.lean`, `1,764` Lines / `96` Source Decls / `181` Kernel Constants, `claude-fable-5-2` `max`):**
+   - **Stage 2A of `T_R5_five_exponentials`:** Proves `pureTorus_eq_zero_onScale` (`D₀ = 0` pure-torus estimate defeating `e^{iπ} = -1` 2-torsion), `gaGm3ZeroEstimateAt_of_large_T` (`T ≥ (D₀+1)(D₁+1)`), `dW_dvd_iff`, `isRelPrime_dW_of_irreducible`, `exists_torus_poly_mem_of_dW_stable`, and `exists_torsion_witness`.
+4. **Classical Side-Tracks Formally Parked (`ROUND5_PARK_MEMO.md`) & Round 6 Moonshot Specification (`purposes_round6.md`) Ready for `--mode final` Merge!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (100% Moonshot Pivot Outside Lock 1!)
+
+1. **Closing & Merging [PR #6](https://github.com/iampat/proofs/pull/6) (`--mode final`):** Recording commit-bound verification manifest (`signoff_gemini.json`), marking [PR #6](https://github.com/iampat/proofs/pull/6) ready for review, passing GitHub Actions Linux CI (`Gates 1-2` and `Gates 3-6` including `lake comparator`), and merging into `main`.
+2. **Deeper Open Mathematical Moonshots (100% of Compute Going Forward — Zero Side-Tracks):**
+   - **Moonshot M1:** Complex-analytic derivative/metric/Arakelov/$\bar\partial$ zero-defect rigidity separating $(\mathbb{C}, \exp)$ from countable defect-1 ELA models (`Lock 4` vs. escape on $\pi^\pi \notin \mathbb{Q}$ and ${}^4\pi \notin \mathbb{Z}$).
+   - **Moonshot M2:** Rational-base height-4 arithmetic (`T_R5_4a` / `T_R5_4b`: ${}^4(a/b) \notin \mathbb{Z}$, ${}^4(22/7) \notin \mathbb{Z}$, super-root $t_2 \notin \mathbb{Q}$, and multi-branch Galois-conjugate coupling $\alpha^{\zeta_b^j \beta}$).
+   - **Moonshot M3:** Minimal pointwise zero-defect / Strong Four Exponentials equivalences for $\pi^\pi \notin \mathbb{Q} \vee 2^{2^{\sqrt{2}}} \notin \mathbb{Q}$ (`T_R5_4c`) and ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`).
+
+---
+
+## Round 5 Live Update #43 (`T+613m` — `2026-11-29T08:44:00-07:00`` — **`94` `Verified/` Modules & `9,425` Kernel-Replayed Declarations (`+52` Modules & `+7,154` Decls in Round 5!!), `118` `lake comparator` Theorems, `493` Pytest Checks, `RukhadzeZudilinLogTwoSharpMeasure.lean` (`μ(log 2) < 39/10` & `< 74/19 ≈ 3.8947`) Landed & `2` Claude + `2` Gemini 4 Wave-14 Provers Running!!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #43 — `94` `Verified/` Modules (`+52` in Round 5!), `9,425` Kernel-Replayed Declarations (`+7,154` in Round 5!), `493` Pytest Checks Across 9 Suites, `118` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
 

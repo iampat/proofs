@@ -605,3 +605,33 @@ theorem not_liouvilleWith_74_div_19_log_two :
     ¬ LiouvilleWith ((74 : ℝ) / 19) (Real.log 2) := sorry
 
 end PiTower.RukhadzeZudilinLogTwoSharpMeasure
+
+namespace PiTower.OrderedExpBarrierTheoremB
+
+open Filter Topology
+
+theorem tendsto_exp_neg_mul_eval (r : Polynomial ℝ) :
+    Tendsto (fun u => Real.exp (-u) * r.eval u) atTop (𝓝 0) := sorry
+
+end PiTower.OrderedExpBarrierTheoremB
+
+namespace PiTower.RamanujanHomogeneousInvariantPrimes
+
+theorem exists_C_leadingCoeff_pow_mul_eq_add
+    {A : Type*} [CommRing A] (f : Polynomial A) :
+    ∀ (n : ℕ) (g : Polynomial A), g.natDegree ≤ n →
+      ∃ (k : ℕ) (q r : Polynomial A),
+        Polynomial.C (f.leadingCoeff ^ k) * g = q * f + r ∧
+          (r = 0 ∨ r.natDegree < f.natDegree) := sorry
+
+end PiTower.RamanujanHomogeneousInvariantPrimes
+
+namespace PiTower.GaGm3TorusAndSubgroupZeroEstimate
+
+theorem freq_injective {a b : ℂ} (hab : LinearIndependent ℚ ![a, b]) {l m l' m' : ℕ}
+    (h : a * (l : ℂ) + b * (m : ℂ) = a * (l' : ℂ) + b * (m' : ℂ)) : l = l' ∧ m = m' := sorry
+
+theorem latticePoint_injective {τ : ℂ} (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ)) {k₁ k₂ k₁' k₂' : ℕ}
+    (h : (k₁ : ℂ) + (k₂ : ℂ) * τ = (k₁' : ℂ) + (k₂' : ℂ) * τ) : k₁ = k₁' ∧ k₂ = k₂' := sorry
+
+end PiTower.GaGm3TorusAndSubgroupZeroEstimate

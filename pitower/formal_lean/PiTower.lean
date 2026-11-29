@@ -92,3 +92,6 @@ import PiTower.Verified.FrozenRound5Check
 import PiTower.Verified.FiveExpReductionAndObstruction
 import PiTower.Verified.ZeroEstimateGaGm3TwoVar
 import PiTower.Verified.RukhadzeZudilinLogTwoSharpMeasure
+import PiTower.Verified.OrderedExpBarrierTheoremB
+import PiTower.Verified.RamanujanHomogeneousInvariantPrimes
+import PiTower.Verified.GaGm3TorusAndSubgroupZeroEstimate
