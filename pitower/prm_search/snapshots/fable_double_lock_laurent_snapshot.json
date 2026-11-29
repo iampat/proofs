@@ -1,0 +1,1352 @@
+{
+  "agent": "fable52-r4-double-lock-laurent-004",
+  "model": "claude-fable-5-2",
+  "round": 4,
+  "updated_at": "2026-11-28T22:25:09-07:00",
+  "generated_by": "python -m prm_search.double_lock_laurent_probe --write-snapshot",
+  "note": "curriculum_memory/DOUBLE_LOCK_LAURENT_TRANSCENDENCE.md",
+  "evidence_class": "certified computation (enclosures, bounded relation exclusion, orders of vanishing, decoy tests); LLM-audited (unrefereed) for the proofs in the note",
+  "verdict": "OBSTRUCTION, not a reduction. The tower lattice has Q-rank >= 4, but it is a 1 x 5 configuration with no 2 x 2 product grid. Every one-variable theorem audited that gives transcendence degree 2 needs such a grid or algebraic points (several-variable statements were not audited). The exponent count of the method stays below 2 for every rank, so it proves transcendence degree 1 only; a degree bound refutes H only at 5 on five points.",
+  "headline": [
+    "rank_Q(Sigma) >= 4 is proved (Lean lemma dim_span_superroot_ge_three plus one imaginary point). It is not a hypothesis of any transcendence-degree theorem audited here.",
+    "trdeg Q(pi, ln pi, pi^pi, tet3 pi) >= 2 is NOT obtained, with or without H. The proved lower bound is 1.",
+    "H does not force trdeg <= 3. It removes one generator: 5 points, 4 generators, predimension -1.",
+    "Free tower ring: 0 of the atom grids with d, l >= 2 use tower values only; every one needs an exponential whose exponent leaves the lattice.",
+    "Exponent count on G_a x G_m with rank r points: 2r/(r+1) (Schneider) and (2r+1)/(r+1) (Gel'fond), both below 2. Laurent determinant: 4r/(3r+1), below 4/3.",
+    "Holomorphy enters through the order of vanishing: 6 for exp against 4 for the anisotropic model on the unit cell, coefficient -lambda**2*tau**2*(b - 1)*(b + 1).",
+    "O3: the anisotropic model violates the order-6 Schwarz inequality at 23 of 23 decoys; on real points only, at 0. The true exponential at a decoy loses exp(i t) = -1 at 20 of 23."
+  ],
+  "stage_b_reward_of_the_route": 0.0,
+  "tower_constants": {
+    "bits": 800,
+    "methods": [
+      "mpmath.iv",
+      "MPFR directed rounding (gmpy2)"
+    ],
+    "pi": {
+      "value": "3.141592653589793238462643383279502884197",
+      "log2_width": -798.0
+    },
+    "L": {
+      "value": "1.144729885849400174143427351353058711647",
+      "log2_width": -798.0
+    },
+    "w2": {
+      "value": "36.46215960720791177099082602269212366637",
+      "log2_width": -790.2
+    },
+    "w3": {
+      "value": "1340164183006357435.297449129640131415099",
+      "log2_width": -729.5
+    },
+    "lnN_H": {
+      "value": "1534125992232322191.603327930760982461616",
+      "log2_width": -729.3
+    },
+    "log10_tet4_pi": "666262452970848503.9581"
+  },
+  "rank_audit": {
+    "facts": [
+      {
+        "statement": "i*pi and ln(pi) are Q-linearly independent",
+        "status": "proved",
+        "reason": "one is purely imaginary and nonzero, the other is real and nonzero"
+      },
+      {
+        "statement": "1, i, pi are Q-linearly independent",
+        "status": "proved",
+        "reason": "pi is irrational and i is not real"
+      },
+      {
+        "statement": "dim_Q span(1, pi, pi^pi, pi^(pi^pi)) >= 3",
+        "status": "proved (Lean kernel)",
+        "reason": "PiTower.CauchyRiemannAndDim3.dim_span_superroot_ge_three with t = pi (1 < pi, pi not an integer)"
+      },
+      {
+        "statement": "rank_Q(Sigma) >= 4, Sigma = Z*i*pi + Z*L + Z*pi*L + Z*w2*L + Z*w3*L",
+        "status": "proved",
+        "reason": "x -> L*x is Q-linear and injective on R (L != 0), so the four real generators have rank >= 3; i*pi is not real"
+      },
+      {
+        "statement": "rank_Q(Sigma) = 5",
+        "status": "open",
+        "reason": "would imply that pi^pi is irrational, which is open; Schanuel's conjecture implies it"
+      }
+    ],
+    "bounded_relation_exclusion": {
+      "numbers": ["1", "pi", "pi^pi", "pi^(pi^pi)"],
+      "scale_digits": 120,
+      "lattice_is_unchanged": true,
+      "log10_min_gram_schmidt_norm": 34.485,
+      "certified_bound_M": "6825029851305265945070076610994778",
+      "log10_certified_bound_M": 33.834,
+      "pslq_relation_found_up_to_1e18": null,
+      "meaning": "no nonzero integer relation with max|m_i| <= M; a bounded statement, not a rank certificate"
+    }
+  },
+  "product_grids": {
+    "atom_enumeration": {
+      "atoms": ["1", "i", "pi", "pi^2", "w2", "w3", "i*pi", "L", "pi*L", "pi^2*L", "w2*L", "w3*L", "i*pi/L"],
+      "grids_checked": 132496,
+      "min_extra_exponentials": 1,
+      "grids_with_only_tower_values": 0,
+      "histogram_extra_exponentials": {
+        "1": 42,
+        "2": 672,
+        "3": 3452,
+        "4": 10913,
+        "5": 17653,
+        "6": 29484
+      },
+      "examples_at_minimum": [
+        {
+          "x": ["1", "i"],
+          "y": ["pi", "i*pi"]
+        },
+        {
+          "x": ["1", "pi"],
+          "y": ["i", "L"]
+        },
+        {
+          "x": ["1", "pi"],
+          "y": ["i*pi", "L"]
+        },
+        {
+          "x": ["1", "pi"],
+          "y": ["L", "pi*L"]
+        },
+        {
+          "x": ["1", "pi"],
+          "y": ["L", "w2*L"]
+        },
+        {
+          "x": ["1", "pi"],
+          "y": ["L", "w3*L"]
+        }
+      ]
+    },
+    "free_lattice_check": {
+      "box_pairs_tested": 2400,
+      "random_pairs_tested": 300,
+      "max_nullity": 1,
+      "conclusion": "nullity 1 in every case: the second row is a rational multiple of the first, so no 2 x 2 grid with Q-independent rows and columns lies in the free lattice"
+    },
+    "nearest_proved_neighbours": [
+      {
+        "x": ["1", "pi"],
+        "y": ["L", "pi*L", "pi^2*L"],
+        "shape": [2, 3],
+        "line": "x and y adjoined, 2 x 3",
+        "statement": "trdeg Q(pi, ln pi, pi^pi, pi^(pi^2), pi^(pi^3)) >= 2",
+        "independence": "1, pi and 1, pi, pi^2 are Q-independent because pi is transcendental",
+        "unconditional": true,
+        "tower_values": ["pi", "pi^pi"],
+        "extra_exponentials": ["pi^(pi^2)", "pi^(pi^3)"],
+        "only_tower_values": false
+      },
+      {
+        "x": ["1", "pi", "pi^2"],
+        "y": ["L", "pi*L", "pi^2*L"],
+        "shape": [3, 3],
+        "line": "x adjoined, 3 x 3",
+        "statement": "trdeg Q(pi, pi^pi, pi^(pi^2), pi^(pi^3), pi^(pi^4)) >= 2",
+        "independence": "pi is transcendental",
+        "unconditional": true,
+        "tower_values": ["pi", "pi^pi"],
+        "extra_exponentials": ["pi^(pi^2)", "pi^(pi^3)", "pi^(pi^4)"],
+        "only_tower_values": false
+      },
+      {
+        "x": ["1", "pi"],
+        "y": ["L", "pi*L"],
+        "shape": [2, 2],
+        "line": "Brownawell-Waldschmidt, 2 x 2",
+        "statement": "if pi^pi and pi^(pi^2) are both algebraic, then pi and ln pi are algebraically independent",
+        "independence": "pi is irrational",
+        "unconditional": true,
+        "tower_values": ["pi", "pi^pi"],
+        "extra_exponentials": ["pi^(pi^2)"],
+        "only_tower_values": false
+      },
+      {
+        "x": ["1", "pi"],
+        "y": ["L", "pi*L", "w2*L"],
+        "shape": [2, 3],
+        "line": "x and y adjoined, 2 x 3",
+        "statement": "trdeg Q(pi, ln pi, pi^pi, tet3(pi), pi^(pi^2), w2^w2) >= 2",
+        "independence": "needs 1, pi, pi^pi Q-independent, which is open",
+        "unconditional": false,
+        "tower_values": ["pi", "pi^pi", "tet3(pi)"],
+        "extra_exponentials": ["pi^(pi^2)", "pi^(pi*w2) = w2^w2"],
+        "only_tower_values": false
+      },
+      {
+        "x": ["i*pi", "L", "pi*L"],
+        "y": ["1", "pi", "i*pi/L"],
+        "shape": [3, 3],
+        "line": "x and y adjoined, 3 x 3 (the brief's grid)",
+        "statement": "trdeg Q(i, pi, ln pi, pi^pi, e^(i pi^2), pi^(pi^2), e^(pi^2/ln pi)) >= 2",
+        "independence": "real against non-real, and pi irrational",
+        "unconditional": true,
+        "tower_values": ["-1", "pi", "pi^pi"],
+        "extra_exponentials": ["e^(i*pi^2)", "e^(pi^2/L)", "pi^(pi^2)"],
+        "only_tower_values": false
+      },
+      {
+        "x": ["1", "i"],
+        "y": ["i*pi", "L", "pi*L"],
+        "shape": [2, 3],
+        "line": "x and y adjoined, 2 x 3 (the brief's {1, i, pi} idea)",
+        "statement": "trdeg Q(i, pi, ln pi, pi^pi, e^pi, pi^i, pi^(i pi)) >= 2, already implied by Nesterenko",
+        "independence": "real against non-real, and pi irrational",
+        "unconditional": true,
+        "tower_values": ["-1", "pi", "pi^pi"],
+        "extra_exponentials": ["e^pi", "pi^i", "pi^(i*pi)"],
+        "only_tower_values": false
+      }
+    ]
+  },
+  "theorem_audit": [
+    {
+      "theorem": "Hermite-Lindemann / Lindemann-Weierstrass",
+      "needs": "algebraic points",
+      "shape_hypothesis_met_by_1x5": null,
+      "needs_algebraic_values": true,
+      "needs_technical_hypothesis": false,
+      "conclusion": "exp of a nonzero algebraic number is transcendental",
+      "on_the_tower": "applies to no tower point: none of L, pi*L, w2*L, w3*L is known to be algebraic; gives pi transcendental"
+    },
+    {
+      "theorem": "Gel'fond-Schneider / Baker",
+      "needs": "logarithms of algebraic numbers",
+      "shape_hypothesis_met_by_1x5": null,
+      "needs_algebraic_values": true,
+      "needs_technical_hypothesis": false,
+      "conclusion": "linear independence over the algebraic numbers",
+      "on_the_tower": "only i*pi (and ln N under H) are logarithms of algebraic numbers; no tower content"
+    },
+    {
+      "theorem": "Six exponentials",
+      "needs": "d x l grid, d*l > d + l, conclusion: one exp(x_i y_j) is transcendental",
+      "shape_hypothesis_met_by_1x5": false,
+      "needs_algebraic_values": false,
+      "needs_technical_hypothesis": false,
+      "conclusion": "one of the d*l exponentials is transcendental",
+      "on_the_tower": "the tower is 1 x 5; and pi is transcendental already, so the conclusion is empty"
+    },
+    {
+      "theorem": "Tijdeman / Brownawell / Waldschmidt, two independent exponentials",
+      "needs": "d x l grid, d*l >= 2(d + l)",
+      "shape_hypothesis_met_by_1x5": false,
+      "needs_algebraic_values": false,
+      "needs_technical_hypothesis": false,
+      "conclusion": "trdeg Q(exp(x_i y_j)) >= 2",
+      "on_the_tower": "no 2 x 2 grid in the tower lattice"
+    },
+    {
+      "theorem": "Tijdeman 1971, x adjoined",
+      "needs": "d x l grid, d*l >= d + 2l",
+      "shape_hypothesis_met_by_1x5": false,
+      "needs_algebraic_values": false,
+      "needs_technical_hypothesis": false,
+      "conclusion": "trdeg Q(x_i, exp(x_i y_j)) >= 2",
+      "on_the_tower": "no 2 x 2 grid in the tower lattice"
+    },
+    {
+      "theorem": "Tijdeman 1971, x and y adjoined",
+      "needs": "d x l grid, d*l > d + l",
+      "shape_hypothesis_met_by_1x5": false,
+      "needs_algebraic_values": false,
+      "needs_technical_hypothesis": false,
+      "conclusion": "trdeg Q(x_i, y_j, exp(x_i y_j)) >= 2",
+      "on_the_tower": "no 2 x 2 grid in the tower lattice"
+    },
+    {
+      "theorem": "Brownawell-Waldschmidt 1973/74",
+      "needs": "2 x 2 grid and two algebraic exponentials in one line",
+      "shape_hypothesis_met_by_1x5": false,
+      "needs_algebraic_values": true,
+      "needs_technical_hypothesis": false,
+      "conclusion": "trdeg Q(x_i, y_j, exp(x_i y_j)) >= 2",
+      "on_the_tower": "needs a 2 x 2 grid; the algebraic values available under H are -1 and N, and they give a statement about i*pi and ln N that holds for every integer N"
+    },
+    {
+      "theorem": "Diaz 1989 (large transcendence degree)",
+      "needs": "d x l grid, d*l > d + l, technical hypothesis on x and on y",
+      "shape_hypothesis_met_by_1x5": false,
+      "needs_algebraic_values": false,
+      "needs_technical_hypothesis": true,
+      "conclusion": "trdeg >= floor(d*l/(d + l)) and variants",
+      "on_the_tower": "no grid; the technical hypothesis (a measure of linear independence) is not available for 1, pi, pi^pi, whose linear independence is itself open"
+    },
+    {
+      "theorem": "Waldschmidt's linear subgroup theorem",
+      "needs": "points with algebraic coordinates and algebraic exponentials",
+      "shape_hypothesis_met_by_1x5": null,
+      "needs_algebraic_values": true,
+      "needs_technical_hypothesis": false,
+      "conclusion": "the subgroup lies in a rational subspace",
+      "on_the_tower": "the tower points (u, e^u) have neither coordinate algebraic"
+    },
+    {
+      "theorem": "Nesterenko 1996",
+      "needs": "the numbers pi, e^pi, Gamma(1/4)",
+      "shape_hypothesis_met_by_1x5": null,
+      "needs_algebraic_values": false,
+      "needs_technical_hypothesis": false,
+      "conclusion": "pi, e^pi, Gamma(1/4) are algebraically independent",
+      "on_the_tower": "e^pi is not in the tower field; any grid that brings it in is settled by this theorem, not by the tower"
+    }
+  ],
+  "o3_base_free_statements": {
+    "rows": [
+      {
+        "statement": "Theorem 3.1 (no 2 x 2 grid in the free lattice)",
+        "depends_on_the_base_through": "nothing: it is a statement about the free ring",
+        "holds_for_every_base": true
+      },
+      {
+        "statement": "exponent count of Section 4 (Propositions 5.1 and 5.3 of the note)",
+        "depends_on_the_base_through": "the shape (d0, d1, rank) only",
+        "holds_for_every_base": true
+      },
+      {
+        "statement": "nearest proved neighbours (Proposition 4.1 of the note)",
+        "depends_on_the_base_through": "the base is transcendental",
+        "holds_for_every_base": "every transcendental base c > 1"
+      },
+      {
+        "statement": "rank of the lattice is at least 4 (Lemma 1.1 of the note)",
+        "depends_on_the_base_through": "the base is a non-integer real > 1",
+        "holds_for_every_base": "every non-integer real base > 1, in particular every fourth super-root"
+      }
+    ],
+    "consequence": "none of these statements separates pi from a base c with tet4(c) an integer, so none carries information about H; a super-root t_N is transcendental under Schanuel's conjecture, and unconditionally that is open"
+  },
+  "exponent_count": {
+    "benchmarks": {
+      "checks": {
+        "six_exponentials: exponent > 1  <=>  d*l > d + l": true,
+        "four_exponentials (2,2): exponent = 1 exactly, no conclusion": true,
+        "line 1: exponent >= 2  <=>  d*l >= 2(d + l)": true,
+        "line 2: exponent >= 2  <=>  d*l >= d + 2l": true,
+        "line 3: exponent > 2  <=>  d*l > d + l": true,
+        "Brownawell-Waldschmidt (2,2): exponent = 2 exactly, boundary of line 3": true,
+        "Hermite-Lindemann (1,1,1) with derivatives: exponent 3/2, t >= 1": true,
+        "Gel'fond-Schneider (1,1,2): exponent 4/3, t >= 1": true,
+        "Gel'fond-Schneider, Gel'fond's form (0,2,1): exponent 4/3": true,
+        "Tijdeman 1971: (3,3) and (4,2) with x adjoined, (3,2) with x and y adjoined": true,
+        "Diaz, Corollary 2.8: floor(exponent(0,d,d)) = floor((d+1)/2), d = 2..12": true,
+        "Gel'fond 1949: beta cubic gives 2": true,
+        "LP optimum equals the closed form on every listed shape": true,
+        "direct count k = 1 on G_m^d: (d*l + l + d)/(2(l + d))": true
+      },
+      "all_pass": true,
+      "lp_rows": [
+        {
+          "shape": [0, 2, 3],
+          "method": "schneider",
+          "lp": "6/5",
+          "closed_form": "6/5",
+          "agree": true
+        },
+        {
+          "shape": [0, 2, 2],
+          "method": "schneider",
+          "lp": "1",
+          "closed_form": "1",
+          "agree": true
+        },
+        {
+          "shape": [0, 4, 4],
+          "method": "schneider",
+          "lp": "2",
+          "closed_form": "2",
+          "agree": true
+        },
+        {
+          "shape": [0, 3, 3],
+          "method": "gelfond",
+          "lp": "2",
+          "closed_form": "2",
+          "agree": true
+        },
+        {
+          "shape": [1, 2, 2],
+          "method": "gelfond",
+          "lp": "2",
+          "closed_form": "2",
+          "agree": true
+        },
+        {
+          "shape": [1, 1, 2],
+          "method": "schneider",
+          "lp": "4/3",
+          "closed_form": "4/3",
+          "agree": true
+        },
+        {
+          "shape": [1, 1, 5],
+          "method": "schneider",
+          "lp": "5/3",
+          "closed_form": "5/3",
+          "agree": true
+        },
+        {
+          "shape": [1, 1, 5],
+          "method": "gelfond",
+          "lp": "11/6",
+          "closed_form": "11/6",
+          "agree": true
+        },
+        {
+          "shape": [0, 2, 1],
+          "method": "gelfond",
+          "lp": "4/3",
+          "closed_form": "4/3",
+          "agree": true
+        },
+        {
+          "shape": [1, 1, 1],
+          "method": "gelfond",
+          "lp": "3/2",
+          "closed_form": "3/2",
+          "agree": true
+        }
+      ]
+    },
+    "tower_shapes": {
+      "rows": [
+        {
+          "shape": "G_a x G_m, 1 frequency, rank r points",
+          "d0": 1,
+          "d1": 1,
+          "ell": 1,
+          "schneider_exponent": "1",
+          "gelfond_exponent": "3/2",
+          "trdeg_from_schneider": 0,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m, 1 frequency, rank r points",
+          "d0": 1,
+          "d1": 1,
+          "ell": 2,
+          "schneider_exponent": "4/3",
+          "gelfond_exponent": "5/3",
+          "trdeg_from_schneider": 1,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m, 1 frequency, rank r points",
+          "d0": 1,
+          "d1": 1,
+          "ell": 3,
+          "schneider_exponent": "3/2",
+          "gelfond_exponent": "7/4",
+          "trdeg_from_schneider": 1,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m, 1 frequency, rank r points",
+          "d0": 1,
+          "d1": 1,
+          "ell": 4,
+          "schneider_exponent": "8/5",
+          "gelfond_exponent": "9/5",
+          "trdeg_from_schneider": 1,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m, 1 frequency, rank r points",
+          "d0": 1,
+          "d1": 1,
+          "ell": 5,
+          "schneider_exponent": "5/3",
+          "gelfond_exponent": "11/6",
+          "trdeg_from_schneider": 1,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m^m, frequencies among 1, pi, w2, w3, i*pi/L, one point L",
+          "d0": 1,
+          "d1": 1,
+          "ell": 1,
+          "schneider_exponent": "1",
+          "gelfond_exponent": "3/2",
+          "trdeg_from_schneider": 0,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m^m, frequencies among 1, pi, w2, w3, i*pi/L, one point L",
+          "d0": 1,
+          "d1": 2,
+          "ell": 1,
+          "schneider_exponent": "1",
+          "gelfond_exponent": "5/3",
+          "trdeg_from_schneider": 0,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m^m, frequencies among 1, pi, w2, w3, i*pi/L, one point L",
+          "d0": 1,
+          "d1": 3,
+          "ell": 1,
+          "schneider_exponent": "1",
+          "gelfond_exponent": "7/4",
+          "trdeg_from_schneider": 0,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m^m, frequencies among 1, pi, w2, w3, i*pi/L, one point L",
+          "d0": 1,
+          "d1": 4,
+          "ell": 1,
+          "schneider_exponent": "1",
+          "gelfond_exponent": "9/5",
+          "trdeg_from_schneider": 0,
+          "trdeg_from_gelfond": 1
+        },
+        {
+          "shape": "G_a x G_m^m, frequencies among 1, pi, w2, w3, i*pi/L, one point L",
+          "d0": 1,
+          "d1": 5,
+          "ell": 1,
+          "schneider_exponent": "1",
+          "gelfond_exponent": "11/6",
+          "trdeg_from_schneider": 0,
+          "trdeg_from_gelfond": 1
+        }
+      ],
+      "largest_exponent": "11/6",
+      "supremum_over_all_ranks": "2 (never attained): 2r/(r+1) and (2r+1)/(r+1)",
+      "largest_trdeg_bound": 1,
+      "exponent_needed_to_refute_H": "at least 5: H leaves 4 generators for 5 points, so t >= 5 is needed",
+      "smallest_square_grid_that_would_refute_H": {
+        "d": 8,
+        "bound": "exponent d/2 + 1 = 5 in the count",
+        "tower_supplies": "1 x 5"
+      }
+    },
+    "laurent_determinant": {
+      "rows": [
+        {
+          "rank": 1,
+          "exponent": "1",
+          "exponent_with_multiplicities": "6/5",
+          "contradiction_needs_trdeg_below": "1/5"
+        },
+        {
+          "rank": 2,
+          "exponent": "8/7",
+          "exponent_with_multiplicities": "5/4",
+          "contradiction_needs_trdeg_below": "1/4"
+        },
+        {
+          "rank": 3,
+          "exponent": "6/5",
+          "exponent_with_multiplicities": "14/11",
+          "contradiction_needs_trdeg_below": "3/11"
+        },
+        {
+          "rank": 4,
+          "exponent": "16/13",
+          "exponent_with_multiplicities": "9/7",
+          "contradiction_needs_trdeg_below": "2/7"
+        },
+        {
+          "rank": 5,
+          "exponent": "5/4",
+          "exponent_with_multiplicities": "22/17",
+          "contradiction_needs_trdeg_below": "5/17"
+        }
+      ],
+      "supremum": "4/3",
+      "needed_for_trdeg_t": "exponent >= t + 1: values exp(-c N^(t+1)) exist in every field of transcendence degree t",
+      "critical_trdeg": 1,
+      "meaning": "a nonvanishing Laurent determinant contradicts transcendence degree 0 only"
+    }
+  },
+  "holomorphy": {
+    "unit_cell_identities": {
+      "four_point_orders_0_to_3_vanish": true,
+      "four_point_c4": "-lambda**2*tau**2*(b - 1)*(b + 1)",
+      "c4_equals_lam2_tau2_(1-b^2)": true,
+      "c4_equals_bivariate_determinant": true,
+      "c4_and_c5_vanish_at_b_1": true,
+      "c6_at_b_1": "lambda**2*tau**2*(lambda**2 + tau**2)/12",
+      "c6_at_b_1_equals_lam2_tau2_(lam2+tau2)/12": true,
+      "three_point_c2": "I*lambda*tau*(b - 1)",
+      "three_point_c2_equals_i_lam_tau_(b-1)": true,
+      "three_point_orders_0_1_vanish": true
+    },
+    "exact_orders": {
+      "cases": [
+        {
+          "A": 2,
+          "K": 2,
+          "grid": "mixed 2 x 2 cell",
+          "order_b_1": 6,
+          "order_b_5_7": 4,
+          "order_b_9_8": 4,
+          "predicted_holomorphic": 6,
+          "predicted_anisotropic_mixed": 4
+        },
+        {
+          "A": 3,
+          "K": 2,
+          "grid": "mixed 3 x 2 cell",
+          "order_b_1": 15,
+          "order_b_5_7": 9,
+          "order_b_9_8": 9,
+          "predicted_holomorphic": 15,
+          "predicted_anisotropic_mixed": 9
+        },
+        {
+          "A": 2,
+          "K": 3,
+          "grid": "mixed 3 x 2 cell",
+          "order_b_1": 15,
+          "order_b_5_7": 9,
+          "order_b_9_8": 9,
+          "predicted_holomorphic": 15,
+          "predicted_anisotropic_mixed": 9
+        },
+        {
+          "A": 2,
+          "K": 2,
+          "grid": "real points only",
+          "order_b_1": 6,
+          "order_b_5_7": 6,
+          "order_b_9_8": 6,
+          "predicted_holomorphic": 6,
+          "predicted_anisotropic_mixed": 4
+        },
+        {
+          "A": 2,
+          "K": 2,
+          "grid": "imaginary points only",
+          "order_b_1": 6,
+          "order_b_5_7": 6,
+          "order_b_9_8": 6,
+          "predicted_holomorphic": 6,
+          "predicted_anisotropic_mixed": 4
+        }
+      ]
+    },
+    "at_pi": {
+      "rows": [
+        {
+          "inner_radius_log2": -8,
+          "holds": true,
+          "log10_psi_upper": -13.366532921572386,
+          "log10_allowance": -9.446110369041849,
+          "re_psi_over_c6_s6": [1.0044016054228933, 1.0044016054228933]
+        },
+        {
+          "inner_radius_log2": -64,
+          "holds": true,
+          "log10_psi_upper": -114.51455156568935,
+          "log10_allowance": -110.59218891213953,
+          "re_psi_over_c6_s6": [1.0, 1.0]
+        },
+        {
+          "inner_radius_log2": -280,
+          "holds": true,
+          "log10_psi_upper": -504.64942594620896,
+          "log10_allowance": -500.7270632926592,
+          "re_psi_over_c6_s6": [1.0, 1.0]
+        }
+      ],
+      "all_hold": true,
+      "c6": "12.049437386923047555"
+    },
+    "laurent_bound_at_dilation_1": {
+      "rows": [
+        {
+          "A": 2,
+          "K": 2,
+          "L": 4,
+          "radius_r": 2.2895,
+          "optimal_R": null,
+          "log10_abs_det": 0.943,
+          "det_nonzero_certified": true,
+          "log10_bound_without_schwarz": 4.088,
+          "log10_laurent_bound": 4.088,
+          "schwarz_gain_log10": 0.0,
+          "bound_holds": true
+        },
+        {
+          "A": 3,
+          "K": 2,
+          "L": 6,
+          "radius_r": 3.1416,
+          "optimal_R": null,
+          "log10_abs_det": 1.877,
+          "det_nonzero_certified": true,
+          "log10_bound_without_schwarz": 9.933,
+          "log10_laurent_bound": 9.933,
+          "schwarz_gain_log10": 0.0,
+          "bound_holds": true
+        },
+        {
+          "A": 6,
+          "K": 2,
+          "L": 12,
+          "radius_r": 3.4342,
+          "optimal_R": 6,
+          "log10_abs_det": 8.566,
+          "det_nonzero_certified": true,
+          "log10_bound_without_schwarz": 33.704,
+          "log10_laurent_bound": 31.666,
+          "schwarz_gain_log10": 2.038,
+          "bound_holds": true
+        },
+        {
+          "A": 10,
+          "K": 2,
+          "L": 20,
+          "radius_r": 4.6544,
+          "optimal_R": 10,
+          "log10_abs_det": 19.825,
+          "det_nonzero_certified": true,
+          "log10_bound_without_schwarz": 98.707,
+          "log10_laurent_bound": 88.709,
+          "schwarz_gain_log10": 9.998,
+          "bound_holds": true
+        },
+        {
+          "A": 14,
+          "K": 2,
+          "L": 28,
+          "radius_r": 5.7236,
+          "optimal_R": 14,
+          "log10_abs_det": 38.507,
+          "det_nonzero_certified": true,
+          "log10_bound_without_schwarz": 202.181,
+          "log10_laurent_bound": 176.365,
+          "schwarz_gain_log10": 25.816,
+          "bound_holds": true
+        }
+      ],
+      "all_hold": true
+    },
+    "decoys": {
+      "decoys": 23,
+      "anisotropic_model_violates_schwarz": 23,
+      "anisotropic_c4_nonzero": 23,
+      "real_grid_control_violations": 0,
+      "real_grid_control_holds": 23,
+      "true_exp_loses_euler_identity": 20,
+      "true_exp_decoys_broken": 23,
+      "fourth_super_roots": 12,
+      "fourth_super_roots_broken_by_both_tests": 12,
+      "meaning": "the coefficient is lam^2 (t^2 - pi^2), so a violation at every decoy is equivalent to t != pi; the test certifies that the Schwarz step detects the anisotropy, it is not an independent way to pin pi",
+      "rows": [
+        {
+          "decoy": "T_power_T_eq_2",
+          "family": "T_power_T_eq_2",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.1670292425776581,
+            "log10_abs_b_minus_1": 0.006185446389369964,
+            "inner_radius_log2": -12,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -14.282363454604766,
+            "log10_schwarz_allowance": -16.901837278649595,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.15293044116036023,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "third_super_root_M2",
+          "family": "third_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.06755232462509057,
+            "log10_abs_b_minus_1": 0.052102654112431895,
+            "inner_radius_log2": -12,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -14.381846164670051,
+            "log10_schwarz_allowance": -16.912852074003755,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.1700183243511046,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "third_super_root_M3",
+          "family": "third_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.24048272929189132,
+            "log10_abs_b_minus_1": -0.035565377701446806,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.41305098585981,
+            "log10_schwarz_allowance": -18.697810638876827,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.13609772686033125,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "third_super_root_M10",
+          "family": "third_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.4216529375101501,
+            "log10_abs_b_minus_1": -0.19846080341952516,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.231872164131552,
+            "log10_schwarz_allowance": -18.657509012419347,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.05846479016097463,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "third_super_root_M100",
+          "family": "third_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.49655247744951864,
+            "log10_abs_b_minus_1": -0.3770206071436575,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.156965200878453,
+            "log10_schwarz_allowance": -18.615636297804507,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -0.0478034686436302,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_N2",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.025372531561213274,
+            "log10_abs_b_minus_1": 0.06881856240943493,
+            "inner_radius_log2": -12,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -14.424028139729854,
+            "log10_schwarz_allowance": -16.916790638418032,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.1758741710961677,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_N3",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.1713092353038536,
+            "log10_abs_b_minus_1": 0.003963885493609415,
+            "inner_radius_log2": -12,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -14.2780831891579,
+            "log10_schwarz_allowance": -16.901298128105847,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.152066035306749,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_N10",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.31812569810310354,
+            "log10_abs_b_minus_1": -0.09074678398962091,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.335404893800858,
+            "log10_schwarz_allowance": -18.684157944606877,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.11193259980826958,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_N100",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.39553364193724555,
+            "log10_abs_b_minus_1": -0.16532296856955958,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.257993064548057,
+            "log10_schwarz_allowance": -18.665661247462367,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.07579505771776548,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_N1e6",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.4593259275297566,
+            "log10_abs_b_minus_1": -0.2608319030289764,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.194196351232083,
+            "log10_schwarz_allowance": -18.64241070887139,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.02376644689483282,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_N1e12",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.4801270175135912,
+            "log10_abs_b_minus_1": -0.3109198568063495,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.173393175861257,
+            "log10_schwarz_allowance": -18.63061489567078,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -0.006011511433441577,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_unit_10pow10e13",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": -0.019208214642563063,
+            "log10_abs_b_minus_1": -1.372931676123375,
+            "inner_radius_log2": -15,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -18.08099333731931,
+            "log10_schwarz_allowance": -22.10853212678921,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -0.8940992450118581,
+          "in_order_window_3_4": true,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "fourth_super_root_unit_10pow10e50",
+          "family": "fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.6510704626106298,
+            "log10_abs_b_minus_1": -0.9327897711501899,
+            "inner_radius_log2": -14,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -16.206575654826196,
+            "log10_schwarz_allowance": -20.22118700379877,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -0.3848539120205693,
+          "in_order_window_3_4": true,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "near_pi_fourth_super_root_2pow2213275961092431622",
+          "family": "near_pi_fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": -19.48987756299112,
+            "log10_abs_b_minus_1": -20.90261334652301,
+            "inner_radius_log2": -47,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -76.08351675598182,
+            "log10_schwarz_allowance": -79.88712935441345,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -20.405463473828878,
+          "in_order_window_3_4": true,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "near_pi_fourth_super_root_2pow2213275961092431623",
+          "family": "near_pi_fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": -20.364806600624025,
+            "log10_abs_b_minus_1": -21.77754238415592,
+            "inner_radius_log2": -49,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -79.36668574693945,
+            "log10_schwarz_allowance": -83.49948930238122,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -21.280392511461788,
+          "in_order_window_3_4": true,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "odd_multiple_pi_3pi",
+          "family": "odd_multiple_pi",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 2.599180774571546,
+            "log10_abs_b_minus_1": -0.17609125905568124,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -13.054260066655889,
+            "log10_schwarz_allowance": -17.696086224359792,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": false,
+          "log10_true_exp_euler_residual": null,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "odd_multiple_pi_5pi",
+          "family": "odd_multiple_pi",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 3.2544917795289194,
+            "log10_abs_b_minus_1": -0.09691001300805642,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -12.398921979787943,
+            "log10_schwarz_allowance": -17.20266378336697,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": false,
+          "log10_true_exp_euler_residual": null,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "odd_multiple_pi_7pi",
+          "family": "odd_multiple_pi",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 3.6556378347163525,
+            "log10_abs_b_minus_1": -0.0669467896306132,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -11.997758085818969,
+            "log10_schwarz_allowance": -16.856318835267846,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": false,
+          "log10_true_exp_euler_residual": null,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "ultra_near_pi_fourth_super_root_below",
+          "family": "ultra_near_pi_fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": -155.7814485999747,
+            "log10_abs_b_minus_1": -157.1941843835066,
+            "inner_radius_log2": -274,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -485.7103238511318,
+            "log10_schwarz_allowance": -489.88998344875586,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -156.69703451081247,
+          "in_order_window_3_4": true,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "ultra_near_pi_fourth_super_root_above",
+          "family": "ultra_near_pi_fourth_super_root",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": -155.08504268655008,
+            "log10_abs_b_minus_1": -156.49777847008198,
+            "inner_radius_log2": -272,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -482.6056779579087,
+            "log10_schwarz_allowance": -486.2776235007881,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -156.00062859738784,
+          "in_order_window_3_4": true,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "algebraic_sqrt2",
+          "family": "algebraic_base",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": -0.02445616797673461,
+            "log10_abs_b_minus_1": 0.08687266061361358,
+            "inner_radius_log2": -12,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -14.473859239789176,
+            "log10_schwarz_allowance": -16.920994169013014,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.18198333803677327,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "algebraic_golden_ratio",
+          "family": "algebraic_base",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": 0.22510465017340622,
+            "log10_abs_b_minus_1": -0.0261284587994387,
+            "inner_radius_log2": -13,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -15.42842962045635,
+            "log10_schwarz_allowance": -18.700129922469216,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": 0.1400112919977632,
+          "in_order_window_3_4": false,
+          "true_exp_decoy_broken": true
+        },
+        {
+          "decoy": "liouville_shifted_3",
+          "family": "liouville_base",
+          "anisotropic_model": {
+            "c4_nonzero_certified": true,
+            "log10_abs_c4": -0.5947336973800851,
+            "log10_abs_b_minus_1": -1.9931881700619392,
+            "inner_radius_log2": -16,
+            "outer_radius_log2": -2,
+            "log10_psi_inner_lower": -19.860645905633213,
+            "log10_schwarz_allowance": -23.90028845052746,
+            "schwarz_order_6_violated": true,
+            "real_grid_control_violated": false,
+            "real_grid_control_holds": true
+          },
+          "true_exp_euler_residual_nonzero": true,
+          "log10_true_exp_euler_residual": -1.5004457015425003,
+          "in_order_window_3_4": true,
+          "true_exp_decoy_broken": true
+        }
+      ]
+    },
+    "resolution_law": {
+      "ln_N_under_H": "1534125992232322191.6",
+      "omega4_log_derivative_of_tet4_at_pi": "1.555663687562783e+20",
+      "ln_of_inverse_gap_to_nearest_super_root": "1534125992232322238.1",
+      "rows_times_ln_E_needed": "1.53413e+18",
+      "unit_cell_crossover_dilation_log10": "-3.33131e+17"
+    }
+  },
+  "arithmetic_side": {
+    "formal_determinants": {
+      "unit cell {0, L, i*pi, L + i*pi}": {
+        "is_zero": false,
+        "total_degree": 4,
+        "terms": 4,
+        "max_abs_coefficient": 4,
+        "generators_used": ["p", "l"],
+        "generators_used_under_H": ["p", "l"],
+        "factored": "-p*(-4*l**2 + p**3 - 2*p**2 + p)",
+        "evaluation": {
+          "abs_value": "28.79908819480011187920461",
+          "nonzero_certified": true,
+          "two_methods_overlap": true,
+          "real_part": "-28.79908819480011187920461",
+          "log2_width_method_1": -783.9
+        }
+      },
+      "3 x 2 cell {m1*L + m0*i*pi}": {
+        "is_zero": false,
+        "total_degree": 11,
+        "terms": 11,
+        "max_abs_coefficient": 36,
+        "generators_used": ["p", "l"],
+        "generators_used_under_H": ["p", "l"],
+        "factored": "2*l**2*p**3*(-4*l**2 - l*p**2 + l + p**3 - 2*p**2 + p)*(-4*l**2 + l*p**2 - l + p**3 - 2*p**2 + p)",
+        "evaluation": {
+          "abs_value": "1548.441192134595637073885",
+          "nonzero_certified": true,
+          "two_methods_overlap": true,
+          "real_part": "-1548.441192134595637073885",
+          "log2_width_method_1": -765.7
+        }
+      },
+      "tower points {0, L, pi*L, w2*L}": {
+        "is_zero": false,
+        "total_degree": 6,
+        "terms": 8,
+        "max_abs_coefficient": 2,
+        "generators_used": ["p", "l", "w2", "w3"],
+        "generators_used_under_H": ["p", "l", "w2", "w3"],
+        "factored": "l**2*(w2 - 1)*(p**2*w2 - p**2*w3 + p**2 - 2*p*w2 + w2*w3)",
+        "evaluation": {
+          "abs_value": "1656110455488275040967.25",
+          "nonzero_certified": true,
+          "two_methods_overlap": true,
+          "real_part": "1656110455488275040967.25",
+          "log2_width_method_1": -646.8
+        }
+      },
+      "top of the tower {0, i*pi, w2*L, w3*L}": {
+        "is_zero": false,
+        "total_degree": 5,
+        "terms": 10,
+        "max_abs_coefficient": 2,
+        "generators_used": ["p", "l", "w2", "w3", "w4"],
+        "generators_used_under_H": ["p", "l", "w2", "w3"],
+        "factored": "-I*l*(-2*I*l*w2*w3**2 + 2*I*l*w2*w3*w4 + p*w2*w3*w4 - p*w2*w3 + p*w2*w4 - p*w2 - p*w3**2*w4 - p*w3**2 + p*w3*w4 + p*w3)",
+        "evaluation": "not computable: the value involves tet4(pi) (an integer N under H)"
+      }
+    },
+    "what_H_changes": {
+      "points": 5,
+      "generators_without_H": ["pi", "L", "w2", "w3", "w4"],
+      "generators_under_H": ["pi", "L", "w2", "w3"],
+      "trdeg_upper_bound_without_H": 5,
+      "trdeg_upper_bound_under_H": 4,
+      "schanuel_lower_bound_if_rank_5": 5,
+      "predimension_under_H": -1,
+      "proved_lower_bound": 1,
+      "remark": "H does not force transcendence degree <= 3; Q(pi, L, w2, w3) has at most 4 with or without H"
+    }
+  },
+  "stage_b_gate": [
+    {
+      "mechanism": "five independent logarithms, hence the subgroup or large-degree theorem, hence trdeg >= 2",
+      "sound": false,
+      "separates_pi_from_anisotropic_model": false,
+      "separates_pi_from_true_exp_at_super_root": false,
+      "holds_in_ordered_barrier_model": true,
+      "trdeg_proved": 1,
+      "trdeg_needed": 5,
+      "reward": "-inf",
+      "status": "KILLED_HYPOTHESIS_SHAPE",
+      "reason": "independence of points on one line is not a hypothesis of these theorems; they need a d x l grid with d, l >= 2, or algebraic points; the inference also treats pi and every super-root alike"
+    },
+    {
+      "mechanism": "Laurent determinant on real tower points only, with a Liouville-type lower bound",
+      "sound": true,
+      "separates_pi_from_anisotropic_model": false,
+      "separates_pi_from_true_exp_at_super_root": false,
+      "holds_in_ordered_barrier_model": true,
+      "trdeg_proved": 1,
+      "trdeg_needed": 5,
+      "reward": "-inf",
+      "status": "KILLED_BY_ANISOTROPIC_DECOY",
+      "reason": "on real points E_b = exp, so the analytic and the arithmetic data at a super-root t_N are those of the method; real-grid control violations: 0"
+    },
+    {
+      "mechanism": "Laurent determinant on the mixed lattice, Schwarz lemma, Liouville inequality",
+      "sound": true,
+      "separates_pi_from_anisotropic_model": true,
+      "separates_pi_from_true_exp_at_super_root": true,
+      "holds_in_ordered_barrier_model": false,
+      "trdeg_proved": 1,
+      "trdeg_needed": 5,
+      "reward": 0.0,
+      "status": "SOUND_NO_POWER",
+      "reason": "both decoys fail a step, as they must; the contradiction needs transcendence degree 0, so the output is Lindemann's theorem"
+    },
+    {
+      "mechanism": "auxiliary function on the mixed lattice, Philippon's criterion",
+      "sound": true,
+      "separates_pi_from_anisotropic_model": true,
+      "separates_pi_from_true_exp_at_super_root": true,
+      "holds_in_ordered_barrier_model": false,
+      "trdeg_proved": 1,
+      "trdeg_needed": 5,
+      "reward": 0.0,
+      "status": "SOUND_NO_POWER",
+      "reason": "the exponent of a 1 x r configuration is below 2 for every r, also in the conjectural optimum of the method; a degree bound refutes H only at 5 on five points"
+    },
+    {
+      "mechanism": "Brownawell-Waldschmidt with the algebraic values -1 and N supplied by H",
+      "sound": true,
+      "separates_pi_from_anisotropic_model": false,
+      "separates_pi_from_true_exp_at_super_root": false,
+      "holds_in_ordered_barrier_model": true,
+      "trdeg_proved": 2,
+      "trdeg_needed": 5,
+      "reward": 0.0,
+      "status": "SOUND_NO_TOWER_CONTENT",
+      "reason": "the statement concerns i*pi and ln N and is true for every integer N >= 2; every bound trdeg >= dim - 1 holds in the ordered barrier model, where tet4 is an integer"
+    }
+  ],
+  "total_seconds": 2.37
+}
