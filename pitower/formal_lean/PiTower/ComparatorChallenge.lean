@@ -80,6 +80,18 @@ theorem frozen_R5_euler_gs_family : T_R5_euler_gs_family := sorry
 
 theorem frozen_R5_koebe_mu : T_R5_koebe_mu := sorry
 
+theorem frozen_R5_pi_trdeg2_five : T_R5_pi_trdeg2_five := sorry
+
+theorem frozen_R5_euler_geometric_trdeg2 : T_R5_euler_geometric_trdeg2 := sorry
+
+theorem frozen_R5_gelfond_quartic : T_R5_gelfond_quartic := sorry
+
+theorem frozen_R5_pnt_free_pi_lt_107_div_10 : T_R5_pnt_free_pi_lt_107_div_10 := sorry
+
+theorem frozen_R5_pi_mu_lt_8 : T_R5_pi_mu_lt_8 := sorry
+
+theorem frozen_R5_pi_mu_lt_711_div_100 : T_R5_pi_mu_lt_711_div_100 := sorry
+
 end PiTower.FrozenRound5
 
 namespace PiTower.ChebyshevSubThreeLcm
@@ -403,3 +415,61 @@ theorem quadratic_coeffs_eq_zero {c₂ c₁ c₀ t₁ t₂ t₃ : ℝ} (h12 : t�
     (e₃ : c₂ * t₃ ^ 2 + c₁ * t₃ + c₀ = 0) : c₂ = 0 ∧ c₁ = 0 ∧ c₀ = 0 := sorry
 
 end PiTower.OrderedTheoremBLemma51AndClaim1
+
+namespace PiTower.SzzbAndHansonPntFreeSharp
+
+theorem szzb_pntFree_not_liouvilleWith_32_div_3_pi :
+    ¬ LiouvilleWith ((32 : ℝ) / 3) Real.pi := sorry
+
+theorem szzb_pntFree_not_liouvilleWith_105_div_10_pi :
+    ¬ LiouvilleWith ((105 : ℝ) / 10) Real.pi := sorry
+
+end PiTower.SzzbAndHansonPntFreeSharp
+
+namespace PiTower.ZudilinZzTwoTwoThreeMeasure
+
+theorem zz_not_liouvilleWith_15_div_2_pi :
+    ¬ LiouvilleWith ((15 : ℝ) / 2) Real.pi := sorry
+
+theorem zz_not_liouvilleWith_1421_div_200_pi :
+    ¬ LiouvilleWith ((1421 : ℝ) / 200) Real.pi := sorry
+
+theorem zz_not_liouville_pi : ¬ Liouville Real.pi := sorry
+
+end PiTower.ZudilinZzTwoTwoThreeMeasure
+
+namespace PiTower.GeometricGridGelfondQuartic
+
+theorem pi_tower_algebraicIndependent_disjunction_five :
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ Real.pi] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 2)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 3)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 4)] ∨
+    AlgebraicIndependent ℚ ![Real.pi, Real.pi ^ (Real.pi ^ 5)] := sorry
+
+theorem exp_tower_exists_algebraicIndependent :
+    ∃ s ∈ Finset.Icc 1 5,
+      AlgebraicIndependent ℚ ![Real.exp 1, Real.exp (Real.exp 1 ^ s)] := sorry
+
+end PiTower.GeometricGridGelfondQuartic
+
+namespace PiTower.EulerGeometricCubicGrid
+
+theorem log_alg_exists_algIndep_pow (w : ℂ) (hw0 : w ≠ 0)
+    (hα : IsAlgebraic ℚ (Complex.exp w)) :
+    ∃ k ∈ Finset.Icc 2 4, AlgebraicIndependent ℚ ![w, Complex.exp (w ^ k)] := sorry
+
+theorem euler_geometric_exists_algIndep_Icc_two_four :
+    ∃ k ∈ Finset.Icc 2 4,
+      AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp (Complex.I * (Real.pi : ℂ) ^ k)] := sorry
+
+theorem alternating_real_imag_pi_exists_algIndep :
+    AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp ((Real.pi : ℂ) ^ 2)] ∨
+    AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp (Complex.I * (Real.pi : ℂ) ^ 3)] ∨
+    AlgebraicIndependent ℚ ![(Real.pi : ℂ), Complex.exp ((Real.pi : ℂ) ^ 4)] := sorry
+
+theorem log_two_exists_algIndep_rpow :
+    ∃ k ∈ Finset.Icc 2 4,
+      AlgebraicIndependent ℚ ![Real.log 2, (2 : ℝ) ^ ((Real.log 2) ^ (k - 1))] := sorry
+
+end PiTower.EulerGeometricCubicGrid

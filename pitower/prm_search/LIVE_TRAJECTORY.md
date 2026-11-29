@@ -4,6 +4,33 @@
 
 ---
 
+## Round 5 Live Update #35 (`T+462m` — `2026-11-29T06:13:30-07:00` — **`85` `Verified/` Modules & `7,714` Kernel-Replayed Declarations (`+43` Modules & `+5,443` Decls in Round 5!!), `94` `lake comparator` Theorems, `489` Pytest Checks, Cycle #8 (`T+7h`) Live & `6 / 7` Pre-Registered `FrozenRound5` Open Targets Discharged!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #35 — `85` `Verified/` Modules (`+43` in Round 5!), `7,714` Kernel-Replayed Declarations (`+5,443` in Round 5!), `489` Pytest Checks Across 9 Suites, `94` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
+
+1. **NEW — `82nd` `PiTower/Verified/` Module (`SzzbAndHansonPntFreeSharp.lean`, `1,563` Lines / `167` Kernel Constants, `gemini-4-argon` `high`, `0` `C1/C2/C3/C3b/C4` Hits):**
+   - Discharges pre-registered **`T_R5_pnt_free_pi_lt_107_div_10` (`¬ LiouvilleWith (107/10) Real.pi`)**, proves constant-free `C = 1` **`lcmUpto n * 25^n ≤ 74^n` (`2.96^n` ∀ `n : ℕ`)** & `cdtRank7Denom n * 10^n ≤ 143^n`, and proves 100% PNT-free **`¬ LiouvilleWith (105/10) Real.pi` (`< 10.5`)**!
+2. **NEW — `83rd` `PiTower/Verified/` Module (`ZudilinZzTwoTwoThreeMeasure.lean`, `1,627` Lines / `134` Kernel Constants, `gemini-4-neon` `xhigh`, `0` `C1/C2/C4` Hits):**
+   - Discharges pre-registered **`T_R5_pi_mu_lt_8` (`¬ LiouvilleWith 8 Real.pi`)**, `< 15/2`, pre-registered **`T_R5_pi_mu_lt_711_div_100` (`¬ LiouvilleWith (711/100) Real.pi`)**, AND **`zz_not_liouvilleWith_1421_div_200_pi : ¬ LiouvilleWith (1421/200) Real.pi` (`μ(π) < 7.105`**, within `0.0018` of Zeilberger–Zudilin's `2020` record `7.103205...` — 100% `irrational_pi`-free & `hasSum_zeta_two`-free)!
+3. **NEW — `84th` `PiTower/Verified/` Module (`GeometricGridGelfondQuartic.lean`, `1,139` Lines / `98` Kernel Constants, `claude-fable-5-2` `max`, `0` `C3/C4` Hits):**
+   - Discharges ALL THREE pre-registered geometric-grid targets: **`T_R5_pi_trdeg2_five` (`Icc 1 5` pure-`π` tower)**, **`T_R5_euler_geometric_trdeg2` (`Icc 2 6` `exp(i π^k)`)**, and **`T_R5_gelfond_quartic` (`2 ≤ trdeg ℚ(2^{2^{1/4}}, 2^{√2}, 2^{2^{3/4}})`)**, plus `exp_tower_exists_algebraicIndependent` (`e^e, …, e^{e^5}`)!
+4. **NEW — `85th` `PiTower/Verified/` Module (`EulerGeometricCubicGrid.lean`, `350` Lines / `40` Kernel Constants, `claude-opus-5-5` `ultrathink`, `0` `C3/C4` Hits):**
+   - Sharpens Euler–geometric `exp(i π^k)` all the way to **`Icc 2 4`** (`euler_geometric_exists_algIndep_Icc_two_four`), proves **`alternating_real_imag_pi_exists_algIndep`** (`exp(π²) ∨ exp(i π³) ∨ exp(π⁴)`), and proves the uniform `O2` **`log_alg_exists_algIndep_pow`** family (`∀ w ≠ 0, IsAlgebraic ℚ (exp w) → ∃ k ∈ Icc 2 4, AlgebraicIndependent ℚ ![w, exp(w^k)]`)!
+5. **NEW — Cycle #8 (`T+7h`) Independent Claude Opus 5.5 (`ultrathink`) & Gemini 4 Hydrogen (`xhigh`) Top-10 Guidelines Published & Broadcast (`HOURLY_TOP10_GUIDELINES.md`)!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`2` Active Gemini 4 Provers + `2` New Claude Provers Launching for `FiveExponentials` Stage 1 & `RukhadzeHataLogTwoMeasure` + Round 5 Report!)
+
+1. **In-Flight & Launching Engineering Deliverables (`2` Gemini 4 + `2` Claude Parallel Worktrees):**
+   - **`R5.15c` (`gemini-4-argon` `high`):** `CdtKoebeRankTwoHankel.lean` (**86th `Verified/` module**) — Split-Taylor Hankel Identity `det M = (-1)^{L(L-1)/2} (φ'(0))^{L(2L-1)} det(hankelMat H 1 L)` & `haux`-free Koebe Hankel non-vanishing!
+   - **`R5.15d` (`gemini-4-neon` `xhigh`):** `IteratedExpGrowthWallClosure.lean` (**87th `Verified/` module**) — Wall 3 §4.7 closure for general `N`-term `∑ P_j(u) (towerU 2 u)^j` sums!
+   - **Launching Next (`2` Claude Provers):** `ZeroEstimateGaGm3TwoVar.lean` (`claude-fable-5-2` `max` — `FiveExponentials` Stage 1 toward the 7th pre-registered target `T_R5_five_exponentials`!) & `RukhadzeHataLogTwoMeasure.lean` (`claude-opus-5-5` `ultrathink` — `¬ LiouvilleWith (41/10) (Real.log 2)`!).
+2. **Deeper Open Mathematical Gaps:**
+   - **Stage 2 of `T_R5_five_exponentials`, `ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md`, ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #34 (`T+438m` — `2026-11-29T05:49:00-07:00` — **`81` `Verified/` Modules & `7,269` Kernel-Replayed Declarations (`+39` Modules & `+4,998` Decls in Round 5!), `77` `lake comparator` Theorems, `489` Pytest Checks & `freeze/pitower-round-5` Live**: Lock 2 `OrderedTheoremBLemma51AndClaim1.lean` + Certified `ZZ(2,2,3)` Stage-2 Suite Landed!)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #34 — `81` `Verified/` Modules (`+39` in Round 5!), `7,269` Kernel-Replayed Declarations (`+4,998` in Round 5!), `489` Pytest Checks Across 9 Suites, `77` `lake comparator` Challenge Theorems, `freeze/pitower-round-5` Live)

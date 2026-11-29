@@ -7,6 +7,62 @@
 
 ---
 
+## Cycle #8 (`2026-11-29T06:00:00-07:00` — Repo Baseline: `f22d760 → 9e58dfa`, `81` `Verified/` Modules Landed + `82nd` & `83rd` Modules Completed, `7,269+` Kernel-Replayed Declarations, `77+` `lake comparator` Theorems, `489` Pytest Checks Across 9 Suites, `freeze/pitower-round-5` Live!)
+
+### What Was Proved & Retired Between Cycle #7 and Cycle #8 (`+8` Landed Modules `73 → 81` + `2` Completed Modules `82–83` Wiring Now, Surging Past `7,500` Kernel Declarations & Discharging `3` Pre-Registered `FrozenRound5` Open Targets!)
+- **Landed on `pitower/round-5` (`61ca948 → 9e58dfa`, `81` `Verified/` Modules, `7,269` Declarations, `77` Comparator Theorems, `489` Pytest Checks):**
+  1. `CoupledPiTowerTrdegTwo.lean` (`74th`): `(3 × 2, T > 0)` derivative engine proving `2 ≤ trdeg ℚ(π, log π, π^π, π^{π²}, π^{π³})` & `2 ≤ trdeg ℚ(log 2, 2^{∛2}, 2^{∛4})`.
+  2. `CdtKoebeRankTwoPi.lean` (`75th`): exact `2^{⌊n/2⌋}` quadratic-pullback integrality + Koebe `a = i` trig/radical closed forms + PNT-free `< 564/25 = 22.56` & unit-`τ` `(7542/500, 7543/500) = 15.086` enclosures.
+  3. `FrozenRound5.lean`, `O3WitnessesRound5.lean`, `FrozenRound5Check.lean`, `frozen_round5.json` (`76th`–`78th`, Git Tag `freeze/pitower-round-5`): locks `7` post-proof targets + `4` O3 witnesses + **pre-registers `7` Wave-11 open targets + `R5_4a–d`**.
+  4. `HeightUniformBarrierAndNivenExp.lean` (`79th`): `O2` `∀ h ≥ 2, ∀ N ≥ 2` defect-1 Schanuel barrier `^h π_K = N` at ALL tuple sizes `n` + `h = 1` O3 impossibility + `C1`+`C3`+`C3b`+`C4`-clean elementary Niven `Irrational (exp q)` & `Irrational (log q)`.
+  5. `ZudilinZzTwoTwoThreeIntegrality.lean` (`80th`, `5,113` lines / `655` kernel constants): 100% PNT-free & `C1`+`C2`+`C3`+`C4`-clean Stage 1 of `ZZ(2, 2, 3)` (`zzI_eq`, `2^{5n/2 - 2}` cancellation, uniform `∀ k : ℕ` prime-window exclusion `(3n/(3k+2), 2n/(2k+1)]`, `exists_zz_cleared_form_multiWindow`, and CT `zzI_ne_zero_in_block`).
+  6. `OrderedTheoremBLemma51AndClaim1.lean` (`81st`, `1,221` lines / `213` kernel constants) + `prm_search/test_zz223_stage2_certified.py` (`485 → 489` pytest checks): Lock 2 Lemma 5.1 `dim V_rel ≤ 1`, Claim 1 kernel pairing & transversality, `f''/f` classification, and conditional base step.
+- **Completed in Worktrees & Wiring Now (`82nd` & `83rd` Modules — Discharging `3` Pre-Registered `FrozenRound5` Open Targets!):**
+  7. `SzzbAndHansonPntFreeSharp.lean` (`82nd`, `167` constants): discharges **`T_R5_pnt_free_pi_lt_107_div_10` (`¬ LiouvilleWith (107/10) π`)**, proves `C = 1` `lcmUpto n * 25^n ≤ 74^n` (`2.96^n`), & proves PNT-free `¬ LiouvilleWith (105/10) π`!
+  8. `ZudilinZzTwoTwoThreeMeasure.lean` (`83rd`, `134` constants): discharges **`T_R5_pi_mu_lt_8` (`¬ LiouvilleWith 8 π`)**, `< 15/2`, **`T_R5_pi_mu_lt_711_div_100` (`¬ LiouvilleWith (711/100) π`)**, AND **`¬ LiouvilleWith (1421/200) π` (`μ(π) < 7.105`**, within `0.0018` of Zeilberger–Zudilin's `2020` record `7.103205...` — 100% `irrational_pi`-free & `hasSum_zeta_two`-free)!
+
+### Cross-Family Independent Breakthroughs & `<60s` Falsification Catches in Cycle #8
+1. **Cubic-Grid `(3 × 2, T > 0)` Sharpening `exp(i π^k)` from `Icc 2 6` Down to `Icc 2 4` + Uniform `O2` `log α` Family (`Claude #1`, Launched as `R5.15b`):** Applying our already-landed `ga2_gm2_trdeg_two_three_two` to `x = (1, π, π²)`, `y = (i π, i π²)`, `θ = π` uses `exp(i π) = -1 ∈ ℚ` (`0` `log π` in the grid!) to prove `∃ k ∈ Icc 2 4, AlgebraicIndependent ℚ ![π, exp(i π^k)]` AND `∀ λ ≠ 0, IsAlgebraic ℚ (exp λ) → ∃ k ∈ Icc 2 4, AlgebraicIndependent ℚ ![λ, exp(λ^k)]` in ~150 lines!
+2. **CDT Rank-2 Split-Taylor Sign Factor `(-1)^{L(L-1)/2}` + Stieltjes Positivity & Pure `ℚ(i)` Evaluation at `w = 1 - i` (`Claude #5` == `Gemini #1`, Launched as `R5.15c`):** Claude caught the exact column-reversal sign `(-1)^{L(L-1)/2}` in `det M = (-1)^{L(L-1)/2} (φ'(0))^{L(2L-1)} det(hankelMat H 1 L)`, while Gemini showed `H_quad(w)` has Stieltjes moment positivity on `[0, √2 - 1]` (`det > 0` for all `L = 1..8`), and Coordinator `<60s` check confirmed `log(1 - (1 - i)) = i π / 2` (zero `log 2`!).
+3. **Two Fatal Traps Caught & Resolved for 2-Variable `FiveExponentials` (`Claude #6` == `Gemini #2`):** Gemini caught (i) evaluating `e^{(γ/x₁) z}` on `x₁ m₁ + x₂ m₂` would falsely require `exp(γ) ∈ ℚ̄`, solved cleanly by **`φ(z₁, z₂) = (z₁, e^{x₁ y₁(z₁+z₂)}, e^{x₁ y₂(z₁+z₂)}, e^{γ z₂})` at `(k₁, k₂ x₂/x₁)` with directional derivative `D_W = ∂_{z₁} - ∂_{z₂}`**, and (ii) subgroup `H = {0} × 𝔾_m¹` has `r_rem = 1` ONLY when `γ = A(x₁ y₁) + B(x₁ y₂)` (`exp(γ) ∈ ℚ̄`), ruled out by landed `HermiteLindemann.lean`, leaving `r_rem = 2` with all margins `≥ +0.80`!
+4. **Closing Wall 3 §4.7 for `N`-Term `∑ P_j(u) (towerU 2 u)^j` Sums (`Gemini #7`, Launched as `R5.15d`), Derivative-Legendre `μ(log 2) < 4.1` vs `log 3` Negative Falsification (`Gemini #5`), `RhinViolaZetaTwoMeasure` (`Claude #8` == `Gemini #4`), and `ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md` (`Claude #3, #9` == `Gemini #10`).**
+
+---
+
+### Part A — Claude Opus 5.5 (`ultrathink`) Independent Top 10 (`claude-top10-advisory-h7-008`, Baseline `f22d760` + `80th` Module)
+
+| Rank | Theorem / Target | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **`EulerGeometricCubicGrid.lean` (`∃ k ∈ Icc 2 4, AlgebraicIndependent ℚ ![π, exp(i π^k)]` + `O2` `log_alg_exists_algIndep_pow`)** *(Launched as `R5.15b`!)* | Tightens `Icc 2 6 → Icc 2 4` + uniform `O2` family | `Immediate 1-module` | `0` |
+| **2** | **Staged Freeze `freeze/pitower-round-5-staged-wave12` (Prefix Append Before Wave-12 Provers)** | Genuine O1 pre-registration of new Wave-12 targets | `Immediate harness` | `0` |
+| **3** | **Round 5 `--mode final` Package (`ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md` + Final `signoff_*.json`)** | Satisfies Gate 6 `--mode final` completeness | `Immediate harness` | `0` (blocks merge) |
+| **4** | **`prm_search/test_zz223_stage2_certified.py` (`mpmath.iv` + `mpq` `ZZ(2,2,3)` Suite + `-y²/4 + i y` `O3` Decoy)** *(Landed in `9e58dfa`!)* | Dual-method `O4` + `O3` certification of `ZZ(2,2,3)` | `Immediate harness` | `0` |
+| **5** | **`CdtKoebeRankTwoHankel.lean` (`(-1)^{L(L-1)/2}` Split-Taylor Hankel Identity + `irrational_pi_cdt_rank_two`)** *(Stage 1 launched as `R5.15c`!)* | Unconditional `haux`-free rank-2 CDT holonomy | `2-module staged` | `0` (holonomy pillar) |
+| **6** | **`ZeroEstimateGaGm3TwoVar.lean` (`FiveExponentials` Stage 1 → Stage 2 `T_R5_five_exponentials`)** | Unlocks unconditional 3-value `π^π ∨ π^{π²} ∨ π^{π³}` | `2-module staged` | `0` |
+| **7** | **`OrderedTheoremBClaim2Closure.lean` (Claim 2 Genericity + Cut Realization → `ordered_involutive_ela_height4_barrier`)** | Closes Lock 2 non-archimedean ordered model | `2-module staged` | Is Lock 2 |
+| **8** | **`RhinViolaZetaTwoMeasure.lean` (`¬ LiouvilleWith (11/2) (π²/6)` → `545/100`)** | Halves `WeakPNT` `μ(ζ(2))` (`11.85 → 5.45`) | `2-module staged` | `0` |
+| **9** | **Round 6 Part I Stop-List & `README.md` `T_R5_4c` Disjunction Wording Sync** *(Wording fixed in `9e58dfa`!)* | Retires pure-`π` `Icc 1 4` (`T>0` grid), Catalan & `π^π` | `Immediate harness` | `0` |
+| **10** | **`RamanujanMultiplicityEstimate.lean` (Nesterenko Stage 1 Zero Lemma on Landed `R4.3a` `ℚ[P,Q,R]`)** | Path toward `AlgebraicIndependent ℚ ![π, exp π]` | `2-module staged+` | `0` |
+
+---
+
+### Part B — Gemini 4 Hydrogen (`xhigh`) Independent Top 10 (`gemini-top10-advisory-h7-008`, Baseline `f22d760` + `80th` Module)
+
+| Rank | Theorem / Target | Goal | Horizon | Power on `^4 π ∈ ℤ` |
+|---|---|---|---|---|
+| **1** | **`CdtKoebeRankTwoMeasure.lean` (`haux`-Free CDT Rank-2 `¬ LiouvilleWith (564/25) π` PNT-Free & `1509/100` `WeakPNT`)** *(Stage 1 launched as `R5.15c`!)* | First `haux`-free CDT irrationality measure for `π` | `2-module staged` | `0` (holonomy pillar) |
+| **2** | **`FiveExponentialsProof.lean` (`D_W = ∂_{z₁} - ∂_{z₂}` + `HermiteLindemann` `r_rem = 1` Elimination ⇒ `T_R5_five_exponentials`)** | Unconditional `FiveExponentials` & `π^π ∨ π^{π²} ∨ π^{π³}` | `2-module staged` | `0` |
+| **3** | **`OrderedExpBarrierTheoremB.lean` (Lock 2 Stage 2: Claim 2 + Lemma M + `(e_ℝ, e_I, l_ℝ, l_I)` Free Extensions)** | Full ordered non-archimedean height-`h` barrier | `2-module staged` | Is Lock 2 |
+| **4** | **`RhinViolaZetaTwoMeasure.lean` (`(5,4,5,4,5)` `< 5.8` Hata → `RV96` `< 5.45` on `π²/6`)** | Cuts `μ(ζ(2))` from `11.85` below `5.8 → 5.45` | `2-module staged` | `0` |
+| **5** | **`RukhadzeHataLogTwoMeasure.lean` (`¬ LiouvilleWith (41/10) (Real.log 2)` via `(5,5,4)` Derivative-Legendre)** | Sharpens `μ(log 2)` (`4.62 → < 4.1`; `log 3` falsified!) | `Immediate 1-module` | `0` |
+| **6** | **`PureCubicGelfondIndependence.lean` (`2 ≤ trdeg ℚ(2^{∛2}, 2^{∛4})` via `(log N)^{1/4}` Regime)** | Drops `log 2` generator from `CoupledPiTowerTrdegTwo` | `2-module staged` | `0` |
+| **7** | **`IteratedExpGrowthWallClosure.lean` (Wall 3 §4.7 `N`-Term `∑ P_j(u) (towerU 2 u)^j` Infinite-Order Wall)** *(Launched as `R5.15d`!)* | Formally seals multi-term `z^z` auxiliary dead ends | `Immediate 1-module` | Seals Wall 3 |
+| **8** | **`HolonomyS4RankMBridge.lean` (General Rank-`m` `S4` Siegel → `S5` Vandermonde Bridge)** | Eliminates `haux` in general rank-`m` CDT chain | `2-module staged` | `0` (holonomy pillar) |
+| **9** | **`HansonFiveTupleAndIteratedLcm.lean` (`(2,3,7,43,1806)` Iterated `lcmUpto n ≤ C · 2.954^n` & `2.952^n`)** | Reaches Hanson's sharp asymptotic PNT-free limit | `Immediate 1-module` | `0` |
+| **10** | **Round 5 `--mode final` Package (`ROUND5_DISCOVERY_REPORT.md` + `purposes_round6.md`) & `ComparatorChallenge` Sync** | Gate 5/6 `--mode final` readiness | `Immediate harness` | `0` |
+
+---
+
 ## Cycle #7 (`2026-11-29T04:50:00-07:00` — Repo Baseline: `61ca948`, `73` `Verified/` Modules, `5,893` Kernel-Replayed Declarations, `56` `lake comparator` Theorems, `485` Pytest Checks Across 9 Suites — `100%` Green on Linux `lake comparator` at `run/46257426098`!)
 
 ### What Was Proved & Retired Between Cycle #6 and Cycle #7 (`+3` Landed Modules `70 → 73`, Gate-5 Rule `C4`, `ComparatorChallenge` Sync & `R5.2a` `d`-Slit Suite, Plus `4` Wave-9/10 Modules In-Flight)
