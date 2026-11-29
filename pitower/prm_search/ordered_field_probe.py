@@ -305,6 +305,12 @@ def height2_superroot(N, lo=1.5, hi=10):
     return mpmath.findroot(lambda t: t * mpmath.log(t) - mpmath.log(N), (lo, hi), solver="anderson")
 
 
+def _mp(x):
+    if isinstance(x, Fraction):
+        return mpmath.mpf(x.numerator) / x.denominator
+    return mpmath.mpf(x)
+
+
 def amgm_cut_ok(d, dp, p, q, a):
     """Consistency of the free real exponential step under the strict real Taylor bound.
 
@@ -312,18 +318,21 @@ def amgm_cut_ok(d, dp, p, q, a):
     (E(d')/(1+d'-pa))^(1/p).  The step is possible iff every lower bound < every upper bound,
     i.e. (1+d+qa)^p (1+d'-pa)^q < E(p d + q d'), which is the weighted AM-GM inequality
     combined with E(m) >= 1 + m.  Checked here with E = exp."""
+    d, dp, p, q, a = map(_mp, (d, dp, p, q, a))
     u, v = 1 + d + q * a, 1 + dp - p * a
     if u <= 0 or v <= 0:
         return True
-    return mpmath.mpf(u) ** p * mpmath.mpf(v) ** q <= mpmath.exp(p * d + q * dp) * (1 + mpmath.mpf(10) ** -25)
+    # compare logarithms to avoid overflow: p log u + q log v <= p d + q d'
+    return p * mpmath.log(u) + q * mpmath.log(v) <= p * d + q * dp + mpmath.mpf(10) ** -20
 
 
 def amgm_log_cut_ok(d, dp, p, q, b):
     """Same for the free real logarithm step s = L(b): need
     q(1 + d' - E(d') b^-p) <= p(E(d) b^q - 1 - d)."""
-    lhs = q * (1 + dp - mpmath.exp(dp) * mpmath.mpf(b) ** (-p))
-    rhs = p * (mpmath.exp(d) * mpmath.mpf(b) ** q - 1 - d)
-    return lhs <= rhs + mpmath.mpf(10) ** -25
+    d, dp, p, q, b = map(_mp, (d, dp, p, q, b))
+    lhs = q * (1 + dp - mpmath.exp(dp) * b ** (-p))
+    rhs = p * (mpmath.exp(d) * b ** q - 1 - d)
+    return lhs <= rhs + mpmath.mpf(10) ** -20 * (1 + abs(rhs))
 
 
 def second_derivative_identity_solutions():

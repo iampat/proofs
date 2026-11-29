@@ -1,0 +1,28 @@
+{
+  "candidate_id": null,
+  "checked_at": "2026-11-29T02:44:00+00:00",
+  "explicit_hypotheses": [],
+  "lake_build_ok": true,
+  "module_path": "formal_lean/PiTower/Verified/{AbstractExpImplications,RationalTowerBarrier}.lean",
+  "notes": "Round 4 Track IV Bronze+Silver (clean-room). (1) AbstractExpImplications.lean: r4_1a : PiTower.FrozenRound4.T_R4_1a, (AIL) => (Baker) & (4E) & (6E) over every algebraically closed char-0 field F with E : F -> F^x. Baker (Lemma 1.6(c)) via AlgebraicIndependent.extendScalars to algebraicClosure Q F and a degree-1 polynomial; 4E (Lemmas 1.7-1.8) via explicit singular-2x2 elimination with a = x0y0, b = x0y1, c = x1y0, d = x1y1 (ad = bc): (AIL) forces c, then d, into span_Q(a, b), then a nonzero quadratic relation on the Q-independent pair (a, b); 6E from 4E. (2) RationalTowerBarrier.lean: r4_1b : PiTower.FrozenRound4.T_R4_1b (Theorem 6 of EXPONENTIAL_FIELD_BARRIER.md section 5.1): for every non-integer rational r > 1 and integer N >= 2, a countable algebraically closed char-0 ELA-field K_r (free ELA closure elaField/elaExp of PiTower.ExponentialFieldBarrier) with surjective E, kernel tau*Z (tau transcendental), E(lam) = r, E(r*lam) = beta = r^r (algebraic, irrational via GelfondSchneiderCorollaries.t1_1a), E(beta*lam) = gamma (transcendental), E(gamma*lam) = N, LinearIndependent t = (lam, beta*lam, gamma*lam), and Zilber predimension delta_Qbar(V) >= 0 on every finite-dimensional V not containing T_r. Ingredients: four-point configuration RatConfig in Omega_r = algCl Q(lam, tau, gamma, s) inside C (kernel via t2_1a_iii multiplicative independence of r and N plus transcendence of gamma); Theorem 6(a) predim_of_not_T by Fact 2.3 Jacobian rank (rat_jacobian_rank_ge, kernel_base_change4, rat_trdeg_of_lift; dummy 4th variable handled by rank-nullity on ker alpha = span e3; the k = 3 all-tau-free case forces W = T_r); Theorem 6(b) by S3_relative_predim_chain + trdeg_add_base_le exactly as S4_countable_ela_barrier. Both modules pass lake build, Gate 4 forbidden-token grep (rc=1), and #print axioms ([propext, Classical.choice, Quot.sound] only).",
+  "result_id": "r4_claude_track4",
+  "rung": 10,
+  "schema_version": "1.1",
+  "status": "LEAN_PROVED",
+  "theorem_names": [
+    "PiTower.AbstractExpImplications.not_linInd_of_poly",
+    "PiTower.AbstractExpImplications.baker_of_ail",
+    "PiTower.AbstractExpImplications.fourExp_of_ail",
+    "PiTower.AbstractExpImplications.sixExp_of_fourExp",
+    "PiTower.AbstractExpImplications.r4_1a",
+    "PiTower.RationalTowerBarrier.qPow_rat_self_irrational",
+    "PiTower.RationalTowerBarrier.zpow_mul_zpow_eq_one",
+    "PiTower.RationalTowerBarrier.buildRatConfig",
+    "PiTower.RationalTowerBarrier.kernel_base_change4",
+    "PiTower.RationalTowerBarrier.rat_jacobian_rank_ge",
+    "PiTower.RationalTowerBarrier.rat_trdeg_of_lift",
+    "PiTower.RationalTowerBarrier.RatConfig.predim_of_not_T",
+    "PiTower.RationalTowerBarrier.r4_1b"
+  ],
+  "zero_sorry_verified": true
+}

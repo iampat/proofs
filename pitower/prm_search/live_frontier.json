@@ -1,98 +1,51 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T19:38:00-07:00",
-  "milestone": 4,
-  "active_explorers": 14,
+  "updated_at": "2026-11-28T19:47:00-07:00",
+  "milestone": 5,
+  "frozen_lean_targets_completed": "5/5",
+  "verified_lean_modules_round4": 10,
+  "proved_theorems_round4": 123,
   "discoveries": [
     {
-      "time": "2026-11-28T19:22:18-07:00",
-      "agent": "lean-ordered-r4",
-      "target": "O3WitnessesRound4",
-      "summary": "Proved all 3 Round 4 O3 hypothesis-necessity witnesses in O3WitnessesRound4.lean."
+      "time": "2026-11-28T19:42:56-07:00",
+      "agent": "trajectory-scout-r4",
+      "target": "catalan_l2_probes",
+      "summary": "Exposed exact 2-adic blowup v_2(D_n)/n -> 4 on Zudilin Catalan recurrence (tau = -4.3665); proved dual-3F2(3/4) identity for L(2,chi_-3) and identified z = -1/3 locus (c_0 = 2.8498, conditional mu_hat = 7.7853 if 3^n absorbed)."
     },
     {
-      "time": "2026-11-28T19:22:52-07:00",
-      "agent": "lean-holonomy-r4",
-      "target": "R4_3a",
-      "summary": "Proved Silver R4.3a in RamanujanDifferentialRing.lean: unique Ramanujan (P,Q,R) derivation & D(Delta) = P*Delta."
-    },
-    {
-      "time": "2026-11-28T19:25:19-07:00",
-      "agent": "lean-ordered-r4",
-      "target": "R4_1c",
-      "summary": "Proved Gold R4.1c in OrderedExpBarrier.lean: Shepherdson integer-part discreteness, archimedean iff Z = Int, and ordered tower separation."
-    },
-    {
-      "time": "2026-11-28T19:25:38-07:00",
-      "agent": "lean-holonomy-r4",
-      "target": "R4_3b",
-      "summary": "Proved Gold R4.3b in HolonomyDimensionBound.lean: Borel-Dwork overconvergent cutoff max N_0 (floor(log M / log R) + 1) and holonomy subspace dimension bound."
-    },
-    {
-      "time": "2026-11-28T19:27:57-07:00",
+      "time": "2026-11-28T19:44:02-07:00",
       "agent": "opus-lean-kr-barrier",
-      "target": "R4_1a",
-      "summary": "Proved Bronze R4.1a in AbstractExpImplications.lean: (AIL) => (Baker) & (4E) & (6E) over any char-0 alg-closed exp field."
+      "target": "R4_1b (RationalTowerBarrier.lean)",
+      "summary": "Proved 1,750-line Silver R4.1b (Theorem 6 K_r barrier for all non-integer rationals r > 0), completing ALL 5/5 Frozen Round 4 Lean targets!"
     },
     {
-      "time": "2026-11-28T19:30:59-07:00",
-      "agent": "cmf-prm-r4",
-      "target": "cmf_cocycle + prm_beam",
-      "summary": "Verified 5D rank-2 3F2(1) symbolic CMF conservativity (0.81s) and PRMStepScorer (<5s) with dual mpmath.iv Poincare-Perron root enclosure."
-    },
-    {
-      "time": "2026-11-28T19:34:34-07:00",
-      "agent": "lean-holonomy-r4",
-      "target": "BorelDworkRationality",
-      "summary": "Proved 102-declaration BorelDworkRationality.lean: overconvergent denominator-slope polynomiality, CDT multi-series jet-vanishing engine, Borel-Dwork meromorphic rationality, Kronecker-Hankel iff criterion, and Andre-Bost disk dimension bound."
-    },
-    {
-      "time": "2026-11-28T19:36:20-07:00",
+      "time": "2026-11-28T19:44:23-07:00",
       "agent": "opus-ordered-barrier",
-      "target": "ordered_field_probe",
-      "summary": "Proved Th(R,+,*,<,exp,Z) u {3<c<4, ^4c in Z} satisfiable (delta=0 on all 1,119 subspaces) AND discovered Q3 Standard-Part Dichotomy: st(varpi)=t_N is forced, so |E(ix)-1-ix|<=x^2 forces st(pi_R)=pi and collapses any ordered barrier model iff ^4 pi in Z!"
+      "target": "ORDERED_EXP_BARRIER_STUDY",
+      "summary": "Proved Unconditional Ordered Involutive Barrier (Thm B: real closed R, R(i) ELA, E(x)>1+x, Z_R, SC_<=4, ^4 pi_R = N via dim_Q span(1,t_N,^2t_N,^3t_N) >= 3) AND Exact Collapse Equivalence (Thm A: adding T_trig |E(ix)-1-ix|<=x^2 forces st(pi_R)=pi, collapsing iff ^4 pi in Z)."
     },
     {
-      "time": "2026-11-28T19:37:09-07:00",
+      "time": "2026-11-28T19:44:36-07:00",
       "agent": "argon-mahler-tower-r4",
-      "target": "double_lock_coupling_probe",
-      "summary": "Constructed Order-6 Gabrielov-Khovanskii Pfaffian chain on [2,4] (B_Khov = 9.866e13) and proved Single-Point Pila-Wilkie Non-Effectiveness ([Q(1,N):Q]=1) + Complex Jensen Phase-Wrapping Barrier (rho_phase = 2.019e-20)."
+      "target": "r4_frontier_synthesizer",
+      "summary": "Built <0.23s deterministic cross-track Pareto aggregator validating 7 Lean JSON certificates (123 proved theorems), 15 intervals, and 9 O3 decoy probes."
     },
     {
-      "time": "2026-11-28T19:37:12-07:00",
-      "agent": "opus-holonomy-audit",
-      "target": "HOLONOMY_TRANSCENDENCE_BLUEPRINT",
-      "summary": "Completed 30/30 pytest CDT §3.3 blueprint (S1-S6 Lean subgoals) and proved Arithmetic Holonomy cannot reach ^4 pi or pi^pi (non-D-finiteness + transcendental exponent outside G/E-function methods)."
-    },
-    {
-      "time": "2026-11-28T19:38:09-07:00",
-      "agent": "opus-cmf-search",
-      "target": "claude_cmf_search",
-      "summary": "Verified 2D CMF (f,fbar) flatness; shifted (0,1/2) hits Mobius(G) [-13,14,-4,4] with 2-adic tau < 0; 1/3 and 1/6 shifts hit 250-digit mixed (L(2,chi_-3), pi^2) periods."
-    },
-    {
-      "time": "2026-11-28T19:39:10-07:00",
-      "agent": "lean-holonomy-r4",
-      "target": "CalegariDimitrovTangPi",
-      "summary": "Proved 161-declaration CalegariDimitrovTangPi.lean (29 theorems): CDT §3.3 pullbacks, monodromy, cdtMatrixCap = H_k - k/(2(k+1)), exp(283/140) < 8 < exp(49/20), and rank-7 holonomy collapse."
-    },
-    {
-      "time": "2026-11-28T19:39:29-07:00",
-      "agent": "lean-ordered-r4",
-      "target": "RealSuperRootBarrier",
-      "summary": "Proved 98-declaration RealSuperRootBarrier.lean: unique super-roots t_N in (3,4) and RealSchanuel => algebraic independence of (log t, t, ^2 t, ^3 t) with delta = 0."
+      "time": "2026-11-28T19:45:00-07:00",
+      "agent": "opus55-r4-nesterenko-qseries-lean-001",
+      "target": "EisensteinQSeries.lean",
+      "summary": "Proved 630-line EisensteinQSeries.lean (20 theorems): weight-(2,4,6) Ramanujan grading, Delta irreducible & prime D-invariant ideal, cusp equilibrium, 1728 q discriminant, and exists! normalized formal power-series Ramanujan solution."
     }
   ],
   "pruned_paths": [
     "Unordered algebraic exponential-field grids (closed by Round 3 T4.1/T4.2)",
-    "Th(R,+,*,<,exp,Z) u {3<c<4, ^4c in Z} without pi-pinning (satisfiable via c = t_N, delta = 0 across all 1,119 subspaces)",
-    "Arithmetic holonomy -> R4.4c/d (pi^pi or ^4 pi): non-D-finite growth > (n!)^s rho^n and transcendental exponent outside Fischler-Rivoal G-ring",
-    "Single-point Pila-Wilkie on R_{an,exp} curves y = ^4(2 arcsin u) at rational (1, N) (interpolation constant C >= 1 and trivial Galois orbit [Q(1,N):Q] = 1)",
-    "Macroscopic complex Jensen / Rouche contours around pi (phase wraps at rho_phase = 2.019e-20; Rouche encloses super-roots unless rho < 10^-6.663e17)",
+    "Ordered / real-closed involutive ELA arguments with E(x)>1+x + Z_R + SC_<=4 + E(i*pi_R)=-1 WITHOUT derivative scale |E(ix)-1-ix|<=x^2 (closed unconditionally by Thm B in ORDERED_EXP_BARRIER_STUDY.md!)",
+    "Th(R,+,*,<,exp,Z) u {3<c<4, ^4c in Z} without pi-pinning (satisfiable via c = t_N, delta = 0)",
+    "Arithmetic holonomy -> R4.4c/d (pi^pi or ^4 pi): non-D-finite growth and transcendental exponent outside Fischler-Rivoal G-ring",
+    "Single-point Pila-Wilkie on R_{an,exp} curves at rational (1, N) & macroscopic complex Jensen contours",
     "Unpinned Mahler equations (R_arch = 0) and standalone p-adic exp_p valuation filters",
-    "arXiv:2609.04176 Sun Catalan claim (Wachs arXiv:2609.22339 prime-2 (2 log 2)B^2 gap)",
-    "1D SZZB pi contour tuning (closed at Q=3714) & direct brute-force floor computation (2.213e18 bits)"
+    "arXiv:2609.04176 Sun Catalan claim (Wachs arXiv:2609.22339 prime-2 (2 log 2)B^2 gap)"
   ],
-  "current_trajectory_guidance": "1) Holonomy track: formalize CDT §3.3 concrete Lean theorems (CalegariDimitrovTangPi.lean + ArcsinDenominatorType.lean) on top of BorelDworkRationality.lean; prune all holonomy attempts on pi^pi / ^4 pi. 2) Ordered Barrier track: formalize Q3 Standard-Part Collapse Theorem (|E(ix)-1-ix|<=x^2 + < + Z_R collapses barrier iff ^4 pi in Z). 3) CMF/Zeta/Catalan track: push 2D/3D/5D coboundary beam search & prime-2 denominator tracking to sharpen L(2,chi_-3), G, and odd-zeta trajectories."
+  "current_trajectory_guidance": "1) Barrier/Collapse Lean track: finish Wave-4 Lean proofs (OrderedTrigCollapse.lean, ArcsinDenominatorAndS6.lean, CauchyRiemannAndDim3.lean) to lock the full Theorem A + B Ordered/Cauchy-Riemann Dichotomy in Lean 4! 2) CMF/Zeta/Catalan track: finish exact mpq coboundary tests on z = -1/3, 1/4, -1/8 for L(2,chi_-3), prime-2 Catalan probes, odd-zeta Ball probes, and WZ/Diophantine Fable 5.2 worktrees."
 }
