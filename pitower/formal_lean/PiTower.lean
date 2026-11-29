@@ -54,4 +54,5 @@ import PiTower.Verified.BeukersZetaThreeIrrationality
 import PiTower.Verified.PiHankelHolonomyIrrationality
 import PiTower.Verified.SylvesterResultantAndGelfond
 import PiTower.Verified.EffectivePiAndLogTwoMeasures
+import PiTower.Verified.RiemannZetaThreeAndDstepMeasure
 import PiTower.Verified.FrozenRound4Check
