@@ -146,7 +146,22 @@
     "PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_seven_div_four_four_not_int",
     "PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_nine_div_five_four_not_int",
     "PiTower.MoonshotFareySuperRootAndRationalExclusion.pi_rpow_pi_ne_rat_den_le_556647443347",
-    "PiTower.MoonshotFareySuperRootAndRationalExclusion.two_tower_sqrt2_ne_rat_den_le_10932"
+    "PiTower.MoonshotFareySuperRootAndRationalExclusion.two_tower_sqrt2_ne_rat_den_le_10932",
+    "PiTower.MoonshotRationalTowerGaloisAndBounds.rat_tetration_four_not_int_of_lt_one",
+    "PiTower.MoonshotRationalTowerGaloisAndBounds.rational_tower_bounded_height",
+    "PiTower.MoonshotRationalTowerGaloisAndBounds.rat_tetration_four_not_int_of_den_le",
+    "PiTower.MoonshotRationalTowerGaloisAndBounds.tetration_201_div_100_four_not_int",
+    "PiTower.MoonshotRationalTowerGaloisAndBounds.tetration_41_div_20_four_not_int",
+    "PiTower.MoonshotRationalTowerGaloisAndBounds.finrank_adjoin_tetration_two_div_prime",
+    "PiTower.MoonshotStructuralRankAndUniversalLock4c.det_submatrix_map_eq_zero_iff",
+    "PiTower.MoonshotStructuralRankAndUniversalLock4c.exists_left_inverse_of_injective_mulVec",
+    "PiTower.MoonshotStructuralRankAndUniversalLock4c.not_int_22_div_7",
+    "PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_four_not_int_on_Ioc_three_half_den_le_2406306770199",
+    "PiTower.MoonshotTrillionDenomAndSuperExpRationals.two_tower_sqrt2_ne_rat_den_le_519851026750",
+    "PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_twentyone_div_ten_four_not_int",
+    "PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_eleven_div_five_four_not_int",
+    "PiTower.MoonshotTrillionDenomAndSuperExpRationals.tetration_nine_div_four_four_not_int",
+    "PiTower.MoonshotTrillionDenomAndSuperExpRationals.anisotropic_one_point_jet_violates_laurent_rank"
   ],
   "definition_names": [],
   "permitted_axioms": [

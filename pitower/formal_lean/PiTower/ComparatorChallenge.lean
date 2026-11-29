@@ -752,3 +752,73 @@ theorem two_tower_sqrt2_ne_rat_den_le_10932 (q : ℚ) (hq : q.den ≤ 10932) :
     (2 : ℝ) ^ ((2 : ℝ) ^ Real.sqrt 2) ≠ (q : ℝ) := sorry
 
 end PiTower.MoonshotFareySuperRootAndRationalExclusion
+
+namespace PiTower.MoonshotRationalTowerGaloisAndBounds
+
+theorem rat_tetration_four_not_int_of_lt_one (r : ℚ) (hr0 : 0 < r) (hr1 : r < 1) :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem rational_tower_bounded_height (r : ℚ) (hr : 0 < r) (h2 : r ≤ 11 / 6)
+    (hden : r.den ≤ 20000)
+    (hN : ∃ N : ℤ, PiTower.FrozenRound5.tetration (r : ℝ) 4 = (N : ℝ)) :
+    ∃ m : ℤ, r = (m : ℚ) := sorry
+
+theorem rat_tetration_four_not_int_of_den_le (r : ℚ) (h1 : 1 < r) (h2 : r ≤ 11 / 6)
+    (hden : r.den ≤ 20000) :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_201_div_100_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration ((201 : ℝ) / 100) 4 = (N : ℝ) := sorry
+
+theorem tetration_41_div_20_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration ((41 : ℝ) / 20) 4 = (N : ℝ) := sorry
+
+theorem finrank_adjoin_tetration_two_div_prime {p a : ℕ} (hp : p.Prime) (ha : 0 < a)
+    (hcop : Nat.Coprime a p) :
+    Module.finrank ℚ
+      ↥(IntermediateField.adjoin ℚ {PiTower.FrozenRound5.tetration ((a : ℝ) / p) 2}) = p := sorry
+
+end PiTower.MoonshotRationalTowerGaloisAndBounds
+
+namespace PiTower.MoonshotStructuralRankAndUniversalLock4c
+
+theorem det_submatrix_map_eq_zero_iff {R S : Type*} [CommRing R] [CommRing S] {d l s : ℕ}
+    (f : R →+* S) (hf : Function.Injective f) (P : Matrix (Fin d) (Fin l) R)
+    (row : Fin s → Fin d) (col : Fin s → Fin l) :
+    ((P.map f).submatrix row col).det = 0 ↔ (P.submatrix row col).det = 0 := sorry
+
+theorem exists_left_inverse_of_injective_mulVec {k : Type*} [Field k] {d m : ℕ}
+    (A : Matrix (Fin d) (Fin m) k) (hA : Function.Injective A.mulVec) :
+    ∃ L : Matrix (Fin m) (Fin d) k, L * A = 1 := sorry
+
+theorem not_int_22_div_7 : ¬ ∃ m : ℤ, ((22 : ℚ) / 7) = (m : ℚ) := sorry
+
+end PiTower.MoonshotStructuralRankAndUniversalLock4c
+
+namespace PiTower.MoonshotTrillionDenomAndSuperExpRationals
+
+theorem tetration_four_not_int_on_Ioc_three_half_den_le_2406306770199 :
+    ∀ r : ℚ, 1 < r → r ≤ 3 / 2 → r.den ≤ 2406306770199 →
+      ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem two_tower_sqrt2_ne_rat_den_le_519851026750 :
+    ∀ q : ℚ, q.den ≤ 519851026750 → (2 : ℝ) ^ ((2 : ℝ) ^ Real.sqrt 2) ≠ (q : ℝ) := sorry
+
+theorem tetration_twentyone_div_ten_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (21 / 10 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_eleven_div_five_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (11 / 5 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_nine_div_four_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (9 / 4 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem anisotropic_one_point_jet_violates_laurent_rank
+    {d₀ d₁ d₂ d₃ t s₁ s₂ α : ℝ}
+    (hjet : d₀ + d₃ ≤ t)
+    (htorus : d₁ + d₂ < s₁ + s₂)
+    (hu : t < α)
+    (hzeta : (d₁ + d₂ + s₁ + s₂) / 2 ≤ α) :
+    d₀ + d₁ + d₂ + d₃ < 2 * α := sorry
+
+end PiTower.MoonshotTrillionDenomAndSuperExpRationals
