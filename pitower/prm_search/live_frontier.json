@@ -1,26 +1,27 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T19:15:00-07:00",
-  "milestone": 0,
-  "active_explorers": 8,
-  "claude_explorers": [
-    "claude-r4-cmf-zeta-catalan",
-    "claude-r4-ordered-barrier",
-    "claude-r4-holonomy-audit",
-    "claude-r4-lean-kr-barrier"
+  "updated_at": "2026-11-28T19:25:00-07:00",
+  "milestone": 1,
+  "active_explorers": 13,
+  "discoveries": [
+    {
+      "time": "2026-11-28T19:22:18-07:00",
+      "agent": "lean-ordered-r4",
+      "target": "O3WitnessesRound4",
+      "summary": "Proved and compiled all 3 Round 4 O3 hypothesis-necessity witnesses in PiTower/Verified/O3WitnessesRound4.lean."
+    },
+    {
+      "time": "2026-11-28T19:22:52-07:00",
+      "agent": "lean-holonomy-r4",
+      "target": "R4_3a",
+      "summary": "Proved Silver R4.3a (first formalization) in PiTower/Verified/RamanujanDifferentialRing.lean: unique Ramanujan (P,Q,R) derivation, Jacobi eigenvalue D(Delta) = P*Delta, and D-invariance of Ideal.span {Delta}."
+    }
   ],
-  "gemini_swarm_explorers": [
-    "lean-holonomy-r4",
-    "lean-ordered-r4",
-    "cmf-prm-r4",
-    "trajectory-scout-r4"
-  ],
-  "discoveries": [],
   "pruned_paths": [
     "Unordered algebraic exponential-field grids (closed by Round 3 T4.1/T4.2)",
     "1D SZZB pi contour tuning (closed at Q=3714)",
     "Direct brute-force floor computation (closed at 2.213e18 bits)"
   ],
-  "current_trajectory_guidance": "Initial parallel fan-out across CMF period trajectories (focusing on Catalan G <= 270, L(2,chi_-3) <= 13.6839, zeta(2), zeta(3)), Mourgues-Ressayre ordered exponential integer-part models, arithmetic holonomy blueprints, and 5 unformalized Lean 4 targets (R4.1a-c, R4.3a-b)."
+  "current_trajectory_guidance": "Milestone 1 landed R4.3a and O3WitnessesRound4 in 3 minutes! Pivoting Track I to R4.3b (HolonomyDimensionBound.lean) + Nesterenko PowerSeries zero-order bounds (claude-opus-5-5 ultrathink), while scaling Track III CMF/hypergeometric search to 4 uncorrelated engines (including fresh claude-fable-5-2 max WZ-CMF search) and probing effective abc / S-unit / ordered-integer-part tower obstructions."
 }
