@@ -218,6 +218,7 @@ def test_rule_c4_unconditional_type_free_of_conjectures_configuration(audit_lean
         "PiTower.FiveExponentialsTheorem.FiveExponentialsStatement",
         "PiTower.FrozenRound5.T_R5_five_exponentials",
         "PiTower.FiveExpReductionAndObstruction.NormalizedFiveExpProp",
+        "PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateOnScaleStatement",
         "PiTower.FourExponentialsConjecture",
         "PiTower.CoupledComplexTowerRank4.Schanuel4Prop",
         "PiTower.RealSuperRootBarrier.RealSchanuel",

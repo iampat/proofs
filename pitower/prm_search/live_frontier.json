@@ -2,12 +2,12 @@
   "round": 5,
   "branch": "pitower/round-5",
   "base_main_sha": "98083fe",
-  "updated_at": "2026-11-29T08:17:00-07:00",
-  "milestone": 41,
-  "verified_lean_modules_repo": 92,
-  "audited_kernel_declarations": 9040,
+  "updated_at": "2026-11-29T08:31:30-07:00",
+  "milestone": 42,
+  "verified_lean_modules_repo": 93,
+  "audited_kernel_declarations": 9236,
   "pytest_checks_green": 493,
-  "comparator_challenge_theorems": 112,
+  "comparator_challenge_theorems": 115,
   "round5_freeze_tag": "freeze/pitower-round-5",
   "round5_frozen_targets_proved": "13/18 (7/7 canonical + 6/7 pre-registered Wave-11 open targets proved!)",
   "hourly_advisory_cycle": 10,
@@ -15,21 +15,21 @@
   "hourly_advisory_schedule_next_run_utc": "2026-11-29T15:31:51.894Z",
   "what_we_have_summary": {
     "round4_pr5_merged_to_main_green": true,
-    "pr6_github_actions_gates_1_to_6_green_on_88_modules_d10a893": true,
-    "r5_16c_hata_zeta_two_prime_window_measure_517_consts_landed": "92nd Verified/ module (pushing kernel declarations past 9,000 to 9,040 and +50 new Round-5 modules!): PNT-free mu(zeta(2)) < 41/2 & S_5 Rhin-Viola (6,8,7,8,5) mu(zeta(2)) < 28/5 = 5.6 (0 C1/C2/C3b/C4 hits!)",
+    "pr6_github_actions_gates_1_to_6_green_on_90_modules_3886cbe": true,
+    "r5_16a_zero_estimate_ga_gm3_two_var_196_consts_landed": "93rd Verified/ module (9,236 kernel declarations, 115 comparator theorems): Complete Stage-1 2-variable Laurent interpolation-determinant engine reducing T_R5_five_exponentials to GaGm3ZeroEstimateOnScaleStatement at (N^18, N^7, N^18, N^11) (+1/7 slack), plus norm_det_add_le, exists_liouville_package, lattice_rank_two_mod_subtorus, & 5 O3 witnesses",
+    "r5_16c_hata_zeta_two_prime_window_measure_517_consts_landed": "92nd Verified/ module: PNT-free mu(zeta(2)) < 41/2 & S_5 Rhin-Viola (6,8,7,8,5) mu(zeta(2)) < 28/5 = 5.6 (0 C1/C2/C3b/C4 hits!)",
     "r5_17b_cdt_koebe_arcsine_and_pade_normality_160_consts_landed": "91st Verified/ module: (1/2)^((L-1)*(L-2)/2) Hankel closed form, Schur-Hilbert positivity for ALL L, splitTaylorMat_koebe_det_ne_zero, & exact 2d+1 Pade normality (0 C1/C2/C3/C4 hits!)",
-    "cycle_10_hourly_top10_guidelines_published": "Cycle #10 (T+9h) independent Claude Opus 5.5 + Gemini 4 Hydrogen Top-10 rankings live in HOURLY_TOP10_GUIDELINES.md and steered to all active provers",
-    "r5_17a_five_exp_reduction_and_obstruction_76_consts_landed": "90th Verified/ module: Normalized FiveExp reduction, HermiteLindemann dependent case, sharp ker <= 1 + O3 witness, torsion algebra, & b^pi v b^(pi^2) corollaries"
+    "cycle_10_hourly_top10_guidelines_published": "Cycle #10 (T+9h) independent Claude Opus 5.5 + Gemini 4 Hydrogen Top-10 rankings live in HOURLY_TOP10_GUIDELINES.md and steered to all active provers"
   },
   "what_is_missing_right_now": {
     "active_wave14_worktree_provers": [
-      "R5.16a (claude-fable-5-2 max, running): ZeroEstimateGaGm3TwoVar.lean (93rd Verified/ module — FiveExponentials Stage 1)",
       "R5.17c (claude-opus-5-5 ultrathink, running): OrderedExpBarrierTheoremB.lean (94th Verified/ module — Unconditional Lock 2 Stage 2 via Hyperreal)",
       "R5.18a (gemini-4-argon high, running): RamanujanHomogeneousInvariantPrimes.lean (95th Verified/ module — Nesterenko Lemma 3.2 homogeneous D-invariant primes & cusp first integral)",
-      "R5.18b (gemini-4-neon xhigh, running): RukhadzeZudilinLogTwoSharpMeasure.lean (96th Verified/ module — Rukhadze (7,7,6) uniform Lucas sieve mu(log 2) < 39/10 = 3.9)"
+      "R5.18b (gemini-4-neon xhigh, running): RukhadzeZudilinLogTwoSharpMeasure.lean (96th Verified/ module — Rukhadze (7,7,6) uniform Lucas sieve mu(log 2) < 39/10 = 3.9)",
+      "R5.18c (claude-fable-5-2 max, launching): GaGm3TorusAndSubgroupZeroEstimate.lean (97th Verified/ module — FiveExponentials Stage 2A: unconditional D0=0 pure-torus zero estimate defeating 2-torsion + W-line & D_W-invariant prime descent)"
     ],
     "deeper_open_mathematical_gaps": [
-      "Stage-2 bigraded P^1 x P^3 zero-estimate closure of T_R5_five_exponentials (7/7 pre-registered Wave-11 targets!)",
+      "Stage-2B D_W-non-invariant elimination closing GaGm3ZeroEstimateOnScaleStatement => T_R5_five_exponentials (7/7 pre-registered Wave-11 targets!)",
       "0-haux CDT Rank-2 Shidlovskii-Jensen measure (< 564/25 & < 1509/100) & Mahler AlgebraicIndependent Q ![E2s, E4s, E6s]",
       "Primary open problem ^4 pi notin Z (T_R5_4d) & Catalan G notin Q"
     ]

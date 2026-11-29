@@ -511,7 +511,12 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.CdtKoebeArcsineAndPadeNormality.o3_hankel_koebeQuadCoeff_shift_one_eq_zero_iff,
    `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_zetaTwo,
    `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_div_2_pi_sq,
-   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi]
+   `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
+   `PiTower.ZeroEstimateGaGm3TwoVar.norm_det_add_le,
+   `PiTower.ZeroEstimateGaGm3TwoVar.exists_minor_det_ne_zero,
+   `PiTower.ZeroEstimateGaGm3TwoVar.iteratedDeriv_eval_curve_gridPoint,
+   `PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp,
+   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -576,6 +581,11 @@ private def c4BannedConstPrefixes : List Name :=
    `PiTower.FiveExponentialsTheorem.FiveExponentialsStatement,
    `PiTower.FrozenRound5.T_R5_five_exponentials,
    `PiTower.FiveExpReductionAndObstruction.NormalizedFiveExpProp,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateAt,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimate,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateOnScale,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateStatement,
+   `PiTower.ZeroEstimateGaGm3TwoVar.GaGm3ZeroEstimateOnScaleStatement,
    `PiTower.FourExponentialsConjecture,
    `PiTower.ObstructionTheory.FourExponentialsConjecture,
    `PiTower.NesterenkoTheoremProp,
@@ -707,7 +717,12 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.HataZetaTwoPrimeWindowMeasure.beukers_pntFree_not_liouvilleWith_41_pi,
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_zetaTwo,
    `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_28_div_5_pi_sq,
-   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi]
+   `PiTower.HataZetaTwoPrimeWindowMeasure.rv_not_liouvilleWith_56_div_5_pi,
+   `PiTower.ZeroEstimateGaGm3TwoVar.norm_det_add_le,
+   `PiTower.ZeroEstimateGaGm3TwoVar.exists_minor_det_ne_zero,
+   `PiTower.ZeroEstimateGaGm3TwoVar.iteratedDeriv_eval_curve_gridPoint,
+   `PiTower.ZeroEstimateGaGm3TwoVar.linearIndependent_triple_of_isAlgebraic_exp,
+   `PiTower.ZeroEstimateGaGm3TwoVar.lattice_rank_two_mod_subtorus]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

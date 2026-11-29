@@ -574,3 +574,21 @@ theorem rv_not_liouvilleWith_56_div_5_pi :
     ¬ LiouvilleWith ((56 : ℝ) / 5) Real.pi := sorry
 
 end PiTower.HataZetaTwoPrimeWindowMeasure
+
+namespace PiTower.ZeroEstimateGaGm3TwoVar
+
+theorem linearIndependent_triple_of_isAlgebraic_exp {a b γ : ℂ}
+    (hab : LinearIndependent ℚ ![a, b]) (ha : IsAlgebraic ℚ (Complex.exp a))
+    (hb : IsAlgebraic ℚ (Complex.exp b)) (hγ : IsAlgebraic ℚ γ) (hγ0 : γ ≠ 0) :
+    LinearIndependent ℚ ![a, b, γ] := sorry
+
+theorem lattice_sum_ne_zero {τ : ℂ} (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ)) {k₁ k₂ : ℤ}
+    (hk : k₁ ≠ 0 ∨ k₂ ≠ 0) : (k₁ : ℂ) + (k₂ : ℂ) * τ ≠ 0 := sorry
+
+theorem lattice_rank_two_mod_subtorus {a b γ τ : ℂ} (h3 : LinearIndependent ℚ ![a, b, γ])
+    (hτ0 : τ ≠ 0) {n n' : Fin 3 → ℤ} (hnn' : ∀ r r' : ℤ, r • n = r' • n' → r = 0 ∧ r' = 0)
+    {k₂ : ℤ} (hk₂ : k₂ ≠ 0) :
+    ¬ (Complex.exp ((k₂ : ℂ) * τ * ((n 0 : ℂ) * a + (n 1 : ℂ) * b + (n 2 : ℂ) * γ)) = 1 ∧
+      Complex.exp ((k₂ : ℂ) * τ * ((n' 0 : ℂ) * a + (n' 1 : ℂ) * b + (n' 2 : ℂ) * γ)) = 1) := sorry
+
+end PiTower.ZeroEstimateGaGm3TwoVar
