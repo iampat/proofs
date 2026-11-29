@@ -586,7 +586,15 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerPolyMat4_det,
    `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerExpMat4_tendsto,
    `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.oneVar_twoSqrt2_grid_det_eq_zero,
-   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kronecker_order_drop_six_to_four_pi_grid]
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kronecker_order_drop_six_to_four_pi_grid,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.farey_open_interval_den_ge,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.superRoot4_two_farey_bounds,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_four_not_int_on_Ioc_three_half_den_le_19110,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_five_div_three_four_not_int,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_seven_div_four_four_not_int,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_nine_div_five_four_not_int,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.pi_rpow_pi_ne_rat_den_le_556647443347,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.two_tower_sqrt2_ne_rat_den_le_10932]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -860,7 +868,15 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerPolyMat4_det,
    `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kroneckerExpMat4_tendsto,
    `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.oneVar_twoSqrt2_grid_det_eq_zero,
-   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kronecker_order_drop_six_to_four_pi_grid]
+   `PiTower.MoonshotDerivativeObstructionAndKroneckerDrop.kronecker_order_drop_six_to_four_pi_grid,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.farey_open_interval_den_ge,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.superRoot4_two_farey_bounds,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_four_not_int_on_Ioc_three_half_den_le_19110,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_five_div_three_four_not_int,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_seven_div_four_four_not_int,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.tetration_nine_div_five_four_not_int,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.pi_rpow_pi_ne_rat_den_le_556647443347,
+   `PiTower.MoonshotFareySuperRootAndRationalExclusion.two_tower_sqrt2_ne_rat_den_le_10932]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

@@ -100,3 +100,4 @@ import PiTower.Verified.MoonshotZeroDefectAnalyticRigidity
 import PiTower.Verified.MoonshotSuperRootDichotomyAndBounds
 import PiTower.Verified.MoonshotGaloisEquivariantBarrier
 import PiTower.Verified.MoonshotDerivativeObstructionAndKroneckerDrop
+import PiTower.Verified.MoonshotFareySuperRootAndRationalExclusion

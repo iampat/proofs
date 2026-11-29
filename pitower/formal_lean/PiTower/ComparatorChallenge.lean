@@ -726,3 +726,29 @@ theorem lock4b_ga_gm2_no_algebraic_point_and_tangent {x₁ x₂ : ℂ}
       IsAlgebraic ℚ (Complex.exp (x₁ * y)) ∧ IsAlgebraic ℚ (Complex.exp (x₂ * y)) := sorry
 
 end PiTower.MoonshotDerivativeObstructionAndKroneckerDrop
+
+namespace PiTower.MoonshotFareySuperRootAndRationalExclusion
+
+theorem farey_open_interval_den_ge {p₁ q₁ p₂ q₂ : ℕ}
+    (hq₁ : 0 < q₁) (hq₂ : 0 < q₂)
+    (hdet : (p₂ : ℤ) * (q₁ : ℤ) - (p₁ : ℤ) * (q₂ : ℤ) = 1)
+    {r : ℚ} (hlo : (p₁ : ℚ) / (q₁ : ℚ) < r) (hhi : r < (p₂ : ℚ) / (q₂ : ℚ)) :
+    q₁ + q₂ ≤ r.den := sorry
+
+theorem tetration_four_not_int_on_Ioc_three_half_den_le_19110 (r : ℚ)
+    (hr1 : 1 < r) (hrhi : r ≤ 3 / 2) (hden : r.den ≤ 19110) :
+    ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_seven_div_four_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (7 / 4 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_nine_div_five_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (9 / 5 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem pi_rpow_pi_ne_rat_den_le_556647443347 (q : ℚ) (hq : q.den ≤ 556647443347) :
+    Real.pi ^ Real.pi ≠ (q : ℝ) := sorry
+
+theorem two_tower_sqrt2_ne_rat_den_le_10932 (q : ℚ) (hq : q.den ≤ 10932) :
+    (2 : ℝ) ^ ((2 : ℝ) ^ Real.sqrt 2) ≠ (q : ℝ) := sorry
+
+end PiTower.MoonshotFareySuperRootAndRationalExclusion

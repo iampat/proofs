@@ -2,25 +2,26 @@
   "round": 6,
   "branch": "pitower/round-6",
   "base_main_sha": "bd0b563",
-  "updated_at": "2026-11-29T11:51:30-07:00",
-  "milestone": 6,
-  "verified_lean_modules_repo": 102,
-  "audited_kernel_declarations": 10486,
+  "updated_at": "2026-11-29T12:03:30-07:00",
+  "milestone": 7,
+  "verified_lean_modules_repo": 103,
+  "audited_kernel_declarations": 10532,
   "pytest_checks_green": 505,
-  "comparator_challenge_theorems": 139,
+  "comparator_challenge_theorems": 145,
   "classical_side_tracks_parked": true,
   "moonshot_only_mode": true,
   "what_we_have_summary": {
-    "r6_m1c_lean_module_102_landed": "MoonshotDerivativeObstructionAndKroneckerDrop.lean + r6_moonshot_derivative_obstruction_and_kronecker_drop.json (634 lines, 86 kernel constants — REACHING 102 VERIFIED MODULES & 10,486 KERNEL DECLARATIONS!! Proves Lock 4B [zero nonzero Qbar-rational tangent derivations on Gm^2 and Ga x Gm^2] and exact 6 -> 4 2-var Kronecker determinant order drop + 1-var collapse on (1, sqrt2) x (log 2, sqrt2 log 2))",
-    "r6_m2b_lean_module_101_landed": "MoonshotGaloisEquivariantBarrier.lean + r6_moonshot_galois_equivariant_barrier.json (Lock 1B: full p-branch Galois-conjugate torus inside R4.1b has exact Schanuel defect delta = 1 [r = 22/7, p = 7: dim V_7 = 9, trdeg + 1 = 9])",
-    "r6_m2c_lean_module_100_landed": "MoonshotSuperRootDichotomyAndBounds.lean + r6_moonshot_super_root_dichotomy_and_bounds.json (unconditional Irrational (superRoot3 N) [incl. s_2], t_N transcendence trichotomy, O2-dense rational height-4 non-integrality on (1, 1.446] u [1.447, 3/2], & Lock-1 algebraic-base height-3 barrier)",
+    "r6_m2d_lean_module_103_landed": "MoonshotFareySuperRootAndRationalExclusion.lean + r6_moonshot_farey_super_root_and_rational_exclusion.json (976 lines, 46 kernel constants — REACHING 103 VERIFIED MODULES & 10,532 KERNEL DECLARATIONS!! Proves 100% gap-free (1, 3/2] rational height-4 non-integrality for ALL q <= 19,110, ^4(5/3), ^4(7/4), ^4(9/5) notin Z, and Lean-kernel Farey bounds q > 556,647,443,347 on pi^pi & q > 10,932 on 2^(2^sqrt2))",
+    "r6_m1c_lean_module_102_landed": "MoonshotDerivativeObstructionAndKroneckerDrop.lean (Lock 4B & 6 -> 4 Kronecker determinant order drop)",
+    "r6_m2b_lean_module_101_landed": "MoonshotGaloisEquivariantBarrier.lean (Lock 1B: full p-branch Galois-conjugate torus delta = 1)",
+    "r6_m2c_lean_module_100_landed": "MoonshotSuperRootDichotomyAndBounds.lean (unconditional Irrational (superRoot3 N), t_N trichotomy & Lock-1 algebraic-base height-3 barrier)",
     "r6_m1a_and_m3a_landed": "MoonshotZeroDefectAnalyticRigidity.lean (99th — metric separation & Lock 4A) + MoonshotFourExpAndTowerReductions.lean (98th — AIL => Strong4EFull & sharp Schanuel ranks) + moonshot_zero_defect_probe.py (R6.M1b)"
   },
   "what_is_missing_right_now": {
     "active_moonshot_agents": [
-      "R6.M2a (claude-fable-5-2 max, running): MoonshotRationalTowerGaloisAndBounds.lean (103rd module)",
-      "R6.M2d (gemini-4-neon xhigh, running): MoonshotFareySuperRootAndRationalExclusion.lean (104th module — Farey gap-free (1, 3/2] exclusion for q <= 19,110 + 5/3, 7/4, 9/5 enclosures + pi^pi / 2^(2^sqrt2) Farey bounds)",
-      "R6.M3b (gemini-4-hydrogen xhigh, running): moonshot_beyond_lock4_probe.py — Roy Structural Rank taxonomy, Universal Lock 4C across Ga^{d0} x Gm^{d1}, & Stage-2B of T_R5_five_exponentials"
+      "R6.M2a (claude-fable-5-2 max, running): MoonshotRationalTowerGaloisAndBounds.lean (104th module)",
+      "R6.M3c (claude-opus-5-5 ultrathink, running): MoonshotStructuralRankAndUniversalLock4c.lean (105th module — Lock 1C Diaz-Roy Structural Rank & Universal Lock 4C)",
+      "R6.M3b (gemini-4-hydrogen xhigh, running): moonshot_beyond_lock4_probe.py — Roy Structural Rank taxonomy, Universal Lock 4C, & Stage-2B of T_R5_five_exponentials"
     ],
     "open_moonshot_breakthroughs": [
       "Unconditional pi^pi notin Q or 2^(2^sqrt(2)) notin Q (T_R5_4c)",
