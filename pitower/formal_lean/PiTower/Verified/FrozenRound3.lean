@@ -290,3 +290,83 @@ def W_T2_3d_decoy : Prop :=
   ∃ t : ℝ, 3 < t ∧ t < 4 ∧ t ≠ Real.pi ∧ ∃ N : ℤ, tetration t 4 = (N : ℝ)
 
 end PiTower.FrozenRound3
+
+/-! ## Staged Gold freeze: Track IV finite partial-field & ELA-extension barrier (`T4.2`) -/
+
+namespace PiTower.FrozenRound3
+
+/-- For a `ℚ`-subspace `V ≤ D` of a partial exponential field `(F, D, E)`, the subset
+`V ∪ E(V)` of `F`. -/
+def expGraphSet {F : Type} [Field F] [CharZero F]
+    {D : Submodule ℚ F} (E : D → Fˣ)
+    (V : Submodule ℚ F) (hVD : V ≤ D) : Set F :=
+  (V : Set F) ∪ Set.range (fun x : V => ((E ⟨x.1, hVD x.2⟩ : Fˣ) : F))
+
+/-- Non-negativity of Zilber's predimension `δ(V) ≥ 0` over `ℚ̄` (`algebraicClosure ℚ F`),
+written without cardinal-to-natural truncation as `dim_ℚ V ≤ trdeg_{ℚ̄} ℚ̄(V ∪ E(V))`. -/
+def ZilberPredimNonnegOverQBar {F : Type} [Field F] [CharZero F]
+    {D : Submodule ℚ F} (E : D → Fˣ)
+    (V : Submodule ℚ F) (hVD : V ≤ D) : Prop :=
+  Module.rank ℚ V ≤
+    Algebra.trdeg ↥(algebraicClosure ℚ F)
+      (IntermediateField.adjoin (E := F) ↥(algebraicClosure ℚ F) (expGraphSet E V hVD))
+
+/-- **T4.2 (Gold — Lean 4 Finite Partial-Field Barrier & Free Kernel-Preserving ELA-Extension).**
+For every integer `N ≥ 2`, there exists a countable algebraically closed characteristic-zero
+exponential field `(K, E)` with surjective exponential `E : K → Kˣ`, standard cyclic kernel
+`2 * i_K * π_K * ℤ` (`i_K ^ 2 = -1`, `π_K` transcendental over `ℚ`), and 5-dimensional finite
+tower configuration `D₀ = span_ℚ(y)` (`y = ![i_K * π_K, ℓ, π_K * ℓ, w₂ * ℓ, w₃ * ℓ]`,
+`LinearIndependent ℚ y`, `E(y) = ![-1, π_K, w₂, w₃, N]` encoding `${}^4 π_K = N`) that preserves
+non-negativity of Zilber's predimension `δ_{ℚ̄}(V) ≥ 0` over `algebraicClosure ℚ K` on every
+finite-dimensional `ℚ`-subspace `V ≤ K` with `¬ D₀ ≤ V`. -/
+def T_T4_2 : Prop :=
+  ∀ N : ℤ, 2 ≤ N →
+    ∃ (K : Type) (_ : Field K) (_ : CharZero K) (_ : IsAlgClosed K) (_ : Countable K)
+      (E : K → Kˣ) (i_K π_K ℓ w₂ w₃ : K) (D₀ : Submodule ℚ K) (y : Fin 5 → D₀),
+      E 0 = 1 ∧
+      (∀ a b : K, E (a + b) = E a * E b) ∧
+      Function.Surjective E ∧
+      (y 0 : K) = i_K * π_K ∧ (y 1 : K) = ℓ ∧ (y 2 : K) = π_K * ℓ ∧
+      (y 3 : K) = w₂ * ℓ ∧ (y 4 : K) = w₃ * ℓ ∧
+      ((E (y 0 : K) : Kˣ) : K) = -1 ∧ ((E (y 1 : K) : Kˣ) : K) = π_K ∧
+      ((E (y 2 : K) : Kˣ) : K) = w₂ ∧ ((E (y 3 : K) : Kˣ) : K) = w₃ ∧
+      ((E (y 4 : K) : Kˣ) : K) = (N : K) ∧
+      i_K ^ (2 : ℕ) = -1 ∧
+      Transcendental ℚ π_K ∧
+      LinearIndependent ℚ y ∧
+      D₀ = Submodule.span ℚ (Set.range fun j : Fin 5 => (y j : K)) ∧
+      (∀ x : K, E x = 1 ↔ ∃ k : ℤ, x = (k : K) * (2 * i_K * π_K)) ∧
+      (∀ V : Submodule ℚ K, FiniteDimensional ℚ V → ¬ D₀ ≤ V →
+        ZilberPredimNonnegOverQBar (D := ⊤) (fun x => E x.1) V le_top)
+
+/-- T4.2, hypothesis `2 ≤ N` weakened to `1 ≤ N` (statement level): at `N = 1`, `E₀(y 4) = 1`
+forces `y 4 ∈ ker E₀ = 2 i_K π_K ℤ = 2 y 0 ℤ`, violating `LinearIndependent ℚ y`. -/
+def W_T4_2_N_ge_two : Prop :=
+  ∃ N : ℤ, 1 ≤ N ∧
+    ¬ ∃ (K : Type) (_ : Field K) (_ : CharZero K)
+        (D₀ : Submodule ℚ K) (E₀ : D₀ → Kˣ)
+        (i_K π_K : K) (y : Fin 5 → D₀),
+        (y 0 : K) = i_K * π_K ∧
+        ((E₀ (y 4) : Kˣ) : K) = (N : K) ∧
+        LinearIndependent ℚ y ∧
+        (∀ d : D₀, E₀ d = 1 ↔ ∃ k : ℤ, (d : K) = (k : K) * (2 * i_K * π_K))
+
+/-- T4.2, necessity of restricting `δ_{ℚ̄}(V) ≥ 0` to subspaces `¬ D₀ ≤ V` (statement level):
+on `D₀` itself, `trdeg_{ℚ̄}(D₀ ∪ E₀(D₀)) ≤ 4 < 5 = rank_ℚ D₀` in every characteristic-zero
+partial exponential field realizing the 5-point configuration with `LinearIndependent ℚ y`. -/
+def W_T4_2_proper_subspace : Prop :=
+  ∀ (N : ℤ) (K : Type) [Field K] [CharZero K]
+    (D₀ : Submodule ℚ K) (E₀ : D₀ → Kˣ)
+    (_ : E₀ 0 = 1) (_ : ∀ a b : D₀, E₀ (a + b) = E₀ a * E₀ b)
+    (i_K π_K ℓ w₂ w₃ : K) (y : Fin 5 → D₀),
+    (y 0 : K) = i_K * π_K → (y 1 : K) = ℓ → (y 2 : K) = π_K * ℓ →
+    (y 3 : K) = w₂ * ℓ → (y 4 : K) = w₃ * ℓ →
+    ((E₀ (y 0) : Kˣ) : K) = -1 → ((E₀ (y 1) : Kˣ) : K) = π_K →
+    ((E₀ (y 2) : Kˣ) : K) = w₂ → ((E₀ (y 3) : Kˣ) : K) = w₃ →
+    ((E₀ (y 4) : Kˣ) : K) = (N : K) →
+    i_K ^ (2 : ℕ) = -1 →
+    LinearIndependent ℚ y →
+    D₀ = Submodule.span ℚ (Set.range fun j : Fin 5 => (y j : K)) →
+    ¬ ZilberPredimNonnegOverQBar E₀ D₀ le_rfl
+
+end PiTower.FrozenRound3

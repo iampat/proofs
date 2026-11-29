@@ -132,10 +132,12 @@
   "contents": {
    "helpers": [
     "tetration",
-    "SchanuelAt"
+    "SchanuelAt",
+    "expGraphSet",
+    "ZilberPredimNonnegOverQBar"
    ],
-   "target_defs": 15,
-   "witness_defs": 22,
+   "target_defs": 16,
+   "witness_defs": 24,
    "theorems": 0,
    "proofs": 0
   },
@@ -201,7 +203,7 @@
   ]
  },
  "hashes": {
-  "frozen_lean_sha256": "e6f66f8a7f0d42be50c1a0d944b4347bfa1ccd3bcc45414338d1e9c026780a9a",
+  "frozen_lean_sha256": "ba35a18ac305827d138279b3086d3274b54be9d0ef15d2166eee2e44cbc7c7e9",
   "lean_toolchain_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
   "lake_manifest_sha256": "68a4f04e19af040f6b774cf0bbba49bdfcad289b007c22313ffffa7c3737fcf4",
   "purposes_part1_sha256": "12f5bc49fcf4d690efd3ef93d3b18cd6d26671ab52715815c93133646b756b91"
@@ -781,14 +783,27 @@
    "evidence_class": "Lean kernel",
    "expected_novelty_tag": "first formalization",
    "external_human_gate": "no",
-   "status": "staged_freeze",
+   "status": "open",
    "proof_symbol": null,
-   "lean_def": null,
+   "lean_def": "PiTower.FrozenRound3.T_T4_2",
    "frozen_check_name": "frozen_T4_2",
-   "mathematical_status": "statement not yet frozen; depends on the outcome of T4.1",
+   "mathematical_status": "theorem (Kirby 2013 arXiv:0912.4019 Construction 2.13 & Lemma 2.14; Zilber 2005 §2; EXPONENTIAL_FIELD_BARRIER.md Theorems 1–3, passed Protocol 2 with NO FLAW)",
    "statement_summary": "finite partial exponential field with cyclic-kernel generator and a 5-point configuration encoding an integer tower of height 4; embedding into a free kernel-preserving extension with non-negative predimension over the algebraic numbers",
-   "necessity": [],
-   "o2": "to be assessed at the staged freeze",
+   "necessity": [
+    {
+     "hypothesis": "2 ≤ N (weakened to 1 ≤ N)",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T4_2_N_ge_two"
+    },
+    {
+     "hypothesis": "¬ D₀ ≤ V (restriction to subspaces not containing the 5-point span D₀)",
+     "necessity": "witness",
+     "level": "statement",
+     "witness": "W_T4_2_proper_subspace"
+    }
+   ],
+   "o2": "stated uniformly for all integers N ≥ 2 (∀ N : ℤ, 2 ≤ N → ...)",
    "kill_criteria": "Freeze only after T4.1 passes Protocol 2, by Protocol 1, under tag freeze/pitower-round-3-staged-T4_2. Re-run the Lean prior-art sweep on that day. The statement is appended to FrozenRound3.lean and may use only Mathlib declarations reachable from the frozen import header (see lean.import_header). Dropped if it cannot be written that way.",
    "staged": {
     "prerequisite": "T4.1 passes Protocol 2",
@@ -1038,6 +1053,28 @@
    "hypothesis": "none (true negative in the unit interval of pi)",
    "level": "true-negative",
    "instance": "intermediate value theorem on [3, 4] with two integer targets: some t in (3, 4), t ≠ pi, has an integer tower of height 4",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T4_2_N_ge_two",
+   "lean_def": "PiTower.FrozenRound3.W_T4_2_N_ge_two",
+   "target": "T4_2",
+   "hypothesis": "2 ≤ N (weakened to 1 ≤ N)",
+   "level": "statement",
+   "instance": "N = 1: E₀(y 4) = 1 forces y 4 ∈ ker E₀ = 2 i_K π_K ℤ = 2 y 0 ℤ, contradicting LinearIndependent ℚ y",
+   "scratch_proved": true,
+   "status": "open",
+   "proof_symbol": null
+  },
+  {
+   "name": "W_T4_2_proper_subspace",
+   "lean_def": "PiTower.FrozenRound3.W_T4_2_proper_subspace",
+   "target": "T4_2",
+   "hypothesis": "¬ D₀ ≤ V (restriction to subspaces not containing the 5-point span D₀)",
+   "level": "statement",
+   "instance": "V = D₀: trdeg_{ℚ̄}(D₀ ∪ E₀(D₀)) ≤ 4 < 5 = rank_ℚ D₀ in every char-0 partial E-field realizing ^4 π_K = N with LinearIndependent ℚ y",
    "scratch_proved": true,
    "status": "open",
    "proof_symbol": null
