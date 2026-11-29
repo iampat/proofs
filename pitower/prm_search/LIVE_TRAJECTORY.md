@@ -4,6 +4,32 @@
 
 ---
 
+## Round 5 Live Update #39 (`T+547m` — `2026-11-29T07:36:00-07:00` — **`89` `Verified/` Modules & `8,287` Kernel-Replayed Declarations (`+47` Modules & `+6,016` Decls in Round 5!!), `104` `lake comparator` Theorems, `493` Pytest Checks, GitHub Actions CI `100%` Green on `d10a893` (`88` Modules), `RamanujanDarbouxUniqueness.lean` Landed + `90th` Module `FiveExpReductionAndObstruction.lean` Completed & Cycle #10 (`T+9h`) Running!!**)
+
+### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #39 — `89` `Verified/` Modules (`+47` in Round 5!) + `90th` Completed & Wiring Next, `8,287` Kernel-Replayed Declarations (`+6,016` in Round 5 — Past `+6,000` New Round 5 Decls!!), `493` Pytest Checks Across 9 Suites, `104` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)
+
+1. **NEW — `89th` `PiTower/Verified/` Module (`RamanujanDarbouxUniqueness.lean` + `r5_ramanujan_darboux_uniqueness.json`, `1,259` Lines / `87` Source Decls / `148` Kernel Constants, `gemini-4-argon` `high`, `0` `C1/C2/C3/C4` Hits):**
+   - **Nesterenko (1996, Lemma 3.1) Complete Non-Homogeneous Darboux & Principal Prime Ideal Uniqueness on `ℚ[P, Q, R]`:** Proves `ramanujan_darboux_iff` (`F ∣ ramanujanDeriv F ⇔ ∃ c ≠ 0, ∃ k, F = C c * Δ^k`, WITHOUT assuming weighted homogeneity on `F` or `L`!), `unique_principal_invariant_prime_ideal` (`⟨Δ⟩` is the unique nonzero principal `D`-invariant prime ideal of `ℚ[P, Q, R]`), and `isRelPrime_ramanujanDeriv_of_irreducible`.
+   - **6 `O3` Sharpness & Cuspidal Witnesses:** `o3_cusp_curve_invariant` (height-2 rational normal curve `⟨Q - P², R - P³⟩` IS `D`-invariant and strictly contains `⟨Δ⟩`!), `o3_cuspDeriv_u_sub_t` (`u - t` is Darboux on the cuspidal quotient `ℚ[u, t]`), and `o3_no_darboux_lift_of_u_sub_t` (`u - t` fails to lift to `ℚ[P, Q, R]`).
+2. **NEW — Certified Wave-13 Dual-Method Test Suite (`prm_search/test_wave13_measures_and_darboux.py`, `489 → 493` Pytest Checks):**
+   - Certifies Rukhadze–Hata `(5,5,4)` Lucas 10-window `4.0379 < 4.05`, Hata `(8,6,7,7,8)` 3-binomial double-pole residues & prime windows (`7.552 < 7.6`), Koebe `a = i` Chebyshev `(1/2)^{(L-1)(L-2)/2}` + Schur positivity + `2d+1` Padé normality, and Nesterenko Lemma 3.1 Darboux / Groebner `⟨Q - P², R - P³⟩` invariance!
+3. **NEW — GitHub Actions Linux CI `100%` Green on `d10a893` (`88` Modules, `8,139` Decls, `103` Comparator Theorems — Both `Gates 1-2` & `Gates 3-6` `success`!) + `90th` Module `FiveExpReductionAndObstruction.lean` (`claude-opus-5-5` `ultrathink`, `76` Kernel Constants) Completed & Wiring Next!**
+
+---
+
+### ⏳ PART B — WHAT IS MISSING RIGHT NOW (`90th` Module Wiring Now + `1` Claude & `2` Gemini 4 Wave-13 Provers Running + `2` Cycle #10 `T+9h` Independent Advisors Running!)
+
+1. **Completed & In-Flight Engineering Deliverables:**
+   - **Completed & Wiring Next (`90th` `Verified/` module, `claude-opus-5-5` `ultrathink`):** `FiveExpReductionAndObstruction.lean` — `t_r5_five_exponentials_iff_normalized`, `HermiteLindemann` dependent-slope discharge, `finrank_ker_fiveExpCharForm_le_one` (`o3_charKernel_can_be_nonzero` proves `≤ 1` is sharp!), `o3_fiveExp_torsion_obstruction`, 1-var vanishing orders, & `b^π ∨ b^{π²}` / `π^{aπ}` / `^4 π = N` corollaries!
+   - **`R5.16a` (`claude-fable-5-2` `max`, running):** `ZeroEstimateGaGm3TwoVar.lean` (**91st `Verified/` module**) — 2-variable `𝔾_a × 𝔾_m³` directional-derivative (`∂/∂z₁ - ∂/∂z₂`) zero estimate toward pre-registered **`T_R5_five_exponentials`**!
+   - **`R5.16c` (`gemini-4-neon` `xhigh`, running):** `HataZetaTwoPrimeWindowMeasure.lean` (**92nd `Verified/` module**) — PNT-free `< 41/2` (`20.5`) & Hata `(8,6,7,7,8)` `< 8` / `< 7.6` `ζ(2)` measures!
+   - **`R5.17b` (`gemini-4-argon` `high`, running):** `CdtKoebeArcsineAndPadeNormality.lean` (**93rd `Verified/` module**) — `(1/2)^{(L-1)(L-2)/2}` Hankel closed form, `∀ L` Schur positivity `0 < (hankelMat koebeQuadLogCoeff 1 L).det`, & exact `2d + 1` Padé normality!
+   - **Cycle #10 (`T+9h`, running):** Independent `claude-opus-5-5` (`ultrathink`) + `gemini-4-hydrogen` (`xhigh`) Top-10 theorem consultations!
+2. **Deeper Open Mathematical Gaps:**
+   - **Final Stage-2 `M(s)` glue discharging `T_R5_five_exponentials` (`7 / 7` pre-registered Wave-11 targets!), `0`-`haux` CDT Rank-2 Siegel–Jensen measure, Lock 2 `Hyperreal` Stage 2, Nesterenko `O(D⁴)` modular multiplicity, ${}^4\pi \notin \mathbb{Z}$ (`T_R5_4d`), & Catalan $G \notin \mathbb{Q}$.**
+
+---
+
 ## Round 5 Live Update #38 (`T+522m` — `2026-11-29T07:11:30-07:00` — **`88` `Verified/` Modules & `8,139` Kernel-Replayed Declarations (`+46` Modules & `+5,868` Decls in Round 5 — CROSSING `8,000` KERNEL DECLARATIONS!!), `103` `lake comparator` Theorems, `489` Pytest Checks, `RukhadzeHataLogTwoMeasure.lean` (`μ(log 2) < 81/20 = 4.05`) Landed & `2` Claude + `2` Gemini 4 Wave-13 Provers Running!!**)
 
 ### ✅ PART A — WHAT WE HAVE RIGHT NOW (`pitower/round-5` Milestone #38 — `88` `Verified/` Modules (`+46` in Round 5!), `8,139` Kernel-Replayed Declarations (`+5,868` in Round 5 — Past `8,000`!!), `489` Pytest Checks Across 9 Suites, `103` `lake comparator` Challenge Theorems, `13 / 18` `FrozenRound5` Targets Proved!)

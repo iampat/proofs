@@ -301,7 +301,10 @@ private def c1MandatoryRoots : List Name :=
    `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
    `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
    `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
-   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
 
 private def c1StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi]
@@ -357,7 +360,10 @@ private def c2MandatoryRoots : List Name :=
    `PiTower.CdtKoebeRankTwoHankel.frequently_splitTaylorMat_koebe_det_ne_zero,
    `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
    `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
-   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
 
 private def c2StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -467,7 +473,10 @@ private def c3MandatoryRoots : List Name :=
    `PiTower.CdtKoebeRankTwoHankel.complex_log_one_sub_one_sub_I,
    `PiTower.IteratedExpGrowthWallClosure.exists_eval_norm_ge_lagrange,
    `PiTower.IteratedExpGrowthWallClosure.multiTermTet_growth_wall_uniform,
-   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit]
+   `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
 
 private def c3StagedRoots : List Name :=
   [`PiTower.ZudilinNonInjectiveAndLogThree.hankel_not_rat_log_three]
@@ -642,7 +651,10 @@ private def c4MandatoryRoots : List Name :=
    `PiTower.IteratedExpGrowthWallClosure.multiTermTet_growth_wall_uniform,
    `PiTower.IteratedExpGrowthWallClosure.towerUPolyEval_schwarz_deficit,
    `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_41_div_10_log_two,
-   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two]
+   `PiTower.RukhadzeHataLogTwoMeasure.not_liouvilleWith_81_div_20_log_two,
+   `PiTower.RamanujanDarbouxUniqueness.ramanujan_darboux_iff,
+   `PiTower.RamanujanDarbouxUniqueness.unique_principal_invariant_prime_ideal,
+   `PiTower.RamanujanDarbouxUniqueness.o3_cusp_curve_invariant]
 
 private def c4StagedRoots : List Name :=
   [`PiTower.WeakPntClassicalMeasures.not_liouvilleWith_24_pi,

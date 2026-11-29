@@ -519,3 +519,14 @@ theorem o3_log_three_scheme_diverges (Λ : ℝ) (hΛ : 3 ≤ Λ) :
       ((2 : ℝ) ^ 4 * (393 / 1000 : ℝ) ^ 5 * (607 / 1000 : ℝ) ^ 5 / (1 + 2 * (393 / 1000 : ℝ)) ^ 4) := sorry
 
 end PiTower.RukhadzeHataLogTwoMeasure
+
+namespace PiTower.RamanujanDarbouxUniqueness
+
+theorem ode_at_one_forces_zero :
+    ∀ (n : ℕ) (g : Polynomial ℚ) (α β : ℚ),
+      g ≠ 0 → g.natDegree ≤ n →
+      (Polynomial.X - 1) * (Polynomial.C α * g - (Polynomial.X - 1) * g.derivative) =
+        Polynomial.C β * Polynomial.X * g →
+      β = 0 ∧ ∃ r ≤ g.natDegree, α = (r : ℚ) := sorry
+
+end PiTower.RamanujanDarbouxUniqueness
