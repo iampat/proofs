@@ -1,49 +1,42 @@
 {
   "round": 4,
   "branch": "pitower/round-4",
-  "updated_at": "2026-11-28T19:53:00-07:00",
-  "milestone": 6,
+  "updated_at": "2026-11-28T19:59:30-07:00",
+  "milestone": 7,
   "frozen_lean_targets_completed": "5/5",
-  "verified_lean_modules_round4": 12,
-  "proved_theorems_round4": 166,
+  "verified_lean_modules_round4": 14,
+  "proved_theorems_round4": 188,
   "discoveries": [
     {
-      "time": "2026-11-28T19:47:56-07:00",
-      "agent": "opus-holonomy-audit",
-      "target": "catalan_prime2_zeta5_probe",
-      "summary": "Reproduced Wachs Table 1 (B=20..80) AND proved optimal 2-adic/binomial twist STILL leaves positive residual T'_B/B^2 in [0.37, 0.46] > 0; odd-zeta (2t+n) requires odd n with only O(log n) 2-adic savings."
+      "time": "2026-11-28T19:54:07-07:00",
+      "agent": "hydrogen-odd-zeta-r4",
+      "target": "odd_zeta_ball_probes",
+      "summary": "Certified 18-digit Rhin-Viola well-poised (16,17,19,15,12,11,9,13) mu_hat(zeta(3)) = 5.51389062685300801 in pure mpmath.iv."
     },
     {
-      "time": "2026-11-28T19:49:00-07:00",
-      "agent": "fable52-r4-diophantine-tower-002",
-      "target": "fable_diophantine_snapshot #1",
-      "summary": "Proved abc, explicit abc, Lang-Waldschmidt, and Yu p-adic bounds all fail to imply ^4(22/7) not in Z (abc dominated by Laurent 2-logs; O3 decoy shares all convergents below N_0 ln r); derived unconditional F4 gap |b x - a| >= 1/((p^a+1) ln r)."
-    },
-    {
-      "time": "2026-11-28T19:49:45-07:00",
+      "time": "2026-11-28T19:54:16-07:00",
       "agent": "lean-holonomy-r4",
-      "target": "ArcsinDenominatorAndS6.lean",
-      "summary": "Proved 93-declaration ArcsinDenominatorAndS6.lean (21 theorems): exact formal ODEs for A(z), B(z) and sharp sorting-pigeonhole S6_denominator_type prod_{i<j} lcm[1..floor(n/(i+1))] * [z^n](B^j) in Z."
+      "target": "RationalTowerDiophantineGap.lean",
+      "summary": "Proved 65-declaration RationalTowerDiophantineGap.lean: unconditional 1/((p^a+1) log(p/q)) <= |b x - a| gap and super-exponential approximation contrapositive for ^4(22/7)."
     },
     {
-      "time": "2026-11-28T19:51:02-07:00",
-      "agent": "trajectory-scout-r4",
-      "target": "padic_tower_probe + test_catalan_l2",
-      "summary": "Certified ramification e_p(Q(^2(22/7))/Q) = 7 (p in {2,7,11}) and 7-adic sign-valuation obstruction |(22/7)^b1 N^-b2 - 1|_7 >= 7^b1 > 1 blocking Yu's squeeze."
+      "time": "2026-11-28T19:56:36-07:00",
+      "agent": "fable52-r4-diophantine-tower-002",
+      "target": "fable_diophantine_snapshot #2",
+      "summary": "Certified 20,002 CF partial quotients of ^3(22/7) (74,270 bits, iv + mpfr, Khinchin mean 2.68311, 0 violations; LMN 2-logs beats abc from k=9 onward)."
     },
     {
-      "time": "2026-11-28T19:52:04-07:00",
-      "agent": "lean-ordered-r4",
-      "target": "OrderedTrigCollapse.lean",
-      "summary": "Proved 100-declaration OrderedTrigCollapse.lean: non-archimedean Shepherdson Fin-collapse, canonical standardPart : FinSubring R ->+* R, unconditional monotone-exp forcing, and T_trig barrier collapse to standard R."
+      "time": "2026-11-28T19:56:51-07:00",
+      "agent": "fable52-r4-wz-cmf-3d-002",
+      "target": "fable_wz_cmf_snapshot #2",
+      "summary": "Built exact Gosper-Zeilberger WZ linear-algebra solver; proved 2D zeta(3) derivative-sum field has no rank-2 contiguity and constructed a flat 3x3 conservative matrix field."
+    },
+    {
+      "time": "2026-11-28T19:57:57-07:00",
+      "agent": "opus-lean-kr-barrier",
+      "target": "CauchyRiemannAndDim3.lean",
+      "summary": "Proved unconditional dim_Q span(1, t, t^t, t^(t^t)) >= 3 for all non-integer t > 1 AND unconditional anisotropic Cauchy-Riemann barrier HasDerivAt E 1 0 <-> ^4 pi = N."
     }
   ],
-  "pruned_paths": [
-    "abc, explicit abc, Lang-Waldschmidt, and Yu p-adic linear forms in logarithms for ^4(22/7) not in Z (dominated by Laurent 2-logs and defeated by O3 shared CF convergents + 7-adic sign-valuation |(22/7)^b1 N^-b2 - 1|_7 >= 7^b1 > 1)",
-    "2-adic / binomial twist rescue of Sun's Catalan construction (residual T'_B / B^2 in [0.37, 0.46] > 0 remains strictly positive)",
-    "Parity-projected 2-adic weights on Ball-Rivoal odd-zeta forms (only O(log n) savings)",
-    "Ordered / real-closed involutive ELA arguments WITHOUT derivative scale |E(ix)-1-ix|<=x^2 (closed unconditionally by Thm B)",
-    "Arithmetic holonomy -> R4.4c/d (pi^pi or ^4 pi)"
-  ],
-  "current_trajectory_guidance": "Finish Wave-5 Lean modules (CauchyRiemannAndDim3.lean, RationalTowerDiophantineGap.lean, IrrationalityMeasureCertificate.lean) and harvest final CMF / odd-zeta / Fable 5.2 WZ & Diophantine suites, then wire all Verified/*.lean modules into PiTower.lean, FrozenRound4Check.lean, and Gate 1-6 full kernel replay!"
+  "current_trajectory_guidance": "Harvest final deliverables from @cmf-prm-r4, @opus-cmf-search, @hydrogen-odd-zeta-r4, fable52-r4-wz-cmf-3d-002, fable52-r4-diophantine-tower-002, and opus55-r4-cmf-wronskian-measure-lean-002 (IrrationalityMeasureCertificate.lean), then wire all 15 Verified/*.lean modules into PiTower.lean, FrozenRound4Check.lean, and full Gate 1-6 C++ kernel replay!"
 }
