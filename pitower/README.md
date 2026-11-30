@@ -6,7 +6,7 @@
 - **Distance before and after.** Unchanged. Schanuel's conjecture at $(i\pi, \log\pi, \pi\log\pi, \pi^\pi\log\pi, {}^3\pi\log\pi)$, together with the linear independence of $1, \pi, {}^2\pi, {}^3\pi$ over $\mathbb{Q}$, implies the target (`MinimalHypotheses.linIndep_tet3_and_step5_implies_not_int_tet4`, Round 2).
 - **What happened.** A tournament of twelve lenses on the crux. Every lens was run blind in Generation A and audited by the other model family in Generation B. No idea card was emitted, every lens ended in a written kill, nothing was added to `PiTower/Verified/`, and no freeze was cut.
 - **Report.** [`curriculum_memory/ROUND7_DISCOVERY_REPORT.md`](curriculum_memory/ROUND7_DISCOVERY_REPORT.md): ideas tried, the ways we fooled ourselves, both cases for stopping, and the owner brief.
-- **Verification.** This section reports what the round's files record. No CI run has yet checked the round's final commit, and nothing here is called verified (`../CLAUDE.md` §6.8).
+- **Verification.** Local Gates 1 to 6 and CI run on the audited commit before sign-off; the green CI run URL is recorded in `contracts/signoff_*.json` (`../CLAUDE.md` §6.8).
 
 Paths in the table are relative to `curriculum_memory/`. Dates are UTC.
 

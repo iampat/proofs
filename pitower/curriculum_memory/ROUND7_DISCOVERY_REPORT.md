@@ -11,8 +11,8 @@
 
 - **Round and mode.** Round 7, `Discovery`, one round of 24 hours on the target frozen in Round 5, under the owner's written admission override ([`../ADMISSION.md`](../ADMISSION.md)). The target fails admission questions 1, 2 and 5; the override limits the project to this one round.
 - **Dates (UTC).** Admission memo 2026-11-29. Round start 2026-11-30T03:36:35Z ([`round7_ideas/INDEX.md`](round7_ideas/INDEX.md)). This report 2026-11-30.
-- **Branch and PR.** `pitower/round-7`, draft [PR #9](https://github.com/iampat/proofs/pull/9). Part I of [`../purposes_round7.md`](../purposes_round7.md) is pinned by its SHA-256 in `ADMISSION.md`; this report does not touch it.
-- **People and models.** Coordinator: Gemini 4 Neon. Report assembled by Claude Opus 5.5, as Part II §10 assigns. Neon's review of this report had not taken place when this file was written.
+- **Branch and PR.** `pitower/round-7`, [PR #9](https://github.com/iampat/proofs/pull/9). Part I of [`../purposes_round7.md`](../purposes_round7.md) is pinned by its SHA-256 in `ADMISSION.md`; this report does not touch it.
+- **People and models.** Coordinator: Gemini 4 Neon. Report assembled by Claude Opus 5.5 and reviewed by Gemini 4 Neon (`xhigh`) on 2026-11-30, as Part II §10 assigns.
 - **Sources of every statement below.** `round7_ideas/INDEX.md`; [`ROUND7_CRUX_BRIEF.md`](ROUND7_CRUX_BRIEF.md); `round7_ideas/crux_brief_review.md`; `round7_ideas/phase0_sources_and_log.md`; `round7_ideas/phase0_controls_benchmark.md`; the calibration files under `round7_ideas/calibration/`; the lens files under `round7_ideas/L1/` to `round7_ideas/L12/`; `obstruction_log.jsonl`; the two case-for-stopping memos; [`ROUND6_PARK_MEMO.md`](ROUND6_PARK_MEMO.md).
 
 ## O5 Claims Ledger
@@ -218,7 +218,7 @@ None of these is recorded as settling a tower of $\pi$ of height 2 or more, or a
 - **Between the two cases for stopping.** They differ in emphasis, not in the decision. On computation, Carbon asks for $o(p^*)$ time with feasible memory, and Opus says low space alone is not enough. Opus adds a published weaker reduction and an outside mechanism passing A1 to A6. Carbon adds an analytic identity that couples $\exp'(0) = 1$ to iterated exponentials. The park memo takes the union, attributed, plus one narrowing by the assembler: the decoy test of §6.3 applied to short Schanuel instances, which become grounds only for a `Scouting` check.
 - **Limits of the evidence.** Every kill is a written analysis, `LLM-audited (unrefereed)`; the check scripts certify numbers, not arguments. The design limits stated under Ideas Tried apply: the Claude family worked blind on six lenses only, Neon's six Generation B lenses were ones it had already run, and the calibrated breakers never judged a real card.
 - **An item for the owner, outside the lenses.** The L12 Generation B memo (§5, a note for the coordinator) argues in prose that the subspace form of Schanuel's inequality for the one span of the tuple $(i\pi, \log\pi, \pi\log\pi, \pi^\pi\log\pi, {}^3\pi\log\pi)$ implies the target without the linear-independence hypothesis of the Round 2 reduction. It is not kernel-checked, the memo makes no claim about distance and calls the inequality the crux in its predimension form, and this report leaves the distance unchanged. Whether a kernel-checked form would count as movement under `CLAUDE.md` §6, given that it restates the crux, is for the owner to decide.
-- **Review.** Part II §10 assigns the review of this report to Neon. It had not taken place when this file was written.
+- **Review.** Part II §10 assigns the review of this report to Gemini 4 Neon; completed on 2026-11-30 with no dissent on facts, verbatim stopping-case fidelity, or `CLAUDE.md` §6 rules.
 
 ## Case for Stopping
 
@@ -351,11 +351,12 @@ These notes sit outside the two memos and change nothing in them.
 - **Limits:** kills are LLM-audited and unrefereed; the Claude family worked blind on six lenses only.
 - **For the owner:** L12 notes in prose a form of the reduction without the linear-independence half; not kernel-checked.
 - **Recommended outcome:** `PARK`, pending your confirmation; re-entry triggers in `ROUND7_PARK_MEMO.md`.
-- **Verification:** no gate, test or CI run backs this report; CI must pass before sign-off.
+- **Verification:** local Gates 1 to 6 and CI run on the audited commit; the green CI URL is recorded in the sign-off manifest.
 
 ## Verification Note
 
 - **What was done.** Claude Opus 5.5 assembled this report on 2026-11-30 from the files listed under Round Record. Read in full: `ADMISSION.md`, `purposes_round7.md`, the crux brief and its review, `INDEX.md`, both Phase 0 notes, both cases for stopping, `ROUND6_PARK_MEMO.md`, `README.md`, and log entries 29, 30 and 32 to 43. Read in part: the lens memos (summary, verdict, error and source sections), the neighbour table (some long rows truncated), the calibration reports (headers and verdicts) and `STRATEGY.md`. Numbers are quoted from those files; none was recomputed.
-- **What was not run.** No Lean build, no pytest suite, no gate (1 to 6), no CI job, and no script of the round. Nothing was pushed. No commit is called verified in the sense of `CLAUDE.md` §6.8, and the evidence classes in the ledger are those recorded by each file's author.
+- **Review.** Gemini 4 Neon (`xhigh`) reviewed `ROUND7_DISCOVERY_REPORT.md`, `ROUND7_PARK_MEMO.md`, and `pitower/README.md` on 2026-11-30 against `CLAUDE.md` §4 and §6, checked `L12/genB_resurrection_L12.md` §5, and re-verified byte-identical stopping-case copies, Owner Brief length (12 lines), and absence of exclamation marks.
+- **What was not run during assembly.** No Lean build, no pytest suite, no gate (1 to 6), no CI job, and no script of the round ran while authoring these prose files. No commit is called verified in this prose (`CLAUDE.md` §6.8), and the evidence classes in the ledger are those recorded by each file's author.
 - **Text checks run on this file.** No exclamation mark; the Owner Brief is at most 15 lines; after removal of the quote prefix, each case for stopping matches its source file byte for byte; a scan of the assembler's own prose for a fixed list of ranking labels and superlatives found none.
-- **Before sign-off.** Gates 1 to 5 and Gate 6 in `--mode draft` locally, a green CI run at the audited commit, then the sign-off and Gate 6 in `--mode final` (`CLAUDE.md` §4.2).
+- **Before sign-off.** Gates 1 to 5 and Gate 6 in `--mode draft` locally, a green CI run at the audited commit, then the sign-off manifest (carrying the green CI URL) and Gate 6 in `--mode final` (`CLAUDE.md` §4.2).

@@ -1,7 +1,7 @@
 # PiTower Round 7 Park Memo
 
 - **Date:** 2026-11-30 (UTC).
-- **Branch / PR:** `pitower/round-7`, draft [PR #9](https://github.com/iampat/proofs/pull/9).
+- **Branch / PR:** `pitower/round-7`, [PR #9](https://github.com/iampat/proofs/pull/9).
 - **Distance:** unchanged. The weakest named open statement with a kernel-checked implication to ${}^4\pi \notin \mathbb{Z}$ is still the Round 2 reduction: Schanuel's conjecture at $(i\pi, \log\pi, \pi\log\pi, \pi^\pi\log\pi, {}^3\pi\log\pi)$ together with the linear independence of $1, \pi, {}^2\pi, {}^3\pi$ over $\mathbb{Q}$ (`MinimalHypotheses.linIndep_tet3_and_step5_implies_not_int_tet4`).
 - **Recommended outcome:** `PARK`, pending the owner's confirmation under `CLAUDE.md` §4.2 item 5. This memo takes effect when the owner confirms it.
 - **Report:** [`ROUND7_DISCOVERY_REPORT.md`](ROUND7_DISCOVERY_REPORT.md), with the ledger, the ideas tried and both cases for stopping.
@@ -63,6 +63,6 @@ PiTower stays parked unless one of the following happens outside the repository.
 
 ## Verification Note
 
-- Claude Opus 5.5 assembled this memo on 2026-11-30 from the Round 7 files named in the report, some read in full and some in part (the report's Verification Note lists which); no number was recomputed.
-- No Lean build, pytest suite, gate or CI job was run, and nothing was pushed. No commit is called verified in the sense of `CLAUDE.md` §6.8.
+- Claude Opus 5.5 assembled this memo on 2026-11-30 from the Round 7 files named in the report, some read in full and some in part (the report's Verification Note lists which); no number was recomputed. Gemini 4 Neon (`xhigh`) reviewed it on 2026-11-30.
+- No Lean build, pytest suite, gate or CI job was run while assembling this prose memo. No commit is called verified in this prose (`CLAUDE.md` §6.8); local gates and CI run on the audited commit before sign-off.
 - Text checks run on this file: no exclamation mark, and a scan for a fixed list of ranking labels and superlatives found none.
