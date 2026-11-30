@@ -1,11 +1,15 @@
 # Proofs
 
-A collection of formal Lean 4 and neuro-symbolic mathematical proof projects.
+Formal Lean 4 and machine-assisted mathematics projects.
 
-## Governance & Dual-Model Playbook
+## Governance
 
-- [`CLAUDE.md`](CLAUDE.md) (mirrored by [`AGENTS.md`](AGENTS.md) and [`GEMINI.md`](GEMINI.md)) — Repository-wide formal Lean 4 theorem-proving playbook, `O1–O5` oracle rules, Gemini 4 + Claude Fable 5.2 equal-peer collaboration protocols (Two Keys, Author-Is-Never-Judge, Blind Double Derivation, Lean Deadlock Breaker), and the mandatory Round $N \to N+1$ / `PARK` & PR/merge lifecycle.
+- [`CLAUDE.md`](CLAUDE.md): the playbook every agent follows. [`AGENTS.md`](AGENTS.md) and [`GEMINI.md`](GEMINI.md) point to it.
+- [`STRATEGY.md`](STRATEGY.md): what PiTower taught us, how the next problem is chosen, and how it is run.
 
 ## Projects
 
-- [`pitower/`](pitower/README.md) — Neuro-symbolic discovery system investigating whether the fourth tetration of $\pi$ (${}^4\pi = \pi^{\pi^{\pi^\pi}}$) is an integer, featuring **147 machine-verified Lean 4 + Mathlib theorems** (`116` unconditional including full Hermite–Lindemann, Gelfond–Schneider, ${}^2\pi \notin \mathbb{Z}$, ${}^3\pi \notin \mathbb{Z}$, exact $666{,}262{,}452{,}970{,}848{,}504$-digit height bounds, and formal obstruction/sharpness meta-theorems; `31` conditional across minimal Schanuel & Nesterenko modular lattices; `0` `sorry`), 36,000-digit continued-fraction & 2,000-dps PSLQ certificates, and MAP-Elites AST synthesis under a 21-decoy adversarial sandbox. See [`pitower/curriculum_memory/ROUND2_DISCOVERY_REPORT.md`](pitower/curriculum_memory/ROUND2_DISCOVERY_REPORT.md) and the Round 3 dual-model specification in [`pitower/purposes_round3.md`](pitower/purposes_round3.md).
+| Project | Question | Status |
+|---|---|---|
+| [`pitower/`](pitower/README.md) | Is ${}^4\pi = \pi^{\pi^{\pi^\pi}}$ an integer? | **Parked** on 2026-11-29. The question is still open. The project holds kernel-checked barrier theorems showing why known methods cannot decide it, and a library of formalized transcendence and irrationality results. See the [claims ledger](pitower/README.md) and the [park memo](pitower/curriculum_memory/ROUND6_PARK_MEMO.md). |
+| [`experiments/triangle_angles/`](experiments/triangle_angles) | Lean 4 proof that the interior angles of a triangle sum to 180 degrees. | Complete. |

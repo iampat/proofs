@@ -2,6 +2,8 @@
 
 This document governs **all** formal theorem-proving and mathematical discovery projects in `iampat/proofs` (parametrized below by project directory `<project>/` and Lean library root `<Lib>`). Multiple heterogeneous models (**Gemini 4** variants via `/swarm` and **Claude Fable 5.2** / peer models via `delegate_task`, as specified in `<project>/purposes_round{N}.md` Part II) are orchestrated under a **Search-First + Extended PRM + Deterministic Prover** architecture: **~90% of multi-model compute goes into parallel path exploration and PRM-guided tree search, ~10% goes into lightweight specification integrity (`O1`/`O3`), and 0% is wasted on redundant LLM prose-verification of machine-checked artifacts.** See also [`AGENTS.md`](AGENTS.md) and [`GEMINI.md`](GEMINI.md).
 
+**Status (2026-11-29).** `pitower/` is `PARKED`. Every project and round started after that date is also bound by §6 (admission, goal distance and stop rules). The reasoning behind §6, and the plan for the next project, are in [`STRATEGY.md`](STRATEGY.md).
+
 ---
 
 ## 0. If You Are Running as a Delegated Child / Subagent
@@ -13,6 +15,7 @@ If you are executing inside a delegated task or subagent context:
   - Sign-off delegates (`isolation: "worktree"`): write **only** `<project>/contracts/signoff_<family>.json` and commit it on your worktree branch.
   - Authoring / search delegates (`isolation: "worktree"`): write only your explicitly assigned deliverables and commit them on your worktree branch.
 - In `shared` mode, never run `git commit` unless you are the Coordinator.
+- Report exactly which gates and checks you ran, and their results. Never describe a check that was not run, or did not finish, as passed (§6.8).
 
 ---
 
@@ -27,6 +30,7 @@ If you are executing inside a delegated task or subagent context:
        1. *Hard O3 True-Negative Filter:* `<2s` numerical decoy / boundary falsification (`reward = -∞` on decoy survival);
        2. *Quantitative Analytic / Algebraic Reward:* exact rational `mpq` / SymPy Jacobian rank checks and `mpmath.iv` asymptotic margin ($\log|\text{upper}| - \log|\text{lower}|$) or irrationality exponent ($\mu = 1 + \sigma/\tau$);
        3. *Incremental Prover + PRM Step Ranking:* Lean elaborator typechecking on intermediate subgoal signatures + lightweight PRM plausibility/progress scoring (`low`/`medium` effort) driving best-first / beam expansion.
+       4. *Bearing Filter (`Discovery` mode, §6.3):* a sub-target that holds in a known countermodel to the primary target scores `-∞`, unless the chain that contains it includes a statement that is false in that model.
      - **Stage C — Deterministic Prover Certification (Sole Final Judge):** Lean's C++ kernel (`audit_axioms.lean` + `lake comparator`) for formal theorems, and automated dual-precision interval + $p$-adic suites (`pytest`) for certified computations, are the **sole final verifiers**.
 3. **Claims Ledger First & Strict Separation of Math and Execution:**
    - Every `<project>/README.md` MUST lead with an **O5 Claims Ledger** assigning every deliverable exactly one novelty tag and one evidence class.
@@ -37,6 +41,7 @@ If you are executing inside a delegated task or subagent context:
    - Ban **hypothesis laundering** (ad hoc hypotheses trivially implying the conclusion, or ungrounded non-standard conjectures). Named open conjectures (e.g., explicit Schanuel instances) are permitted only when tagged `restatement (conditional)` with zero unconditional tier credit.
    - **Barrier-Aware Search:** Never allocate search compute inside a class of arguments already ruled out by a proved barrier theorem (e.g., pure unordered exponential-field algebra for height-4 towers). Point multi-model + PRM search strictly at mechanisms outside proven barriers.
    - **60-Second Falsification Rule:** Spend up to 60 seconds attempting numerical/symbolic falsification before investing prover compute in any new intermediate lemma or ansatz.
+   - **No Subgoal Displacement:** Verified output that does not bear on the primary target is not progress toward it. Report it under its own mode (`Mapping` or `Library`, §6), never in the language of the primary target.
 
 ---
 
@@ -57,18 +62,18 @@ Lean's kernel guarantees *proof-matches-statement*, so human/LLM specification c
 | **O2** | **Uniformity ("Floor-Free")** | Structural non-integrality theorems count ONLY when stated and proved as `∀`-theorems over an infinite family with unbounded values. **Exempt:** irrationality or transcendence of a single named constant. |
 | **O3** | **True-Negative & Hypothesis-Necessity Testing** | Search scorers (`prm_scorer` / `redteam_filter`) MUST reject any candidate surviving provable **true negatives** (e.g., exact real super-roots $t_N$). Lean targets compile hypothesis-necessity witnesses in `O3Witnesses.lean` (or record `necessity: "open"` with a dated citation when necessity is itself open). |
 | **O4** | **Parameter-Only Benchmark Reproduction** | Numerical, Diophantine, and CMF/holonomy search engines MUST reproduce published benchmark records from method parameters alone using **two independent calculation methods** in interval arithmetic (`mpmath.iv` / `gmpy2`) plus exact rational / $p$-adic denominator checks in automated tests (no separate LLM re-implementation required once dual-method deterministic tests pass). |
-| **O5** | **Dated Novelty Tags & Evidence Classes** | Every deliverable row carries **exactly one** novelty tag from `{new mathematics, first formalization, re-formalization (prior: <source>), routine, restatement (conditional), numerical}`, **exactly one** evidence class from `{Lean kernel, certified computation, LLM-audited (unrefereed)}`, an `External / Human Gate` flag (`yes` / `no`), and a dated literature check (`YYYY-MM-DD`). |
+| **O5** | **Dated Novelty Tags & Evidence Classes** | Every deliverable row carries **exactly one** novelty tag from `{new mathematics, first formalization, re-formalization (prior: <source>), routine, restatement (conditional), numerical}`, **exactly one** evidence class from `{Lean kernel, certified computation, LLM-audited (unrefereed)}`, an `External / Human Gate` flag (`yes` / `no`), and a dated literature check (`YYYY-MM-DD`). Projects started after 2026-11-29 add exactly one bearing tag per row (§6). |
 
 ---
 
 ## 3. Multi-Model Search & Non-Blocking Verification Governance
 
 1. **90/10 Resource Rule (Parallel Exploration Over Redundant Auditing):**
-   - Deploy `/swarm` workers (across diverse Gemini 4 reasoning profiles: `neon-xhigh` for Lean proving, `hydrogen-xhigh` for analytic/CMF ansatz discovery, `carbon-high` for structural synthesis & barrier analysis) alongside `delegate_task` peers (`claude-fable-5-2`) **in parallel on distinct search branches**.
+   - Deploy `/swarm` workers (across diverse Gemini 4 reasoning profiles: `neon-xhigh` for Lean proving, `hydrogen-xhigh` for analytic/CMF ansatz discovery, `carbon-high` for structural synthesis & barrier analysis) alongside `delegate_task` peers (`claude-fable-5-2`) **in parallel on distinct search branches**. From 2026-11-29 the round spec also names one lead model and keeps its effort for the crux (§6.11, §6.12).
    - **Lightweight Spec Check (`~10%`):** Cross-check `FrozenRound{N}.lean` target statements (`O1`) and any unformalized `LLM-audited` analytical note for vacuity or statement–claim mismatch. Once a target is formalized in Lean or certified by dual-method interval software, **do not run redundant cross-model prose audits**.
 2. **Non-Blocking Provider Availability & Commit-Bound Gate Sign-Off:**
    - If an external provider (`delegate_task`) hits API quota/rate limits mid-round, **never stall search, freezing, or PR merges**. Active `/swarm` models continue exploration and formalization without interruption, relying on **automated Gates 1–6 + Linux `lake comparator`** as the authoritative truth.
-   - Before marking a PR ready for merge, record a commit-bound verification manifest (`<project>/contracts/signoff_<family>.json`, naming `audited_commit_sha`, `frozen_manifest_sha256`, and `"verdict": "NO FLAW"` after Gates 1–5 + Gate 6 `--mode draft` exit `0`). When both model families are available, both may record keys; when only one family is online due to quota limits, one commit-bound key + green automated Gates 1–6 & `lake comparator` satisfies `--mode final`. `git diff --no-renames <audited_commit_sha> HEAD` MUST contain ONLY `contracts/signoff_*.json`.
+   - Before marking a PR ready for merge, record a commit-bound verification manifest (`<project>/contracts/signoff_<family>.json`, naming `audited_commit_sha`, `frozen_manifest_sha256`, and `"verdict": "NO FLAW"` after Gates 1–5 + Gate 6 `--mode draft` exit `0`). The sign-off cites the URL of a green CI run at `audited_commit_sha` and claims only what was actually run (§6.8). When both model families are available, both may record keys; when only one family is online due to quota limits, one commit-bound key + green automated Gates 1–6 & `lake comparator` satisfies `--mode final`. `git diff --no-renames <audited_commit_sha> HEAD` MUST contain ONLY `contracts/signoff_*.json`.
 3. **Dispatch, Worktree & Clean-Room License Rules:**
    - Query `orchestrator_capabilities` once before the first cross-provider `delegate_task`; use a fresh `delegate_task` per independent task and checkpoint-commit before `isolation: "worktree"`.
    - Enforce disjoint file ownership in shared checkouts and strict **clean-room** implementation (never copy from unlicensed repos, and never vendor licensed code without explicit human-owner approval and attribution).
@@ -83,23 +88,24 @@ Every round runs on feature branch `<project>/round-{N}` branched from `main` wi
 ### 4.1 End-of-Round Outcomes
 1. **`SOLVED`:** Primary frozen open problem unconditionally proved in `Verified/`, passing `O1–O5`, all 6 CI gates (`lake comparator`), and **explicit human-owner approval** (mandatory for any `new mathematics` or `Breakthrough` claim).
 2. **`ADVANCE` (Unsolved ⇒ Fast Post-Mortem & `purposes_round{N+1}.md`):**
-   - Synthesize `<project>/curriculum_memory/ROUND{N}_DISCOVERY_REPORT.md` containing: (i) verified **O5 Claims Ledger**, (ii) **"Three Ways We Fooled Ourselves"**, (iii) **24-Month Literature & Lean Prior-Art Sweep**, (iv) **Search-Space Pruning & PRM Telemetry Summary** (what spaces are now closed vs. high-reward next), and (v) **Unresolved Dissent** (if any).
+   - Allowed only when the round moved the distance (§6.6). Without movement the outcome is `PARK`, unless the owner grants a written extension of one round.
+   - Synthesize `<project>/curriculum_memory/ROUND{N}_DISCOVERY_REPORT.md` containing: (i) verified **O5 Claims Ledger**, (ii) **"Three Ways We Fooled Ourselves"**, (iii) **24-Month Literature & Lean Prior-Art Sweep**, (iv) **Search-Space Pruning & PRM Telemetry Summary** (what spaces are now closed vs. high-reward next), (v) **Unresolved Dissent** (if any), and, for rounds bound by §6, (vi) the opening **distance statement**, the **ideas tried** and the **case for stopping** (§6.4, §6.7, §6.11).
    - Update `<project>/README.md` to lead with the verified **O5 Claims Ledger**, and author `<project>/purposes_round{N+1}.md` (strict `# PART I` / `# PART II` split, retiring dead spaces and focusing next-round multi-model + PRM search on the highest-leverage open frontier).
 3. **`PARK / STOP`:** If all realistic mathematical and computational levers are exhausted, write `<project>/curriculum_memory/ROUND{N}_PARK_MEMO.md` (with concrete re-entry triggers) and pause for **human-owner confirmation**.
 4. **`PARTIAL`:** Never merge red CI or unverified claims into `main`.
 
 ### 4.2 PR, CI Verification & Merge Sequence
-1. Verify **Gates 1–5 + Gate 6 `--mode draft`** exit `0` locally at `audited_commit_sha`.
-2. Commit `contracts/signoff_<family>.json` (`"verdict": "NO FLAW"`, naming `audited_commit_sha` and `frozen_manifest_sha256`, touching zero non-signoff files after `audited_commit_sha`).
+1. Verify **Gates 1–5 + Gate 6 `--mode draft`** exit `0` locally at `audited_commit_sha`, push it while the PR is still a draft, and wait for a green CI run at that SHA. CI is the only place the sandboxed `lake comparator` runs.
+2. Commit `contracts/signoff_<family>.json` (`"verdict": "NO FLAW"`, naming `audited_commit_sha`, `frozen_manifest_sha256` and the URL of that CI run, touching zero non-signoff files after `audited_commit_sha`). Sign only for your own model family. If the other family's sign-off names an older commit, delete it in the same commit.
 3. Verify **Gate 6 `--mode final`** exits `0` locally.
-4. Push, run `gh pr ready` (triggering CI `ready_for_review` in `--mode final`), link via `link_pull_request`, and monitor via `watch_pull_request`.
-5. Pause for **human-owner approval** ONLY if claiming `new mathematics` / `Breakthrough` or recommending `PARK`. Otherwise, once all GitHub Actions checks (`Gates 1-2` and `Gates 3-6` including `lake comparator`) pass green, merge into `main` (`gh pr merge --merge --delete-branch`), call `unwatch_pull_request`, sync local `main`, and launch the next round cleanly.
+4. Push, run `gh pr ready` (triggering CI `ready_for_review` in `--mode final`), link via `link_pull_request`, and monitor via `watch_pull_request`. Do not merge, and do not ask the owner to merge, before that final-mode run is green: a PR merged without its sign-off commit leaves `main` failing Gate 6.
+5. Pause for **human-owner approval** ONLY if claiming `new mathematics` / `Breakthrough`, recommending `PARK`, or asking for an extension under §6.6. Otherwise, once all GitHub Actions checks (`Gates 1-2` and `Gates 3-6` including `lake comparator`) pass green, merge into `main` with a merge commit (`gh pr merge --merge --delete-branch`; squashing or rebasing breaks the sign-off's commit binding), call `unwatch_pull_request`, and sync local `main`. Opening another round is a separate decision under §6.6.
 
 ---
 
 ## 5. Standard Automated Acceptance Gates (All 6 Wired in CI)
 
-- **GitHub Actions Rules:** `on.pull_request.types: [opened, synchronize, reopened, ready_for_review]`; checkout `ref: ${{ github.event.pull_request.head.sha || github.sha }}` with `fetch-depth: 0`; pass `lake-package-directory: <project>/formal_lean` to `leanprover/lean-action@v1`; select `--mode draft` on draft PRs and `--mode final` on ready PRs and `main`.
+- **GitHub Actions Rules:** `on.pull_request.types: [opened, synchronize, reopened, ready_for_review]`; checkout `ref: ${{ github.event.pull_request.head.sha || github.sha }}` with `fetch-depth: 0`; pass `lake-package-directory: <project>/formal_lean` to `leanprover/lean-action@v1`; select `--mode draft` on draft PRs and `--mode final` on ready PRs and `main`; set `timeout-minutes` on every job and a `concurrency` group that cancels superseded runs.
 
 ```bash
 # Gate 1: Project test suites (dual-precision intervals, exact mpq/p-adic checks, PRM/search unit tests)
@@ -124,3 +130,30 @@ test "$rc" -eq 1
 # Gate 6: O1 Freeze-tag prefix chain, hash pinning, commit-bound sign-off & end-of-round completeness check
 .venv/bin/python scripts/verify_round_integrity.py --mode <draft|final>
 ```
+
+---
+
+## 6. Project Admission, Goal Distance & Stop Rules
+
+Adopted 2026-11-29 after PiTower. The reasoning is in [`STRATEGY.md`](STRATEGY.md). These rules bind every project and round started after that date. Where a rule names a Gate 6 check, the project's Phase 0 scaffold MUST implement that check before Round 1 opens. Until it exists, the owner checkpoint named beside it is the enforcer.
+
+**Definitions.**
+- **Mode.** Every round declares exactly one: `Scouting` (choose the next target; read-only; one day at most), `Discovery` (settle the target), `Mapping` (prove why known methods fail; two rounds at most), or `Library` (formalize known results chosen by outside demand). Changing mode is an owner decision.
+- **Distance.** For a bound or record target: the certified bound. For a theorem target: the weakest named open statement `R` with a kernel-checked `R → T_primary`. A round *moved the distance* only if the bound improved, or `R` was replaced by `R′` with `R → R′` kernel-checked and `R′` not known to imply `R`.
+- **Bearing.** Every ledger row carries exactly one tag: `step` or `reduction` (a kernel-checked implication `bearing_<id>` from the row, plus named open statements, to `T_primary` exists), `barrier` (closes a route), `tool` (used by a named `step` or `reduction` row), or `none`.
+- **Crux.** The statement on the path to the target that is false in every known countermodel, or beyond every known method.
+
+| # | Rule | Enforced by |
+|---|---|---|
+| **6.1** | **Admission before Round 1.** `<project>/ADMISSION.md` answers, with dated primary sources, the seven questions of `STRATEGY.md` §7.1: certificate shape; no known barrier and a known mechanism; monotone metric; external statement and referee; search fit; calibration; budget and kill criteria. It also records the dependency-origin and licence review of every external package or dataset the project would use. A `Mapping` or `Library` project answers only the questions on external referee and on budget. | Owner approval written into the memo; Gate 6 requires the file and its headings |
+| **6.2** | **Crux first.** Part I of every `Discovery` round spec names the crux. The round attacks the crux before anything downstream of it. If no candidate crux can be named, the outcome is `PARK`. | Part I heading `Crux`; owner approval of the spec |
+| **6.3** | **Decoy test for sub-targets.** A sub-target that holds in a known countermodel to the target is a decoy. It may be frozen or funded only inside a chain that contains a statement false in that model. Bearing is assigned when a target is frozen, not after it is proved. | `bearing_<id>` certificates replayed in Gate 5; Gate 6 ledger check |
+| **6.4** | **Distance statement.** Every round report opens with the distance before and after the round. Counts of modules, declarations, digits or tests never appear in a title, headline or summary. | Gate 6 heading check; reviewer |
+| **6.5** | **Side-quest cap.** Rows tagged `none`, and `tool` rows without a named consumer, receive at most 10% of a round's compute. | Budget table in Part II; stop/go review |
+| **6.6** | **Stop is the default.** `ADVANCE` requires that the round moved the distance. Without movement the outcome is `PARK`, unless the owner grants a written extension of one round. A new `barrier` row triggers a stop/go review before further compute is spent. | Gate 6 `--mode final`; owner |
+| **6.7** | **Stop/go review.** At every round end and after every barrier, one fresh-context model per available family, not the lead model, writes the strongest case for `PARK` from the ledger alone. The report carries that case unedited, with the decision. An advisor is never asked only what to do next. | Report heading `Case for stopping` |
+| **6.8** | **Evidence-bound verification.** A commit may be called verified only with the URL of a green CI run at that SHA. A sign-off cites that run and claims only what was run. A gate that does not finish has failed. | Sign-off field `ci_run_url`; workflow `timeout-minutes` |
+| **6.9** | **Provisional novelty.** `first formalization` and `new mathematics` stay `LLM-audited` until someone outside the repository confirms them. The row records the searches that were run. | Ledger; the external referee named under 6.1 |
+| **6.10** | **Plain language and owner brief.** No tiers, superlatives or exclamation marks in ledgers, reports, PR titles or commit subjects. Each round ends with an owner brief of at most 15 lines: distance before and after, what closed, the case for stopping, the recommended outcome. | Reviewer |
+| **6.11** | **Think before building.** A `Discovery` round opens with a thinking-only block: at least three independent attempts at the crux, blind to each other and spread across model families where available. Each attempt is one page: the mechanism, why it escapes each known barrier, and a first lemma that can be tested in an hour. A different model attacks each page with the decoy test and the 60-second falsification rule. No Lean is written for an idea that has not survived. Dead ideas go to the obstruction log with the reason. | Schedule in Part II; report heading `Ideas tried` |
+| **6.12** | **Lead model.** The round spec names one lead model: the strongest reasoning model available, at its highest effort. The lead owns the admission memo, the crux and the owner brief. Source fetching, harness code, routine lemmas and wiring go to faster models. The lead's effort is never spent on volume work. | Owner names the lead in the spec |
