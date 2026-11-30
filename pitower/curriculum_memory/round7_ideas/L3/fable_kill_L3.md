@@ -11,11 +11,11 @@ The lens asks for a growth theorem of Pólya or Gelfond type that the hypothesis
 
 | Case | What the theorem may use | Result | Status |
 |---|---|---|---|
-| **A** | The growth of $\pi^z$; any of the lens point sets (two generators, the tower chain, the kernel point); the values and their sizes; the position of the points in $\mathbb{C}$ (density, gaps, capacity, discreteness). No arithmetic link between points and values. Also: the two-generator set $\mathbb{N} + {}^3\pi\,\mathbb{N}$ under any conditions stated in terms of its own points and values. | No such theorem can be violated. Under $H(N)$ the lens data are equal to data that exist without $H(N)$: the twin $\theta_N = \log N/\log\pi$, built with the true $\pi$. | Proved here (Theorem 1, Corollary 1). |
+| **A** | The growth of $\pi^z$; any of the lens point sets (two generators, the tower chain, the kernel point); the values and their sizes; the position of the points in $\mathbb{C}$ (density, gaps, capacity, discreteness). No arithmetic link between points and values, and no exact Diophantine property of ${}^3\pi$ as a real number. | A proof through such a theorem does not exist. Under $H(N)$ the lens data are equal to data that exist without $H(N)$: the twin $\theta_N = \log N/\log\pi$, built with the true $\pi$. An exact Diophantine property of ${}^3\pi$ would fall outside this case, and none is on record. | Proved here (Theorem 1, Corollary 1). |
 | **B** | As A, plus an arithmetic link between points and values on the tower chain (the points lie in the value ring; the function $z$ is used). No kernel point. | Not violated unless the proof uses an arithmetic property of $\mathbb{Z}[\pi, \pi^\pi, {}^3\pi]$ that every super-root ring lacks. None is on record. | Proved here (Theorem 2). |
 | **C** | As B, with the kernel point $i\pi/\log\pi$. | No decoy exists in $\mathbb{C}$, and this memo does **not** prove that no theorem exists. The configuration is the one of stop-list item 10 after $w = z\log\pi$. The methods of the integer-valued literature gain an exponent below $4/3$ where more than $2$ is needed. | Reduction and count. Not a non-existence proof. |
 
-The object written in the lens table (a growth theorem violated by "$\pi^z$ maps $\mathbb{N} + {}^3\pi\,\mathbb{N}$ into $\mathbb{Z}[\pi]$", tested by comparing exponential type with the density of the special points) falls under Case A and cannot exist. The one version that no decoy closes is Case C, and it is already on the stop-list. The lens supplies no mechanism of its own.
+Both objects named for this lens are statements about $\pi^z$ alone, with the points entering through their position: the lens-table object ("$\pi^z$ maps $\mathbb{N} + {}^3\pi\,\mathbb{N}$ into $\mathbb{Z}[\pi]$", tested by comparing exponential type with the density of the special points), and the mixed-semigroup statement of the task brief ($\pi^z$ takes values in $\mathbb{Z}[i, \pi, \pi^\pi, {}^3\pi]$ on $\mathbb{N} + \pi\mathbb{N} + \pi^\pi\mathbb{N} + {}^3\pi\,\mathbb{N} + \frac{i\pi}{\log\pi}\mathbb{Z}$). Both fall under Case A, and a proof through them does not exist. Once a theorem also uses that the points lie in the value ring, it is Case B or Case C. The one version that no decoy closes is Case C, and it is already on the stop-list. The lens supplies no mechanism of its own.
 
 ## 2. Notation
 
@@ -41,7 +41,9 @@ The object written in the lens table (a growth theorem violated by "$\pi^z$ maps
 
 1. "$Q(\tau)$ and not $Q(\theta_N)$", for every $N$, is the target in form F4. The growth theorem is used only for the second half, which is a statement about the numbers $\log N/\log\pi$.
 2. $Q$ is not a condition that holds on a neighbourhood of $\tau$ wider than the gap to the twin. For the integer $N$ nearest ${}^4\pi$, $|\tau - \theta_N| \le 10^{-666262452970848504.3}$ (computed, check C3). This excludes the counting function, the density, the gaps, the closure and capacity of the point set, and every property read from an enclosure of $\tau$ coarser than that gap (stop-list item 14).
-3. In the instance, $\tau$ occurs in two roles: as a generator of the point set, and, on $\Gamma_4$ and $\Gamma_5$ only, as the value of $\pi^z$ at $\pi^\pi$. The first role is shared by $\theta_N$. So $Q$ must use the second: an arithmetic link between the point set and the value ring (the points lie in the value ring). On $\Gamma_2$ there is no second role. The pair $(z, \pi^z)$ maps $\mathbb{N} + \theta_N\mathbb{N}$ into $\mathbb{Z}[\pi, \theta_N]$ exactly as it maps $\Gamma_2$ into $\mathbb{Z}[\pi, \tau]$ under $H(N)$.
+3. In the instance, $\tau$ occurs in two roles: as a generator of the point set, and, on $\Gamma_4$ and $\Gamma_5$ only, as the value of $\pi^z$ at $\pi^\pi$. The first role is shared by $\theta_N$. That leaves two kinds of $Q$.
+   - (a) *The second role:* an arithmetic link between the point set and the value ring (the points lie in the value ring). This is Cases B and C. On $\Gamma_2$ there is no second role: the pair $(z, \pi^z)$ maps $\mathbb{N} + \theta_N\mathbb{N}$ into $\mathbb{Z}[\pi, \theta_N]$ exactly as it maps $\Gamma_2$ into $\mathbb{Z}[\pi, \tau]$ under $H(N)$.
+   - (b) *An exact Diophantine property of the generator as a real number,* such as algebraicity or an irrationality measure. This is neither a neighbourhood condition nor a link. Nothing of the kind is on record for ${}^3\pi$: not even its irrationality is known without $H(N)$. And a theorem of the general form "a generator with such a property gives no integer value" is false across bases: at $(2, \log_2 3)$, where Baker's theorem gives a measure for the exponent, and at $(e, \log 2)$. Corollary 1 does not exclude a property of this kind; it records that the lens has none to offer.
 
 The twin uses the true $\pi$ and the true relation $e^{i\pi} = -1$. So in Case A the exact property of $\pi$ required by test A2 does not separate anything: the twin has it as well. This is the decoy $\theta_0$ of stop-list item 13, taken at base $\pi$ itself.
 
@@ -86,14 +88,14 @@ Dictionary: integer-valued function on a point set $\leftrightarrow$ one row of 
 
 **My own count (unchecked by a second reader).** Take the $L = D_0 D_1$ functions $z^i e^{k\lambda z}$ ($i < D_0$, $k < D_1$) and $L$ points $\sum n_j y_j$ with $0 \le n_j < S$ in a group of rank $r$, so $L \le S^r$. The Schwarz lemma gives $\log|\Delta| \le -\tfrac12 L^2\log E + O(L\,U\,E)$ with $U = D_0\log S + D_1 S$. The determinant $\Delta$ is an integer polynomial in the generators $y_j, e^{\lambda y_j}$ of size (degree plus logarithmic height) $T \asymp L\,U$. Since $U \ge 2\sqrt{L\,S\log S}$ and $S \ge L^{1/r}$, $T \gtrsim L^{3/2 + 1/(2r)}$. The guaranteed gain is therefore at most $T^{\kappa(r)}$ up to a logarithm, with
 $$\kappa(r) = \frac{4r}{3r+1} < \frac43, \qquad \kappa(5) = 1.25 .$$
-A ring of transcendence degree $k$ contains non-zero elements of size $T$ as small as $\exp(-c\,T^{k+1})$ (pigeonhole), so a contradiction needs an exponent above $k + 1$. Two thresholds:
+A ring of transcendence degree $k$ contains non-zero elements of size $T$ as small as $\exp(-c\,T^{k+1})$ (pigeonhole), so a contradiction needs an exponent above $k + 1$. Calibration against the number-field case ($k = 0$, exponent above $1$ needed): $\kappa(1) = 1$ gives no theorem at rank $1$, as it should ($2^z$ on $\mathbb{Z}$), and $\kappa(2) = 8/7 > 1$ recovers Gelfond–Schneider. This is the only independent support the count has. Two thresholds for the lens:
 
 | Reading | Needed exponent | Available |
 |---|---|---|
 | Favourable reading: the whole ring algebraic over $\mathbb{Q}(\pi)$, with a measure of the smallest exponent that transcendence degree $1$ allows | above $2$ | $1.25$ |
 | The actual statement: contradict transcendence degree at most $4$ | above $5$ | $1.25$ |
 
-The theorems for fields of finite transcendence type point the same way: the condition found for Brownawell's 1975 Theorem B is $2\tau(M + N) \le MN + M$ for $M$ frequencies and $N$ points (from a search snippet; the paper was not opened), and it fails whenever there is one frequency. The lens has one frequency, $\log\pi$. A second one would need a $2 \times 2$ grid, which item 10 reports absent.
+The theorems for fields of finite transcendence type point the same way: the condition found for Brownawell's 1975 Theorem B is $2\tau(M + N) \le MN + M$ for two families of $M$ and $N$ numbers, with $\tau \ge 1$ the transcendence type (from a search snippet; the paper was not opened, and the snippet does not say which family is the frequencies). The inequality fails whichever of $M$, $N$ equals $1$. The lens has one frequency, $\log\pi$. A second one would need a $2 \times 2$ grid, which item 10 reports absent.
 
 Difference from item 10: none in substance. This case re-derives that entry from the integer-valued side.
 
@@ -113,7 +115,7 @@ No step of Sections 3 to 5 uses a constant from this table. Rows marked (m) are 
 | Several variables (m) | $\mathbb{N}^n$; $\mathbb{Z}$; type conditions in each variable | $\pi^{z_1} N^{z_2}$ on $\mathbb{N}^2$ | Exists for every $N$. $\tau$ does not occur. |
 | Values of derivatives (Hurwitz type, Straus, Bundschuh–Zudilin) (m) | $f^{(k)}(n) \in \mathbb{Z}$ | $f^{(k)} = \lambda^k \pi^z$ | Adds $\log\pi$ to the ring. No new condition. The one-point version with all derivatives is stop-list item 7. |
 | Schneider's method (Waldschmidt's proof of Pólya's theorem (m); Gelfond–Schneider) | two functions; rank-2 group; values in a number field | $(z, \pi^z)$ on $\Gamma_2, \Gamma_4, \Gamma_5$, values in a field of transcendence degree at least $1$ | Cases A, B, C. The number-field hypothesis fails. |
-| Finite transcendence type (Lang (m), Brownawell) | several frequencies and points | one frequency | The numerical condition fails with one frequency (Section 5). |
+| Finite transcendence type (Lang (m), Brownawell) | several frequencies and points | one frequency | The numerical condition fails when either family has one member (Section 5). |
 
 **Ring-valued versions over $\mathbb{Z}[\pi]$ (support only; no step depends on it).** Pólya's mechanism needs "non-zero implies absolute value at least 1". $\mathbb{Z}[\pi]$ is dense in $\mathbb{R}$, and its only substitute is a transcendence measure, whose cost is quadratic in the size while the gain of an exponential-type function is linear. Accordingly there is no threshold on $\mathbb{N}$ when degrees may grow linearly, as they do for $\pi^a$:
 
@@ -150,7 +152,7 @@ Reopening conditions, any one of which would change the count of Section 5:
 Weakest points, in my own words:
 1. Case C is not a proof that no theorem exists. If the target is true there is no decoy in $\mathbb{C}$ for the full configuration, so only counts for known methods are possible. The claim "cannot exist" is proved for Cases A and B only.
 2. The count in Section 5 is mine and has not been checked by a second reader. I was not allowed to open the files behind item 10, so the agreement with the quoted bound $4/3$ is a consistency check, not a verification.
-3. "Growth theorem" is formalised here as a statement about an instance. A theorem that takes $\tau$'s defining relation as an input in some other form is covered only through Corollary 1(3), which says where that input must enter.
+3. "Growth theorem" is formalised here as a statement about an instance. Corollary 1 leaves two doors: the point-value link, treated in Cases B and C, and an exact Diophantine property of ${}^3\pi$ as a real number, which is not excluded by any argument here. It is set aside only because nothing of the kind is known.
 
 ## 10. Checks run and sources
 

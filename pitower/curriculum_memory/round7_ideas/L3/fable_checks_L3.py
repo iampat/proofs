@@ -201,7 +201,10 @@ print("  N^w = (-1)^n N^m: an integer for m >= 0, not an integer for m < 0")
 
 # --------------------------------------------------------------------------
 section("C9. One exponential on a rank-r group: gain exponent 4r/(3r+1) against the need")
-for r in (2, 3, 4, 5, 10, 100):
+for r in (1, 2, 3, 4, 5, 10, 100):
     print(f"  r = {r:3d}: kappa = 4r/(3r+1) = {float(Fraction(4 * r, 3 * r + 1)):.4f}   (need > 2 at best, > 5 for transcendence degree 4)")
+# Calibration in a number field (need > 1): rank 1 gives nothing, rank 2 is Gelfond-Schneider.
+assert Fraction(4 * 1, 3 * 1 + 1) == 1 and Fraction(4 * 2, 3 * 2 + 1) == Fraction(8, 7) > 1
+print("  calibration, number-field case (need > 1): kappa(1) = 1 (no theorem), kappa(2) = 8/7 (Gelfond-Schneider)")
 print()
 print("ALL CHECKS PASSED")
