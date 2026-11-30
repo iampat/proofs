@@ -225,15 +225,27 @@ for b in (1, 10, 10**6):
     E1 = a * (b * logN + a * mp.log(a)) * (1 + mp.log(a))
     print(f"{b:8d} {mp.nstr(a, 6):>14s} {mp.nstr(E1, 5):>22s} {mp.nstr(E1 * 2**40, 5):>18s}")
 print("precision that direct evaluation of tet4 pi needs: about", mp.nstr(logN, 6), "nats")
-mp.mp.dps = 1300
-sig_hi = tower(mp.pi, 3)
-x = sig_hi
-pq = []
-for _ in range(1000):
-    a0 = int(mp.floor(x))
-    pq.append(a0)
-    x = 1 / (x - a0)
-mp.mp.dps = 120
+# Independent of the form of the measure: by the box principle every real number has algebraic
+# approximations of degree <= d and height <= H of quality about H^(-d/2), so no lower bound stated
+# for all such numbers can have an exponent below about (d/2) log H.
+print("floor for any general measure, (d/2) log H at b = 1:", mp.nstr(sigma / 2 * logN, 5), "nats")
+
+
+def partial_quotients(dps, count):
+    mp.mp.dps = dps
+    x = tower(mp.pi, 3)
+    out = []
+    for _ in range(count):
+        a0 = int(mp.floor(x))
+        out.append(a0)
+        x = 1 / (x - a0)
+    mp.mp.dps = 120
+    return out
+
+
+pq = partial_quotients(1300, 1000)
+pq_second = partial_quotients(1700, 1000)
+print("partial quotients 0..999 agree at 1300 and 1700 digits:", pq == pq_second)
 big = sorted(((q, i) for i, q in enumerate(pq[1:], start=1)), reverse=True)[:5]
 print("continued fraction of tet3 pi, partial quotients 1..999: five largest (value, index) =", big)
 print("first twelve:", pq[1:13])
