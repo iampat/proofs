@@ -1,4 +1,15 @@
-# PiTower: admission memo for Round 7
+# PiTower: admission memo (Rounds 7 and 8)
+
+**Round 8 Extension (owner decision, 2026-11-30):**
+- **Decision (owner, 2026-11-30):** merge PR #9 (Round 7), do **not** park `PiTower`, and grant a written extension (`CLAUDE.md` §6.6) for **Round 8** ([`purposes_round8.md`](purposes_round8.md)) in `Discovery` mode.
+- **Limit set by the Round 8 extension:** **12 hours** wall-clock (`2026-11-30T14:53:53Z` to `2026-12-01T02:53:53Z`; no new discovery waves launched after hour 10.5), **Gemini 4 family only** (`gemini-4-neon` orchestrator + short-lived `gemini-4-carbon`, `gemini-4-argon`, `gemini-4-hydrogen`, and `gemini-3.8-flash` micro-workers).
+- **Balanced target scope:** 50% direct ${}^4\pi \notin \mathbb{Z}$, 50% size-free barrier cousins ($t_2 \notin \mathbb{Q}$, $\pi^\pi \notin \mathbb{Q}$, $2^{2^{\sqrt{2}}} \notin \mathbb{Q}$), using a three-bucket Quality-Diversity stepping-stone archive (Bucket 0 reject, Bucket 1 niche-capped `Staging/` + JSONL archive, Bucket 2 promote to `Verified/` only on kernel-checked distance movement or decoy-breaking separation).
+- **Admission questions:** unchanged — the primary target still fails questions 1, 2, and 5 below; Round 8 runs under this written owner override.
+- **SHA-256 of Part I of `purposes_round8.md`:** `a1cd993b85ea60d02cc39fb815fa7448a0dcb07b0f25ede9a9f60d9b75856163` (10958 bytes, `extract_generic_purposes_part1_bytes`).
+
+---
+
+## Round 7 Admission Record (Historical, 2026-11-29)
 
 **Date:** 2026-11-29. **Mode:** `Discovery`. **Target:** ${}^4\pi = \pi^{\pi^{\pi^\pi}} \notin \mathbb{Z}$, unchanged.
 
