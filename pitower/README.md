@@ -1,12 +1,41 @@
 # PiTower: Formal Transcendence, Irrationality & Barrier Discovery for ${}^4\pi = \pi^{\pi^{\pi^\pi}}$
 
+## Round 7 Status and O5 Claims Ledger (2026-11-30)
+
+- **Status.** One 24-hour `Discovery` round on the same target, under the owner's written admission override ([`ADMISSION.md`](ADMISSION.md)). Recommended outcome: `PARK`, pending owner confirmation ([`curriculum_memory/ROUND7_PARK_MEMO.md`](curriculum_memory/ROUND7_PARK_MEMO.md)).
+- **Distance before and after.** Unchanged. Schanuel's conjecture at $(i\pi, \log\pi, \pi\log\pi, \pi^\pi\log\pi, {}^3\pi\log\pi)$, together with the linear independence of $1, \pi, {}^2\pi, {}^3\pi$ over $\mathbb{Q}$, implies the target (`MinimalHypotheses.linIndep_tet3_and_step5_implies_not_int_tet4`, Round 2).
+- **What happened.** A tournament of twelve lenses on the crux. Every lens was run blind in Generation A and audited by the other model family in Generation B. No idea card was emitted, every lens ended in a written kill, nothing was added to `PiTower/Verified/`, and no freeze was cut.
+- **Report.** [`curriculum_memory/ROUND7_DISCOVERY_REPORT.md`](curriculum_memory/ROUND7_DISCOVERY_REPORT.md): ideas tried, the ways we fooled ourselves, both cases for stopping, and the owner brief.
+- **Verification.** Local Gates 1 to 6 and CI run on the audited commit before sign-off; the green CI run URL is recorded in `contracts/signoff_*.json` (`../CLAUDE.md` §6.8).
+
+Paths in the table are relative to `curriculum_memory/`. Dates are UTC.
+
+| ID | Deliverable | Novelty | Evidence | External / human gate | Literature check | Bearing |
+|---|---|---|---|---|---|---|
+| R7.1 | Crux brief and graveyard (`ROUND7_CRUX_BRIEF.md`), revised after review | `routine` | `LLM-audited (unrefereed)` | no | 2026-11-30 | `tool` (consumer: R7.2) |
+| R7.1r | Review of the crux brief (`round7_ideas/crux_brief_review.md`) | `routine` | `LLM-audited (unrefereed)` | no | 2026-11-30 | `tool` (consumer: R7.1) |
+| P0.S | Check of the Part I §9 sources, stop-list evidence map, obstruction log entries 18 to 31 (`round7_ideas/phase0_sources_and_log.md`) | `routine` | `LLM-audited (unrefereed)` | no | 2026-11-30 | `tool` (consumer: R7.1) |
+| P0.K | Breaker calibration: disguised deck, answer key, three certified breakers (`round7_ideas/calibration/`) | `routine` | `LLM-audited (unrefereed)` | no | 2026-11-30 | `tool` (consumer: breaking of R7.2 cards; unused, no card was emitted) |
+| P0.C1 | Controls for test A5: bases 2 and 3, super-roots, odd multiples of $\pi$ (`round7_ideas/phase0_controls_benchmark.md`) | `routine` | `certified computation` | no | 2026-11-30 | `tool` (consumer: R7.2) |
+| P0.C2 | Sensitivity of ${}^4x$ at $\pi$ and bound on the nearest super-root | `routine` | `certified computation` | no | 2026-11-30 | `tool` (consumer: R7.2) |
+| P0.C3 | Enclosures of ${}^3\pi$ and ${}^4 e$ by two libraries | `numerical` | `certified computation` | no | 2026-11-30 | `tool` (consumer: R7.2) |
+| P0.C4 | Bit dependence and scaling ladder, measured | `numerical` | `certified computation` | no | 2026-11-30 | `tool` (consumer: lens L1) |
+| P0.C5 | Cost extrapolation to ${}^4\pi$, a model fit | `numerical` | `LLM-audited (unrefereed)` | no | 2026-11-30 | `tool` (consumer: lens L1) |
+| P0.C6 | Tree coefficients of form F7, divisibility and growth data | `routine` | `certified computation` | no | 2026-11-30 | `tool` (consumer: lenses L5 and L11) |
+| R7.2 | A written result from every lens: Generation A kills and Generation B audits, logged in `obstruction_log.jsonl` | `routine` | `LLM-audited (unrefereed)` | no | 2026-11-30 | `crux` |
+| R7.3 | Survivor dossiers | none: not produced, no card was emitted | none | no | 2026-11-30 | `crux` (as assigned in Part I §8) |
+| R7.4 | Neighbour table (`round7_ideas/L9/neighbour_table.md`), with the Generation B errata | `routine` | `LLM-audited (unrefereed)`; rows carry their own tags | no | 2026-11-30 | `none` (the round's one side-quest) |
+| R7.5 | The target ${}^4\pi \notin \mathbb{Z}$ | none claimed | none | yes: any claim needs an outside reader and the owner | 2026-11-30 | as Part I §8 records it: `open` |
+
+---
+
 ## Cumulative Rounds 1–6 Verified O5 Claims Ledger
 
 Per [`../CLAUDE.md`](../CLAUDE.md), `PiTower` leads with a machine-audited **O5 Claims Ledger** rather than raw line or theorem counts. Zero `new mathematics` or `Breakthrough` claims are asserted; every `Lean kernel` claim across **112 strictly `sorry`/`axiom`/`native_decide`-free `PiTower/Verified/*.lean` modules (`12,874` audited kernel declarations)** is replayed from scratch through Lean 4's C++ kernel (`scripts/audit_axioms.lean` via `Lean.Kernel.Environment.replay` with clean-room closure rules `C1`–`C4`). `lake comparator` additionally checks `176` enrolled challenge theorems, including every proved target of the immutable `O1`-frozen statement files (`FrozenRound3.lean`, `FrozenRound4.lean`, and `FrozenRound5.lean`).
 
 **Comparator exception (2026-11-29).** Three theorems of `MoonshotFiveHalvesTowerNonIntegrality` (`tetration_twelve_div_five_four_not_int`, `tetration_five_div_two_four_not_int`, and its restatement `frozen_tetration_five_div_two_four_not_int`) are kernel-replayed in Gates 3 and 5a but are **not** comparator-checked. The comparator's export step does not terminate on their proof terms: with them enrolled, Gate 5b hung on every CI run from commit `51cd34f` on. They were removed from `comparator.json`; see [`curriculum_memory/ROUND6_DISCOVERY_REPORT.md`](curriculum_memory/ROUND6_DISCOVERY_REPORT.md) §2, item 4.
 
-**Round 7 (2026-11-29).** The owner reopened the project for one 24-hour `Discovery` round on the same target. Specification: [`purposes_round7.md`](purposes_round7.md). Admission override: [`ADMISSION.md`](ADMISSION.md). Plan and reasons: [`../STRATEGY.md`](../STRATEGY.md).
+**Round 7 (2026-11-29 to 2026-11-30).** The owner reopened the project for one 24-hour `Discovery` round on the same target ([`purposes_round7.md`](purposes_round7.md), admission override [`ADMISSION.md`](ADMISSION.md), plan [`../STRATEGY.md`](../STRATEGY.md)). It produced no idea card and left the distance unchanged; the recommended outcome is `PARK`, pending owner confirmation (Round 7 section above).
 
 **Round 6 Final Status (`pitower/round-6` — Formally `PARKED` per [`curriculum_memory/ROUND6_PARK_MEMO.md`](curriculum_memory/ROUND6_PARK_MEMO.md)):**
 - Classical side-pillar tracks (`μ(π)`, `μ(ζ(2))`, `μ(ζ(3))`, `μ(log 2)`, Chebyshev LCM, Koebe holonomy, uncoupled modular `E₂, E₄, E₆`) were permanently parked in [`curriculum_memory/ROUND5_PARK_MEMO.md`](curriculum_memory/ROUND5_PARK_MEMO.md).
