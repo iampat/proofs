@@ -6,13 +6,13 @@
 - **Outcome:** `KILL`. No idea card is offered.
 - **Bearing:** `crux` (a direct attempt that died). It does not move the distance.
 - **Evidence class:** `LLM-audited (unrefereed)` for every argument below. The numbers come from one script, [`fable_L11_counts.py`](fable_L11_counts.py), exact unless stated, with one implementation and no second method; they are not `certified computation` in the sense of oracle O4.
-- **Sources read:** `CLAUDE.md` Sections 0 and 6.10; `purposes_round7.md` Part I and Section 12; `ROUND7_CRUX_BRIEF.md`; `WAVE3_HANKEL_AND_ITERATED_EXP_AUDIT.md` Section 4; `phase0_controls_benchmark.md` Section 5. No published statement is relied on beyond what the brief quotes. Standard facts used from memory are marked "(standard, not opened)".
+- **Sources read:** `CLAUDE.md` Sections 0 and 6.10; `purposes_round7.md` Part I and Section 12; `ROUND7_CRUX_BRIEF.md`; `WAVE3_HANKEL_AND_ITERATED_EXP_AUDIT.md` Section 4; `phase0_controls_benchmark.md` Section 5. No published statement is relied on beyond what the brief quotes. Facts used from memory are marked "(standard, not opened)" where they carry an argument. The descriptions of Nesterenko's proof (Sections 2, 3.2, 3.5), of Philippon's criterion (Sections 1, 3.2), of the method of Siegel and Shidlovskii and of Fel'dman's polynomials (6.2), and of arithmetic Gevrey series (6.3) are also from memory and were not opened.
 
 ---
 
 ## 0. Verdict
 
-The open item of the Round 5 audit was: build an auxiliary polynomial that vanishes to high order at the arithmetic point $s = 0$ of the towers, evaluate it at $s = \log\pi$, and conclude through a criterion for algebraic independence, as Nesterenko does at the cusp. This construction cannot reach the crux, for four separate reasons. Each is enough alone.
+The open item of the Round 5 audit was: build an auxiliary polynomial that vanishes to high order at the arithmetic point $s = 0$ of the towers, evaluate it at $s = \log\pi$, and conclude through a criterion for algebraic independence, as Nesterenko does at the cusp. This construction cannot reach the crux. Reasons 1 and 2 carry the kill. Reasons 3 and 4 are counts of what the method delivers: they point the same way, but no lower bound is proved in them, and reason 4 concerns the five-function version.
 
 1. **It does not see $\pi$.** The construction at $s = 0$ is the same for every base. Everything it uses at base $\pi$ is also available at base $2$ and base $3$, where the fourth tower is an integer. So it can prove nothing at $\log\pi$ that is false at $\log 2$, and at $\log 2$ the values generate a field of transcendence degree $1$ (Section 5).
 2. **The sixth function cannot be added.** The function that carries $e^{i\pi} = -1$ is not arithmetic at $s = 0$. Normalising it there moves the transcendental $e^{i}$ to the evaluation point and removes the separation from super-roots. Replacing it by a function that is arithmetic at both points needs a constant from the value field, and such a function adds nothing to the vanishing order (Section 4, with a proof and exact ranks).
@@ -65,7 +65,7 @@ The conditions are $F^{(n)}(0) = 0$ for $n < M$. Their coefficients are the inte
 | 80 | 0.826 | 1.039 | 1.130 | 1.81, 0.87, 0.64 |
 | 160 | 0.812 | 1.013 | 1.098 | 2.16, 0.95, 0.67 |
 
-For $k = 3$ and $k = 4$ the integer $a_{k,n}$ is larger than $n!$ throughout this range. The reason is the infinite order: $a_{k,n}/n! \approx r^{-n}$ where $r$ is the radius at which $f_k$ reaches size $e^n$, and that radius grows like an iterated logarithm of $n$. So the entries of Siegel's system have logarithmic size $b(M) = M\log M\,(1 + o(1))$.
+For $k = 3$ and $k = 4$ the integer $a_{k,n}$ is larger than $n!$ for every $n$ from $2$ to $160$ (checked at each $n$; for $k = 2$ this holds only for $2 \le n \le 8$). The reason is the infinite order: $a_{k,n}/n! \approx r^{-n}$ where $r$ is the radius at which $f_k$ reaches size $e^n$, and that radius grows like an iterated logarithm of $n$. So the entries of Siegel's system have logarithmic size $b(M) = M\log M\,(1 + o(1))$.
 
 For comparison: the coefficients of Nesterenko's $P, Q, R$ grow polynomially, so a monomial of degree $D$ has $b(M) = O(D\log M)$, and Siegel's E-functions have $b(M) = O(M)$ after his normalisation (both standard, not opened). The towers are worse than both, and for a structural reason: they are exponential generating functions whose integer numerators are themselves of factorial size.
 
@@ -84,7 +84,7 @@ Take $n$ functions, $L = (D+1)^n$ unknowns and $M = D^\mu$.
 
 The factorial entries halve the exponent. Five functions give degree at least $2$ at most, six give $3$, and the bound $5$ would need ten algebraically independent functions that share the arithmetic point and take values in a field of transcendence degree $4$. This row of the table still assumes that $F(s_1) \ne 0$ comes free. It does not (3.5), and the base-$2$ control shows the assumption is false: with five functions the count would give transcendence degree at least $2$ for $\mathbb{Q}(\log 2, 2, 4, 16, 65536) = \mathbb{Q}(\log 2)$.
 
-Siegel's bound is an upper bound for the least height. The measured least heights (3.4) are below it, by a factor of about five in the logarithm at these sizes, and they rise as fast with $M$. No lower bound for the height is claimed, and the kill does not rest on one: Sections 2, 4 and 5 do not use it.
+Siegel's bound is an upper bound for the least height. The heights found by lattice reduction (3.4), themselves upper bounds for the least height, are below it by a factor between $5$ and $13$ in the logarithm at these sizes, and they rise steeply with $M$. No lower bound for the height is claimed, and the kill does not rest on one: Sections 2, 4 and 5 do not use it.
 
 ### 3.3 Smallness at $\log\pi$ and the growth of the towers
 
@@ -112,7 +112,7 @@ The supremum over all radii of gain over cost is $0.0896\%$ at base $\pi$ ($0.14
 
 ### 3.4 Measured
 
-Shortest non-zero integer solutions, from the exact kernel lattice reduced by LLL (`lll`). $S = -\log\lvert F(s_1)\rvert$.
+Short non-zero integer solutions: the smallest vector of an LLL-reduced basis of the exact kernel lattice (`lll`). LLL does not guarantee the shortest vector, so $\log H$ is an upper bound for the least height. $S = -\log\lvert F(s_1)\rvert$.
 
 | Functions (degrees) | $L$ | $M$ | $\log H$ | Siegel bound | $S/\log H$ at base $2$, $3$, $\pi$, $e$ | at $t_{10}$ | at $s_1 = 0.1$ |
 |---|---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ Nesterenko obtains a non-zero value from the first Taylor coefficient: it is a n
 
 $e^{ie^s}$ has value $e^{i}$ at $s = 0$, and its jets there lie in $e^{i}\,\mathbb{Z}[i]$. Dividing by $e^{i}$ gives $G(s) = e^{i(e^s - 1)}$, whose jets at $0$ lie in $\mathbb{Z}[i]$. So a common arithmetic point exists for the normalised function, and the count of Section 3 applies with six functions (exact largest order $63 = L - 1$ at $D = 1$). The price appears at the other end: $G(\log x) = e^{i(x-1)}$, which is $-e^{-i}$ at $x = \pi$ and is algebraic for no $x \ne 1$. The value field gains $e^{i}$, the exact property of $\pi$ disappears from the bookkeeping, and rows two and three of Section 2 apply.
 
-In the chart $z = e^s$ this is the statement that the towers are arithmetic only at $z = 1$ and $e^{iz}$ only on $\pi\mathbb{Z}$ (jets in $\mathbb{Z}[i]$), and the two sets meet nowhere. The only point where all six functions have jets in one field of small transcendence degree is $z = \pi$ itself, under H. That is stop-list entry 7.
+In the chart $z = e^s$ this is the statement that the towers have integer jets at $z = 1$, while $e^{iz}$ has algebraic jets only where $e^{iz}$ is algebraic, which excludes every non-zero algebraic $z$ and in particular $z = 1$. Under H, the only point found where all six functions have jets in $K_\pi$ is $z = \pi$ itself (Section 8, item 3). That is stop-list entry 7.
 
 ### 4.2 Repairs with a constant from the value field, and why they are invisible
 
@@ -147,7 +147,7 @@ Three functions are arithmetic at $s = 0$ and, at base $\pi$, take values in $K_
 - the twisted exponential $e^{cs}$ with $c = i\pi/\log\pi$, with value $-1$ at $s_1$;
 - $\exp(\lambda(e^s - 1))$ with $\lambda = i\pi/(\pi - 1)$, with value $-1$ at $s_1$.
 
-Each has the form $\exp(X\varphi(s))$ with $\varphi$ in the five-function ring, $\varphi(0) = 0$, $\varphi'(0) \ne 0$, and a constant $X \in K_\pi$. At a super-root $t$ the same constant adjoins $\pi$ to the field, so on paper these functions separate $\pi$ from $t$ and pass A2: row four of Section 2. But $X$ is transcendental, so the vanishing conditions at $s = 0$ must hold identically in $X$.
+Each has the form $\exp(X\varphi(s))$ with $\varphi$ in the five-function ring, $\varphi(0) = 0$, $\varphi'(0) \ne 0$, and a constant $X \in K_\pi$. At a super-root $t$ the same constant adjoins $\pi$ to the field, so on paper these functions separate $\pi$ from $t$ and pass A2: row four of Section 2. But no algebraic relation is available for $X$: $2\pi i$ and $i\pi/(\pi - 1)$ are transcendental, and for $i\pi/\log\pi$ nothing is known to the author either way. So the vanishing conditions at $s = 0$ can only be imposed identically in $X$.
 
 **Proposition 4.1 (the sixth function is invisible).** Let $R_D$ be the polynomials of degree at most $D$ in each of $s, f_1, \dots, f_4$, and let $\mu_5(D)$ be the largest order of vanishing at $0$ of a non-zero element of $R_D$. Let $P = \sum_{d \le D}\sum_{e \le D_X} p_{d,e}\,X^e h^d$ with $p_{d,e} \in R_D$, $h = \exp(X\varphi)$, not all $p_{d,e}$ zero. If $P = O(s^M)$ identically in $X$, then
 $$M \le \mu_5(D) + (D+1)(D_X+1) - 1 .$$
@@ -252,7 +252,7 @@ A determinant with rows from the jets at $0$ and from the jets at $s_1$ has a Sc
 | Base $2$ (A5) | The same polynomials are evaluated at $(\log 2, 2, 4, 16, 65536)$. Measured: no smallness ($\log\lvert F\rvert = +18.3$ at $L = 32$, $M = 16$). By Section 5 a version that concluded anything at $\pi$ would conclude it here, where it is false. The architecture passes A5 only by concluding nothing. |
 | Base $3$ (A5) | The same, with $\log\lvert F\rvert = 8.4 \times 10^{12}$ at $L = 32$, $M = 16$. |
 | Super-root $t_N$ (A5, A2) | Five functions: identical at $\log t_N$ and $\log\pi$. Normalised $e^{i(e^s - 1)}$: the same bound $5$ on the field at $\pi$ and at $t_N$, no separation. Functions with a constant from the value field: they separate on paper and are invisible (4.2). Measured at $t_{10}$: $\log\lvert F\rvert = +3.1$ at $L = 32$, $M = 16$. |
-| ${}^3\pi$ (A6) | Transplanted one level down, the scheme would need transcendence degree $4$ for $\mathbb{Q}(i, \pi, \log\pi, \pi^\pi)$ and delivers nothing. It makes no statement about the fractional part $0.2974\ldots$, so there is no conflict and no information. |
+| ${}^3\pi$ (A6) | Transplanted one level down, the scheme would need transcendence degree $4$ for $\mathbb{Q}(i, \pi, \log\pi, \pi^\pi)$ and delivers nothing. Measured with $s, f_1, f_2, f_3$ ($L = 16$, $M = 8$): $\log\lvert F\rvert = +44.5$ at base $\pi$, the size of ${}^3\pi$, so no smallness. It makes no statement about the fractional part $0.2974\ldots$, so there is no conflict and no information. |
 | ${}^4e$ (A6) | Evaluation at $s_1 = 1$: $\log\lvert F\rvert = 3.8 \times 10^{6}$, the size of ${}^4e$. No statement about the fractional part $0.2212\ldots$. One level down the scheme would settle the algebraic independence of $e$ and $e^e$, which is open. |
 | Order-one control | With $s, e^s$ only, the same code gives small values at every base ($S/\log H$ between $1.5$ and $4.3$). The pipeline is not at fault. |
 
@@ -278,7 +278,7 @@ A determinant with rows from the jets at $0$ and from the jets at $s_1$ has a Sc
 
 | Check required by the lens | Answer | Section |
 |---|---|---|
-| Siegel coefficient size with $1/m!$ | Entries of logarithmic size $M\log M$; the integers $a_{3,n}$ and $a_{4,n}$ exceed $n!$ for $n \le 160$ | 3.1, 3.2 |
+| Siegel coefficient size with $1/m!$ | Entries of logarithmic size $M\log M$; the integers $a_{3,n}$ and $a_{4,n}$ exceed $n!$ for $2 \le n \le 160$ | 3.1, 3.2 |
 | Multiplicity bound $M$ | Exact largest order at the origin is $L - 1$ ($31$, $242$, $63$); not the wall | 3.5 |
 | Smallness at $\log\pi$ under infinite order | None before $M \approx 5.6 \times 10^{20}$ per degree in $f_4$; afterwards the gain is at most $0.09\%$ of the cost | 3.3 |
 | The $e^{ie^s}$ mismatch | Costs exactly one transcendence degree and removes the separation from super-roots; the repairs are invisible | 2, 4 |
@@ -291,7 +291,7 @@ A determinant with rows from the jets at $0$ and from the jets at $s_1$ has a Sc
 python fable_L11_counts.py entries
 python fable_L11_counts.py gain
 python fable_L11_counts.py rank none 1 0 40      # also: G 1 0 70; kernel 1 0 42; kernel 1 1 42; kernel 1 2 42; twist 1 0 42; twist 1 1 42; twist 1 3 42; none 2 0 246
-python fable_L11_counts.py lll 1,1,1,1,1 16      # also: 5,5 18; 5,5 30; 7,7 32; 2,2,2 13; 2,2,2 22
+python fable_L11_counts.py lll 1,1,1,1,1 16      # also: 5,5 18; 5,5 30; 7,7 32; 2,2,2 13; 2,2,2 22; 1,1,1,1 8
 python fable_L11_counts.py charts
 python fable_L11_counts.py halfplane
 python fable_L11_counts.py lattice

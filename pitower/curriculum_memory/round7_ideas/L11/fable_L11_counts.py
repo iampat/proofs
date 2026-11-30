@@ -60,6 +60,11 @@ def cmd_entries():
         for k in (1, 2, 3, 4):
             la, lf = log(f[k][n]), lgamma(n + 1)
             print(f"{n:4d}  {k}     {la / (n * log(n)):.4f}        {la / lf:.4f}    {exp((lf - la) / n):.4f}")
+    for k in (2, 3, 4):
+        above = [n for n in range(1, N + 1) if f[k][n] > factorial(n)]
+        below = [n for n in range(1, N + 1) if f[k][n] <= factorial(n)]
+        print(f"k={k}: a_(k,n) > n! for {len(above)} of the n in 1..{N}; "
+              f"exceptions n = {below if len(below) <= 12 else str(below[:12]) + ' ...'}")
 
 
 # ----------------------------------------------------------------------------- gain against cost
