@@ -1,93 +1,16 @@
 {
- "phase": "Phase 0",
- "model_family": "claude",
- "model_id": "claude-fable-5-2",
- "audited_commit_sha": "214a1344afba7211bbce4067e4cf966c04ee4b5c",
- "frozen_manifest_sha256": "6e3401c8ab601004491c273f63f547913ce2f18f1fdbe148ed84020a20b7d09e",
- "verdict": "NO FLAW",
- "artifact_checklist": [
-  "Scope: the diff a420a9004f9ce40b30c304e4ae7d8154faf6e658..214a1344afba7211bbce4067e4cf966c04ee4b5c, read in full. It changes exactly seven files: .github/workflows/verify.yml, pitower/Makefile, pitower/formal_lean/PiTower.lean, pitower/formal_lean/PiTower/ComparatorChallenge.lean, pitower/purposes_round3.md, pitower/scripts/audit_axioms.lean, pitower/scripts/verify_round_integrity.py. FrozenRound3.lean, FrozenRound3Check.lean, frozen_round3.json, lean-toolchain, lake-manifest.json, lakefile.toml and comparator.json are byte-identical across the range.",
-  "Hashes, recomputed from the blobs of commit 214a134: FrozenRound3.lean e6f66f8a7f0d42be50c1a0d944b4347bfa1ccd3bcc45414338d1e9c026780a9a; lean-toolchain 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a; lake-manifest.json 68a4f04e19af040f6b774cf0bbba49bdfcad289b007c22313ffffa7c3737fcf4; Part I of purposes_round3.md (extract_purposes_part1_bytes, 23672 bytes) 12f5bc49fcf4d690efd3ef93d3b18cd6d26671ab52715815c93133646b756b91. All four equal the manifest's 'hashes'. Part I is byte-identical at a8a57e2, a420a90 and 214a134. SHA-256 of frozen_round3.json (81129 bytes): 6e3401c8ab601004491c273f63f547913ce2f18f1fdbe148ed84020a20b7d09e.",
-  "Gate 6 self-test (verify_round_integrity.py --self-test): exit 0 under Python 3.15.2 and under the project venv's Python 3.12.16.",
-  "Gate 6 tag chain: verify_tag_chain_and_working_tree and validate_comparator_config called in-process on this worktree: pass. One freeze tag exists locally, freeze/pitower-round-3, on 214a134.",
-  "Gates 1 and 2 at 214a134 with the project venv: pytest 52 passed; redteam_filter.self_test all checks passed.",
-  "Gate 4: 'make audit-lean' exits 0 (BSD grep 2.6.0). The pattern is byte-identical in the Makefile, verify.yml and Part II section 7. 38 positive-control lines cover each of the 20 banned tokens, each of the 13 line-leading keywords, the local and scoped prefixes and the 'decide +native' form; all 38 match under BSD grep and under Python re. Python re finds 0 hits in the Verified tree.",
-  "Gate 5 baseline: FrozenRound3, FrozenRound3Check and the root PiTower module recompiled from the audited sources with Lean 4.36.0; the other 13 object files copied from the Coordinator's build. 'lean ../scripts/audit_axioms.lean' with LEAN_PATH: PASS, 430 declarations, 15 modules, proved ids [], proved witnesses [], 118 s.",
-  "Toolchain source read (Lean 4.36.0): Lean/Replay.lean (replay calls the checking addDeclCore for every definition and theorem, regenerates inductives and compares constructors and recursors, skips unsafe and partial constants); Lean/Environment.lean (importModules defaults loadExts=false and level=private; finalizeImport lets a later theorem replace an earlier theorem or axiom of the same name and type); Lean/Util/CollectAxioms.lean (walks proof terms when extension state is not loaded, which is the audit's case).",
-  "Unchecked-declaration bypass, tested by adding one scratch module to a copy of the tree and running the audit script of a420a90 ('old') and of 214a134 ('new'). V1, a theorem of False with value True.intro stored without kernel checking: old PASS, new REJECT (kernel: declaration type mismatch). V2, a theorem whose proof term is itself: new REJECT (kernel: unknown constant). V3, a fake proof of the primary target T2_3d wired through FrozenRound3Check with the manifest set to proved: old PASS and printed GATE5_VERIFIED_PROVED_IDS_JSON=[\"T2_3d\"]; new REJECT. V5b, a non-positive inductive added to the kernel as unsafe plus an unchecked safe theorem that uses its recursor: new REJECT (kernel: unknown constant). V1, V2, V3 and V5b contain no Gate 4 token.",
-  "A second bypass, which neither the task brief nor the manifest's notes mention, is also closed by this diff. V4b: a project module stores a theorem that has the name and type of the core axiom sorryAx. On import Lean replaces the axiom by that theorem, so the axiom walk no longer reports 'sorry'. Old PASS with an arbitrary proposition proved by sorry; new REJECT ('collides with an external base-environment declaration'). V4b contains no Gate 4 token.",
-  "Positive control V7b, an honest module with structures (deriving Inhabited, DecidableEq, Repr), an instance, noncomputable recursive definitions, decide and real-power lemmas: new PASS, 494 declarations, 16 modules.",
-  "S7, S8, S9 at function level: 39 single-change mutations of the real manifest and 3 status regressions, each checked against validate_manifest_dict, _enforce_target_evolution and _enforce_witness_evolution. All 42 outcomes as expected (every weakening rejected, every allowed append accepted).",
-  "S7, S8, S9 end to end: 10 cases through verify_tag_chain_and_working_tree in a scratch clone, including two follow-up freeze tags. All as expected: a proved target with open witnesses, a mutated witness row, a weakened necessity item, a repointed lean_def, a regressed proved target and a later tag that weakens an earlier one are rejected. No tag was created in the shared repository.",
-  "ComparatorChallenge.lean at 214a134 elaborates against FrozenRound3 (three expected 'sorry' warnings; the file is outside Verified/). 'lake --help' of Lake 5.0.0 (Lean 4.36.0) lists the 'comparator' command that the workflow calls, and the 'check' command that CLAUDE.md names.",
-  "Staged tag name: Part II and the manifest both say freeze/pitower-round-3-staged-T4_2, which Gate 6's follow-up tag pattern accepts."
- ],
- "notes": "NO FLAW means two things here: I found no way to get a false claim certified by the gates at 214a134, and the freeze is intact (hashes, tag, manifest). It does not mean defect-free. Findings F1 and F2 below make the new Gate 5 reject some honest Lean code. Both fail closed, both are in scripts/audit_axioms.lean, which the freeze tag does not pin, so they do not block pushing the tag; they should be fixed before builders hit them, and that fix needs its own Two-Keys review. This Key covers the infrastructure diff and the hash bindings. It does not judge the content of the frozen statements, which this family wrote in I0.3. CLAUDE.md has no section 2.5; the verdict uses the Protocol 2 vocabulary of section 3.3.",
- "date": "2026-11-28",
- "non_blocking_findings": [
-  {
-   "id": "F1",
-   "status": "reproduced",
-   "title": "Gate 5 rejects every honest module that declares an inductive type or a compiled recursive definition",
-   "cause": "The new rule fails any definition whose safety is not 'safe'. Lean itself emits such helper definitions for honest code.",
-   "repro": [
-    "Add to any Verified module: inductive Color where | red | green. Lean emits Color.ctorIdx._impl and Gate 5 fails with 'has non-safe DefinitionSafety'. The same holds for every Type-valued inductive that is not a structure. There is no workaround; 'noncomputable section' does not help.",
-    "Add: def fib : Nat -> Nat | 0 => 0 | 1 => 1 | (n+2) => fib n + fib (n+1). Lean emits fib._unsafe_rec and Gate 5 fails. The same holds for well-founded recursion and for 'deriving DecidableEq' on a recursive type. Workaround: write 'noncomputable def'; 'noncomputable section' does not help."
-   ],
-   "not_affected": "structures (also with deriving), Prop-valued inductive predicates, non-recursive definitions, theorems, noncomputable definitions",
-   "evidence": "Scratch honest module V7: Gate 5 exit 1, four helper declarations flagged. A probe of 15 one-construct modules gave the list above.",
-   "suggested_fix": "Exempt the compiler helpers (last name component _unsafe_rec or _impl), or drop the safety test: replay skips unsafe and partial constants and rejects any kernel-checked declaration that mentions one.",
-   "regression_tests": "After the fix V5b must still be rejected and V7 must pass."
-  },
-  {
-   "id": "F2",
-   "status": "reproduced, artificial case",
-   "title": "Gate 5 collision check rejects honest modules that store a Lean-generated lemma about a library function",
-   "cause": "Any project constant whose name already exists in the external base environment fails. Lean stores generated lemmas (f.eq_def, f.eq_1, f.induct and similar) in the module that first needs them, under the library function's name. The full library holds 2591 such lemmas away from their function's module, and the same lemma sits in several Mathlib modules (for example Function.Injective.eq_1 in two).",
-   "repro": [
-    "A Verified module with no import containing: theorem ne_symm' (a b : Nat) (h : a ≠ b) : b ≠ a := by rw [Ne.eq_def] at h ⊢; exact fun e => h e.symm. The module's object file stores Ne.eq_def. Gate 5 fails with 'PiTower declaration `Ne.eq_def` collides with an external base-environment declaration'. The audit script of a420a90 passes it."
-   ],
-   "exposure": "None today: 0 of the 430 project constants are named outside PiTower. A real module trips only when the generated lemma is absent from its own imports but present in the imports of another project module.",
-   "evidence": "Scratch honest module V8: old PASS, new REJECT.",
-   "suggested_fix": "Accept a name clash only when the project copy and the base copy are both theorems with identical type and universe parameters, which is the rule Lean's importer and replay already use. Reject every other clash.",
-   "regression_tests": "After the fix V4b (theorem over axiom) must still be rejected and V8 must pass."
-  },
-  {
-   "id": "F3",
-   "status": "reproduced",
-   "title": "Gate 4 does not stop metaprogramming; Gate 5 replay is the control that does",
-   "detail": "16 constructs pass the pattern, among them run_meta, run_elab, 'open Lean in #eval', 'open Lean in elab', initialize, @[command_elab], declare_syntax_cat, Lean.addAndCompile, the Mathlib tactic 'stop', and any command assembled from string pieces. V1, V2, V3, V4b and V5b all pass Gate 4.",
-   "suggested_fix": "None needed for soundness. Describe Gate 4 as a first filter only."
-  },
-  {
-   "id": "H1",
-   "status": "reasoned, not tested",
-   "title": "The manifest type checks run in the imported environment, not in the replayed one",
-   "detail": "The environment returned by replay is discarded, and replay does not compare the header fields of an inductive (number of indices, recursive flag). I found no way to exploit this short of writing raw constants through private compiler API.",
-   "suggested_fix": "Run the frozen_<id> and o3_<name> type checks in the environment that replay returns."
-  },
-  {
-   "id": "H2",
-   "status": "read in code",
-   "title": "Gate 6 skips the witness cross-check when Gate 5 prints no witness line",
-   "detail": "verify_gate5_proved_ids_and_comparator compares witnesses only 'if matched_wits is not None'. The audit script always prints the line.",
-   "suggested_fix": "Fail when the GATE5_VERIFIED_WITNESSES_JSON line is missing."
-  },
-  {
-   "id": "H3",
-   "status": "read in file",
-   "title": "Two descriptive passages of frozen_round3.json are now out of date",
-   "detail": "manifest_rules.oracle_policy_not_checked_by_a_gate still says the witness rules and kernel replay are not gated; integration_requirements still reports a tag-spelling difference that Part II no longer has. Both are descriptive fields.",
-   "suggested_fix": "Update at the Oracle's next manifest edit."
-  }
- ],
- "not_verified": [
-  "No 'lake build' from scratch, no 'lake comparator', no 'lake check', no GitHub Actions run (there is no pull request yet). Gate 5 was run with plain 'lean' and LEAN_PATH as described in the checklist.",
-  "Gate 6 '--mode draft' and '--mode final' were not run as wired, because they call lake. Their git and manifest parts were run in-process.",
-  "GNU grep was not available. The Gate 4 pattern was tested with BSD grep and Python re only.",
-  "The freeze tag exists only locally. It is not pushed, and the GitHub tag ruleset was not re-read today.",
-  "Local Gate 5 is not sandboxed. Code that runs while a module is being built can write files; only the CI comparator's sandbox addresses that. The red-team variants above change the environment in memory and do not tamper with files.",
-  "External object files (Lean core, Mathlib and its dependencies) are trusted and not replayed. A module counts as external by its name prefix, which relies on lakefile.toml; Gate 6 does not hash that file.",
-  "The 13 Round 1-2 object files came from the Coordinator's build and were not rebuilt."
- ]
+  "model_family": "claude",
+  "model_id": "claude-fable-5-2",
+  "audited_commit_sha": "341af7d28629bb0d2b479f4c368393cb0e6c7dc8",
+  "frozen_manifest_sha256": "f2b5690c56071e943ff8c15f84e4e37d4bf621e934032f3c5d375fade04754e9",
+  "verdict": "NO FLAW",
+  "checked_at": "2026-11-29T19:59:07-07:00",
+  "ci_run_url": "https://github.com/iampat/proofs/actions/runs/46342510698",
+  "artifact_checklist": [
+    "The audited commit changes documentation only, relative to main at d72f631. Changed or added: AGENTS.md, CLAUDE.md, GEMINI.md, README.md, STRATEGY.md, pitower/ADMISSION.md, pitower/README.md, pitower/purposes_round7.md. No Lean source, contract schema, frozen statement, test or gate script changes.",
+    "Local, macOS, at the audited commit with a clean tree: `make verify VERIFY_MODE=draft` exit 0. Gate 1: 519 pytest checks passed. Gate 2: all self-test checks passed. Gate 3: lake build completed. Gate 4: forbidden-token grep rc == 1. Gate 5a: 12874 declarations across 112 Verified modules, zero forbidden axioms. Gate 6: --mode draft PASS.",
+    "Linux CI at the audited commit, both jobs green, including the sandboxed Gate 5b `lake comparator` (176 enrolled theorems) and Gate 6 in draft mode: https://github.com/iampat/proofs/actions/runs/46342510698",
+    "No hash-pinned file is touched: FrozenRound3/4/5.lean, lean-toolchain, lake-manifest.json and Part I of purposes_round3/4/5.md are byte-identical to main. Part I of the new purposes_round7.md has SHA-256 4577f5c56e76bceb250d95b57d519f3f79aac7a52c1f41e33f6f81b60983caf3, which is the value recorded in pitower/ADMISSION.md at the audited commit."
+  ],
+  "notes": "This key covers a documentation-only change: the post-PiTower strategy, section 6 of CLAUDE.md, and the Round 7 specification and admission memo that follow the owner's decision to keep the same target. The rules of section 6 are not yet enforced by any gate; CLAUDE.md says so and names the enforcer for each. This key replaces the earlier keys recorded on this branch for 151d83d and c9a67d8. signoff_gemini.json (audited 5acaf38) was removed on this branch because it is stale: PR #7 was merged at bf410b2 before the sign-off for that commit (bc1d0ae, still on branch pitower/round-6) was pushed, so Gate 6 --mode final fails on main at d72f631 with 'Commit-bound sign-off invalidated'. Gates 1 to 5b passed in that main run (https://github.com/iampat/proofs/actions/runs/46328445845). Scope of this key: the gates at the audited commit, the freeze chain, and agreement between what the repository says was verified and what CI shows. It does not re-audit the statement fidelity or the novelty tags of the Lean modules; those remain as recorded in the claims ledger."
 }
