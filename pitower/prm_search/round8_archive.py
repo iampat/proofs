@@ -124,6 +124,7 @@ def evaluate_python_decoy_probe(
             "e_standard": (e_val, mp.mpf(1)),
             "base_2": (mp.mpf(2), mp.mpf(1)),
             "base_3": (mp.mpf(3), mp.mpf(1)),
+            "E_alpha_base4": (mp.mpf(4), pi_val / mp.mpf(4)),
             "t_2": (t2, mp.mpf(1)),
             "t_3": (t3, mp.mpf(1)),
             "t_10": (t10, mp.mpf(1)),
@@ -139,7 +140,11 @@ def evaluate_python_decoy_probe(
                 errors[label] = repr(exc)
 
     holds_at_pi = outcomes.get("pi_standard", False)
-    false_on_int_control = outcomes.get("base_2", False) or outcomes.get("base_3", False)
+    false_on_int_control = (
+        outcomes.get("base_2", False)
+        or outcomes.get("base_3", False)
+        or outcomes.get("E_alpha_base4", False)
+    )
     decoys_broken = [
         lbl for lbl in ("t_2", "t_3", "t_10", "E_alpha_t10") if not outcomes.get(lbl, True)
     ]

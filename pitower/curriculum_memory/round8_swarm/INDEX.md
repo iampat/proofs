@@ -23,9 +23,11 @@ Weakest named open statement with a kernel-checked implication to ${}^4\pi \noti
 
 ## Wave Log
 
-| Wave | UTC Start | Workers (models) | Track A / B split | Bucket 0 (rejected) | Bucket 1 (archived) | Bucket 2 (promoted) | Notes |
+| Wave | UTC Start | Workers (models) | Track A / B split | Bucket 0 (rejected) | Bucket 1 (archived) | Bucket 2 (candidates) | Notes |
 |---|---|---|---|---:|---:|---:|---|
 | Phase 0 | `2026-11-30T14:53:53Z` | Neon | setup | 0 | 0 | 0 | Cache fix, spec, admission, draft PR, archive harness |
+| Wave 1 | `2026-11-30T14:57:41Z` | 4 Carbon, 4 Argon, 2 Hydrogen, 2 Flash | 6 A / 6 B | 2 | 5 | 5 | All 7 Lean modules passed `fast_staging_check` in 1.5–7.0s (162 theorems); `W1-A1` proved `PiTowerSubspaceSchanuel4 ↔ Round 2`; `W1-A3` formalized L8 `E_alpha`; `W1-B1` collapsed $t_2$ to 1 subspace + $p$-adic double-log bridge; `W1-A4` proved single-moment Mellin scale-blindness; `W1-B6` found Bell-polynomial parity split |
+| Wave 2 | `2026-11-30T15:30:00Z` | 3 Carbon, 4 Argon, 3 Hydrogen, 2 Flash | 6 A / 6 B | pending | pending | pending | N6 cross-niche recombinations (`W1-A3+A4`, `W1-B3+B6` Six/Four Exp, `W1-B1+B4`, `W1-A2+A6`), `i*pi` necessity, 7-adic $2^{2^{\sqrt{2}}}$, complex roots of ${}^4 z = 2$, nonlinear ODE / zeta-gamma probes |
 
 ## Model Quota Log
 
