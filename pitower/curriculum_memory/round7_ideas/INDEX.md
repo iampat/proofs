@@ -17,9 +17,11 @@ Weakest kernel-checked hypothesis implying ${}^4\pi \notin \mathbb{Z}$: Schanuel
 - Phase 0 source verification and obstruction log draft: Gemini 4 Argon (`high`)
 - Phase 0 breaker calibration cases: Gemini 4 Carbon (`high`)
 - Phase 0 numerical controls and ${}^4 e$ benchmark: Claude Opus 5.5 (`max`)
-- Generation A lenses (`L2, L3, L4, L7, L8, L11`): Claude Fable 5.2 (`xhigh`), one fresh session per lens
-- Generation A lenses (`L1, L5, L6, L9, L10, L12`): Gemini 4 Neon (`xhigh`), one fresh session per lens
-- First breaker: Neon (`xhigh`) for Claude cards; Fable (`xhigh`) for Gemini cards
+- Generation A lenses (`L2, L3, L4, L7, L8, L11`): Claude Fable 5.2 (`xhigh`) blind primary (plus Gemini 4 Neon `xhigh` blind fallback runs completed during temporary Fable quota exhaustion)
+- Generation A lenses (`L1, L5, L6, L9, L10, L12`): Gemini 4 Neon (`xhigh`) blind primary
+- Generation B rotated resurrection lenses (`L1, L5, L6, L9, L10, L12`): Claude Fable 5.2 (`xhigh`)
+- Generation B rotated resurrection lenses (`L2, L3, L4, L7, L8, L11`): Gemini 4 Neon (`xhigh`)
+- First breaker: Neon (`xhigh`) for Claude cards; Fable (`xhigh`) for Gemini cards (fallback: Opus `max`)
 - Second breaker for `ALIVE` or `WOUNDED` cards: Claude Opus 5.5 (`max`)
 - Case for stopping: Claude Opus 5.5 and Gemini 4 Carbon, each in a fresh context
 - Round report and owner brief: Opus assembles, Neon reviews
@@ -31,8 +33,8 @@ Weakest kernel-checked hypothesis implying ${}^4\pi \notin \mathbb{Z}$: Schanuel
 | Source fetch (§9) and Round 4-6 obstruction log entries | Gemini 4 Argon (`high`) | `round7_ideas/phase0_sources_and_log.md`, `round7_ideas/phase0_new_obstructions.jsonl` | done (`3784139`; merged into `obstruction_log.jsonl`) |
 | Disguised breaker calibration cards and key | Gemini 4 Carbon (`high`) | `round7_ideas/calibration/calibration_cards.md`, `calibration_key.md` | done (`b522cd7`, `d46e328`) |
 | Numerical controls (bases 2, 3, super-roots, ${}^3\pi$, ${}^4 e$) | Claude Opus 5.5 (`max`) | `prm_search/round7_controls.py`, `prm_search/test_round7_controls.py`, `round7_ideas/phase0_controls_benchmark.md` | done (`9cca3e7`, `545a30a`) |
-| Crux brief (`R7.1`) | Gemini 4 Neon (`xhigh`) | `curriculum_memory/ROUND7_CRUX_BRIEF.md` | done (revised per Fable M1-M12 and O1-O14) |
-| Crux brief review | Claude Fable 5.2 (`xhigh`) | `round7_ideas/crux_brief_review.md` | done (`06c271d`; revisions applied) |
+| Crux brief (`R7.1`) | Gemini 4 Neon (`xhigh`) | `curriculum_memory/ROUND7_CRUX_BRIEF.md` | done (`0ccb6b1`; revised per Fable M1-M12 and O1-O14) |
+| Crux brief review | Claude Fable 5.2 (`xhigh`) | `round7_ideas/crux_brief_review.md` | done (`0ccb6b1`; revisions applied) |
 
 ## Breaker calibration ledger
 
@@ -44,30 +46,51 @@ Weakest kernel-checked hypothesis implying ${}^4\pi \notin \mathbb{Z}$: Schanuel
 
 ## Generation A ledger (12 blind lenses)
 
-| Lens | Model | Path | Outcome | First breaker | Second breaker | Final verdict |
-|---|---|---|---|---|---|---|
-| L1. Computation and proof length | Gemini 4 Neon (`xhigh`) | `round7_ideas/L1/` | in_progress | pending | pending | pending |
-| L2. Integer companion | Claude Fable 5.2 (`xhigh`) | `round7_ideas/L2/` | in_progress | pending | pending | pending |
-| L3. Integer-valued functions | Claude Fable 5.2 (`xhigh`) | `round7_ideas/L3/` | in_progress | pending | pending | pending |
-| L4. Iteration theory | Claude Fable 5.2 (`xhigh`) | `round7_ideas/L4/` | in_progress | pending | pending | pending |
-| L5. Trees and the arithmetic point | Gemini 4 Neon (`xhigh`) | `round7_ideas/L5/` | in_progress | pending | pending | pending |
-| L6. Expansions | Gemini 4 Neon (`xhigh`) | `round7_ideas/L6/` | in_progress | pending | pending | pending |
-| L7. Zero recognition | Claude Fable 5.2 (`xhigh`) | `round7_ideas/L7/` | in_progress | pending | pending | pending |
-| L8. Complex field vs barrier models | Claude Fable 5.2 (`xhigh`) | `round7_ideas/L8/` | in_progress | pending | pending | pending |
-| L9. Neighbour morphing | Gemini 4 Neon (`xhigh`) | `round7_ideas/L9/` | in_progress | pending | pending | pending |
-| L10. Hypothesis mining | Gemini 4 Neon (`xhigh`) | `round7_ideas/L10/` | in_progress | pending | pending | pending |
-| L11. Inside the toolbox (new ingredient) | Claude Fable 5.2 (`xhigh`) | `round7_ideas/L11/` | in_progress | pending | pending | pending |
-| L12. Wild card | Gemini 4 Neon (`xhigh`) | `round7_ideas/L12/` | in_progress | pending | pending | pending |
+Zero idea cards survived Generation A; every lens closed with a written kill. During a temporary Claude Fable 5.2 quota limit, Gemini 4 Neon (`xhigh`) completed blind fallback runs for `L2, L3, L4, L7, L8, L11`; after Fable quota was restored by the owner, Claude Fable 5.2 (`xhigh`) completed independent blind primary runs on all six of its assigned lenses (`fable_kill_L*.md`), confirming kills on all six without producing any card.
 
-## Generation B and deepening ledger
+| Lens | Primary model | Fallback model (if run) | Files | Outcome | Cards to break |
+|---|---|---|---|---|---|
+| L1. Computation and proof length | Gemini 4 Neon (`xhigh`) | none | `L1/kill_L1.md` | `KILL` | 0 |
+| L2. Integer companion | Claude Fable 5.2 (`xhigh`) | Gemini 4 Neon (`xhigh`) | `L2/fable_kill_L2.md`, `L2/fable_L2_notes.md`, `L2/kill_L2.md` | `KILL` (both families) | 0 |
+| L3. Integer-valued functions | Claude Fable 5.2 (`xhigh`) | Gemini 4 Neon (`xhigh`) | `L3/fable_kill_L3.md`, `L3/fable_checks_L3.py`, `L3/kill_L3.md` | `KILL` (both families) | 0 |
+| L4. Iteration theory | Claude Fable 5.2 (`xhigh`) | Gemini 4 Neon (`xhigh`) | `L4/fable_kill_L4.md`, `L4/fable_checks_L4.py`, `L4/kill_L4.md` | `KILL` (both families) | 0 |
+| L5. Trees and the arithmetic point | Gemini 4 Neon (`xhigh`) | none | `L5/kill_L5.md` | `KILL` | 0 |
+| L6. Expansions | Gemini 4 Neon (`xhigh`) | none | `L6/kill_L6.md` | `KILL` | 0 |
+| L7. Zero recognition | Claude Fable 5.2 (`xhigh`) | Gemini 4 Neon (`xhigh`) | `L7/fable_kill_L7.md`, `L7/fable_checks_L7.py`, `L7/kill_L7.md` | `KILL` (both families) | 0 |
+| L8. Complex field vs barrier models | Claude Fable 5.2 (`xhigh`) | Gemini 4 Neon (`xhigh`) | `L8/fable_kill_L8.md`, `L8/kill_L8.md` | `KILL` (both families) | 0 |
+| L9. Neighbour morphing (`R7.4`) | Gemini 4 Neon (`xhigh`) | none | `L9/neighbour_table.md`, `L9/kill_L9.md` | `TABLE+KILL` | 0 |
+| L10. Hypothesis mining | Gemini 4 Neon (`xhigh`) | none | `L10/kill_L10.md` | `KILL` | 0 |
+| L11. Inside the toolbox (new ingredient) | Claude Fable 5.2 (`xhigh`) | Gemini 4 Neon (`xhigh`) | `L11/fable_kill_L11.md`, `L11/fable_L11_counts.py`, `L11/kill_L11.md`, `L11/l11_checks.py` | `KILL` (both families) | 0 |
+| L12. Wild card | Gemini 4 Neon (`xhigh`) | none | `L12/kill_L12.md` | `KILL` | 0 |
 
-Populated after Checkpoint 1 (hour 11).
+## Checkpoint 1 summary
+
+- **Cards live / wounded / killed:** `0` live, `0` wounded, `0` emitted cards (`12/12` lenses closed by written kills across both model families).
+- **Cards advancing to deepening:** none.
+- **Next action (Phase C, Generation B):** Rotate all twelve lenses between the two model families (`Claude Fable 5.2` audits and attempts resurrection on `L1, L5, L6, L9, L10, L12`; `Gemini 4 Neon` audits Fable's proofs and attempts resurrection on `L2, L3, L4, L7, L8, L11`). Any card resurrected in Generation B enters cross-family Phase D breaking (`Neon` / `Fable` / `Opus`).
+
+## Generation B ledger (rotated resurrection and audit)
+
+| Lens | Rotated model | Input kill(s) audited | Path | Outcome | Phase D breaking |
+|---|---|---|---|---|---|
+| L1. Computation and proof length | Claude Fable 5.2 (`xhigh`) | `L1/kill_L1.md` | `L1/genB_*` | queued (Wave B2) | pending |
+| L2. Integer companion | Gemini 4 Neon (`xhigh`) | `L2/fable_kill_L2.md` | `L2/genB_*` | in_progress | pending |
+| L3. Integer-valued functions | Gemini 4 Neon (`xhigh`) | `L3/fable_kill_L3.md` | `L3/genB_*` | in_progress | pending |
+| L4. Iteration theory | Gemini 4 Neon (`xhigh`) | `L4/fable_kill_L4.md` | `L4/genB_*` | in_progress | pending |
+| L5. Trees and the arithmetic point | Claude Fable 5.2 (`xhigh`) | `L5/kill_L5.md` | `L5/genB_*` | in_progress (Wave B1) | pending |
+| L6. Expansions | Claude Fable 5.2 (`xhigh`) | `L6/kill_L6.md` | `L6/genB_*` | queued (Wave B2) | pending |
+| L7. Zero recognition | Gemini 4 Neon (`xhigh`) | `L7/fable_kill_L7.md` | `L7/genB_*` | in_progress | pending |
+| L8. Complex field vs barrier models | Gemini 4 Neon (`xhigh`) | `L8/fable_kill_L8.md` | `L8/genB_*` | in_progress | pending |
+| L9. Neighbour morphing | Claude Fable 5.2 (`xhigh`) | `L9/kill_L9.md`, `L9/neighbour_table.md` | `L9/genB_*` | queued (Wave B2) | pending |
+| L10. Hypothesis mining | Claude Fable 5.2 (`xhigh`) | `L10/kill_L10.md` | `L10/genB_*` | in_progress (Wave B1) | pending |
+| L11. Inside the toolbox (new ingredient) | Gemini 4 Neon (`xhigh`) | `L11/fable_kill_L11.md` | `L11/genB_*` | in_progress | pending |
+| L12. Wild card | Claude Fable 5.2 (`xhigh`) | `L12/kill_L12.md` | `L12/genB_*` | in_progress (Wave B1) | pending |
 
 ## Model quota log
 
 | Checkpoint | Claude Fable 5.2 | Claude Opus 5.5 | Gemini 4 Neon | Gemini 4 Carbon | Gemini 4 Argon |
 |---|---|---|---|---|---|
 | Phase 0 start | unknown | unknown | unknown | unknown | unknown |
-| Phase A start | unknown | unknown | unknown | unknown | unknown |
-| Checkpoint 1 (hour 11) | pending | pending | pending | pending | pending |
+| Phase A start | unknown (hit rate limit mid-Phase A, reset listed as Dec 5 7am America/Vancouver; restored by owner at 2026-11-30T05:58Z) | unknown | unknown | unknown | unknown |
+| Checkpoint 1 | available after owner restoration; exact remaining quota unknown | unknown | unknown | unknown | unknown |
 | Checkpoint 2 (hour 20) | pending | pending | pending | pending | pending |
