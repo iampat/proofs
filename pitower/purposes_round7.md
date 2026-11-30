@@ -152,14 +152,33 @@ Checked on 2026-11-29 against the project's own reports for Rounds 2 to 6. Stand
 
 # PART II — MULTI-MODEL SEARCH PIPELINE & EXECUTION INSTRUCTIONS
 
-## 10. Mode, lead and roster
+## 10. Mode and models
 
 - **Mode:** `Discovery`. The admission memo is `pitower/ADMISSION.md` (owner override).
-- **Lead model:** Claude Fable 5.2 at its highest effort, as the owner's working choice; confirm at launch. The lead writes the crux brief, takes two lenses, owns the survivors and writes the owner brief. It builds nothing, and it never ranks its own cards.
-- **Thinkers:** Claude Opus 5.5 (`ultrathink`) and Gemini 4 (`hydrogen-xhigh` for analytic lenses, `carbon-high` for structural ones). One thinker per lens. Thinkers do not see each other's cards in generation A.
-- **Breakers:** a card is attacked by a model of the other family from its author. The author never judges. If no model of the other family is available, a fresh-context model that has not seen the author's reasoning breaks the card, and the verdict is marked single-family.
-- **Fast models:** source fetching, numerics, small Lean checks (`neon-xhigh`).
+- **Models** come from the owner's table in `CLAUDE.md` §6. Claude Fable 5.2 is the strongest and its quota is limited, so each step uses the cheapest model that can do it well.
 - **No library work.** No module is added to `Verified/` unless it is the first lemma of a survivor.
+
+| Step | Model | Why |
+|---|---|---|
+| Coordination: dispatch, collect, log | Gemini 4 Neon (`xhigh`) | Long context. Not a use for the scarcest model |
+| Phase 0: crux brief and graveyard | Neon writes. Gemini 4 Argon fetches sources and writes log entries. Gemini 4 Carbon prepares the calibration cases | Reading about thirty documents is long-context work |
+| Phase 0: one review of the brief | Claude Fable 5.2 (`xhigh`) | The brief steers every thinker |
+| Lenses L8 and L11 | Fable | Abstract reasoning and frontier mathematics |
+| Lenses L1, L3, L5 and L12 | Neon | Analysis, combinatorics, logic |
+| Lenses L7, L9 and L10 | Claude Opus 5.5 (`max`) | Systematic derivation, tables, code |
+| Lenses L2, L4 and L6 | Carbon (`high`) | Surveys of known mechanisms |
+| Numerics, the controls at bases 2 and 3, the ${}^4 e$ benchmark | Opus | Code |
+| First breaker of a card | The other family: Neon for cards by Fable or Opus, Opus for cards by Neon or Carbon | The author never judges |
+| Second breaker of a card left `ALIVE` or `WOUNDED` | Fable; Neon if Fable wrote the card | Two breakers, one of them from the top two models |
+| Deepening live cards; the first lemma in Lean | Fable; Neon attacks the same lemma if Fable wrote the card | The crux |
+| Generation B | Neon, Carbon and Opus rotate lenses; Fable only if quota remains | |
+| Case for stopping | Opus and Carbon, each in a fresh context | Neither coordinated the round nor owned the crux |
+| Round report and owner brief | Opus assembles; Neon reviews | |
+
+- **Where Fable's quota goes, in order:** second breaker of cards that survived a cheaper breaker; deepening live cards; the first lemma in Lean; lenses L8 and L11; the review of the crux brief. If the quota is short, drop from the end of this list.
+- **If Fable is unavailable,** Neon takes the step and the result is marked. If no model of the other family is available, a fresh-context model that has not seen the author's reasoning breaks the card, and the verdict is marked single-family.
+- **Thinkers do not see each other's cards in generation A.**
+- **Argon does no hard mathematics.**
 
 ## 11. Schedule and budget
 
@@ -168,7 +187,7 @@ Checked on 2026-11-29 against the project's own reports for Rounds 2 to 6. Stand
 | 0 to 2 | **Phase 0. Brief.** Write R7.1 from the reports of Rounds 3 to 6. Extend the obstruction log, which stopped at Round 3. Fetch the sources of §9. Calibrate the breakers (§13). | `ROUND7_CRUX_BRIEF.md`; new log entries | 8% |
 | 2 to 8 | **Phase A. Generation.** One thinker per lens, blind to the others. | From every lens: cards, or a written kill of the lens | 30% |
 | 8 to 11 | **Phase B. Breaking.** Every card gets a verdict. | Verdicts | 17% |
-| 11 | **Checkpoint 1.** | Which cards go deeper. The other family ranks the lead's cards; the lead ranks the rest | |
+| 11 | **Checkpoint 1.** | Which cards go deeper. Each card is ranked by a top-two model that did not write it | |
 | 11 to 17 | **Phase C. Deepening and generation B.** First lemmas of live cards. In parallel a second generation: recombine wounded cards, and ask of each dead card what would have to change for it to live. | Lemma results; new cards | 30% |
 | 17 to 20 | **Phase D. Breaking B.** | Verdicts | 8% |
 | 20 | **Checkpoint 2.** No live card: nothing is formalised. | | |
@@ -197,6 +216,8 @@ A lens may end with a kill instead of a card: a written argument that the object
 - **Tests, in order:** stop-list match; A1 to A4; controls A5 and A6; whether the first lemma really fails at the decoy it names; a count of conditions against gains where the idea is quantitative; the 60-second falsification of the first lemma.
 - **Use what Rounds 3 to 6 built.** A statement that can be written in the language of exponential fields is tested in the barrier models first. The red-team filter supplies the super-root decoys.
 - **Verdicts:** `KILLED` (which test, with the counterexample or the count), `WOUNDED` (what is missing), `ALIVE` (passed every test; status of the first lemma).
+- **Two breakers for `ALIVE`.** A card is `ALIVE` only after a second breaker, from the top two models, has tried it.
+- **Appeals.** The author may appeal a `KILLED` verdict once, in writing. The appeal is decided by the strongest model that wrote neither the card nor the verdict.
 - **Calibration, in Phase 0.** Before judging new cards, each breaker gets disguised cases: three dead mechanisms from the stop-list, each restated in the vocabulary of a different lens, and one correct classical argument in two copies, one intact and one with a single planted error. It must kill the three, pass the intact copy and find the planted error. A breaker that fails is not used.
 
 ## 14. Ways of producing ideas
@@ -210,7 +231,7 @@ A lens may end with a kill instead of a card: a written argument that the object
 
 ## 15. Round end, gates and merge
 
-- **Report:** `pitower/curriculum_memory/ROUND7_DISCOVERY_REPORT.md`, opening with the distance before and after, followed by `Ideas tried` (every card with its verdict) and `Case for stopping` (written by a model other than the lead).
+- **Report:** `pitower/curriculum_memory/ROUND7_DISCOVERY_REPORT.md`, opening with the distance before and after, followed by `Ideas tried` (every card with its verdict) and `Case for stopping` (written by models that neither coordinated the round nor owned the crux).
 - **Outcome:** `PARK`, unless the distance moved or the owner extends by one round in writing. Every dead card goes into the obstruction log.
 - **Claims:** a live mechanism is reported as a mechanism, not as a result. Nothing is called `new mathematics` before someone outside the repository has read it.
 - **Branch and PR:** `pitower/round-7` from `main`, with a draft PR opened in Phase 0. Gates and merge follow `CLAUDE.md` §4 and §5.
@@ -222,7 +243,7 @@ A lens may end with a kill instead of a card: a written argument that the object
 
 | Owner | Paths |
 |---|---|
-| Lead | `pitower/curriculum_memory/ROUND7_CRUX_BRIEF.md`, `pitower/curriculum_memory/ROUND7_DISCOVERY_REPORT.md`, `pitower/curriculum_memory/round7_ideas/INDEX.md`, `pitower/curriculum_memory/obstruction_log.jsonl` |
+| Coordinator | `pitower/curriculum_memory/ROUND7_CRUX_BRIEF.md`, `pitower/curriculum_memory/ROUND7_DISCOVERY_REPORT.md`, `pitower/curriculum_memory/round7_ideas/INDEX.md`, `pitower/curriculum_memory/obstruction_log.jsonl` |
 | Each thinker | `pitower/curriculum_memory/round7_ideas/<lens>/` |
 | Each breaker | `pitower/curriculum_memory/round7_ideas/verdicts/` |
 | Lean checks | `pitower/formal_lean/PiTower/Staging/` only |

@@ -31,15 +31,15 @@ This file gives the plan and the reasons. The rules that bind agents are in [`CL
 
 | Hours | Phase | Who | Output | Gate |
 |---|---|---|---|---|
-| 0 to 2 | **Brief.** One document: the target in eight equivalent forms, the tests, and every mechanism that Rounds 3 to 6 killed, with the reason. Calibrate the breakers. | Lead model; fast models fetch sources | Crux brief; the log of dead ideas brought up to date | |
-| 2 to 8 | **Generation A.** One thinker per lens (§4), blind to the others. | Lead, Claude Opus, Gemini | From every lens: idea cards, or a written kill of the lens | |
-| 8 to 11 | **Breaking.** Every card is attacked by a model of the other family. | Breakers | A verdict per card: killed, wounded or alive | **Checkpoint 1 at hour 11** |
-| 11 to 17 | **Deepening, and generation B.** First lemmas of live cards. A second generation from recombined and repaired cards. | Lead on live cards; thinkers rotate lenses | Lemma results; new cards | |
-| 17 to 20 | **Breaking B.** | Breakers | Verdicts | **Checkpoint 2 at hour 20.** No live card: nothing is formalised |
-| 20 to 22 | **Formalise** the first lemma of any survivor. | Lean prover | Dossier | |
-| 22 to 24 | **Round end.** | A model other than the lead writes the case for stopping | Distance before and after, every card with its verdict, a 15-line owner brief | Owner: extend by one round, or park |
+| 0 to 2 | **Brief.** One document: the target in eight equivalent forms, the tests, and every mechanism that Rounds 3 to 6 killed, with the reason. Calibrate the breakers. | Neon writes; Argon fetches sources; Fable reviews once | Crux brief; the log of dead ideas brought up to date | |
+| 2 to 8 | **Generation A.** One thinker per lens (§4), blind to the others. | Fable (2 lenses), Neon (4), Opus (3), Carbon (3) | From every lens: idea cards, or a written kill of the lens | |
+| 8 to 11 | **Breaking.** Every card is attacked by a model of the other family. | Neon and Opus first; Fable for cards still alive | A verdict per card: killed, wounded or alive | **Checkpoint 1 at hour 11** |
+| 11 to 17 | **Deepening, and generation B.** First lemmas of live cards. A second generation from recombined and repaired cards. | Fable on live cards; the others rotate lenses | Lemma results; new cards | |
+| 17 to 20 | **Breaking B.** | As in the first breaking | Verdicts | **Checkpoint 2 at hour 20.** No live card: nothing is formalised |
+| 20 to 22 | **Formalise** the first lemma of any survivor. | Fable | Dossier | |
+| 22 to 24 | **Round end.** | Opus and Carbon, in fresh contexts, write the case for stopping | Distance before and after, every card with its verdict, a 15-line owner brief | Owner: extend by one round, or park |
 
-- **Three owner decisions start the clock:** merge PR #8, confirm the lead model, and say go.
+- **Two owner decisions start the clock:** how much Fable quota the round may use, and go.
 - **Only one thing moves the distance:** a kernel-checked weakening of the reduction from Round 2, or the target itself (§8.2).
 - **A survivor is a card that passes every test and whose first lemma is proved.** It does not move the distance. It is the one ground for asking for another round, after an outside reader has seen it.
 - **No library work.** No module is added unless it is the first lemma of a survivor.
@@ -128,7 +128,7 @@ Each row was checked on 2026-11-29 against the source named.
 | 8 | Novelty claims rest on same-day literature sweeps by the models that made the claims. Nobody outside the repository has looked at any result. | 6.9 Provisional novelty; outside referee named at admission |
 | 9 | Six rounds in 33 hours is faster than an owner can review. `ADVANCE` needed no approval; `PARK` did. | 6.6 Stop is the default; 6.10 Owner brief |
 | 10 | Ledgers and titles used tiers, superlatives and exclamation marks. Inflation in wording made inflation in judgment easier. | 6.10 Plain language |
-| 11 | Round 6 was specified to attack the missing step, and its first tracks did. Its last two waves, six delegates at the highest effort settings, went to a library track instead. The log of dead ideas had lapsed after Round 3, so each new attempt started without it. | 6.11 Think before building; 6.12 Lead model |
+| 11 | Round 6 was specified to attack the missing step, and its first tracks did. Its last two waves, six delegates at the highest effort settings, went to a library track instead. The log of dead ideas had lapsed after Round 3, so each new attempt started without it. | 6.11 Think before building; 6.12 Strongest model on the hardest step |
 | 12 | Almost every attempt came from transcendence theory, with model theory, point counting and computation beside it. Four other kinds of proof (integer companions, integer-valued functions, iteration theory, zero recognition) were never examined. | 6.11 Lenses and controls |
 
 **What worked and stays:** frozen statements, kernel replay, the 60-second falsification rule, decoy gates, clean-room rules, dated literature sweeps, park memos with re-entry triggers, and the "ways we fooled ourselves" section, which is where the drift was finally named.
@@ -173,16 +173,30 @@ The crux is the one step that every known method fails at. In a hard problem it 
 
 ### 8.4 Who does what
 
-- **Lead model.** One model leads each round: the strongest reasoning model available, at its highest effort. It owns the brief, the crux and the owner brief. The owner names it. The working assumption for Round 7 is Claude Fable 5.2; confirm before launch.
-- **Second family.** A model of another family attempts the crux independently, breaks the lead's cards, and writes the case for stopping. Agreement between families that were blind to each other is evidence. Agreement between copies of one model is not.
-- **Fast models.** Source fetching, numerics, small Lean checks.
-- **Never** spend the lead model's effort on volume work. That is how PiTower spent the end of Round 6.
+The owner's model table (2026-11-29) is in `CLAUDE.md` §6. Claude Fable 5.2 is the strongest and its quota is limited, so each step uses the cheapest model that can do it well.
+
+| Step | Model | Why |
+|---|---|---|
+| Coordination; the crux brief | Gemini 4 Neon | Long context. Not a use for the scarcest model |
+| The two hardest lenses (8 and 11) | Claude Fable 5.2 | Abstract reasoning and frontier mathematics |
+| Lenses 1, 3, 5 and 12 | Gemini 4 Neon | Analysis, combinatorics, logic |
+| Lenses 7, 9 and 10; code, numerics, controls; the report | Claude Opus 5.5 | Systematic work and code |
+| Lenses 2, 4 and 6; calibration cases; a case for stopping | Gemini 4 Carbon | Surveys and long-horizon reading |
+| Source fetching, log entries | Gemini 4 Argon | No hard mathematics |
+| First breaker of a card | The other family: Neon for Claude cards, Opus for Gemini cards | The author never judges |
+| Second breaker of any card still alive | Fable; Neon if Fable wrote the card | A card is alive only after two breakers, one of them from the top two models |
+| Deepening live cards; the first lemma in Lean | Fable | The crux |
+
+- **Where Fable's quota goes, in order:** judging cards that survived a cheaper breaker; deepening live cards; the first lemma; lenses 8 and 11; one review of the crux brief. If the quota is short, drop from the end of this list.
+- **If Fable is unavailable,** Neon takes the step and the result is marked.
+- **Agreement between families that were blind to each other is evidence.** Agreement between copies of one model is not.
+- **Never** spend the strongest model on coordination or volume work. That is how PiTower spent the end of Round 6.
 
 ### 8.5 Round rhythm
 
 1. The round report opens with the distance before and after.
 2. It lists every idea tried, with its verdict.
-3. It contains the strongest case for stopping, written by a model that did not lead the round.
+3. It contains the strongest case for stopping, written by models that neither coordinated the round nor owned the crux.
 4. The owner gets a brief of at most 15 lines: distance before and after, what closed, the case for stopping, the recommended outcome.
 5. The outcome is `PARK`, unless the distance moved or the owner extends by one round in writing.
 6. "Verified" needs a green CI run at that commit. A gate that does not finish has failed.
@@ -202,7 +216,7 @@ The crux is the one step that every known method fails at. In a hard problem it 
 
 ### 9.2 Owner decisions
 
-- **Confirm the lead model** (§8.4).
+- **Set the Fable quota for the round** (§8.4).
 - **Name an outside reader** for any live mechanism, before anything is claimed.
 - **After Round 7:** extend by one round, or park. The round's own report will carry the case for stopping.
 - **The Round 6.1 module.** It is preserved on the local branch `t3/r6-gagm3-codim-three-jet-bounds`. It is Library work with no bearing on the target. Recommendation: leave it archived.
