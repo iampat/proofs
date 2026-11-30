@@ -635,3 +635,282 @@ theorem latticePoint_injective {τ : ℂ} (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ))
     (h : (k₁ : ℂ) + (k₂ : ℂ) * τ = (k₁' : ℂ) + (k₂' : ℂ) * τ) : k₁ = k₁' ∧ k₂ = k₂' := sorry
 
 end PiTower.GaGm3TorusAndSubgroupZeroEstimate
+
+namespace PiTower.MoonshotFourExpAndTowerReductions
+
+theorem transcendental_two_rpow_sqrt_two :
+    Transcendental ℚ ((2 : ℝ) ^ Real.sqrt 2) := sorry
+
+theorem transcendental_two_rpow_sqrt_two_C :
+    Transcendental ℚ (((2 : ℝ) ^ Real.sqrt 2 : ℝ) : ℂ) := sorry
+
+theorem qbar_linIndep_one_pair_of_transcendental {z : ℂ} (hz : Transcendental ℚ z) :
+    LinearIndependent ↥(algebraicClosure ℚ ℂ) ![(1 : ℂ), z] := sorry
+
+end PiTower.MoonshotFourExpAndTowerReductions
+
+namespace PiTower.MoonshotZeroDefectAnalyticRigidity
+
+theorem kronecker_stall (T S L : ℕ) (hT : T ≤ 7) (hS : 1 ≤ S) (hL : 1 ≤ L) {ρ : ℝ}
+    (hρ : 0 < ρ) (hsieg : T * S ^ 2 ≤ L ^ 2) :
+    (T : ℝ) * S ^ 2 * Real.log ρ < (L : ℝ) * S * ρ := sorry
+
+theorem fourExp_no_derivative_stall (S L : ℕ) (hS : 1 ≤ S) (hL : 1 ≤ L) {ρ : ℝ} (hρ : 0 < ρ)
+    (hsieg : S ^ 2 ≤ L ^ 2) :
+    (S : ℝ) ^ 2 * Real.log ρ < (L : ℝ) * S * ρ := sorry
+
+theorem kronecker_escape_of_eight_le (T : ℕ) (hT : 8 ≤ T) :
+    ∃ S L : ℕ, 1 ≤ S ∧ T * S ^ 2 < L ^ 2 ∧
+      (L : ℝ) * S * Real.exp 1 < (T : ℝ) * S ^ 2 * Real.log (Real.exp 1) := sorry
+
+end PiTower.MoonshotZeroDefectAnalyticRigidity
+
+namespace PiTower.MoonshotSuperRootDichotomyAndBounds
+
+theorem tetration_four_not_int_of_Ioc_1446 {r : ℚ} (hr1 : 1 < r) (hrhi : r ≤ 1446 / 1000) :
+    ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_four_not_int_of_Icc_1447_three_half {r : ℚ} (hrlo : 1447 / 1000 ≤ r)
+    (hrhi : r ≤ 3 / 2) :
+    ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_five_div_four_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (5 / 4 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_four_div_three_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (4 / 3 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_three_div_two_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (3 / 2 : ℝ) 4 = (N : ℝ) := sorry
+
+end PiTower.MoonshotSuperRootDichotomyAndBounds
+
+namespace PiTower.MoonshotGaloisEquivariantBarrier
+
+theorem beta_pow_eq_rat_pow_of_exp {K : Type*} [Field K] [CharZero K] {E : K → Kˣ}
+    (h0 : E 0 = 1) (hadd : ∀ x y : K, E (x + y) = E x * E y)
+    {p a : ℕ} (hp : p ≠ 0) {lam β : K}
+    (hElam : ((E lam : Kˣ) : K) = (((a : ℚ) / (p : ℚ) : ℚ) : K))
+    (hErlam : ((E ((((a : ℚ) / (p : ℚ) : ℚ) : K) * lam) : Kˣ) : K) = β) :
+    β ^ p = (((a : ℚ) / (p : ℚ) : ℚ) : K) ^ a := sorry
+
+theorem exists_prime_log {K : Type*} [Field K] [CharZero K] {E : K → Kˣ}
+    (hsurj : Function.Surjective E) (q : ℕ) (hq : Nat.Prime q) :
+    ∃ ℓ_q : K, ((E ℓ_q : Kˣ) : K) = (q : K) := sorry
+
+end PiTower.MoonshotGaloisEquivariantBarrier
+
+namespace PiTower.MoonshotDerivativeObstructionAndKroneckerDrop
+
+theorem gelfond_schneider_pair_of_isAlgebraic_div {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) (hβ : IsAlgebraic ℚ (x₂ / x₁)) {y : ℂ}
+    (hy : y ≠ 0) :
+    Transcendental ℚ (Complex.exp (x₁ * y)) ∨ Transcendental ℚ (Complex.exp (x₂ * y)) := sorry
+
+theorem transcendental_div_of_exp_pair_algebraic {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) {y : ℂ} (hy : y ≠ 0)
+    (h₁ : IsAlgebraic ℚ (Complex.exp (x₁ * y))) (h₂ : IsAlgebraic ℚ (Complex.exp (x₂ * y))) :
+    Transcendental ℚ (x₂ / x₁) := sorry
+
+theorem lock4b_gm2_no_algebraic_tangent_derivation {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) {y : ℂ} (hy : y ≠ 0)
+    (h₁ : IsAlgebraic ℚ (Complex.exp (x₁ * y))) (h₂ : IsAlgebraic ℚ (Complex.exp (x₂ * y))) :
+    (∀ γ₁ γ₂ : ℂ, IsAlgebraic ℚ γ₁ → IsAlgebraic ℚ γ₂ → γ₁ * x₂ = γ₂ * x₁ →
+      γ₁ = 0 ∧ γ₂ = 0) ∧
+    (∀ γ : ℂ, γ ≠ 0 → ∀ t : ℕ, 1 ≤ t →
+      Transcendental ℚ ((γ * x₁) ^ t) ∨ Transcendental ℚ ((γ * x₂) ^ t)) := sorry
+
+theorem lock4b_ga_gm2_no_algebraic_point_and_tangent {x₁ x₂ : ℂ}
+    (hli : LinearIndependent ℚ ![x₁, x₂]) :
+    ¬ ∃ y : ℂ, y ≠ 0 ∧ (IsAlgebraic ℚ x₁ ∨ IsAlgebraic ℚ x₂) ∧ IsAlgebraic ℚ y ∧
+      IsAlgebraic ℚ (Complex.exp (x₁ * y)) ∧ IsAlgebraic ℚ (Complex.exp (x₂ * y)) := sorry
+
+end PiTower.MoonshotDerivativeObstructionAndKroneckerDrop
+
+namespace PiTower.MoonshotFareySuperRootAndRationalExclusion
+
+theorem farey_open_interval_den_ge {p₁ q₁ p₂ q₂ : ℕ}
+    (hq₁ : 0 < q₁) (hq₂ : 0 < q₂)
+    (hdet : (p₂ : ℤ) * (q₁ : ℤ) - (p₁ : ℤ) * (q₂ : ℤ) = 1)
+    {r : ℚ} (hlo : (p₁ : ℚ) / (q₁ : ℚ) < r) (hhi : r < (p₂ : ℚ) / (q₂ : ℚ)) :
+    q₁ + q₂ ≤ r.den := sorry
+
+theorem tetration_four_not_int_on_Ioc_three_half_den_le_19110 (r : ℚ)
+    (hr1 : 1 < r) (hrhi : r ≤ 3 / 2) (hden : r.den ≤ 19110) :
+    ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_seven_div_four_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (7 / 4 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_nine_div_five_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (9 / 5 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem pi_rpow_pi_ne_rat_den_le_556647443347 (q : ℚ) (hq : q.den ≤ 556647443347) :
+    Real.pi ^ Real.pi ≠ (q : ℝ) := sorry
+
+theorem two_tower_sqrt2_ne_rat_den_le_10932 (q : ℚ) (hq : q.den ≤ 10932) :
+    (2 : ℝ) ^ ((2 : ℝ) ^ Real.sqrt 2) ≠ (q : ℝ) := sorry
+
+end PiTower.MoonshotFareySuperRootAndRationalExclusion
+
+namespace PiTower.MoonshotRationalTowerGaloisAndBounds
+
+theorem rat_tetration_four_not_int_of_lt_one (r : ℚ) (hr0 : 0 < r) (hr1 : r < 1) :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem rational_tower_bounded_height (r : ℚ) (hr : 0 < r) (h2 : r ≤ 11 / 6)
+    (hden : r.den ≤ 20000)
+    (hN : ∃ N : ℤ, PiTower.FrozenRound5.tetration (r : ℝ) 4 = (N : ℝ)) :
+    ∃ m : ℤ, r = (m : ℚ) := sorry
+
+theorem rat_tetration_four_not_int_of_den_le (r : ℚ) (h1 : 1 < r) (h2 : r ≤ 11 / 6)
+    (hden : r.den ≤ 20000) :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_201_div_100_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration ((201 : ℝ) / 100) 4 = (N : ℝ) := sorry
+
+theorem tetration_41_div_20_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.FrozenRound5.tetration ((41 : ℝ) / 20) 4 = (N : ℝ) := sorry
+
+theorem finrank_adjoin_tetration_two_div_prime {p a : ℕ} (hp : p.Prime) (ha : 0 < a)
+    (hcop : Nat.Coprime a p) :
+    Module.finrank ℚ
+      ↥(IntermediateField.adjoin ℚ {PiTower.FrozenRound5.tetration ((a : ℝ) / p) 2}) = p := sorry
+
+end PiTower.MoonshotRationalTowerGaloisAndBounds
+
+namespace PiTower.MoonshotStructuralRankAndUniversalLock4c
+
+theorem det_submatrix_map_eq_zero_iff {R S : Type*} [CommRing R] [CommRing S] {d l s : ℕ}
+    (f : R →+* S) (hf : Function.Injective f) (P : Matrix (Fin d) (Fin l) R)
+    (row : Fin s → Fin d) (col : Fin s → Fin l) :
+    ((P.map f).submatrix row col).det = 0 ↔ (P.submatrix row col).det = 0 := sorry
+
+theorem exists_left_inverse_of_injective_mulVec {k : Type*} [Field k] {d m : ℕ}
+    (A : Matrix (Fin d) (Fin m) k) (hA : Function.Injective A.mulVec) :
+    ∃ L : Matrix (Fin m) (Fin d) k, L * A = 1 := sorry
+
+theorem not_int_22_div_7 : ¬ ∃ m : ℤ, ((22 : ℚ) / 7) = (m : ℚ) := sorry
+
+end PiTower.MoonshotStructuralRankAndUniversalLock4c
+
+namespace PiTower.MoonshotTrillionDenomAndSuperExpRationals
+
+theorem tetration_four_not_int_on_Ioc_three_half_den_le_2406306770199 :
+    ∀ r : ℚ, 1 < r → r ≤ 3 / 2 → r.den ≤ 2406306770199 →
+      ¬ ∃ N : ℤ, PiTower.tetration (r : ℝ) 4 = (N : ℝ) := sorry
+
+theorem two_tower_sqrt2_ne_rat_den_le_519851026750 :
+    ∀ q : ℚ, q.den ≤ 519851026750 → (2 : ℝ) ^ ((2 : ℝ) ^ Real.sqrt 2) ≠ (q : ℝ) := sorry
+
+theorem tetration_twentyone_div_ten_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (21 / 10 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_eleven_div_five_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (11 / 5 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem tetration_nine_div_four_four_not_int :
+    ¬ ∃ N : ℤ, PiTower.tetration (9 / 4 : ℝ) 4 = (N : ℝ) := sorry
+
+theorem anisotropic_one_point_jet_violates_laurent_rank
+    {d₀ d₁ d₂ d₃ t s₁ s₂ α : ℝ}
+    (hjet : d₀ + d₃ ≤ t)
+    (htorus : d₁ + d₂ < s₁ + s₂)
+    (hu : t < α)
+    (hzeta : (d₁ + d₂ + s₁ + s₂) / 2 ≤ α) :
+    d₀ + d₁ + d₂ + d₃ < 2 * α := sorry
+
+end PiTower.MoonshotTrillionDenomAndSuperExpRationals
+
+namespace PiTower.MoonshotFiveHalvesTowerNonIntegrality
+
+theorem tetration_sixteen_div_seven_four_not_int :
+    ¬ ∃ k : ℤ, PiTower.tetration (16 / 7 : ℝ) 4 = (k : ℝ) := sorry
+
+theorem tetration_seven_div_three_four_not_int :
+    ¬ ∃ k : ℤ, PiTower.tetration (7 / 3 : ℝ) 4 = (k : ℝ) := sorry
+
+-- Not enrolled (2026-11-29): `tetration_twelve_div_five_four_not_int`,
+-- `tetration_five_div_two_four_not_int` and `frozen_tetration_five_div_two_four_not_int`.
+-- The comparator's export step does not terminate in practical time on their proof terms
+-- (488-digit and 3,407-digit towers), which hung Gate 5b in CI. They stay kernel-replayed by
+-- Gates 3 and 5a. See `curriculum_memory/ROUND6_DISCOVERY_REPORT.md` §2 item 4.
+
+theorem o3_tetration_three_four_is_int :
+    PiTower.tetration (3 : ℝ) 4 = ((3 ^ (3 ^ 27) : ℕ) : ℝ) ∧
+      ∃ k : ℤ, PiTower.tetration (3 : ℝ) 4 = (k : ℝ) := sorry
+
+end PiTower.MoonshotFiveHalvesTowerNonIntegrality
+
+namespace PiTower.GaGm3IrreducibleWeightedReduction
+
+theorem multiset_sum_map_le_sum_map {α : Type*} (s : Multiset α) {f g : α → ℕ}
+    (h : ∀ x ∈ s, g x ≤ f x) : (s.map g).sum ≤ (s.map f).sum := sorry
+
+theorem exists_lt_of_multiset_sum_lt {α : Type*} {s : Multiset α} {f g : α → ℕ}
+    (h : (s.map f).sum < (s.map g).sum) : ∃ x ∈ s, f x < g x := sorry
+
+theorem scale_T_quarter_bound {N : ℕ} (hN : 2 ≤ N) : 4 * (N ^ 7 + 1) ≤ N ^ 18 := sorry
+
+end PiTower.GaGm3IrreducibleWeightedReduction
+
+namespace PiTower.GaGm3TranslationAndStabilizer
+
+theorem torus12_injective_on_int_grid {a b τ : ℂ} (hab : LinearIndependent ℚ ![a, b])
+    (hτ : ¬ ∃ q : ℚ, τ = (q : ℂ)) :
+    Function.Injective (fun k : ℤ × ℤ =>
+      (Complex.exp (a * ((k.1 : ℂ) + (k.2 : ℂ) * τ)),
+       Complex.exp (b * ((k.1 : ℂ) + (k.2 : ℂ) * τ)))) := sorry
+
+theorem o3_torus12_tau_rational (a b : ℂ) :
+    ¬ Function.Injective (fun k : ℤ × ℤ =>
+      (Complex.exp (a * ((k.1 : ℂ) + (k.2 : ℂ) * 1)),
+       Complex.exp (b * ((k.1 : ℂ) + (k.2 : ℂ) * 1)))) := sorry
+
+theorem o3_torus12_ab_dependent (τ : ℂ) :
+    ¬ Function.Injective (fun k : ℤ × ℤ =>
+      (Complex.exp (2 * Real.pi * Complex.I * ((k.1 : ℂ) + (k.2 : ℂ) * τ)),
+        Complex.exp (4 * Real.pi * Complex.I * ((k.1 : ℂ) + (k.2 : ℂ) * τ)))) := sorry
+
+end PiTower.GaGm3TranslationAndStabilizer
+
+namespace PiTower.GaGm3BigradedHilbertAndDescent
+
+theorem sum_choose_succ_mul {M : Type*} [CommSemiring M] (a b : ℕ → M) (n : ℕ) :
+    ∑ k ∈ Finset.range (n + 1), n.choose k • (a (n - k + 1) * b k) +
+        ∑ k ∈ Finset.range (n + 1), n.choose k • (a (n - k) * b (k + 1)) =
+      ∑ k ∈ Finset.range (n + 1 + 1), (n + 1).choose k • (a (n + 1 - k) * b k) := sorry
+
+theorem two_var_bound_superadditive (S q₀ q₃ a₀ a₃ : ℕ) :
+    (2 * q₀ * q₃ + q₀ + S * q₃) + (2 * a₀ * a₃ + a₀ + S * a₃) ≤
+      2 * (q₀ + a₀) * (q₃ + a₃) + (q₀ + a₀) + S * (q₃ + a₃) := sorry
+
+theorem x0x3_scale_arith {N : ℕ} (hN : 2 ≤ N) :
+    2 * N ^ 18 * N ^ 7 + N ^ 18 + N ^ 11 * N ^ 7 < N ^ 11 * N ^ 18 := sorry
+
+theorem scale_rank_gt {N : ℕ} (hN : 2 ≤ N) :
+    (N ^ 18 + 1) * (N ^ 7 + 1) ^ 2 < 2 * ((N ^ 18 + N ^ 19) * N ^ 19) := sorry
+
+end PiTower.GaGm3BigradedHilbertAndDescent
+
+namespace PiTower.GaGm3MultiHomogeneousChowAndElimination
+
+theorem scale_eliminant_bound_exceeds_grid {N : ℕ} (hN : 1 ≤ N) :
+    (N ^ 11) ^ 2 < (5 / 2 : ℝ) * ((2 * N ^ 25 : ℕ) + 1 : ℝ) ^ 2 := sorry
+
+end PiTower.GaGm3MultiHomogeneousChowAndElimination
+
+namespace PiTower.GaGm3RankOneStabilizerClosure
+
+theorem exists_primitive_int_dir {w : Fin 3 → ℤ} (hw : w ≠ 0) :
+    ∃ (g : ℕ) (v : Fin 3 → ℤ), 0 < g ∧ v ≠ 0 ∧
+      w = (g : ℤ) • v ∧
+      (∀ d : ℕ, d ∣ (v 0).natAbs → d ∣ (v 1).natAbs → d ∣ (v 2).natAbs → d = 1) := sorry
+
+theorem exists_int_smul_of_primitive {v u : Fin 3 → ℤ}
+    (hprim : ∀ d : ℕ, d ∣ (v 0).natAbs → d ∣ (v 1).natAbs → d ∣ (v 2).natAbs → d = 1)
+    {r r' : ℤ} (hr : r ≠ 0) (heq : r • u = r' • v) :
+    ∃ c : ℤ, u = c • v := sorry
+
+end PiTower.GaGm3RankOneStabilizerClosure
