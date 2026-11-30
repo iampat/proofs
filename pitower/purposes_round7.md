@@ -155,28 +155,27 @@ Checked on 2026-11-29 against the project's own reports for Rounds 2 to 6. Stand
 ## 10. Mode and models
 
 - **Mode:** `Discovery`. The admission memo is `pitower/ADMISSION.md` (owner override).
-- **Models** come from the owner's table in `CLAUDE.md` §6. Claude Fable 5.2 is the strongest and its quota is limited, so each step uses the cheapest model that can do it well.
+- **Rule (owner, 2026-11-29):** use the strongest model that makes sense for each step. When its quota runs out, the next available model in the owner's ranking takes the step. The ranking is in `CLAUDE.md` §6.
 - **No library work.** No module is added to `Verified/` unless it is the first lemma of a survivor.
 
-| Step | Model | Why |
-|---|---|---|
-| Coordination: dispatch, collect, log | Gemini 4 Neon (`xhigh`) | Long context. Not a use for the scarcest model |
-| Phase 0: crux brief and graveyard | Neon writes. Gemini 4 Argon fetches sources and writes log entries. Gemini 4 Carbon prepares the calibration cases | Reading about thirty documents is long-context work |
-| Phase 0: one review of the brief | Claude Fable 5.2 (`xhigh`) | The brief steers every thinker |
-| Lenses L8 and L11 | Fable | Abstract reasoning and frontier mathematics |
-| Lenses L1, L3, L5 and L12 | Neon | Analysis, combinatorics, logic |
-| Lenses L7, L9 and L10 | Claude Opus 5.5 (`max`) | Systematic derivation, tables, code |
-| Lenses L2, L4 and L6 | Carbon (`high`) | Surveys of known mechanisms |
-| Numerics, the controls at bases 2 and 3, the ${}^4 e$ benchmark | Opus | Code |
-| First breaker of a card | The other family: Neon for cards by Fable or Opus, Opus for cards by Neon or Carbon | The author never judges |
-| Second breaker of a card left `ALIVE` or `WOUNDED` | Fable; Neon if Fable wrote the card | Two breakers, one of them from the top two models |
-| Deepening live cards; the first lemma in Lean | Fable; Neon attacks the same lemma if Fable wrote the card | The crux |
-| Generation B | Neon, Carbon and Opus rotate lenses; Fable only if quota remains | |
-| Case for stopping | Opus and Carbon, each in a fresh context | Neither coordinated the round nor owned the crux |
-| Round report and owner brief | Opus assembles; Neon reviews | |
+| Step | First choice | Then | Why |
+|---|---|---|---|
+| Lenses L2, L3, L4, L7, L8 and L11 | Claude Fable 5.2 (`xhigh`) | Gemini 4 Neon, then Claude Opus 5.5 | Abstract reasoning and frontier mathematics |
+| Lenses L1, L5, L6, L9, L10 and L12 | Neon (`xhigh`) | Opus, then Gemini 4 Carbon | Applied mathematics, long-context logic, competition mathematics. Two families generate, blind to each other |
+| First breaker of a card | The strongest model of the other family: Neon for Fable's cards, Fable for Neon's cards | Opus for Gemini cards, Carbon for Claude cards | The author never judges |
+| Second breaker of a card left `ALIVE` or `WOUNDED` | The strongest model that has not touched the card | | Two breakers before a card is called alive |
+| Deepening live cards; the first lemma in Lean | Fable | Neon | The crux; formal proofs. If Fable wrote the card, Neon attacks the same lemma |
+| Review of the crux brief | Fable | Opus | The brief steers every thinker; its author does not review it |
+| Coordination: dispatch, collect, log | Neon | Carbon | Long context. Strength in mathematics does not help here |
+| Phase 0: crux brief and graveyard | Neon writes; Gemini 4 Argon fetches sources and writes log entries | Carbon | Reading about thirty documents is long-context work |
+| Numerics, the controls at bases 2 and 3, the ${}^4 e$ benchmark | Opus (`max`) | Carbon | Code |
+| Calibration cases for the breakers | Carbon (`high`) | Opus | Prepared by a model that is not a first breaker |
+| Generation B | As generation A, with the lenses swapped between the two families | | Rotation |
+| Case for stopping | Opus and Carbon, each in a fresh context | | Neither coordinated the round nor owned the crux |
+| Round report and owner brief | Opus assembles; Neon reviews | Carbon | |
 
-- **Where Fable's quota goes, in order:** second breaker of cards that survived a cheaper breaker; deepening live cards; the first lemma in Lean; lenses L8 and L11; the review of the crux brief. If the quota is short, drop from the end of this list.
-- **If Fable is unavailable,** Neon takes the step and the result is marked. If no model of the other family is available, a fresh-context model that has not seen the author's reasoning breaks the card, and the verdict is marked single-family.
+- **Fallback.** A result produced by a fallback model is marked as such. The cross-family rule still holds under fallback: the breaker is the strongest available model of the other family. If no model of the other family is available, a fresh-context model that has not seen the author's reasoning breaks the card, and the verdict is marked single-family.
+- **Quota is reported.** The coordinator states the remaining quota of each model at both checkpoints, so the owner can redirect it.
 - **Thinkers do not see each other's cards in generation A.**
 - **Argon does no hard mathematics.**
 
@@ -187,10 +186,10 @@ Checked on 2026-11-29 against the project's own reports for Rounds 2 to 6. Stand
 | 0 to 2 | **Phase 0. Brief.** Write R7.1 from the reports of Rounds 3 to 6. Extend the obstruction log, which stopped at Round 3. Fetch the sources of §9. Calibrate the breakers (§13). | `ROUND7_CRUX_BRIEF.md`; new log entries | 8% |
 | 2 to 8 | **Phase A. Generation.** One thinker per lens, blind to the others. | From every lens: cards, or a written kill of the lens | 30% |
 | 8 to 11 | **Phase B. Breaking.** Every card gets a verdict. | Verdicts | 17% |
-| 11 | **Checkpoint 1.** | Which cards go deeper. Each card is ranked by a top-two model that did not write it | |
+| 11 | **Checkpoint 1.** | Which cards go deeper. Each card is ranked by the strongest available model that did not write it. The coordinator reports the remaining quota | |
 | 11 to 17 | **Phase C. Deepening and generation B.** First lemmas of live cards. In parallel a second generation: recombine wounded cards, and ask of each dead card what would have to change for it to live. | Lemma results; new cards | 30% |
 | 17 to 20 | **Phase D. Breaking B.** | Verdicts | 8% |
-| 20 | **Checkpoint 2.** No live card: nothing is formalised. | | |
+| 20 | **Checkpoint 2.** No live card: nothing is formalised. The coordinator reports the remaining quota. | | |
 | 20 to 22 | **Phase E.** Formalise the first lemma of any survivor. Otherwise finish the neighbour table. | Dossiers or table | 5% |
 | 22 to 24 | **Round end.** | Report, case for stopping, owner brief | 2% |
 
@@ -216,7 +215,7 @@ A lens may end with a kill instead of a card: a written argument that the object
 - **Tests, in order:** stop-list match; A1 to A4; controls A5 and A6; whether the first lemma really fails at the decoy it names; a count of conditions against gains where the idea is quantitative; the 60-second falsification of the first lemma.
 - **Use what Rounds 3 to 6 built.** A statement that can be written in the language of exponential fields is tested in the barrier models first. The red-team filter supplies the super-root decoys.
 - **Verdicts:** `KILLED` (which test, with the counterexample or the count), `WOUNDED` (what is missing), `ALIVE` (passed every test; status of the first lemma).
-- **Two breakers for `ALIVE`.** A card is `ALIVE` only after a second breaker, from the top two models, has tried it.
+- **Two breakers for `ALIVE`.** A card is `ALIVE` only after a second breaker has tried it: the strongest model that has not touched the card.
 - **Appeals.** The author may appeal a `KILLED` verdict once, in writing. The appeal is decided by the strongest model that wrote neither the card nor the verdict.
 - **Calibration, in Phase 0.** Before judging new cards, each breaker gets disguised cases: three dead mechanisms from the stop-list, each restated in the vocabulary of a different lens, and one correct classical argument in two copies, one intact and one with a single planted error. It must kill the three, pass the intact copy and find the planted error. A breaker that fails is not used.
 
