@@ -19,7 +19,7 @@ Weakest named open statement with a kernel-checked implication to ${}^4\pi \noti
 - Worktree copy-on-write hydration script (`pitower/scripts/hydrate_lean_cache.sh`).
 - Fast cached single-file Staging checker (`pitower/scripts/fast_staging_check.py`, tested in `pitower/scripts/test_fast_staging_check.py`: ~1.5s elaboration + `#print axioms` importing `PiTower.Verified.MinimalHypotheses`, ~150ms on `Scratch.lean`).
 - CI Lake artifact cache wired in `.github/workflows/verify.yml` alongside `leanprover/lean-action@v1` (`use-github-cache: true`).
-- MAP-Elites stepping-stone archive & `<5s` Bucket 0/1/2 scorer (`pitower/prm_search/round8_archive.py`, pending Step 3).
+- MAP-Elites stepping-stone archive & `<5s` Bucket 0/1/2 scorer (`pitower/prm_search/round8_archive.py`, tested in `pitower/prm_search/test_round8_archive.py`, including `E_alpha_base4` integer decoy guard).
 
 ## Wave Log
 
@@ -27,10 +27,12 @@ Weakest named open statement with a kernel-checked implication to ${}^4\pi \noti
 |---|---|---|---|---:|---:|---:|---|
 | Phase 0 | `2026-11-30T14:53:53Z` | Neon | setup | 0 | 0 | 0 | Cache fix, spec, admission, draft PR, archive harness |
 | Wave 1 | `2026-11-30T14:57:41Z` | 4 Carbon, 4 Argon, 2 Hydrogen, 2 Flash | 6 A / 6 B | 2 | 5 | 5 | All 7 Lean modules passed `fast_staging_check` in 1.5–7.0s (162 theorems); `W1-A1` proved `PiTowerSubspaceSchanuel4 ↔ Round 2`; `W1-A3` formalized L8 `E_alpha`; `W1-B1` collapsed $t_2$ to 1 subspace + $p$-adic double-log bridge; `W1-A4` proved single-moment Mellin scale-blindness; `W1-B6` found Bell-polynomial parity split |
-| Wave 2 | `2026-11-30T15:30:00Z` | 3 Carbon, 4 Argon, 3 Hydrogen, 2 Flash | 6 A / 6 B | pending | pending | pending | N6 cross-niche recombinations (`W1-A3+A4`, `W1-B3+B6` Six/Four Exp, `W1-B1+B4`, `W1-A2+A6`), `i*pi` necessity, 7-adic $2^{2^{\sqrt{2}}}$, complex roots of ${}^4 z = 2$, nonlinear ODE / zeta-gamma probes |
+| Wave 2 | `2026-11-30T15:30:00Z` | 3 Carbon, 4 Argon, 3 Hydrogen, 2 Flash | 6 A / 6 B | 2 | 6 | 4 | All 6 Lean modules passed `fast_staging_check` (158 theorems, clean axioms; 1 MAP-Elites eviction of `w1_a6`); `W2-A1` proved exact `i*pi` necessity, `SubspaceSchanuel4 ↔ algIndep5`, and strict Zilber `RelativeSchanuel4` weakening with height-2/3 model separations; `W2-A2` formalized Mellin scale-blindness + two-moment pin; `W2-A3` discovered `f_k(i*pi) = -1` for all `k >= 1` + Borel-Laplace pinning; `W2-B1` formalized pure-binomial `minpoly` / negative $p$-adic cliff + `2^k` Lock-1 barrier for $t_2$; `W2-B2` proved unconditional Six Exponentials transcendence triples on $2^{2^{\pm\sqrt{2}}}, 2^{4^{\pm\sqrt{2}}}$ |
+| Wave 3 | `2026-11-30T19:25:00Z` | 4 Carbon, 4 Argon, 2 Hydrogen, 2 Flash | 6 A / 6 B | pending | pending | pending | Pure relative predimension + classical-conjecture audit, Lean `f_k(i*pi)=-1` fixed-point + Lipschitz barrier, unconditional `^4 pi = N` / Six-Exp / `trdeg >= 2` push, Waldschmidt `trdeg >= 2` on conjugate $2^{2^{k\sqrt{2}}}$ and $\pi^{\pi^k}$, Nevanlinna/Abel/Buium/weighted-basis probes, Stirling-Binet / modular probes on $\pi^\pi$, 600-dps $t_2$ CF & Puiseux fold map |
 
 ## Model Quota Log
 
 | Checkpoint | Gemini 4 Neon | Gemini 4 Carbon | Gemini 4 Argon | Gemini 4 Hydrogen | Gemini 3.8 Flash |
 |---|---|---|---|---|---|
-| Phase 0 start | unknown | unknown | unknown | unknown | unknown |
+| Phase 0 start (`14:53Z`) | available | available | available | available | available |
+| Hour 4.4 (`19:25Z`, post-restart) | active (orchestrator) | active (7 completed) | active (8 completed) | active (5 completed) | active (4 completed) |
