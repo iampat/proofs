@@ -30,13 +30,13 @@ The kills are `LLM-audited (unrefereed)`. The decision does not depend on every 
 
 ## Concrete Re-entry Triggers
 
-PiTower stays parked unless one of the following happens outside the repository. Each trigger names its source. Recommended handling: a trigger opens a `Scouting` round of at most one day, which applies the decoy test (`CLAUDE.md` §6.3) and the admission questions before any `Discovery` round.
+PiTower stays parked unless one of the following happens outside the repository. Each trigger names its source. Handling recommended by the assembler, not a rule: a trigger opens a `Scouting` round of at most one day, which applies the decoy test (`CLAUDE.md` §6.3) and the admission questions before any `Discovery` round.
 
 1. **A weaker reduction.** A published proof that weakens either half of the Round 2 reduction (Opus case, item 1). The distance moves only when a kernel-checked implication to the target is in `PiTower/Verified/` (`CLAUDE.md` §6, definition of distance).
 2. **A zero-defect method that reaches the five-point tuple.** A refereed or checkable method that proves unconditional zero-defect algebraic independence for three or more coupled exponentials involving $\pi$ and $\log\pi$ (Carbon case; Round 6 trigger 1), or an analytic identity that couples $\exp'(0) = 1$ to iterated exponentials without factorial-denominator or infinite-order Schwarz loss (Carbon case).
-   - **Decoy test.** The Lock 1 model with ${}^4\pi_K = N$ satisfies Schanuel's conjecture for every tuple of length at most 4 (`lock1_strongFourExp_insufficient_for_tet4_pi_cyclic_kernel`; review finding M11).
+   - **Decoy test (assembler's reading under `CLAUDE.md` §6.3).** The Lock 1 model with ${}^4\pi_K = N$ satisfies Schanuel's conjecture for every tuple of length at most 4 (`lock1_strongFourExp_insufficient_for_tet4_pi_cyclic_kernel`; review finding M11).
    - A rank-3 instance, such as the one at $(i\pi, \log\pi, \pi\log\pi)$ that gives $\pi^\pi \notin \mathbb{Q}$, therefore settles a cousin, not the target. The same holds for a refereed digit-free proof about a tower of $\pi$ of height 2 or 3 (Opus case, item 2).
-   - Such a result is a trigger only for a `Scouting` check of whether its method reaches the five-point tuple.
+   - In the assembler's reading, such a result opens only a `Scouting` check of whether its method reaches the five-point tuple, not a `Discovery` round.
 3. **A computation within reach.** Either of the following.
    - **An algorithm that meets all three conditions of the L1 Generation B memo (§4, item 3).** (a) Given block access to a real $r \in [0, \log 2)$, a certified enclosure of $\{2^n e^r\}$ of width $1/8$ in time $n \cdot \operatorname{polylog}(n)$ and space $n^{1-\varepsilon}$. (b) The same resources for streaming all bits of ${}^3\pi$ and of $\pi^\pi$. (c) Constants small enough that the total falls at least three orders of magnitude below the low end of the cost model of Phase 0. The Carbon case asks for $o(p^*)$ time with feasible memory, and the Opus case for time well below full-precision evaluation.
    - **Hardware.** Hardware and out-of-core arithmetic able to run about $10^{20}$ to $10^{22}$ bit operations with at least 1 EB of persistent storage for one computation (L1 Generation A kill, trigger 2; Carbon case; Opus case, item 3).
@@ -49,7 +49,7 @@ PiTower stays parked unless one of the following happens outside the repository.
 - **Neighbour results.** A settled row of the neighbour table, such as a proof that the fourth super-root of 2 is irrational, unless its method passes A1 to A6 for the target, in which case trigger 4 applies (Opus case; R7.4 has bearing `none`).
 - **A rerun with the same models** (Opus case).
 - **Low space alone**, without the time conditions of trigger 3 (L1; Opus case).
-- **A Schanuel instance on four or fewer points, alone.** It holds in the Lock 1 model (decoy test; see trigger 2).
+- **A Schanuel instance on four or fewer points, as grounds for a `Discovery` round.** It holds in the Lock 1 model; under the assembler's reading of trigger 2 it opens only a `Scouting` check of its method.
 - **Side lemmas and sparse-set exclusions** with no bearing on the target, such as ${}^4\pi \ne m^k$ for small $m$ (Carbon case; L10).
 
 ## What a Future Round Inherits
@@ -63,6 +63,6 @@ PiTower stays parked unless one of the following happens outside the repository.
 
 ## Verification Note
 
-- Claude Opus 5.5 assembled this memo on 2026-11-30 from the Round 7 files named in the report; no number was recomputed.
+- Claude Opus 5.5 assembled this memo on 2026-11-30 from the Round 7 files named in the report, some read in full and some in part (the report's Verification Note lists which); no number was recomputed.
 - No Lean build, pytest suite, gate or CI job was run, and nothing was pushed. No commit is called verified in the sense of `CLAUDE.md` §6.8.
-- Text checks run on this file: no exclamation mark, and none of the labels or superlatives that `CLAUDE.md` §6.10 bans.
+- Text checks run on this file: no exclamation mark, and a scan for a fixed list of ranking labels and superlatives found none.
