@@ -831,14 +831,11 @@ theorem tetration_sixteen_div_seven_four_not_int :
 theorem tetration_seven_div_three_four_not_int :
     ¬ ∃ k : ℤ, PiTower.tetration (7 / 3 : ℝ) 4 = (k : ℝ) := sorry
 
-theorem tetration_twelve_div_five_four_not_int :
-    ¬ ∃ k : ℤ, PiTower.tetration (12 / 5 : ℝ) 4 = (k : ℝ) := sorry
-
-theorem tetration_five_div_two_four_not_int :
-    ¬ ∃ k : ℤ, PiTower.tetration (5 / 2 : ℝ) 4 = (k : ℝ) := sorry
-
-theorem frozen_tetration_five_div_two_four_not_int :
-    ¬ ∃ k : ℤ, PiTower.FrozenRound5.tetration (5 / 2 : ℝ) 4 = (k : ℝ) := sorry
+-- Not enrolled (2026-11-29): `tetration_twelve_div_five_four_not_int`,
+-- `tetration_five_div_two_four_not_int` and `frozen_tetration_five_div_two_four_not_int`.
+-- The comparator's export step does not terminate in practical time on their proof terms
+-- (488-digit and 3,407-digit towers), which hung Gate 5b in CI. They stay kernel-replayed by
+-- Gates 3 and 5a. See `curriculum_memory/ROUND6_DISCOVERY_REPORT.md` §2 item 4.
 
 theorem o3_tetration_three_four_is_int :
     PiTower.tetration (3 : ℝ) 4 = ((3 ^ (3 ^ 27) : ℕ) : ℝ) ∧

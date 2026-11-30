@@ -7,10 +7,18 @@ on:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
 
+# A newer run for the same PR (or branch) supersedes an older one, so a stale or hung run
+# never holds a runner while its replacement waits.
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify-python:
     name: Gates 1-2 — Python Suites & O3 Red-Team Self-Test
     runs-on: ubuntu-latest
+    # A gate that does not finish has failed (normal duration: about 6 minutes).
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: pitower
@@ -34,6 +42,9 @@ jobs:
   verify-lean:
     name: Gates 3-6 — Lean 4 Build, Axiom/Comparator Audit & Round Integrity
     runs-on: ubuntu-latest
+    # A gate that does not finish has failed (normal duration: about 15 minutes). Before this
+    # limit existed, three consecutive runs sat in Gate 5b for hours (see ROUND6_DISCOVERY_REPORT.md §2).
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: pitower

@@ -4,6 +4,16 @@
 
 ---
 
+## Round 6 Closing Correction (`2026-11-29T16:55:00-07:00`)
+
+- The entry below says `179` `lake comparator` theorems. On Linux CI the comparator had not completed on any commit from `51cd34f` on: Gate 5b hung at the export step on three consecutive pushes.
+- Cause: the proof terms of ${}^4(12/5)$ (488 digits) and ${}^4(5/2)$ (3,407 digits) do not export in practical time. Their three theorems were removed from `comparator.json` and `ComparatorChallenge.lean`; `176` enrolled theorems remain. The three stay kernel-replayed (Gates 3 and 5a).
+- CI jobs now carry `timeout-minutes`, and a newer run cancels an older one.
+- Track `R6.5E-F` was interrupted before it finished. Its module is preserved, unwired, on the local branch `t3/r6-gagm3-codim-three-jet-bounds`; there is no Round 6.1 in this PR.
+- Details: `curriculum_memory/ROUND6_DISCOVERY_REPORT.md` §2 item 4.
+
+---
+
 ## Round 6 Final Wrap-Up & `PARK` (`T+260m` — `2026-11-29T16:04:00-07:00` — **`112` `PiTower/Verified/` MODULES & `12,874` KERNEL-REPLAYED DECLARATIONS (`179` `lake comparator` Theorems, `519` Pytest Checks)!! Wave-3 Modules `111–112` (`GaGm3MultiHomogeneousChowAndElimination` & `GaGm3RankOneStabilizerClosure`) Close All Rank-1 / Nontrivial-Stabilizer Factors & All-Codim Stabilizer Dichotomy; Round 6 Synthesized in `ROUND6_DISCOVERY_REPORT.md` & Formally `PARKED` in `ROUND6_PARK_MEMO.md` (with `R6.5E-F` Slated as `Round 6.1`)!!**)
 
 ### ✅ PART A — FINAL ROUND 6 DELIVERABLES (`pitower/round-6` Milestone #11 — **`112` `Verified/` Modules**, **`12,874` Kernel Declarations**, `179` `lake comparator` Theorems, `519` Pytest Checks)
