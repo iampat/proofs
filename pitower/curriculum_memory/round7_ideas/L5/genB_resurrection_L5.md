@@ -13,10 +13,10 @@
 
 ## 0. Verdict in brief
 
-1. **Audit.** The three main claims of `kill_L5.md` hold. Every proof step of Theorems 2.1, 2.2, 3.1, 3.2 and 4.2 was re-derived by hand and the finite ranges were recomputed with independent code. No error was found that changes the outcome. Some statements are overstated or rest on a hypothesis the text does not name; they are listed in Section 2 with the correction for each.
-2. **Two corrections strengthen the kill.** Theorem 4.2 (no chart removes the denominators) does not need $\psi'(0) \ne 0$ and does not need unramified primes: Section 3 proves the singular-chart version and the purely local version. The decoupling theorem 3.2 is unconditional only for coefficients in $\overline{\mathbb{Q}}$; for coefficients in $\overline{\mathbb{Q}}[\pi]$, which the value field permits, it is equivalent to an open statement (Section 2, item H1).
+1. **Audit.** The three main claims of `kill_L5.md` hold. Every proof step of Theorems 2.1, 2.2, 3.1, 3.2 and 4.2 was re-derived by hand and the finite ranges were recomputed with independent code. No error was found that changes the outcome. Some statements are overstated, one rests on a hypothesis the text does not name (that every super-root is transcendental), and two stated hypotheses limit the scope more than the summary suggests; all are listed in Section 2 with the correction for each.
+2. **Two corrections strengthen the kill.** Theorem 4.2 (no chart removes the denominators) does not need $\psi'(0) \ne 0$ and does not need unramified primes: Section 3 proves the singular-chart version and the purely local version. The decoupling theorem 3.2 is unconditional only for coefficients in $\overline{\mathbb{Q}}$; for coefficients in $\overline{\mathbb{Q}}[\pi]$, which the value field permits, it is equivalent to an open statement (Section 2, item S1).
 3. **Resurrection.** Every loophole named in the Generation B brief was tested, with some others (Section 4). None gives a first lemma that is false at a named decoy. Each fails at a stated test, most of them at A5 through one fact: everything built at $s = 0$ is the same for every base.
-4. **Smallest change that would make the lens live.** A statement about the single evaluation point $\log\pi$ that is true there and false at $\log 2$, $\log 3$ and the super-roots, other than the target itself. The weakest such statement is at height 2: for $s_1 \ne 0$, the numbers $e^{i e^{s_1}}$ and $\exp(s_1 e^{s_1})$ are not both algebraic. At $s_1 = \log\pi$ this says $\pi^\pi \notin \overline{\mathbb{Q}}$, which is open, and by the decoy test of `CLAUDE.md` §6.3 it does not bear on the target unless its method reaches height 4 (Section 5).
+4. **Smallest change that would make the lens live.** A method that is not base-blind and reaches height 4: it must use a statement about the single evaluation point $\log\pi$ that is true there and false at $\log 2$, $\log 3$ and the super-roots, other than the target itself. The first open rung of such statements is at height 2, and it is not a trigger for re-entry on its own: for $s_1 \ne 0$, the numbers $e^{i e^{s_1}}$ and $\exp(s_1 e^{s_1})$ are not both algebraic. At $s_1 = \log\pi$ this says $\pi^\pi \notin \overline{\mathbb{Q}}$, which is open, and by the decoy test of `CLAUDE.md` §6.3 it does not bear on the target unless its method reaches height 4 (Section 5).
 
 ---
 
@@ -38,8 +38,8 @@ The conclusion drawn from Claim 1 is also correct: these are properties of the f
 
 ### 1.2 Claim 2 (no shared arithmetic point; decoupling at $s = 0$): correct as stated
 
-- **Theorem 3.1.** Parts 1 and 2 are Hermite–Lindemann and are correct. Part 2 is true because the coordinate function $s$ is in the list; without it the tower values are algebraic at more points (item G3 below). Part 3 is correctly labelled conditional on Schanuel's conjecture, and its proof checks.
-- **Theorem 3.2.** Correct. The proof writes $F = \sum_j e^{ij} G_j$ with $G_j = P_j(\text{towers}) E_0^j$, notes that every jet of $G_j$ at $0$ is algebraic, and uses that $1, e^i, \dots, e^{iD_6}$ are linearly independent over $\overline{\mathbb{Q}}$. Each step checks. The hypothesis that matters is $P \in \overline{\mathbb{Q}}[X_1,\dots,X_6]$ (item H1).
+- **Theorem 3.1.** Parts 1 and 2 are Hermite–Lindemann and are correct. Part 2 is true because the coordinate function $s$ is in the list; without it the tower values are algebraic at more points (item G2 below). Part 3 is correctly labelled conditional on Schanuel's conjecture, and its proof checks.
+- **Theorem 3.2.** Correct. The proof writes $F = \sum_j e^{ij} G_j$ with $G_j = P_j(\text{towers}) E_0^j$, notes that every jet of $G_j$ at $0$ is algebraic, and uses that $1, e^i, \dots, e^{iD_6}$ are linearly independent over $\overline{\mathbb{Q}}$. Each step checks. The hypothesis that matters, and that the kill states, is $P \in \overline{\mathbb{Q}}[X_1,\dots,X_6]$ (item S1).
 - **An if-and-only-if form, proved the same way.** An element of $\overline{\mathbb{Q}}[s, e^s, {}^2(e^s), {}^3(e^s), {}^4(e^s), e^{ie^s}]$ has all its jets at $s = 0$ algebraic if and only if it does not involve $e^{ie^s}$. (If all jets of $F$ are algebraic then $\sum_{j \ge 1} e^{ij} G_j^{(m)}(0) \in \overline{\mathbb{Q}}$ for every $m$, so $G_j^{(m)}(0) = 0$ for all $m$ and $j \ge 1$, so $G_j \equiv 0$, so $P_j = 0$ by algebraic independence of the functions.) Inside this ring the object "a function that is arithmetic at $s = 0$ and carries $e^{ix}$" does not exist.
 - **The second horn** ($E_0 = e^{i(e^s-1)}$) is a value-field count, not a theorem that no method exists. The count is right: at $\log\pi$ under ${}^4\pi = N$ the six values generate $\mathbb{Q}(i, \log\pi, \pi, \pi^\pi, {}^3\pi, e^{i})$, five generators, the same number as at a super-root.
 
@@ -52,14 +52,14 @@ The conclusion drawn from Claim 1 is also correct: these are properties of the f
 
 ---
 
-## 2. Errors, gaps, hidden hypotheses and overstated claims in `kill_L5.md`
+## 2. Gaps, scope limits and overstated claims in `kill_L5.md`
 
-None of these changes the outcome. H = hidden hypothesis, G = gap, O = overstated.
+None of these changes the outcome, and no error was found. S = a hypothesis that the kill states and whose scope matters, G = gap, O = overstated.
 
 | # | Where | Finding | Correction |
 |---|---|---|---|
-| **H1** | Thm 3.2, summary bullet 2 | "Unconditional" holds for coefficients in $\overline{\mathbb{Q}}$ only. Under ${}^4\pi = N$ the number $\pi$ lies in the value field, so coefficients in $\overline{\mathbb{Q}}[\pi]$ cost nothing there. For such coefficients the proof needs $e^i$ transcendental over $\mathbb{Q}(\pi)$, that is, algebraic independence of $\pi$ and $e^i$. This is open; it is the Schanuel instance at $(i, i\pi)$. | State the coefficient field. See attempt R5: a failure of decoupling would be a relation $R(\pi, e^i) = 0$, which is the same at every base and cannot separate. |
-| **H2** | Thm 4.2 | Assumes $\psi'(0) \ne 0$, a number field, and unramified primes. None of the three is needed for the radius bound. | Section 3, Propositions 3.1 and 3.2. |
+| **S1** | Thm 3.2, summary bullet 2 | The theorem is stated, correctly, for coefficients in $\overline{\mathbb{Q}}$. The case it leaves out is not treated: under ${}^4\pi = N$ the number $\pi$ lies in the value field, so coefficients in $\overline{\mathbb{Q}}[\pi]$ cost nothing there. For such coefficients the proof needs $e^i$ transcendental over $\mathbb{Q}(\pi)$, that is, algebraic independence of $\pi$ and $e^i$. This is open; it is the Schanuel instance at $(i, i\pi)$. | Scope gap, closed by attempt R5: a failure of decoupling would be a relation $R(\pi, e^i) = 0$, which is the same at every base and cannot separate. |
+| **S2** | Thm 4.2 | The stated hypotheses $\psi'(0) \ne 0$, a number field, and unramified primes leave singular charts and ramified primes open. None of the three is needed for the radius bound. | Section 3, Propositions B1 and B2. |
 | **G1** | §2.4 item 3 | "$\mathbb{Q}(\pi) \cong \mathbb{Q}(t_N)$ as abstract fields" needs $t_N$ transcendental. This is not known for a general super-root: an algebraic non-integer $t$ with ${}^4t \in \mathbb{Z}$ is not excluded by Gelfond–Schneider (it forces only that ${}^2t$ or ${}^3t$ is transcendental). | Replace by attempt R10: in $\mathbb{C}_p$ the exponential is injective on its disc of convergence and the Iwasawa logarithm of $-1$ is $0$, so no $p$-adic number satisfies the exact property that defines $\pi$. |
 | **G2** | §3.1 title, Thm 3.1 | The classification of base points is complete only for value fields of transcendence degree $0$ (unconditional) or at most $1$ (under Schanuel). Points with two transcendental generators are not classified. The positive integers $x = n \ge 2$ are such points: the tower values are integers, $e^{in} = (e^i)^n$, and all jets lie in $\mathbb{Q}(i, \log n, e^i)$. The text does not treat them. | Attempt R4. |
 | **G3** | §3.3, first bullet | The treatment of $x = 0$ is a sketch. $x = 0$ is the one place where the towers and $e^{ix}$ both have expansions with rational coefficients (in $x$ and $\log x$), so it deserves a count. | Attempt R3. |
@@ -80,7 +80,7 @@ Both statements below are `LLM-audited (unrefereed)` hand proofs, with the finit
 
 Throughout, $v$ is the valuation on $\mathbb{C}_p$ with $v(p) = 1$, $F_2 = \exp\psi$ and $F_3 = \exp(\psi F_2)$.
 
-**Proposition 3.1 (local form).** Let $p$ be any prime and $\psi = \sum_{m \ge 1} c_m u^m \in u\,\mathbb{C}_p[[u]]$ with $c_1 \ne 0$. Then
+**Proposition B1 (local form).** Let $p$ be any prime and $\psi = \sum_{m \ge 1} c_m u^m \in u\,\mathbb{C}_p[[u]]$ with $c_1 \ne 0$. Then
 $$\min\big(r_p(F_2),\, r_p(F_3)\big) \;\le\; p^{-1/(p+1)} \,/\, \lvert c_1\rvert_p .$$
 
 *Proof.* Replace $u$ by $u/c_1$; this multiplies both radii by $\lvert c_1\rvert_p$ and makes $c_1 = 1$. The finite-degree lemma of `kill_L5.md` uses three facts only: $v(k) = 0$ for $k < p$ and for $k = p+1$, $v(1/p) = -1$, and $v(c_1) = 0$. None of them depends on the field of coefficients or on ramification. The analytic step (no zero of $F_2$, then of $F_3$, on a closed disc of radius above $p^{-1/(p+1)}$) is already carried out in $\mathbb{C}_p$. $\square$
@@ -89,7 +89,7 @@ $$\min\big(r_p(F_2),\, r_p(F_3)\big) \;\le\; p^{-1/(p+1)} \,/\, \lvert c_1\rvert
 
 *Check.* $\psi = u + \sqrt d\,u^2$ and $\psi = (\text{unit})\,u + \sqrt d\,u^3$ over $\mathbb{Q}(\sqrt d)$ at the ramified prime, $(d, p) \in \{(2,2), (3,3), (5,5), (6,3)\}$: a coefficient of valuation $-1$ appears by degree $p+1$ in every case, and the observed slopes $0.94, 0.44, 0.20, 0.44$ exceed $1/(p+1)$.
 
-**Proposition 3.2 (singular charts).** Let $\psi = \sum_{m \ge k} c_m u^m \in u^k\,\mathbb{C}_p[[u]]$ with $k \ge 1$, $c_k \ne 0$, and let $p \nmid k$. Then
+**Proposition B2 (singular charts).** Let $\psi = \sum_{m \ge k} c_m u^m \in u^k\,\mathbb{C}_p[[u]]$ with $k \ge 1$, $c_k \ne 0$, and let $p \nmid k$. Then
 $$\min\big(r_p(F_2),\, r_p(F_3)\big) \;\le\; \big(p^{-1/(p+1)} / \lvert c_k\rvert_p\big)^{1/k}.$$
 
 *Proof.* Scale to $c_k = 1$. Then $F_2 - 1 = u^k + \dots$ and $F_3 - 1 = u^k + \dots$, with coefficients $a_m$, $d_m$. Suppose $v(a_m) \ge -mw$ and $v(d_m) \ge -mw$ for $k \le m \le k(p+1)$, with $0 \le w < 1/(k(p+1))$.
@@ -116,11 +116,11 @@ So for every $w < 1/(k(p+1))$ some $a_m$ or $d_m$ with $m \le k(p+1)$ has valuat
 
 | # | Attempt | Test | Result |
 |---|---|---|---|
-| **R1** | Singular chart, $\psi'(0) = 0$ | Prop 3.2 | Dead: exponent $1/(k(p+1))$, sum still diverges. |
-| **R2** | Ramified primes; coefficients outside a number field | Prop 3.1 | Dead: the bound is local at every prime. |
+| **R1** | Singular chart, $\psi'(0) = 0$ | Prop B2 | Dead: exponent $1/(k(p+1))$, sum still diverges. |
+| **R2** | Ramified primes; coefficients outside a number field | Prop B1 | Dead: the bound is local at every prime. |
 | **R3** | Base point $x = 0$ with expansions in $x$ and $\log x$, where the towers and $e^{ix}$ both have coefficients in $\mathbb{Q}(i)$ | count; A5 | Dead (model count): gain at most a constant times $T$, about $T^2$ conditions, factorials remain; base-blind. |
 | **R4** | Base points at the positive integers $x = 1, \dots, K$ (tower values integers, $e^{in} = (e^i)^n$) | A3; A5 | Dead: growth ${}^4K$; each point adds $\log n$; uniform bounds capped at $2$ by rational evaluation points. |
-| **R5** | Coefficients in $\overline{\mathbb{Q}}[\pi]$ to avoid the decoupling | H1 | Dead: coupling would need $R(\pi, e^i) = 0$, a base-free relation that contradicts Schanuel at $(i, i\pi)$. |
+| **R5** | Coefficients in $\overline{\mathbb{Q}}[\pi]$ to avoid the decoupling | S1 | Dead: coupling would need $R(\pi, e^i) = 0$, a base-free relation that contradicts Schanuel at $(i, i\pi)$. |
 | **R6** | Transforms that are not local: Mellin and Laplace over $0 < x < 1$, integrals over $[0, \pi]$ against $e^{ix}$ | A2; what is evaluated | Dead: factorial-free only for functionals that do not localise at $x = \pi$; the endpoint identity is the fundamental theorem of calculus. |
 | **R7** | Global tree identities: $\sum_h e_{h,m} = m^{m-1}$, $T_k \to T$ (Cayley), height law of random trees, Stirling | A2; stop-list 14 | Dead: $\pi$ enters only through limits, hence to finite precision; $T$ diverges at $\log\pi > 1/e$. |
 | **R8** | Identity linking $T_4$ to $\pi$: $\log\pi = \log(-i\log(-1))$, so H says $T_4(s) - Ns$ vanishes at an iterated logarithm of $-1$ | decoy test (§6.3) | A reformulation, not a mechanism. Its height-2 and height-3 cases hold in the barrier model. |
@@ -134,7 +134,7 @@ So for every $w < 1/(k(p+1))$ some $a_m$ or $d_m$ with $m \le k(p+1)$ has valuat
 - *Conditions and gain (a model, not a theorem).* Vanishing to order $x^T$ means killing every monomial $x^aL^b$ with $a < T$; since $b$ runs up to about $2a$, that is of the order of $T^2$ conditions, so $T \lesssim D^3$ for $D^6$ unknowns. The point $0$ is on the boundary of the domain (the slit plane), so there is no disc around it and no Schwarz factor $(\lvert x_1\rvert/R)^T$. The substitute is harmonic measure: $\log\lvert F(\pi)\rvert \le -cT + \log(\text{sup})$ with $c = \int \log(1/\lvert x\rvert)\,d\omega_\pi$ over the part of the slit with $\lvert x\rvert < 1$. In the half-plane model $w = \sqrt x$ this is $c \approx 0.7$. A gain of order $T \lesssim D^3$ reaches transcendence degree $2$ at most in Philippon's count, before the factorials are paid for.
 - *A5.* The construction at $x = 0$ does not depend on the base. Evaluated at $x = 2$ the value field is $\mathbb{Q}(i, \log 2, e^{2i})$.
 
-**R4. Integer base points.** At $x = n \in \mathbb{Z}_{\ge 1}$ the four tower values are integers and all jets of the six functions lie in $\mathbb{Q}(i, \log n, e^i)$; the single constant $e^i$ serves every $n$. Three obstacles. (a) A disc that contains the points $1, \dots, K$ and avoids the branch point has radius of order $K$, and the towers have size ${}^4K$ on it; this is the growth wall of stop-list entry 7 and of the L3 kill. (b) Each new prime $p \le K$ adds the generator $\log p$ to the field of the conditions. (c) Uniform bounds are capped. Put $B_K = \mathbb{Q}(i, e^i, \log p : p \le K)$. For $K \ge 3$ the numbers $x_1 = 2^a3^b$ ($a, b \in \mathbb{Z}$) are dense in $(3,4)$, and at each of them $\log x_1 \in B_K$, $e^{ix_1}$ is algebraic over $B_K$ and $x_1^{x_1}$ is algebraic, so the value field has transcendence degree at most $2$ over $B_K$. At $\pi$ under H it has at most $4$, and a contradiction needs $5$.
+**R4. Integer base points.** At $x = n \in \mathbb{Z}_{\ge 1}$ the four tower values are integers and all jets of the six functions lie in $\mathbb{Q}(i, \log n, e^i)$; the single constant $e^i$ serves every $n$. Three obstacles. (a) A disc that contains the points $1, \dots, K$ and avoids the branch point has radius of order $K$, and the towers have size ${}^4K$ on it; this is the growth wall of stop-list entry 7. (b) Each new prime $p \le K$ adds the generator $\log p$ to the field of the conditions. (c) Uniform bounds are capped. Put $B_K = \mathbb{Q}(i, e^i, \log p : p \le K)$. For $K \ge 3$ the numbers $x_1 = 2^a3^b$ ($a, b \in \mathbb{Z}$) are dense in $(3,4)$, and at each of them $\log x_1 \in B_K$, $e^{ix_1}$ is algebraic over $B_K$ and $x_1^{x_1}$ is algebraic, so the value field has transcendence degree at most $2$ over $B_K$. At $\pi$ under H it has at most $4$, and a contradiction needs $5$.
 
 **R6. Transforms that are not local.** For integers $a, b \ge 0$, $\int_0^1 x^a(\log x)^b\,dx = (-1)^b\,b!/(a+1)^{b+1}$, so $\int_0^1 (x\log x)^n/n!\,dx = (-1)^n/(n+1)^{n+1}$: integration over $(0,1)$ cancels the factorial. This is the mechanism behind the negative-axis Laplace row of `kill_L5.md` §4.3, and it is real. It does not reach the target, for two reasons. First, the functional sees the towers on $0 < x < 1$. Moving the endpoint to $\pi$ gives $\int_0^\pi x^aL^b\,dx = \pi^{a+1}\sum_{j \le b} (-1)^j \tfrac{b!}{(b-j)!}\,\tfrac{(\log\pi)^{b-j}}{(a+1)^{j+1}}$, and after division by $n!$ the factors $1/(n-j)!$ are back, attached to powers of $\log\pi$. Recovering a point value by inversion gives the same: a pole of order $j+2$ met by the kernel $\pi^z$ yields $(\log\pi)^{j+1}/(j+1)!$. The factorial is the price of evaluating at a point. Second, the one integral over $[0,\pi]$ that uses the exact property is $\int_0^\pi \tfrac{d}{dx}\big(e^{ix}\,{}^4x\big)dx = -{}^4\pi - 1$ (using $e^{i\pi} = -1$ and ${}^4x \to 1$ as $x \to 0^+$). It is the fundamental theorem of calculus, with nothing on the left that can be computed without ${}^4\pi$.
 
@@ -154,7 +154,7 @@ Lens L5 asked for one of three objects. For each, the smallest change, and its s
 |---|---|---|
 | Congruences | A $p$-adic point with the exact property of $\pi$. | Does not exist (R10). |
 | A second arithmetic point shared with $e^{ix}$ | An element of the ring generated by the six functions over $\overline{\mathbb{Q}}$ that involves $e^{ie^s}$ and has algebraic jets at a point. | Does not exist at $s = 0$ (Section 1.2, if-and-only-if form). At every other point Thm 3.1(1–2) shows that the six values are never all algebraic; the ring statement itself was proved only at $s = 0$. The point $x = 0$ is shared in the weaker sense of R3 and fails on count and on A5. |
-| A normalisation without factorial denominators | A chart, regular or singular, over any field, with finite global radius for $x$ and $x^x$. | Does not exist (Thm 4.2 with Props 3.1, 3.2). |
+| A normalisation without factorial denominators | A chart, regular or singular, over any field, with finite global radius for $x$ and $x^x$. | Does not exist (Thm 4.2 with Props B1, B2). |
 
 So no small change inside the lens exists. Granting any of the three objects would still leave the construction base-blind. The lens can live only with an input from outside it:
 
@@ -162,7 +162,7 @@ So no small change inside the lens exists. Granting any of the three objects wou
 
 The only exact property of that kind is $e^{ie^{s}} = -1$, and the statements that combine it with a tower are the $(\star_k)$ of R8. The smallest open one is $(\star_2)$: for $s \ne 0$, $e^{ie^s}$ and $\exp(se^s)$ are not both algebraic. At $\log\pi$ it reads $\pi^\pi \notin \overline{\mathbb{Q}}$. This is the height-2 frontier named in `purposes_round7.md` §2, fact 3.
 
-Two cautions. $(\star_2)$ is a decoy for the target (R8): a proof of it moves nothing unless its method extends to $(\star_4)$, where the barrier models stop agreeing. And no method is known for $(\star_2)$: the L5 architecture reproduces only $(\star_1)$, in the shifted form "$x$ and $e^{i(x-1)}$ are not both algebraic for $x \ne 1$", which at $x = \pi$ says that $e^i$ is transcendental.
+Two cautions. $(\star_2)$ is a decoy for the target (R8): a proof of it moves nothing unless its method extends to $(\star_4)$, where the barrier models stop agreeing. And no method is known for $(\star_2)$: the L5 architecture reproduces only $(\star_1)$, in the shifted form "$x$ and $e^{i(x-1)}$ are not both algebraic for $x \ne 1$", which is empty at $x = \pi$, because $\pi$ is already known to be transcendental (at an algebraic point such as $x = 2$ it says that $e^i$ is transcendental).
 
 One shape left open by both L5 and L11 (`fable_kill_L11.md` §8, item 2): a further entire function, outside the ring of the six, with number-field jets at $s = 0$, jets in $\mathbb{Q}(i, \log\pi, \pi, \pi^\pi, {}^3\pi)$ at $\log\pi$ under H, and large value fields at $\log 2$ and $\log 3$. No candidate was found here either, and no proof is offered that none exists.
 
@@ -174,7 +174,7 @@ The card needs a first lemma that is false at a named decoy (crux brief §7, fie
 
 | Class | Examples | Why it is not a first lemma |
 |---|---|---|
-| Base-free | Thms 2.1, 2.2; Props 3.1, 3.2; any identity of the series at $s = 0$ or $x = 0$ | True identically at bases $2$, $3$ and at every super-root. |
+| Base-free | Thms 2.1, 2.2; Props B1, B2; any identity of the series at $s = 0$ or $x = 0$ | True identically at bases $2$, $3$ and at every super-root. |
 | Consequence of Schanuel's conjecture on at most $4$ points | $(\star_2)$, $(\star_3)$; independence of $\pi$ and $e^i$ | True in the Lock-1 barrier model. |
 | The target | $(\star_4)$ at $s = \log\pi$ | Not a lemma. |
 
@@ -196,17 +196,17 @@ A5 and A6 are passed only in the sense that nothing is concluded. That is the ma
 **Run** (`L5/genB_checks_L5.py`, own recurrence for $t_{k,m}$, exact `fractions.Fraction`, `mpmath` at 40 digits; all sections completed):
 
 1. Claim 1: the ranges in the table of Section 1.1.
-2. Claim 3 and Prop 3.2: nine charts, $p \in \{2,3,5,7\}$, degree 40.
+2. Claim 3 and Prop B2: nine charts, $p \in \{2,3,5,7\}$, degree 40.
 3. `kill_L5.md` §4.3: $s_c = -1.292114\ldots$, $v_c = -0.406763\ldots$, $T_3' > 0$ on $(s_c, 0)$; denominators of the inverse series of $T_4$ equal $(m-1)!$ for $m \le 13$; congruence to $ye^{-y}$ mod $120$ for $m \le 13$.
 4. Finding G4: critical points of $T_4$ in $\lvert s\rvert < 5$, $\operatorname{Re} s < 1$ by Newton iteration in double precision (two smallest critical values $0.559531$ and $0.571705$); root test for the inverse series to degree 60.
-5. Prop 3.1: four ramified cases over $\mathbb{Q}(\sqrt d)$, degree 24.
+5. Prop B1: four ramified cases over $\mathbb{Q}(\sqrt d)$, degree 24.
 
 **Not run.** Lean; Gates 1 to 6; CI; any literature search. The proofs of Theorem 3.2 and of the analytic step of Theorem 4.2 were checked by reading, not by computation.
 
 **Limits and weakest points.**
 1. Base-blindness is an argument about constructions whose only base-dependent input is the list of values. It is not a theorem about all proofs.
 2. The count in R3 is a model. The constant $c \approx 0.7$ is an estimate from the Poisson kernel of the half-plane, not a certified number.
-3. Props 3.1 and 3.2 are hand proofs. The finite-degree step was recomputed in exact arithmetic; the analytic step was not.
+3. Props B1 and B2 are hand proofs. The finite-degree step was recomputed in exact arithmetic; the analytic step was not.
 4. Section 5 states what would be needed. It does not show that the needed statement is out of reach by other lenses.
 5. The audit did not re-derive the unproved asymptotics of `kill_L5.md` (finding O4) or the exact radius of $(1+u)^{1+u}$ (finding O5); neither is used.
 
@@ -214,4 +214,4 @@ A5 and A6 are passed only in the sense that nothing is concluded. That is the ma
 
 ## 8. Proposed obstruction-log entry (text only; the coordinator owns the log)
 
-> **L5, Generation B (2026-11-30).** Kill of Lens L5 confirmed by a second model family. Theorems 2.1, 2.2, 3.1, 3.2 and 4.2 of `L5/kill_L5.md` re-derived; overstatements and unnamed hypotheses recorded, none affecting the outcome. Theorem 4.2 holds for singular charts and at every prime (`L5/genB_resurrection_L5.md` Props 3.1, 3.2). Theorem 3.2 is unconditional over $\overline{\mathbb{Q}}$ only. Resurrection attempts dead: singular and ramified charts, the point $x = 0$, integer base points, coefficients in $\overline{\mathbb{Q}}[\pi]$, non-local transforms, global tree identities, the iterated-logarithm form, cross-lens crossings with L2, L3, L4 and L11, $p$-adic stand-ins for $\pi$. Reason common to most: everything built at an arithmetic point is the same for every base. Re-entry: a statement about the single point $\log\pi$ that is false at $\log 2$, $\log 3$ and the super-roots and is not the target; the smallest open case is $\pi^\pi \notin \overline{\mathbb{Q}}$, which is a decoy unless its method reaches height 4.
+> **L5, Generation B (2026-11-30).** Kill of Lens L5 confirmed by a second model family. Theorems 2.1, 2.2, 3.1, 3.2 and 4.2 of `L5/kill_L5.md` re-derived; overstatements and unnamed hypotheses recorded, none affecting the outcome. Theorem 4.2 holds for singular charts and at every prime (`L5/genB_resurrection_L5.md` Props B1, B2). Theorem 3.2 is unconditional over $\overline{\mathbb{Q}}$ only. Resurrection attempts dead: singular and ramified charts, the point $x = 0$, integer base points, coefficients in $\overline{\mathbb{Q}}[\pi]$, non-local transforms, global tree identities, the iterated-logarithm form, cross-lens crossings with L2, L3, L4 and L11, $p$-adic stand-ins for $\pi$. Reason common to most: everything built at an arithmetic point is the same for every base. Re-entry: a method that is not base-blind and reaches height 4, that is, one that uses a statement about the single point $\log\pi$ that is false at $\log 2$, $\log 3$ and the super-roots and is not the target. A proof of $\pi^\pi \notin \overline{\mathbb{Q}}$ (the first open rung) is not a trigger by itself: it holds in the barrier model.
