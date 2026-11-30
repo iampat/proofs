@@ -71,20 +71,31 @@ Zero idea cards survived Generation A; every lens closed with a written kill. Du
 
 ## Generation B ledger (rotated resurrection and audit)
 
-| Lens | Rotated model | Input kill(s) audited | Path | Outcome | Phase D breaking |
+Zero idea cards were resurrected in Generation B; every rotated lens closed with `CONFIRMED_KILL` and cross-family technical audit corrections recorded in `genB_resurrection_L*.md` and logged in `pitower/curriculum_memory/obstruction_log.jsonl`.
+
+| Lens | Rotated model | Input kill(s) audited | Files | Outcome | Phase D breaking |
 |---|---|---|---|---|---|
-| L1. Computation and proof length | Claude Fable 5.2 (`xhigh`) | `L1/kill_L1.md` | `L1/genB_*` | queued (Wave B2) | pending |
-| L2. Integer companion | Gemini 4 Neon (`xhigh`) | `L2/fable_kill_L2.md` | `L2/genB_*` | in_progress | pending |
-| L3. Integer-valued functions | Gemini 4 Neon (`xhigh`) | `L3/fable_kill_L3.md` | `L3/genB_*` | in_progress | pending |
-| L4. Iteration theory | Gemini 4 Neon (`xhigh`) | `L4/fable_kill_L4.md` | `L4/genB_*` | in_progress | pending |
-| L5. Trees and the arithmetic point | Claude Fable 5.2 (`xhigh`) | `L5/kill_L5.md` | `L5/genB_*` | in_progress (Wave B1) | pending |
-| L6. Expansions | Claude Fable 5.2 (`xhigh`) | `L6/kill_L6.md` | `L6/genB_*` | queued (Wave B2) | pending |
-| L7. Zero recognition | Gemini 4 Neon (`xhigh`) | `L7/fable_kill_L7.md` | `L7/genB_*` | in_progress | pending |
-| L8. Complex field vs barrier models | Gemini 4 Neon (`xhigh`) | `L8/fable_kill_L8.md` | `L8/genB_*` | in_progress | pending |
-| L9. Neighbour morphing | Claude Fable 5.2 (`xhigh`) | `L9/kill_L9.md`, `L9/neighbour_table.md` | `L9/genB_*` | queued (Wave B2) | pending |
-| L10. Hypothesis mining | Claude Fable 5.2 (`xhigh`) | `L10/kill_L10.md` | `L10/genB_*` | in_progress (Wave B1) | pending |
-| L11. Inside the toolbox (new ingredient) | Gemini 4 Neon (`xhigh`) | `L11/fable_kill_L11.md` | `L11/genB_*` | in_progress | pending |
-| L12. Wild card | Claude Fable 5.2 (`xhigh`) | `L12/kill_L12.md` | `L12/genB_*` | in_progress (Wave B1) | pending |
+| L1. Computation and proof length | Claude Fable 5.2 (`xhigh`) | `L1/kill_L1.md` | `L1/genB_resurrection_L1.md`, `L1/genB_checks_L1.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L2. Integer companion | Gemini 4 Neon (`xhigh`) | `L2/fable_kill_L2.md`, `L2/fable_L2_notes.md` | `L2/genB_resurrection_L2.md`, `L2/genB_checks_L2.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L3. Integer-valued functions | Gemini 4 Neon (`xhigh`) | `L3/fable_kill_L3.md`, `L3/fable_checks_L3.py` | `L3/genB_resurrection_L3.md`, `L3/genB_checks_L3.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L4. Iteration theory | Gemini 4 Neon (`xhigh`) | `L4/fable_kill_L4.md`, `L4/fable_checks_L4.py` | `L4/genB_resurrection_L4.md`, `L4/genB_checks_L4.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L5. Trees and the arithmetic point | Claude Fable 5.2 (`xhigh`) | `L5/kill_L5.md` | `L5/genB_resurrection_L5.md`, `L5/genB_checks_L5.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L6. Expansions | Claude Fable 5.2 (`xhigh`) | `L6/kill_L6.md` | `L6/genB_resurrection_L6.md`, `L6/genB_checks_L6.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L7. Zero recognition | Gemini 4 Neon (`xhigh`) | `L7/fable_kill_L7.md`, `L7/fable_checks_L7.py` | `L7/genB_resurrection_L7.md`, `L7/genB_checks_L7.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L8. Complex field vs barrier models | Gemini 4 Neon (`xhigh`) | `L8/fable_kill_L8.md` | `L8/genB_resurrection_L8.md` | `CONFIRMED_KILL` | none (0 cards) |
+| L9. Neighbour morphing (`R7.4`) | Claude Fable 5.2 (`xhigh`) | `L9/kill_L9.md`, `L9/neighbour_table.md` | `L9/genB_resurrection_L9.md`, `L9/genB_checks_L9.py` | `CONFIRMED_KILL` (`R7.4` errata applied) | none (0 cards) |
+| L10. Hypothesis mining | Claude Fable 5.2 (`xhigh`) | `L10/kill_L10.md` | `L10/genB_resurrection_L10.md`, `L10/genB_checks_L10.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L11. Inside the toolbox (new ingredient) | Gemini 4 Neon (`xhigh`) | `L11/fable_kill_L11.md`, `L11/fable_L11_counts.py` | `L11/genB_resurrection_L11.md`, `L11/genB_L11_audit.py` | `CONFIRMED_KILL` | none (0 cards) |
+| L12. Wild card | Claude Fable 5.2 (`xhigh`) | `L12/kill_L12.md` | `L12/genB_resurrection_L12.md`, `L12/genB_checks_L12.py` | `CONFIRMED_KILL` | none (0 cards) |
+
+## Checkpoint 2 summary
+
+- **Cards live / wounded / killed:** `0` live, `0` wounded, `0` emitted cards across `18` blind Generation A sessions and `12` cross-family rotated Generation B sessions (`30` total lens sessions).
+- **Lean formalization (`Phase E`):** none (`PiTower/Verified/` unchanged; zero new freezes).
+- **Side-quest (`R7.4`):** `L9/neighbour_table.md` revised in Phase E with all Generation B errata (`S1`–`S5`, `C1`–`C5`, `A1`–`A8`, `N1`–`N6`, mechanism `M6`, and sharpest size-free cliff).
+- **Obstruction log:** 12 Round 7 lens-kill entries (`obs_r7_l1_*` through `obs_r7_l12_*`) appended and schema-validated in `pitower/curriculum_memory/obstruction_log.jsonl`.
+- **Distance after Phase E:** unchanged.
+- **Next action (Round end):** Fresh-context `Case for stopping` memos from Claude Opus 5.5 (`max`) and Gemini 4 Carbon (`high`), followed by `ROUND7_DISCOVERY_REPORT.md`, `ROUND7_PARK_MEMO.md`, and `pitower/README.md` assembly by Opus and review by Neon, full local + CI verification, commit-bound sign-off, and pause for owner confirmation on `PARK`.
 
 ## Model quota log
 
@@ -93,4 +104,4 @@ Zero idea cards survived Generation A; every lens closed with a written kill. Du
 | Phase 0 start | unknown | unknown | unknown | unknown | unknown |
 | Phase A start | unknown (hit rate limit mid-Phase A, reset listed as Dec 5 7am America/Vancouver; restored by owner at 2026-11-30T05:58Z) | unknown | unknown | unknown | unknown |
 | Checkpoint 1 | available after owner restoration; exact remaining quota unknown | unknown | unknown | unknown | unknown |
-| Checkpoint 2 (hour 20) | pending | pending | pending | pending | pending |
+| Checkpoint 2 | available (completed all 6 Gen B lenses without quota error); exact remaining quota unknown | unknown | unknown | unknown | unknown |
