@@ -58,9 +58,17 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Set up Python 3.12 venv for Gate 6
         run: uv venv --python 3.12 .venv
+      - name: Cache Lake global artifact cache across CI runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan/toolchains/*/lake/cache
+          key: lake-artifact-cache-${{ runner.os }}-${{ hashFiles('pitower/formal_lean/lean-toolchain', 'pitower/formal_lean/lake-manifest.json', 'pitower/formal_lean/lakefile.toml', 'pitower/formal_lean/PiTower/Verified/**/*.lean') }}
+          restore-keys: |
+            lake-artifact-cache-${{ runner.os }}-${{ hashFiles('pitower/formal_lean/lean-toolchain', 'pitower/formal_lean/lake-manifest.json', 'pitower/formal_lean/lakefile.toml') }}-
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: pitower/formal_lean
+          use-github-cache: true
           test: false
           lint: false
       - name: Gate 4 — Hardened forbidden-token grep in Verified/
