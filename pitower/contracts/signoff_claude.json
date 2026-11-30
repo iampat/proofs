@@ -1,16 +1,16 @@
 {
   "model_family": "claude",
   "model_id": "claude-fable-5-2",
-  "audited_commit_sha": "151d83d07cb1f8836b2627e2c3ef8251688dc86e",
+  "audited_commit_sha": "c9a67d8e9e1165df03c6fabbc6aa25b209712c37",
   "frozen_manifest_sha256": "f2b5690c56071e943ff8c15f84e4e37d4bf621e934032f3c5d375fade04754e9",
   "verdict": "NO FLAW",
-  "checked_at": "2026-11-29T17:57:16-07:00",
-  "ci_run_url": "https://github.com/iampat/proofs/actions/runs/46329751914",
+  "checked_at": "2026-11-29T19:11:08-07:00",
+  "ci_run_url": "https://github.com/iampat/proofs/actions/runs/46337500610",
   "artifact_checklist": [
-    "The audited commit changes documentation only: CLAUDE.md, AGENTS.md, GEMINI.md, README.md and the new STRATEGY.md. No file under pitower/ changes, so no Lean source, contract, frozen statement or gate script differs from the previous audited state.",
+    "The audited commit changes documentation only, relative to main at d72f631. Changed or added: AGENTS.md, CLAUDE.md, GEMINI.md, README.md, STRATEGY.md, pitower/ADMISSION.md, pitower/README.md, pitower/purposes_round7.md. No Lean source, contract schema, frozen statement, test or gate script changes.",
     "Local, macOS, at the audited commit with a clean tree: `make verify VERIFY_MODE=draft` exit 0. Gate 1: 519 pytest checks passed. Gate 2: all self-test checks passed. Gate 3: lake build completed. Gate 4: forbidden-token grep rc == 1. Gate 5a: 12874 declarations across 112 Verified modules, zero forbidden axioms. Gate 6: --mode draft PASS.",
-    "Linux CI at the audited commit, both jobs green, including the sandboxed Gate 5b `lake comparator` (176 enrolled theorems) and Gate 6 in draft mode: https://github.com/iampat/proofs/actions/runs/46329751914",
-    "No hash-pinned file is touched: FrozenRound3/4/5.lean, lean-toolchain, lake-manifest.json and Part I of every purposes_round*.md are byte-identical to the previous audited commit."
+    "Linux CI at the audited commit, both jobs green, including the sandboxed Gate 5b `lake comparator` (176 enrolled theorems) and Gate 6 in draft mode: https://github.com/iampat/proofs/actions/runs/46337500610",
+    "No hash-pinned file is touched: FrozenRound3/4/5.lean, lean-toolchain, lake-manifest.json and Part I of purposes_round3/4/5.md are byte-identical to main. Part I of the new purposes_round7.md has SHA-256 4577f5c56e76bceb250d95b57d519f3f79aac7a52c1f41e33f6f81b60983caf3, which is the value recorded in pitower/ADMISSION.md at the audited commit."
   ],
-  "notes": "This key covers a documentation-only change that adds the post-PiTower strategy and section 6 of CLAUDE.md. The new rules of section 6 are not yet enforced by any gate; CLAUDE.md says so and names the enforcer for each. This commit also removes signoff_gemini.json (audited 5acaf38), which is stale: PR #7 was merged at bf410b2 before the sign-off for that commit (bc1d0ae, still on branch pitower/round-6) was pushed, so Gate 6 --mode final fails on main at d72f631 with 'Commit-bound sign-off invalidated'. Gates 1 to 5b passed in that main run (https://github.com/iampat/proofs/actions/runs/46328445845). Scope of this key: the gates at the audited commit, the freeze chain, and agreement between what the repository says was verified and what CI shows. It does not re-audit the statement fidelity or the novelty tags of the Lean modules; those remain as recorded in the claims ledger."
+  "notes": "This key covers a documentation-only change: the post-PiTower strategy, section 6 of CLAUDE.md, and the Round 7 specification and admission memo that follow the owner's decision to keep the same target. The rules of section 6 are not yet enforced by any gate; CLAUDE.md says so and names the enforcer for each. This key replaces the earlier key for 151d83d on the same branch. signoff_gemini.json (audited 5acaf38) was removed on this branch because it is stale: PR #7 was merged at bf410b2 before the sign-off for that commit (bc1d0ae, still on branch pitower/round-6) was pushed, so Gate 6 --mode final fails on main at d72f631 with 'Commit-bound sign-off invalidated'. Gates 1 to 5b passed in that main run (https://github.com/iampat/proofs/actions/runs/46328445845). Scope of this key: the gates at the audited commit, the freeze chain, and agreement between what the repository says was verified and what CI shows. It does not re-audit the statement fidelity or the novelty tags of the Lean modules; those remain as recorded in the claims ledger."
 }
