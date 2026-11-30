@@ -13,10 +13,10 @@
 **On `neighbour_table.md`.** The table is usable after the corrections of Section 3.
 
 - Every number quoted in it replays (check blocks C1 to C6).
-- No row marks a proved statement as open, and no row marks an open statement as proved.
+- No row marks an open statement as proved. No row marks a proved statement as open, apart from the case $n = 1$ of H6c.
 - One row is not well posed as written (F2c). One row is stated too widely (H6c at $n = 1$). One row hides an open statement behind a two-step move (B10a).
 - Several attributions need changing (P6, P7, H6b) and two could not be confirmed (the theorem number in F1, the venue in F2a).
-- Several rows are already kernel-checked in this repository and the table does not say so (B8a, B11a, H1, H6a, P1, P2, P11).
+- Several rows are already kernel-checked in this repository, in whole or in part, and the table does not say so (B8a, B11a, H1, H6a, P11; the Gelfond–Schneider parts of P1 and P2).
 - The table omits the neighbour that this audit finds closest in kind to the target: the form of B8b with no size in it, which the repository already carries as a frozen target (Section 5).
 
 **On `kill_L9.md`.** The kill stands. The list of mechanisms misses one, the route through a Diophantine property of the exponent (row P6). That route was closed for rational bases in Round 4 and does not start at base $\pi$ (Section 4.1). Four sentences claim more than the document shows (Section 4.3).
@@ -43,6 +43,8 @@
 
 "Correct" refers to the status tag and the settling argument. Remarks on the step column are collected in Section 3.2.
 
+The column "why the proof breaks" was read cell by cell against Locks 1 to 4 and the stop-list of the crux brief, and the Lean files and declarations it names were located (`RationalTowerBarrier.lean`, `HeightUniformBarrierAndNivenExp.lean`, `MoonshotGaloisEquivariantBarrier.lean`, `algIndep_towerUSix`, `no_2x2_product_grid_in_free_tower_height`). I found no error in it beyond the items of Sections 3.2 and 3.3. Two limits: the cells of B5b, H6c and T5 that speak of a "defect-1 relation" are correct as counts of exponents against transcendence degree, and the repository has no model for those three relations; the cell of F2b on the Frobenius twist was not checked against a source.
+
 ### 2.1 Axis 1, base
 
 | Row | Status in table | Checked | Verdict |
@@ -54,7 +56,7 @@
 | B4 | by computation | `R` C1, C2 | Correct. |
 | B5a | proved structurally | `D`, `R` C3 | Correct. ${}^2 i$ is real, so it lies on the edge of the box; the table handles this case separately, as it should. |
 | B5b | open | `D` | Correct as far as checked. No source was opened. |
-| B6 | by computation | `B` | Status correct. Evidence wording: benchmark Section 4.2 ran MPFR with directed rounding (two chains), not two libraries; the second evidence for 5/2 and 14/5 is agreement with the Round 5 record. "11,527 bits" is the working precision; $\lfloor\log_2 {}^4(5/2)\rfloor = 11{,}316$. |
+| B6 | by computation | `B` | Status correct. Evidence wording: "dual-method" holds for 5/2 (benchmark Section 1: both libraries ran on the bases 3/2 to 13/5 in the tests). For 14/5 the benchmark ran MPFR with directed rounding only (Section 4.2, two chains); its second evidence is agreement with the digits recorded by `T5.1`, the Round 3 ladder. "11,527 bits" is the working precision; $\lfloor\log_2 {}^4(5/2)\rfloor = 11{,}316$. |
 | B7 | by computation | `B`, `R` C2 | Correct. |
 | B8a | proved structurally | `D`, `R` C5, `S`, `K` | Correct. It is in the literature (Sondow and Marques 2010, Lemma 2.1 and the sentence after its proof) and kernel-checked here (`frozen_T1_1b`). The row cites neither. |
 | B8b | open | `D`, `S` | Correct. Conditional status: follows from the Schanuel Subset Conjecture (Marques and Sondow 2012, Theorem 1, which covers an algebraic base that is not a rational integer, towers of order at least 3). The uniform form is the frozen target `T_R4_4a`. |
@@ -72,7 +74,7 @@
 
 | Row | Status in table | Checked | Verdict |
 |---|---|---|---|
-| H1 | proved structurally | `K` | Correct (`HermiteLindemann.lean`). |
+| H1 | proved structurally | `K` | Correct (`transcendental_pi_of_hermite_lindemann`). |
 | H2a | by computation | `R` C1 | Correct. |
 | H2b | open | `S` | Correct. Conditional status: $\pi^\pi \notin \overline{\mathbb{Q}}$ follows from the Schanuel Subset Conjecture (Marques and Sondow 2012, Theorem 2). |
 | H3a | by computation | `R` C1, `B` | Correct. |
@@ -113,8 +115,8 @@
 
 | Row | Status in table | Checked | Verdict |
 |---|---|---|---|
-| P1 | proved structurally | `K`, `B`, `S` | Correct (`frozen_T1_3`). Gelfond proved the case $e^\pi$ in 1929 (`S`, quoted in Marques and Sondow 2012). |
-| P2 | proved structurally | `K`, `R` C1 | Correct. |
+| P1 | proved structurally | `K`, `B`, `S` | Correct. $e^\pi \notin \overline{\mathbb{Q}}$ is kernel-checked (`frozen_T1_3`); the algebraic independence statement of Nesterenko is `B`. Gelfond proved the case $e^\pi$ in 1929 (`S`, quoted in Marques and Sondow 2012). |
+| P2 | proved structurally | `K`, `R` C1 | Correct. Proof (i) is kernel-checked (`frozen_T1_3`). Proof (ii) is not; its gap $7.4993 \times 10^{-13}$ replays (C1). |
 | P3, P8, P9 | by computation; open for $\mathbb{Q}$ | `R` C1 | Correct. |
 | P4 | by computation; open for $\mathbb{Q}$ | `R` C1 | Correct. These are ${}^2 e$ and ${}^3 e$, so they belong on the height axis beside B7. |
 | P5 | proved; by computation; open | `R` C1, `L` | Correct. |
@@ -137,10 +139,10 @@
 | # | Row | Change |
 |---|---|---|
 | S1 | F2c | Replace the example. The series $\log_C(z) = \sum_i z^{q^i}/L_i$ has radius of convergence $\lvert\tilde\pi\rvert = \lvert\theta\rvert^{q/(q-1)}$, so it diverges at $z = \tilde\pi$: with $\deg z = q/(q-1)$ and $\deg L_i = (q^{i+1} - q)/(q-1)$, every term has degree $q/(q-1)$ (check C7). $\exp_C(\tilde\pi\log_C\tilde\pi)$ therefore needs a choice of preimage, and the value depends on it. The status "open" has no source. Suggested text: "The Carlitz analogue of Schanuel's conjecture is open as far as this audit could tell (no source opened); no statement about a Carlitz tower was located." |
-| S2 | H6c | Restrict to $n \ge 2$. A sufficient open statement can be named: $\log\pi$ is not an algebraic multiple of the logarithm of an algebraic number. |
+| S2 | H6c | Restrict to $n \ge 2$. A sufficient statement can be named: $\pi \ne \alpha^\beta$ for all algebraic $\alpha, \beta$. Marques and Sondow 2012 pose it and prove it under the Schanuel Subset Conjecture (their Theorem 3, `S`); they note that $e \ne \alpha^\beta$ is a theorem, by Hermite–Lindemann. That is the cliff H6b to H6c. |
 | S3 | B10a | Add ${}^3(\pi^2) \notin \mathbb{Z}$ with status `open` (not computed; about $2.15 \times 10^{10}$ bits). On base $\pi^2$ the cliff of today is height 2 to height 3. It is a size cliff within reach of a large machine. |
 | S4 | F3a, F5 | Bring the two tags inside the taxonomy, or extend the taxonomy in Section 1 of the table. |
-| S5 | B8a, B11a, H1, H6a, P1, P2, P11 | Add the Lean references of Section 2. For these rows the evidence class is `Lean kernel`, not `LLM-audited`. |
+| S5 | B8a, B11a, H1, H6a, P11; parts of P1 and P2 | Add the Lean references of Section 2. Kernel-checked in full: B8a (`frozen_T1_1b`), B11a (`frozen_T2_1a_i`), H1 (`transcendental_pi_of_hermite_lindemann`), H6a, P11 (`frozen_T1_4b`). In part: of P1 only $e^\pi \notin \overline{\mathbb{Q}}$, of P2 only proof (i), both through `frozen_T1_3`; the Nesterenko statement of P1 and the companion proof (ii) of P2 are not in the repository. For the parts named, the evidence class is `Lean kernel`, not `LLM-audited`. |
 
 No other status tag changes.
 
@@ -152,14 +154,14 @@ No other status tag changes.
 | C2 | P3, P4, P7, P2 (second alternative) | The move is two steps or more. | Give one step each. For P7 the one-step neighbour is $a = b = r$, $c = r^r$, which is B8b (Section 3.3). |
 | C3 | F3b | "Place $p \to \infty$" at height 3 lands on B8a, which is proved. It is not a cliff. | Keep only the height step. The place step is a cliff at height 4 (F3c against B6). |
 | C4 | B10a | "Height 2 to 4" skips an open row. | See S3. |
-| C5 | B6 | Evidence wording (Section 2.1). | "MPFR directed rounding, two chains (benchmark Section 4.2); agrees with the Round 5 record." |
+| C5 | B6 | Evidence wording for 14/5 (Section 2.1). | For 14/5: "MPFR directed rounding, two chains (benchmark Section 4.2); agrees with the digits recorded by `T5.1`." For 5/2 the wording can stay. |
 
 ### 3.3 Attributions and wording
 
 | # | Row | Finding | Status of the correction |
 |---|---|---|---|
 | A1 | P6 | "Gelfond–Fel'dman (1949) / Baker (1966)". The argument needs a lower bound for $\lvert b_1\log\alpha_1 - b_2\log\alpha_2\rvert$ that is polynomial in $\max\lvert b_i\rvert$. The repository already has this statement with a fetched source: `TOWER_DIOPHANTINE_FRONTIER_FABLE.md`, Corollary 4.3, from Matveev's theorem (2000), with Laurent, Mignotte and Nesterenko (1995) for two logarithms. | Cite the repository corollary and those two papers. My recollection is that the bounds of 1949 and 1966 are of the shape $\exp(-(\log B)^{\kappa})$ with $\kappa > 1$, which does not exclude Liouville numbers, and that the first polynomial bound is Fel'dman's of 1968. I could not open a source for the years: `N`. |
-| A2 | P7 | "Gelfond's Power Tower Conjecture ... Marques–Sondow 2012". In that paper the Power Tower Conjecture is the case of equal entries (${}^k z$ with $z = e^\omega$ or $z$ algebraic irrational). $2^{2^{\sqrt2}}$ falls under what the paper calls Gelfond's Second Conjecture (announced 1934). Theorem 1 of the paper does not state the case $2^{2^{\sqrt2}}$. | `S`. Write "Gelfond's Second Conjecture (1934); follows from Schanuel's conjecture". Section 8 of the table lists the 2012 paper as "Sondow–Marques"; the order is Marques and Sondow. |
+| A2 | P7 | "Gelfond's Power Tower Conjecture ... Marques–Sondow 2012". In that paper the Power Tower Conjecture is the case of equal entries (${}^k z$ with $z = e^\omega$ or $z$ algebraic irrational). $2^{2^{\sqrt2}}$ has unequal entries, so it is not an instance of that conjecture, and Theorem 1 of the paper does not state it. It has the shape of the second statement Gelfond announced in 1934, which the paper quotes verbatim and notes is missing an irrationality hypothesis. | `S`. Write "not known; of the shape of Gelfond's second announced statement (1934); follows from Schanuel's conjecture". Section 8 of the table lists the 2012 paper as "Sondow–Marques"; the order is Marques and Sondow. |
 | A3 | P7, B8b | The family $a^{b^c}$ with $c$ algebraic irrational contains B8b: take $a = b = 22/7$ and $c = (22/7)^{22/7}$. The table does not connect the two rows. | `D`. Add the cross-reference. |
 | A4 | H6b | "Lindemann–Weierstrass (1882)". The statement used is Hermite–Lindemann (Lindemann 1882); Lindemann–Weierstrass is 1885. | Stated in Sondow and Marques 2010 as Hermite–Lindemann (`S`); the year 1885 is from recall. |
 | A5 | F1 | "Ax 1971, Thm 3". | `N`. The paper and its pages (Ann. of Math. 93, 252–268) are confirmed; the theorem number is not. Since $e^t$ has constant term 1, the statement needed is the differential-field form. |
@@ -246,7 +248,7 @@ None of this changes the verdict.
 
 **Relation to the table and to the target.** This is the cliff B8a to B8b with the quantifier changed: all rational $r$ and one small value, in place of one base and all integers. I state the change because it is not a pure single-step neighbour of B8b. B8b sits at the same cliff with a size cliff of $2.52 \times 10^{18}$ bits on top, which hides that the difficulty is not size. From the open side to the target there are two further steps: the base class (rational to $\pi$) and the quantifier.
 
-**The same cliff at base $\pi$** is three rungs lower: $\pi \notin \overline{\mathbb{Q}}$ is proved and $\pi^\pi \notin \mathbb{Q}$ is open (H1 to H2b), also with no size in it. It fails criterion 3 more badly: two ingredients are lost at once, since the base is transcendental and $\log\pi$ is outside the logarithms of algebraic numbers. This is why the rational cliff is the one named.
+**The same cliff at base $\pi$** is two rungs lower: $\pi \notin \overline{\mathbb{Q}}$ is proved and $\pi^\pi \notin \mathbb{Q}$ is open (H1 to H2b), also with no size in it. It fails criterion 3 more badly: two ingredients are lost at once, since the base is transcendental and $\log\pi$ is outside the logarithms of algebraic numbers. This is why the rational cliff is the one named.
 
 **Runners-up.**
 
@@ -271,7 +273,7 @@ Each attempt is a bridge across a cliff of Section 5 or an interpolation between
 | G5 | Transfer from the four settled bracketings to the fifth (N3, N4) | operation axis | no object | The settled bracketings have top exponents $b^3$, $b^{b+1}$, $b^{b^2}$; the open one has ${}^3 b$. No identity relates them. |
 | G6 | Thicken a sparse target set to $\mathbb{Z}$ (N5) | target axis | stop-list 14 | A set $S$ is excluded with $P$ bits beyond the leading $2.2 \times 10^{18}$ exactly when $S$ has no member within relative distance $2^{-P}$ of ${}^4\pi$. For $S = \mathbb{Z}$ that is the full computation. |
 | G7 | From the pair statement H6a to the single height | pair to single | A1 | H6a holds in the Lock 1 model. Under ${}^4\pi = N$ it gives ${}^3\pi \notin \mathbb{Q}$ and ${}^5\pi \notin \overline{\mathbb{Q}}$, both true there. |
-| G8 | Prove H6c through "$\log\pi$ is not an algebraic multiple of a logarithm of an algebraic number" | lower member rational to algebraic | bearing | No mechanism is known (even the irrationality of $\log\pi$ is open, as far as I recall; not searched today). If proved it would not bear on the target (Section 5). |
+| G8 | Prove H6c through "$\pi \ne \alpha^\beta$ for algebraic $\alpha, \beta$" | lower member rational to algebraic | bearing | Known only under the Schanuel Subset Conjecture (Section 3.1, S2). No unconditional mechanism is known. If proved it would not bear on the target (Section 5). |
 | G9 | Companion by proximity: a base $b_0$ near $\pi$ with ${}^4 b_0$ known modulo 1 | base axis, B11b | stop-list 14; A5 | Needs $\lvert\pi - b_0\rvert < 10^{-6.66 \times 10^{17}}$. The super-root $t_N$ is such a base, and the argument cannot tell it from $\pi$. |
 | G10 | Use the conditional results as a route: the Schanuel Subset Conjecture gives B8b and $\pi^\pi \notin \overline{\mathbb{Q}}$ | named conjecture | hypothesis laundering (`CLAUDE.md` Section 1.4) | A named conjecture carries no unconditional credit. On the rational instance it is not weaker than the Schanuel instance already recorded (Round 4 study, claim C9). Recorded as an attribution only. |
 
@@ -281,7 +283,9 @@ Each attempt is a bridge across a cliff of Section 5 or an interpolation between
 - At a super-root: $u = \log N/\log t_N$ exactly, and every cap holds. Passes A5.
 - Computable neighbour: for $r = 5/2$ and $r = 22/7$ the Round 4 study certified 20,002 partial quotients of ${}^3 r$ and found no cap broken (its rows N1, N2). Not rerun here.
 
-So G1 passes the controls and proves nothing. That is what stop-list entry 13 says.
+- The controls named in the brief. At ${}^3\pi$ the bridge does not start: the form is $\pi^\pi\log\pi - \log N$, and $\log\pi$ is not known to be the logarithm of an algebraic number. At ${}^4 e$ the form is ${}^3 e - \log N$, since $\log e = 1$; the decoy $\theta_0 = \log N_0$ lies within $1/(2N_0 - 1)$ of ${}^3 e$ by the same mean-value estimate, so the bridge concludes nothing there. It does not contradict the certified fraction of ${}^4 e$, and it cannot reproduce it. The bases 5/2 and 22/7 are used above because the bridge is defined in full only for a base whose logarithm is the logarithm of an algebraic number.
+
+So G1 passes the controls and proves nothing. That is what stop-list entry 13 says. The other attempts stop before they produce an argument, so there is nothing to run on the controls.
 
 ## 7. Why no card is filed
 
@@ -322,7 +326,7 @@ The decision rests on field 6 of the card: a first lemma that is false at a name
 **Sources opened (`S`).**
 
 - J. Sondow, D. Marques, "Algebraic and transcendental solutions of some exponential equations", Ann. Math. Inform. 37 (2010), 151–164, arXiv:1108.6096 (TeX source): Lemma 2.1, the sentence after its proof, and the corollary on the infinite tower in the appendix.
-- D. Marques, J. Sondow, "The Schanuel Subset Conjecture implies Gelfond's Power Tower Conjecture", arXiv:1212.6931 (TeX source): the two conjectures of Gelfond as quoted there, Theorems 1 and 2.
+- D. Marques, J. Sondow, "The Schanuel Subset Conjecture implies Gelfond's Power Tower Conjecture", arXiv:1212.6931 (TeX source): the two conjectures of Gelfond as quoted there, Theorems 1, 2 and 3.
 - Wikipedia, "Tetration", page text fetched 2026-11-30: sections "Other super-roots" and "Open questions".
 - The Five Exponentials Theorem: statement as given in Waldschmidt's lecture slides and in the Wikipedia article "Six exponentials theorem" (search result text), matching the statement in `FiveExponentialsTheorem.lean`.
 - Radius of convergence of the Carlitz logarithm, $\lvert\tilde\pi\rvert = \lvert\theta\rvert^{q/(q-1)}$: search result text quoting arXiv:2206.14931.
