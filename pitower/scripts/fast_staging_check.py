@@ -271,7 +271,12 @@ def check_lean_source(
                     forbidden_axioms.append(f"{tname}: {ax}")
 
     ok = proc.returncode == 0 and not forbidden_axioms
-    stage = "passed" if ok else ("forbidden_axioms" if forbidden_axioms else "elaboration_error")
+    if ok:
+        stage = "passed"
+    elif proc.returncode != 0:
+        stage = "elaboration_error"
+    else:
+        stage = "forbidden_axioms"
     return {
         "ok": ok,
         "stage": stage,
