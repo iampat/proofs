@@ -175,8 +175,9 @@ Checked on 2026-11-29 against the project's own reports for Rounds 2 to 6. Stand
 | Round report and owner brief | Opus assembles; Neon reviews | Carbon | |
 
 - **Fallback.** A result produced by a fallback model is marked as such. The cross-family rule still holds under fallback: the breaker is the strongest available model of the other family. If no model of the other family is available, a fresh-context model that has not seen the author's reasoning breaks the card, and the verdict is marked single-family.
-- **Quota is reported.** The coordinator states the remaining quota of each model at both checkpoints, so the owner can redirect it.
-- **Thinkers do not see each other's cards in generation A.**
+- **When fallback starts.** A model's quota has run out when the provider returns a quota error for it. Nobody predicts this in advance.
+- **Quota is reported.** At both checkpoints the coordinator states what the provider shows about each model's remaining quota, or "unknown". It does not estimate.
+- **One fresh-context session per lens.** A thinker is one session with one lens and the crux brief, nothing else. A model that has six lenses runs six separate sessions. No session sees another session's cards in generation A, including sessions of the same model.
 - **Argon does no hard mathematics.**
 
 ## 11. Schedule and budget
@@ -184,7 +185,7 @@ Checked on 2026-11-29 against the project's own reports for Rounds 2 to 6. Stand
 | Hours | Phase | Output | Share of compute |
 |---|---|---|---|
 | 0 to 2 | **Phase 0. Brief.** Write R7.1 from the reports of Rounds 3 to 6. Extend the obstruction log, which stopped at Round 3. Fetch the sources of §9. Calibrate the breakers (§13). | `ROUND7_CRUX_BRIEF.md`; new log entries | 8% |
-| 2 to 8 | **Phase A. Generation.** One thinker per lens, blind to the others. | From every lens: cards, or a written kill of the lens | 30% |
+| 2 to 8 | **Phase A. Generation.** One fresh-context session per lens, blind to the others. | From every lens: cards, or a written kill of the lens | 30% |
 | 8 to 11 | **Phase B. Breaking.** Every card gets a verdict. | Verdicts | 17% |
 | 11 | **Checkpoint 1.** | Which cards go deeper. Each card is ranked by the strongest available model that did not write it. The coordinator reports the remaining quota | |
 | 11 to 17 | **Phase C. Deepening and generation B.** First lemmas of live cards. In parallel a second generation: recombine wounded cards, and ask of each dead card what would have to change for it to live. | Lemma results; new cards | 30% |

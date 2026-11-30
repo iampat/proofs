@@ -32,7 +32,7 @@ This file gives the plan and the reasons. The rules that bind agents are in [`CL
 | Hours | Phase | Who | Output | Gate |
 |---|---|---|---|---|
 | 0 to 2 | **Brief.** One document: the target in eight equivalent forms, the tests, and every mechanism that Rounds 3 to 6 killed, with the reason. Calibrate the breakers. | Neon writes; Argon fetches sources; Fable reviews once | Crux brief; the log of dead ideas brought up to date | |
-| 2 to 8 | **Generation A.** One thinker per lens (§4), blind to the others. | Fable (6 lenses), Neon (6) | From every lens: idea cards, or a written kill of the lens | |
+| 2 to 8 | **Generation A.** One fresh-context session per lens (§4), blind to the others. | Fable (6 lenses), Neon (6) | From every lens: idea cards, or a written kill of the lens | |
 | 8 to 11 | **Breaking.** Every card is attacked by a model of the other family. | Neon breaks Fable's cards, Fable breaks Neon's; a second breaker for cards still alive | A verdict per card: killed, wounded or alive | **Checkpoint 1 at hour 11** |
 | 11 to 17 | **Deepening, and generation B.** First lemmas of live cards. A second generation from recombined and repaired cards. | Fable on live cards; the two families swap lenses | Lemma results; new cards | |
 | 17 to 20 | **Breaking B.** | As in the first breaking | Verdicts | **Checkpoint 2 at hour 20.** No live card: nothing is formalised |
@@ -189,7 +189,7 @@ The crux is the one step that every known method fails at. In a hard problem it 
 
 - **Why Neon coordinates and writes the brief:** that work is long reading and bookkeeping, where strength in mathematics does not help.
 - **Why two families generate ideas:** agreement between families that were blind to each other is evidence. Agreement between copies of one model is not.
-- **Results produced by a fallback model are marked.** The coordinator reports the remaining quota at both checkpoints.
+- **Fallback starts when the provider returns a quota error.** Results produced by a fallback model are marked. At both checkpoints the coordinator reports what the provider shows about remaining quota, or "unknown".
 
 ### 8.5 Round rhythm
 
