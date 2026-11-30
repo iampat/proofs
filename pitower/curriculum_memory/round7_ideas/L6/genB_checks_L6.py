@@ -361,6 +361,7 @@ def height3(res):
     # the same comparison at other bases of height 3: is agreement through the units place an identity?
     early, total, example = 0, 0, None
     offsets = {}
+    early_same, offsets_same = 0, {}
     for j in range(1, 61):
         xb = 3 + mp.mpf(j) / 200
         tv = tower(xb, 3)
@@ -374,6 +375,11 @@ def height3(res):
         dx = beta_digits_mp(tv / xb ** mm, xb, mm + 4)
         ds = beta_digits_mp(mp.mpf(m0) / sb ** mm, sb, mm + 4)
         pos = shared_prefix(dx, ds)
+        # same base x for both numbers: tet3(x) against its integer part
+        dsame = beta_digits_mp(mp.mpf(m0) / xb ** mm, xb, mm + 4)
+        pos_same = shared_prefix(dx, dsame)
+        offsets_same[pos_same - mm] = offsets_same.get(pos_same - mm, 0) + 1
+        early_same += pos_same <= mm
         total += 1
         offsets[pos - mm] = offsets.get(pos - mm, 0) + 1
         if pos <= mm:
@@ -384,6 +390,8 @@ def height3(res):
     print("    digits of floor(tet3(x))/s^m in base s (s the super-root just below x, m = floor(x^x)):")
     print("    pairs compared =", total, "; first difference at or before the units place in", early, "of them")
     print("    histogram of (first differing position) - m:", dict(sorted(offsets.items())))
+    print("    same base x for both (tet3(x) against floor(tet3(x))): first difference at or before the units place in",
+          early_same, "of them; histogram:", dict(sorted(offsets_same.items())))
     if example:
         j, mm, pos, a, b = example
         print("    example x = 3 + %d/200, m = %d, first difference at position %d:" % (j, mm, pos))
