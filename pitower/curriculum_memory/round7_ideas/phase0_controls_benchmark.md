@@ -34,6 +34,7 @@ Environment of the recorded runs: Apple M5 Pro, 18 cores, macOS 27.2.1 (arm64), 
 - **Method mpmath.iv.** The same chain in mpmath interval arithmetic: an independent implementation of $\exp$ and $\log$.
 - **Reading.** Integer parts, fractional digits and distances to $\mathbb{Z}$ are read from the exact dyadic endpoints $m \cdot 2^e$ with Python integers. A number is certified non-integral when both endpoints have the same floor $F$ and the lower endpoint exceeds $F$. The certified fractional digits are the common prefix of the truncated digits of both endpoints. The decimal digit count $D$ of an integer part $F$ is also checked exactly: $10^{D-1} \le F < 10^D$.
 - **Working precision.** $p = K + 1 + g + 64 + a$ bits, where $K = \lfloor \log_2 {}^h b \rfloor$, $g$ is the guard and $a = \lceil \sum_k \log_2(1 + y_k) \rceil$ with $y_k = {}^{k-1}b \cdot \log b$ bounds the bits lost along the chain. A precision that is too low can only fail to certify. It cannot certify a wrong value.
+- **Decimal display.** Bounds stated in the text with $\le$, $\ge$, $<$ or $>$, and the bound columns of the tables in §2, are rounded outward from the certified endpoints. Enclosures written as decimal intervals elsewhere are rounded to the digits shown.
 - **Cross-library check.** At each step MPFR returns the closest representable bound for its inputs. A valid mpmath.iv chain at the same precision can therefore only be equal or wider. The comparison function checks this exactly, and the tests assert it. With mpmath 1.3.0 the endpoints were also bit-identical on every rung where both libraries ran (§3.1, §3.3, and the bases 3/2 to 13/5 in the tests). mpmath does not promise that, so it is recorded as an observation and not asserted.
 
 ## 2. Negative controls (test A5)
@@ -65,12 +66,12 @@ The crux relation holds at $x = 3$ with $N = {}^4 3$. The last line uses reducti
 
 The approximate root comes from the red-team solver (`redteam_filter/decoy_bases.py`, `_solve_fourth_super_root_from_log_target`). Only the interval check certifies. With $G(x) = {}^3x \log x - \log N$, strictly increasing on $(1, \infty)$, the enclosure $[\ell, u]$ (width $3 \cdot 2^{-160}$, endpoints exact dyadics) satisfies $G(\ell) < 0 < G(u)$ in interval arithmetic at 320 bits. So $(\ell, u)$ holds exactly one root. On $[\ell, u]$, $|e^{ix} + 1| = 2|\cos(x/2)|$ is bounded below.
 
-| $N$ | $t_N$ (40 digits) | upper bound of $G(\ell)$ | lower bound of $G(u)$ | $\max \lvert{}^4x - N\rvert$ on $[\ell, u]$ | lower bound of $\lvert e^{ix}+1\rvert$ on $[\ell, u]$ |
+| $N$ | $t_N$ (40 digits) | upper bound of $G(\ell)$ | lower bound of $G(u)$ | upper bound of $\max \lvert{}^4x - N\rvert$ on $[\ell, u]$ | lower bound of $\lvert e^{ix}+1\rvert$ on $[\ell, u]$ |
 |---|---|---|---|---|---|
-| 2 | 1.446601432429864174597333987597661480687 | $-2.64 \times 10^{-48}$ | $2.93 \times 10^{-48}$ | $5.9 \times 10^{-48}$ | 1.4992503921172515241 |
-| 3 | 1.563627903284840548836495504884291915576 | $-4.24 \times 10^{-48}$ | $4.82 \times 10^{-48}$ | $1.4 \times 10^{-47}$ | 1.419273308504808179 |
-| 10 | 1.734312486973398632520284299232107273517 | $-1.48 \times 10^{-47}$ | $7.71 \times 10^{-48}$ | $1.5 \times 10^{-46}$ | 1.2939950047295275927 |
-| 65536 | 2 | $-5.63 \times 10^{-47}$ | $1.13 \times 10^{-46}$ | $7.4 \times 10^{-42}$ | 1.0806046117362794348 |
+| 2 | 1.446601432429864174597333987597661480687 | $-2.63 \times 10^{-48}$ | $2.93 \times 10^{-48}$ | $5.9 \times 10^{-48}$ | 1.499250392 |
+| 3 | 1.563627903284840548836495504884291915576 | $-4.23 \times 10^{-48}$ | $4.82 \times 10^{-48}$ | $1.5 \times 10^{-47}$ | 1.419273308 |
+| 10 | 1.734312486973398632520284299232107273517 | $-1.48 \times 10^{-47}$ | $7.70 \times 10^{-48}$ | $1.5 \times 10^{-46}$ | 1.293995004 |
+| 65536 | 2 | $-5.62 \times 10^{-47}$ | $1.12 \times 10^{-46}$ | $7.4 \times 10^{-42}$ | 1.080604611 |
 
 For $N = 65536$ the enclosure contains 2, and $t_{65536} = 2$ exactly by uniqueness. The values for $N = 2, 3, 10$ agree with an independent bisection in the tests. These roots lie in $(1, 3)$. The red-team suite also supplies super-roots in $(3, 4)$, including two within $10^{-100}$ of $\pi$.
 
@@ -87,12 +88,12 @@ Certified in mpmath.iv at 256 and 512 bits (both give the same digits):
 | $\log_2 {}^4\pi$ | $2\,213\,275\,961\,092\,431\,622.88232133254\ldots$, so $p^* = 2\,213\,275\,961\,092\,431\,623$ bits |
 | $\log_2 g'(\pi)$ (extra base bits) | $67.0760921015624$ (Round 3 cost model: 67.076092) |
 | $\log_{10} f'(\pi)$ | $666\,262\,452\,970\,848\,524.150012202875\ldots$ |
-| $g'$ on $J = [\pi - 2^{-40}, \pi + 2^{-40}]$ | $[1.5556636874157 \times 10^{20},\ 1.55566368770987 \times 10^{20}]$ |
+| $g'$ on $J = [\pi - 2^{-40}, \pi + 2^{-40}]$ | within $[1.5556636874 \times 10^{20},\ 1.5556636878 \times 10^{20}]$ |
 
 **Statement.** Let $N$ be an integer nearest to ${}^4\pi$ (it is ${}^4\pi$ itself if the target is false). Then
 - $|t_N - \pi| \le 10^{-666\,262\,452\,970\,848\,524.15}$, so $|t_N - \pi| < 10^{-666\,262\,452\,970\,848\,524}$;
 - every other super-root $t_M$ satisfies $|t_M - \pi| \ge 10^{-666\,262\,452\,970\,848\,524.63}$;
-- consecutive super-roots near $\pi$ are spaced between $10^{-666\,262\,452\,970\,848\,524.63}$ and $10^{-666\,262\,452\,970\,848\,523.85}$, around $1/f'(\pi) = 10^{-666\,262\,452\,970\,848\,524.15}$;
+- consecutive super-roots near $\pi$ are spaced between $10^{-666\,262\,452\,970\,848\,524.63}$ and $10^{-666\,262\,452\,970\,848\,523.84}$, around $1/f'(\pi) \approx 10^{-666\,262\,452\,970\,848\,524.15}$;
 - $|e^{i t_N} + 1| = 2|\sin((t_N - \pi)/2)| \le |t_N - \pi| < 10^{-666\,262\,452\,970\,848\,524}$.
 
 **Proof.** $|N - f(\pi)| \le \tfrac12$ gives $|\log N - g(\pi)| \le 1/f(\pi)$. Interval arithmetic gives $m_J \le g' \le M_J$ on $J$ and $2^{-40} m_J > 10^{8}$, far above $1/f(\pi)$. So $\log N \in g(J)$, $t_N \in J$, and the mean value theorem gives $|t_N - \pi| \le 1/(f(\pi)\, m_J)$. For $M \ne N$, $|\log M - g(\pi)| \ge 1/(2f(\pi) + 1)$, and $t_M$ is either outside $J$ or at distance at least $1/((2f(\pi)+1) M_J)$. Consecutive roots: $\log(1 + 1/M)/g'(\xi)$ with $M$ between $f(\pi)/2$ and $2f(\pi)$.
@@ -106,8 +107,8 @@ $e^{ik\pi} = (e^{i\pi})^k = -1$ exactly for odd $k$. The interval value of $|e^{
 | $x$ | enclosure of $x$ (25 digits) | $\lvert e^{ix}+1\rvert$ enclosure | certified $3 < x < 4$ | certified outside $(3, 4)$ |
 |---|---|---|---|---|
 | $\pi$ | 3.141592653589793238462643 | $[0,\ 2.4 \times 10^{-77}]$ | yes | no |
-| $3\pi$ | 9.424777960769379715387930 | $[0,\ 1.7 \times 10^{-76}]$ | no | yes |
-| $5\pi$ | 15.70796326794896619231322 | $[0,\ 1.5 \times 10^{-76}]$ | no | yes |
+| $3\pi$ | 9.424777960769379715387930 | $[0,\ 1.8 \times 10^{-76}]$ | no | yes |
+| $5\pi$ | 15.70796326794896619231322 | $[0,\ 1.6 \times 10^{-76}]$ | no | yes |
 | $-\pi$ | $-3.141592653589793238462643$ | $[0,\ 2.4 \times 10^{-77}]$ | no | yes |
 
 **What a breaker does with §2.** A first lemma that holds at $x = 2$, at $x = 3$ or at a super-root is a decoy (§5 test A5, §12 field 6). A lemma that uses $e^{ix} = -1$ but not $3 < x < 4$ also holds at $3\pi$ and $5\pi$. Whether ${}^4(3\pi)$ is an integer is not known either, so that is a check of scope, not a refutation.
@@ -118,9 +119,9 @@ $e^{ik\pi} = (e^{i\pi})^k = -1$ exactly for odd $k$. The interval value of $|e^{
 
 | Method | Guard bits | Working precision (bits) | Integer part | Fractional part (40 certified digits) | $\log_2$ width | Distance to $\mathbb{Z}$ |
 |---|---|---|---|---|---|---|
-| mpmath.iv | 128 | 261 | 1340164183006357435 | 0.2974491296401314150993749745734992377879 | $-190.7$ | $\ge 2^{-1.7493}$ |
+| mpmath.iv | 128 | 261 | 1340164183006357435 | 0.2974491296401314150993749745734992377879 | $-190.6$ | $\ge 2^{-1.7493}$ |
 | mpmath.iv | 512 | 645 | 1340164183006357435 | 0.2974491296401314150993749745734992377879 | $-575.3$ | $\ge 2^{-1.7493}$ |
-| MPFR | 128 | 261 | 1340164183006357435 | 0.2974491296401314150993749745734992377879 | $-190.7$ | $\ge 2^{-1.7493}$ |
+| MPFR | 128 | 261 | 1340164183006357435 | 0.2974491296401314150993749745734992377879 | $-190.6$ | $\ge 2^{-1.7493}$ |
 
 So ${}^3\pi \notin \mathbb{Z}$, with distance to the nearest integer above 0.2974. At 261 bits the two libraries return bit-identical endpoints (equal SHA-256 of the exact endpoints). The integer part equals `EXPECTED_TET3_FLOOR` in `redteam_filter/prove_tet3_nonint.py`.
 
@@ -169,7 +170,7 @@ The exact in-process comparison (`compare_methods("e", 4, 128)`, both chains in 
 
 To first order, ${}^4(b + 2^{-j}) - {}^4 b \approx 2^{\log_2 f'(b) - j}$. With $j_0 = \operatorname{round}(\log_2 f'(e)) = 5\,502\,869$, the base was perturbed at bits $j_0 - 16$, $j_0$ and $j_0 + 16$, and the change of ${}^4 b$ was enclosed with directed rounding (5,503,062 working bits):
 
-| Bit $j$ of the base changed | $j - \log_2 f'(e)$ | Predicted $\log_2$ of the change | Certified $\log_2$ of the change (lower; upper) | Change of ${}^4 b$ | Core-seconds |
+| Bit $j$ of the base changed | $j - \log_2 f'(e)$ | Predicted $\log_2$ of the change | Certified $\log_2$ of the change, lower; upper (rounded to 10 decimals) | Change of ${}^4 b$ (approximate) | Core-seconds |
 |---|---|---|---|---|---|
 | 5,502,853 | -15.59 | 15.5919455849 | 15.5919455851; 15.5919455851 | 49,390 | 14.6 |
 | 5,502,869 | +0.41 | -0.4080544151 | -0.4080544149; -0.4080544149 | 0.7536 | 13.0 |
@@ -236,7 +237,7 @@ $T_0(s) = s$ and $T_k(s) = s \exp(T_{k-1}(s))$. With $x = e^s$ and $\log x = s$,
 | 6 | | 6 | 1170 | 3360 | 2520 | 720 | |
 | 7 | | 7 | 7392 | 38850 | 43680 | 22680 | 5040 |
 
-4. **Numerical check against the tower function.** The Cauchy integral on $|s| = 1/4$ (128-point trapezoidal rule, 80 digits), with ${}^k x$ evaluated as nested complex powers at $x = e^s$, reproduces $t_{k,m}$ for $m \le 30$. The relative error is at most $3.8 \times 10^{-35}$ for $k = 1$ and below $10^{-40}$ for $k = 2, 3, 4$.
+4. **Numerical check against the tower function.** The Cauchy integral on $|s| = 1/4$ (128-point trapezoidal rule, 80 digits), with ${}^k x$ evaluated as nested complex powers at $x = e^s$, reproduces $t_{k,m}$ for $m \le 30$. The relative error is at most $3.9 \times 10^{-35}$ for $k = 1$ and below $10^{-40}$ for $k = 2, 3, 4$.
 
 Anchors that the tests check: $t_{1,m} = m$ (a root and $m - 1$ leaves); $t_{k,m} = m^{m-1}$ for $m \le k + 1$; $t_{k,k+2} = (k+2)^{k+1} - (k+2)!$ (only the $(k+2)!$ rooted paths are too high); $t_{k,m}$ is increasing in $k$.
 
@@ -259,7 +260,7 @@ Anchors that the tests check: $t_{1,m} = m$ (a root and $m - 1$ leaves); $t_{k,m
 | 20 | 20 | 44,176,839,081,266,360 | 711,157,579,030,313,374,520 | 41,820,796,906,597,753,742,720 | $5.24 \times 10^{24}$ |
 | 30 | 30 | 22,063,579,332,332,937,096,118,234,440 | 418,454,922,869,312,526,530,258,240,916,266,040 | 516,389,430,782,337,300,074,126,871,855,253,403,280 | $6.86 \times 10^{42}$ |
 
-The columns for $k = 2, 3, 4$ appear to be OEIS A000949, A000950 and A000951; this was not checked online in this session. `tree_counts(k, m_max)` returns the full sequences.
+The columns for $k = 2, 3, 4$ are OEIS A052512, A052513 and A052514 ("number of rooted labeled trees of height at most 2", and the same for 3 and 4). Checked online on 2026-11-30: all listed terms match, 24, 22 and 19 terms respectively. The forest numbers $t_{2,m}/m$ are A000248, the coefficients of $\exp(x e^x)$. `tree_counts(k, m_max)` returns the full sequences.
 
 ### 5.3 Divisibility (data for L5, not claims)
 
@@ -313,4 +314,4 @@ For $k \ge 2$, $\log\log T_k(r) \ge r$, so the order is infinite. That is the gr
 | ${}^3\pi$ and ${}^4 e$ certified enclosures, two libraries | `numerical` | certified computation | no | in-repo prior-art check only, 2026-11-30 (prior: T5.1 ladder, round-to-nearest agreement; `redteam_filter/prove_tet3_nonint.py`) | `tool` (A6; lens L1 benchmark) |
 | Bit dependence and scaling ladder (measured) | `numerical` | certified computation | no | in-repo prior-art check only, 2026-11-30 | `tool` (lens L1) |
 | Cost extrapolation to ${}^4\pi$ (model fit) | `numerical` | LLM-audited (unrefereed) | no | in-repo prior-art check only, 2026-11-30; the two cited bounds from memory | `tool` (lens L1) |
-| Tree coefficients $t_{k,m}$ (exact integers, with a numerical cross-check), divisibility and growth data | `routine` | certified computation | no | not run in this session (OEIS pointer unchecked) | `tool` (lenses L5, L11) |
+| Tree coefficients $t_{k,m}$ (exact integers, with a numerical cross-check), divisibility and growth data | `routine` | certified computation | no | OEIS A052512 to A052514 and A000248, checked 2026-11-30 | `tool` (lenses L5, L11) |
