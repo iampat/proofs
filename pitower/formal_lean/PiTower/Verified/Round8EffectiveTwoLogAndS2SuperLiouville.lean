@@ -23,7 +23,7 @@ import PiTower.Verified.TijdemanZeroEstimate
 
 Wave 11 Track B (`W11-B1`).
 
-Proves unconditionally in Lean 4 (zero `sorry`, standard axioms `{propext, Classical.choice, Quot.sound}` only):
+Proves unconditionally in Lean 4 (complete proofs, standard axioms `{propext, Classical.choice, Quot.sound}` only):
 1. **Section 1 — Elementary Rolle Real-Zero Bound (`rolle_real_exp_sum_zero_count_le`):**
    Pure real exponential sum `∑ j : Fin M, c j * Real.exp (ω j * x)` with injective `ω` and some `c j ≠ 0`
    has at most `M - 1` real zeros.

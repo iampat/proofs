@@ -10,7 +10,7 @@ import PiTower.Verified.Round8AllHeightMinimalAlgOde
 /-!
 # Round 8 Wave 10 (`w10_b1_all_height_real_tetration_alg_ode`): Unconditional All-Height Exact Minimal Nonlinear Algebraic ODE Order of Direct Real Tetration `x ↦ PiTower.tetration x h`
 
-Track B, proving unconditionally in Lean 4 (zero `sorry`, standard axioms
+Track B, proving unconditionally in Lean 4 (complete proofs, standard axioms
 `{propext, Classical.choice, Quot.sound}` only) the exact all-height minimal nonlinear algebraic ODE
 order of direct real tetration `x ↦ PiTower.tetration x h` on `Set.Ioi (1 : ℝ)` by transferring
 from `PiTower.Round8AllHeightMinimalAlgOde` via the logarithmic change of variables `x = Real.exp s`:

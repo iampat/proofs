@@ -26,7 +26,7 @@ import PiTower.Verified.Round8QuintillionFareyAndDegree
 
 Track B worker W10-B2.
 
-Formalizes **unconditionally in Lean 4** (zero `sorry`, standard axioms
+Formalizes **unconditionally in Lean 4** (complete proofs, standard axioms
 `{propext, Classical.choice, Quot.sound}` only):
 
 1. **Part 1 — LMN Two-Logarithm Interface to Super-Liouville Exclusion for `superRoot2 N`:**

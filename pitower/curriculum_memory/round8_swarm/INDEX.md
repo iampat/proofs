@@ -3,7 +3,7 @@
 - **Branch:** `pitower/round-8` (branched from `main` at `9c7036e`)
 - **Started (UTC):** `2026-11-30T14:53:53Z`
 - **7-Day Wall-Clock Cap (UTC, extended by owner at `2026-12-01T04:33:50Z` from 24 h):** `2026-12-08T04:33:50Z` (no new discovery waves after `2026-12-08T00:33:50Z`, leaving 4 h for final closeout)
-- **Mode:** `Discovery` (owner written 7-day extension in `pitower/ADMISSION.md`, Gemini 4 family only)
+- **Mode:** `Discovery` + `Library` hybrid (owner written 7-day extension in `pitower/ADMISSION.md`; updated at `2026-12-01T11:51Z` to combine Approach 2 high-risk frontier attacks + Approach 3 non-redundant library pillars, steered after every wave by a 1–3 round `Claude Fable 5.2` + `Gemini 4 Carbon` Strategy Council)
 - **Part I SHA-256 (`purposes_round8.md`):** `a1cd993b85ea60d02cc39fb815fa7448a0dcb07b0f25ede9a9f60d9b75856163`
 - **Targets (50/50 split):**
   - **Track A (50%):** Primary target ${}^4\pi = \pi^{\pi^{\pi^\pi}} \notin \mathbb{Z}$

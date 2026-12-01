@@ -23,7 +23,7 @@ import PiTower.Verified.Round8Height2SuperRootTranscendence
 /-!
 # Round 8 Wave 11 (`w11_a1_unconditional_trdeg_three_suite`): Unconditional `3 ≤ Algebra.trdeg ℚ K` Master Engine & Ten-Family Corollary Suite
 
-Formalizes unconditionally in Lean 4 (zero `sorry`, standard axioms `{propext, Classical.choice, Quot.sound}` only):
+Formalizes unconditionally in Lean 4 (complete proofs, standard axioms `{propext, Classical.choice, Quot.sound}` only):
 
 1. **Section 1 — Parametric Master `3 ≤ Algebra.trdeg ℚ K` Engines:**
    - `two_le_trdeg_of_gm_grid`: automatic `(2 : Cardinal) ≤ Algebra.trdeg ℚ K` for any `q ≥ 4`

@@ -20,7 +20,7 @@ import PiTower.Verified.PiTowerTrdegTwo
 # Unconditional Zero-Threshold Effective Transcendence Measure for `e`
 (`PiTower.Round8ElementaryEMeasure`)
 
-Proves unconditionally in Lean 4 (zero `sorry`, standard axioms only) a zero-threshold
+Proves unconditionally in Lean 4 (complete proofs, standard axioms only) a zero-threshold
 all-degree effective polynomial transcendence measure for `e = Complex.exp 1` valid for EVERY
 nonzero integer polynomial `R : Polynomial ℤ` with `1 ≤ R.natDegree` (and `1 ≤ polyNorm R`):
 
@@ -2238,7 +2238,7 @@ private theorem irreducible_e_transcendence_measure_case1 {Q : Polynomial ℤ}
   exact two_poly_elimination_not_isCoprime hdeg_QU (Complex.exp 1) (by
     dsimp only [cofQ, cofU, W] at hsmall; exact hsmall) hcop
 
-/-- Core algebraic contradiction engine for `irreducible_e_transcendence_measure`, taking opaque
+/-- Core algebraic contradiction engine for `irreducible_e_transcendence_measure`, taking abstract
 `ℕ` parameters `d, H, b, h_eff` satisfying the power-of-2 domination inequalities. -/
 theorem irreducible_e_transcendence_measure_core {Q : Polynomial ℤ}
     (hQ_deg : 1 ≤ Q.natDegree) (hQ_irr : Irreducible (Q.map (Int.castRingHom ℚ)))

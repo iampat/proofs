@@ -15,7 +15,7 @@ import PiTower.Verified.Round8Height2SuperRootTranscendence
 /-!
 # Round 8 Wave 9 (`w9_b3_all_height_superroot_convergence`): All-Height Super-Root Hierarchy, Exact Shell–Thron Phase-Transition Limit Theorem, and Height-3 Irrationality Classification
 
-Track B worker W9-B3, formalizing **unconditionally in Lean 4** (zero `sorry`, standard axioms
+Track B worker W9-B3, formalizing **unconditionally in Lean 4** (complete proofs, standard axioms
 `{propext, Classical.choice, Quot.sound}` only):
 
 1. **Part 1 — General All-Height Super-Root `superRoot (h N : ℕ) : ℝ` (`h ≥ 1`, `N ≥ 2`):**

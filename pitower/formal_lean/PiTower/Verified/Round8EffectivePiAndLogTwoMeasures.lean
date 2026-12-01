@@ -25,7 +25,7 @@ import PiTower.Verified.MoonshotFourExpAndTowerReductions
 # Unconditional Zero-Threshold Effective Transcendence Measure for `π` & `log 2` (`A = 2`)
 # and First Zero-`e` `3 ≤ Algebra.trdeg ℚ K` Corollaries (`PiTower.Round8EffectivePiAndLogTwoMeasures`)
 
-Formalizes unconditionally in Lean 4 (zero `sorry`, standard axioms only):
+Formalizes unconditionally in Lean 4 (complete proofs, standard axioms only):
 
 1. **Part 1 — Unified Zero-Threshold Effective Measure Engine (`effective_exp_int_log_measure_exp`):**
    For ANY `ω : ℂ` with `ω ≠ 0` and `Complex.exp ω = (m : ℂ)` (`m : ℤ`, `m ≠ 0`), proves

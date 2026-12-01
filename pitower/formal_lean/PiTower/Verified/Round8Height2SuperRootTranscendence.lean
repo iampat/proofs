@@ -18,7 +18,7 @@ import PiTower.Verified.RationalTowerBarrier
 
 Round 8 Wave 7 (Track B micro-worker W7-B5).
 
-Formalizes **unconditionally in Lean 4** (zero `sorry`, standard axioms
+Formalizes **unconditionally in Lean 4** (complete proofs, standard axioms
 `{propext, Classical.choice, Quot.sound}` only):
 
 1. **Part 1 — Complete Transcendence Classification of ALL Height-2 Super-Roots (`∀ N ≥ 2`):**

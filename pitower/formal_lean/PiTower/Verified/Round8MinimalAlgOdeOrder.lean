@@ -17,7 +17,7 @@ import PiTower.Verified.FunctionalTowerAndModularDenom
 # Round 8 Wave 8 (`w8_a1_minimal_alg_ode_order`): Exact Minimal Nonlinear Algebraic ODE Order `h` of `towerGen h`
 
 Track A (`tet4_pi`), complementing `W7-A1` (`w7_a1_all_height_non_holonomic.lean`, which proved
-linear ODE order `= ∞` for every `h ≥ 2`) by proving unconditionally in Lean 4 (zero `sorry`,
+linear ODE order `= ∞` for every `h ≥ 2`) by proving unconditionally in Lean 4 (complete proofs,
 standard axioms `{propext, Classical.choice, Quot.sound}` only) that the exact minimal
 **nonlinear algebraic ODE order** of `towerGen h` is `h`:
 

@@ -10,7 +10,7 @@ import PiTower.Verified.Round8TowerNonHolonomic
 # Round 8 Wave 9 (`w9_a3_all_height_minimal_alg_ode`): Unconditional All-Height Exact Minimal Nonlinear Algebraic ODE Order `h` of `towerGen h`
 
 Track A (`tet4_pi`), upgrading `PiTower.Round8MinimalAlgOdeOrder` from `h ∈ {0, 1, 2, 3, 4}` to
-**every** tower height `h : ℕ` unconditionally in Lean 4 (zero `sorry`, standard axioms
+**every** tower height `h : ℕ` unconditionally in Lean 4 (complete proofs, standard axioms
 `{propext, Classical.choice, Quot.sound}` only):
 
 1. **Formal Iterated Derivation & Multiplier Polynomial Recurrence (`Section 1`):**
