@@ -135,3 +135,9 @@ import PiTower.Verified.Round8EffectiveTwoLogAndS2SuperLiouville
 import PiTower.Verified.Round8EffectiveTwoSqrt2MeasureAndTrdegThree
 import PiTower.Verified.Round8LindemannWeierstrass
 import PiTower.Verified.Round8AlternatingLiouvilleBarrier
+import PiTower.Verified.Round8BakerGeneralN
+import PiTower.Verified.Round8Tet4WeakeningChain
+import PiTower.Verified.Round8PopkenMahlerExpOne
+import PiTower.Verified.Round8ExpRatIrrationalityExponent
+import PiTower.Verified.Round8SuperLiouvilleIndependence
+import PiTower.Verified.Round8MahlerFredholm
