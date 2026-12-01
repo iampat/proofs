@@ -10,7 +10,35 @@ from scripts.fast_staging_check import (
     check_lean_source,
     extract_public_theorem_names,
     find_forbidden_tokens,
+    find_raw_gate4_tokens,
+    parse_print_axioms_output,
 )
+
+
+def test_parse_print_axioms_handles_wrapped_multiline_output() -> None:
+    sample = (
+        "'PiTower.Staging.LongNamespace.very_long_theorem_name' depends on axioms: [propext,\n"
+        " Classical.choice,\n"
+        " Quot.sound]\n"
+        "'PiTower.Staging.Short.pure_thm' does not depend on any axioms\n"
+    )
+    parsed = parse_print_axioms_output(sample)
+    assert parsed == {
+        "PiTower.Staging.LongNamespace.very_long_theorem_name": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+        ],
+        "PiTower.Staging.Short.pure_thm": [],
+    }
+
+
+def test_find_raw_gate4_tokens_catches_comment_tokens() -> None:
+    src = "-- zero sorry here\ntheorem ok : True := trivial\n"
+    assert find_forbidden_tokens(src) == []
+    hits = find_raw_gate4_tokens(src)
+    assert len(hits) == 1
+    assert "sorry" in hits[0]
 
 
 def test_forbidden_token_scanner_ignores_comments_and_catches_code() -> None:

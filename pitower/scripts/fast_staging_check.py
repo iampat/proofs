@@ -46,9 +46,34 @@ END_NAMESPACE_RE = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.']+))?\s*$", re.MULTIL
 DECL_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*(?:(private|protected)\s+)?(theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_'.]*)"
 )
-AXIOM_LINE_RE = re.compile(
-    r"^'([^']+)'\s+depends on axioms:\s+\[(.*)\]\s*$|^'([^']+)'\s+does not depend on any axioms\s*$"
+AXIOM_BLOCK_RE = re.compile(
+    r"'([^']+)'\s+depends on axioms:\s+\[([^\]]*)\]|'([^']+)'\s+does not depend on any axioms",
+    re.DOTALL,
 )
+
+
+def parse_print_axioms_output(output: str) -> dict[str, list[str]]:
+    """Parse Lean `#print axioms` blocks, including multi-line wrapped lists."""
+    parsed: dict[str, list[str]] = {}
+    for m in AXIOM_BLOCK_RE.finditer(output):
+        if m.group(1) is not None:
+            tname = m.group(1).strip()
+            raw_ax = [a.strip() for a in m.group(2).split(",") if a.strip()]
+        else:
+            tname = m.group(3).strip()
+            raw_ax = []
+        parsed[tname] = raw_ax
+    return parsed
+
+
+def find_raw_gate4_tokens(source: str) -> list[str]:
+    """Scan raw Lean source (including comments) with the exact CI Gate 4 regex."""
+    hits: list[str] = []
+    for lineno, line in enumerate(source.splitlines(), start=1):
+        m = FORBIDDEN_TOKEN_RE.search(line)
+        if m:
+            hits.append(f"line {lineno}: {m.group(0).strip()}")
+    return hits
 
 
 def strip_lean_comments(source: str) -> str:
@@ -251,40 +276,35 @@ def check_lean_source(
             }
 
     elapsed_ms = round((time.monotonic() - t0) * 1000.0, 1)
-    axioms_by_theorem: dict[str, list[str]] = {}
-    forbidden_axioms: list[str] = []
     combined_out = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    for line in combined_out.splitlines():
-        m = AXIOM_LINE_RE.match(line.strip())
-        if not m:
-            continue
-        if m.group(1) is not None:
-            tname = m.group(1)
-            raw_ax = [a.strip() for a in m.group(2).split(",") if a.strip()]
-        else:
-            tname = m.group(3)
-            raw_ax = []
-        axioms_by_theorem[tname] = raw_ax
+    axioms_by_theorem = parse_print_axioms_output(combined_out)
+    forbidden_axioms: list[str] = []
+    for tname, raw_ax in axioms_by_theorem.items():
         for ax in raw_ax:
             if ax not in ALLOWED_AXIOMS:
                 if not (allow_sorry and ax == "sorryAx"):
                     forbidden_axioms.append(f"{tname}: {ax}")
+    missing_axioms = [t for t in theorems if t not in axioms_by_theorem] if proc.returncode == 0 else []
 
-    ok = proc.returncode == 0 and not forbidden_axioms
+    ok = proc.returncode == 0 and not forbidden_axioms and not missing_axioms
     if ok:
         stage = "passed"
     elif proc.returncode != 0:
         stage = "elaboration_error"
-    else:
+    elif forbidden_axioms:
         stage = "forbidden_axioms"
+    else:
+        stage = "missing_axioms"
     return {
         "ok": ok,
         "stage": stage,
         "elapsed_ms": elapsed_ms,
         "forbidden_hits": [],
+        "raw_gate4_hits": find_raw_gate4_tokens(source),
         "theorems": theorems,
         "axioms_by_theorem": axioms_by_theorem,
         "forbidden_axioms": forbidden_axioms,
+        "missing_axioms": missing_axioms,
         "stdout": proc.stdout,
         "stderr": proc.stderr,
     }
