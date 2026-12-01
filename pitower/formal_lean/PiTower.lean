@@ -123,3 +123,8 @@ import PiTower.Verified.Round8AllHeightMinimalAlgOde
 import PiTower.Verified.Round8AllHeightSuperRootConvergence
 import PiTower.Verified.Round8QuintillionFareyAndDegree
 import PiTower.Verified.Round8RoyMissingGeneratorObstruction
+import PiTower.Verified.Round8ElementaryEMeasure
+import PiTower.Verified.Round8BivarSiegelGmGeneral
+import PiTower.Verified.Round8ScaleSteppingTrdegThree
+import PiTower.Verified.Round8RealTetrationAlgOde
+import PiTower.Verified.Round8S2U2EffectiveBounds
