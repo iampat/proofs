@@ -46,7 +46,7 @@ jobs:
     # limit existed, three consecutive runs sat in Gate 5b for hours (see ROUND6_DISCOVERY_REPORT.md §2).
     timeout-minutes: 45
     env:
-      LAKE_CACHE_DIR: ${{ runner.temp }}/lake-cache
+      LAKE_CACHE_DIR: /home/runner/.cache/lake-artifact-cache
     defaults:
       run:
         working-directory: pitower
@@ -63,7 +63,7 @@ jobs:
       - name: Cache Lake global artifact cache across CI runs
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/lake-cache
+          path: /home/runner/.cache/lake-artifact-cache
           key: lake-artifact-cache-v2-${{ runner.os }}-${{ hashFiles('pitower/formal_lean/lean-toolchain', 'pitower/formal_lean/lake-manifest.json', 'pitower/formal_lean/lakefile.toml', 'pitower/formal_lean/PiTower/Verified/**/*.lean') }}
           restore-keys: |
             lake-artifact-cache-v2-${{ runner.os }}-${{ hashFiles('pitower/formal_lean/lean-toolchain', 'pitower/formal_lean/lake-manifest.json', 'pitower/formal_lean/lakefile.toml') }}-
