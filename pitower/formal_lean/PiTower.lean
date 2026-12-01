@@ -110,3 +110,11 @@ import PiTower.Verified.GaGm3TranslationAndStabilizer
 import PiTower.Verified.GaGm3BigradedHilbertAndDescent
 import PiTower.Verified.GaGm3MultiHomogeneousChowAndElimination
 import PiTower.Verified.GaGm3RankOneStabilizerClosure
+import PiTower.Verified.Round8PureGmTrdegTwo
+import PiTower.Verified.Round8GaGm2FiveTwo
+import PiTower.Verified.Round8GaGm4ThreeFourAndEuler
+import PiTower.Verified.Round8TowerNonHolonomic
+import PiTower.Verified.Round8MinimalAlgOdeOrder
+import PiTower.Verified.Round8Height2SuperRootTranscendence
+import PiTower.Verified.Round8SharpDegree293B
+import PiTower.Verified.Round8DiazIsolationCeiling
