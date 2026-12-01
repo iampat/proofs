@@ -480,11 +480,14 @@ def probe2_contour_jensen_coupling(b: mp.mpf, alpha: mp.mpf, height: int = 3) ->
          Euler poles s_\pm = \pm i\pi/\alpha simplify EXACTLY to:
            \text{Res}_{s = s_\pm} = \frac{-1 - N}{-\alpha (s_\pm - \ell_\alpha)} = \frac{N + 1}{\alpha (s_\pm - \ell_\alpha)} !!
     """
-    r0 = mp.mpf("0.25")
-    n_pts = 48
+    r0 = mp.mpf("0.01")
+    n_pts = 64
     center = 1j * b
 
-    # 2A: Contour integrals around |s - i*b| = 1/4 for Q_{b,alpha}^{(k)}(s) = (f_k(s) + 1) / (E_alpha(s) + 1)
+    # 2A: Contour integrals around |s - i*b| = 1/100 for Q_{b,alpha}^{(k)}(s) = (f_k(s) + 1) / (E_alpha(s) + 1)
+    # Note: we choose r0 = 0.01 so that |s - i*pi| = 0.01 stays inside the non-explosive region of f_4(s)
+    # (since |f_3'(i*pi)| ~ 11.3, |w| = 0.25 gave Re(s * f_3(s)) ~ 25, requiring >48 quadrature points)
+    # AND separates base_3 (b = 3.0, distance 0.14159 from pi) from the pole at s = i*pi!
     residue_Q = mp.mpc(0)
     value_Q = mp.mpc(0)
     zero_count_E = mp.mpc(0)
@@ -502,6 +505,12 @@ def probe2_contour_jensen_coupling(b: mp.mpf, alpha: mp.mpf, height: int = 3) ->
         zero_count_E += (alpha * ea_s / (ea_s + 1)) * (w / n_pts)
 
     # Exact theoretical L'Hopital value of (f_k(s) + 1)/(e^s + 1) at s = i*pi:
+    # Since f_k(i*pi) = -1, f_k'(i*pi) = -(f_{k-1}(i*pi) + i*pi * f_{k-1}'(i*pi)) = 1 - i*pi * f_{k-1}'(i*pi):
+    #   f_1'(i*pi) = -1
+    #   f_2'(i*pi) = 1 + i*pi
+    #   f_3'(i*pi) = 1 + pi^2 - i*pi
+    #   f_4'(i*pi) = 1 - pi^2 - i*pi*(1 + pi^2)
+    # And since (d/ds)(e^s + 1)|_{s=i*pi} = e^{i*pi} = -1, L'Hopital gives Q(i*pi) = f_k'(i*pi) / (-1) = -f_k'(i*pi):
     if height == 1:
         exact_lhopital = mp.mpc(1)
     elif height == 2:
@@ -666,9 +675,9 @@ def probe3_tower_holonomy_wronskian(b: mp.mpf, alpha: mp.mpf) -> dict[str, Any]:
 
     rung_collapse_defect = abs(f1 + 1) + abs(f2 - f1) + abs(f3 - f2) + abs(f4 - f3)
 
-    # Wronskian W(E_alpha, f_4)(0) via 16-point Cauchy contour integral on |s| = 1/8
-    r0 = mp.mpf("0.125")
-    n_pts = 32
+    # Wronskian W(E_alpha, f_4)(0) and W(f_3, f_4)(i*b) via 48-point Cauchy contour integral on |s - s_0| = 0.01
+    r0 = mp.mpf("0.01")
+    n_pts = 48
     ea_prime_0 = mp.mpc(0)
     f4_prime_0 = mp.mpc(0)
     f3_prime_ib = mp.mpc(0)
@@ -687,7 +696,7 @@ def probe3_tower_holonomy_wronskian(b: mp.mpf, alpha: mp.mpf) -> dict[str, Any]:
 
     wronskian_0 = 1 * f4_prime_0 - ea_prime_0 * 1  # = 1 - alpha
     wronskian_34_ib = f3 * f4_prime_ib - f3_prime_ib * f4
-    poly_target_ib = -(sb**2) * (2 - sb)  # = 2*b^2 + i*b^3
+    poly_target_ib = -(sb**2) * (2 + sb)  # = 2*b^2 + i*b^3
     wronskian_34_defect = abs(wronskian_34_ib - poly_target_ib)
 
     # Also check E_alpha-coupled tower F_{k,alpha}(s) = f_k(alpha * s) Wronskian at s = i*b:
@@ -873,7 +882,7 @@ def main() -> int:
             probe2_removable_singularity_predicate,
         ),
         (
-            "Construction 3: Inhomogeneous Tower Wronskian W(F_{3,alpha}, F_{4,alpha})(i*b) = -(i*b)^2*(2 - i*b)",
+            "Construction 3: Inhomogeneous Tower Wronskian W(F_{3,alpha}, F_{4,alpha})(i*b) = -(i*b)^2*(2 + i*b)",
             probe3_wronskian_holonomy_predicate,
         ),
     ]
