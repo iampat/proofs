@@ -128,3 +128,8 @@ import PiTower.Verified.Round8BivarSiegelGmGeneral
 import PiTower.Verified.Round8ScaleSteppingTrdegThree
 import PiTower.Verified.Round8RealTetrationAlgOde
 import PiTower.Verified.Round8S2U2EffectiveBounds
+import PiTower.Verified.Round8UnconditionalTrdegThree
+import PiTower.Verified.Round8CijsouwSharpEMeasure
+import PiTower.Verified.Round8EffectivePiAndLogTwoMeasures
+import PiTower.Verified.Round8EffectiveTwoLogAndS2SuperLiouville
+import PiTower.Verified.Round8EffectiveTwoSqrt2MeasureAndTrdegThree
