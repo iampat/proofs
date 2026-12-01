@@ -1,17 +1,17 @@
 {
   "model_family": "gemini",
   "model_id": "gemini-4-neon-xhigh",
-  "audited_commit_sha": "1106995b668359a37021271f2d853ff7fca81381",
+  "audited_commit_sha": "fb2afe6d5f6f0ff7a5a25cc36e2824b50f3fc1da",
   "frozen_manifest_sha256": "f2b5690c56071e943ff8c15f84e4e37d4bf621e934032f3c5d375fade04754e9",
   "verdict": "NO FLAW",
-  "checked_at": "2026-11-30T10:12:00Z",
-  "ci_run_url": "https://github.com/iampat/proofs/actions/runs/46395119135",
+  "checked_at": "2026-12-01T22:07:00Z",
+  "ci_run_url": "https://github.com/iampat/proofs/actions/runs/46752426891",
   "artifact_checklist": [
-    "Relative to main, the audited commit adds Round 7 controls and tests (pitower/prm_search/round7_controls.py, pitower/prm_search/test_round7_controls.py), Round 7 curriculum_memory documents (ROUND7_CRUX_BRIEF.md, ROUND7_DISCOVERY_REPORT.md, ROUND7_PARK_MEMO.md, round7_ideas/**, obstruction_log.jsonl entries 18 to 43), and updates pitower/README.md. Zero files in pitower/formal_lean/PiTower/Verified/ or contracts/frozen_round*.json were modified.",
-    "Local macOS verification at 1106995b668359a37021271f2d853ff7fca81381 with a clean tree: Gate 1 pytest exited 0 (557 passed in 122.57s); Gate 2 redteam_filter.self_test exited 0; Gate 3 lake build exited 0 (8706 jobs); Gate 4 forbidden-token grep across Verified/ exited 1; Gate 5 audit_axioms.lean exited 0 (12874 declarations across 112 Verified modules, zero forbidden axioms); Gate 6 verify_round_integrity.py --mode draft exited 0.",
-    "Linux GitHub Actions CI at 1106995b668359a37021271f2d853ff7fca81381 passed both jobs green, including sandboxed Gate 5b lake comparator and Gate 6 in draft mode: https://github.com/iampat/proofs/actions/runs/46395119135 (Gates 1-2 job 141767053446, Gates 3-6 job 141767053965).",
-    "No hash-pinned file changed: FrozenRound3/4/5.lean, lean-toolchain, lake-manifest.json, and Part I of purposes_round3/4/5.md are untouched; Part I of purposes_round7.md keeps SHA-256 4577f5c56e76bceb250d95b57d519f3f79aac7a52c1f41e33f6f81b60983caf3 as pinned in pitower/ADMISSION.md.",
-    "ROUND7_DISCOVERY_REPORT.md opens with distance before and after (unchanged since Round 2), carries case_for_stopping_opus.md and case_for_stopping_carbon.md verbatim and unedited, includes an Owner Brief of 12 lines, and recommends PARK pending human-owner confirmation."
+    "Checkpoint merge of Round 8 Part 1 (Waves 1 to 16 and Promos 1 to 8) requested by the owner before opening a continuation branch for the remainder of the 7-day Round 8 window ending 2026-12-08T04:33:50Z.",
+    "Goal distance on tetration-4 of pi non-integrality is unchanged before and after this checkpoint (MinimalHypotheses.linIndep_tet3_and_step5_implies_not_int_tet4, Round 2). All standalone library promotions in Promos 1 to 8 carry bearing none (except Round8Tet4WeakeningChain, tagged bearing reduction with zero distance claim).",
+    "Local macOS verification at fb2afe6d5f6f0ff7a5a25cc36e2824b50f3fc1da: fast_staging_check.py --json on all six Promo 8 modules exited 0 with zero warnings and zero raw Gate 4 hits; Gate 3 lake build exited 0; Gate 4 forbidden-token grep across Verified/ exited 1; Gate 5 audit_axioms.lean exited 0 across Verified/ with zero forbidden axioms; Gate 6 verify_round_integrity.py --mode draft exited 0.",
+    "Linux GitHub Actions CI at fb2afe6d5f6f0ff7a5a25cc36e2824b50f3fc1da passed both jobs green, including pytest, O3 redteam_filter.self_test, verify_round_integrity.py --self-test, Lean 4 build, Gate 4 grep, Gate 5a audit_axioms.lean, sandboxed Gate 5b lake comparator, and Gate 6 draft mode: https://github.com/iampat/proofs/actions/runs/46752426891 (Gates 1-2 job 143018868935, Gates 3-6 job 143018869478).",
+    "No hash-pinned freeze file changed: FrozenRound3/4/5.lean, lean-toolchain, lake-manifest.json, contracts/frozen_round3/4/5.json, and Part I of purposes_round3/4/5/8.md remain untouched."
   ],
-  "notes": "This Gemini-family sign-off binds to commit 1106995b668359a37021271f2d853ff7fca81381 after local Gates 1 to 6 (draft) and green Linux CI run 46395119135. The stale signoff_claude.json naming main commit 341af7d28629bb0d2b479f4c368393cb0e6c7dc8 is removed in the same commit per CLAUDE.md section 4.2 item 2. Scope: automated gates, freeze-chain integrity, Part I hash pinning, and alignment between claims in ROUND7_DISCOVERY_REPORT.md / ROUND7_PARK_MEMO.md / pitower/README.md and what actually ran; Round 7 lens kills remain LLM-audited (unrefereed)."
+  "notes": "This Gemini-family sign-off binds to checkpoint commit fb2afe6d5f6f0ff7a5a25cc36e2824b50f3fc1da after local Gates 3 to 6 (draft) and green Linux CI run 46752426891 covering Gates 1 to 6 including sandboxed lake comparator. Scope: automated gates, freeze-chain integrity, Part I hash pinning, and alignment between claims and what actually ran; provisional novelty claims await dated literature searches at final Round 8 closeout."
 }
