@@ -1,6 +1,7 @@
 name = "PiTower"
 version = "0.1.0"
 defaultTargets = ["PiTower"]
+enableArtifactCache = true
 
 [[require]]
 name = "mathlib"

@@ -1,4 +1,19 @@
-# PiTower: admission memo for Round 7
+# PiTower: admission memo (Rounds 7 and 8)
+
+**Round 8 Extension (owner decision, 2026-11-30):**
+- **Decision (owner, 2026-11-30):** merge PR #9 (Round 7), do **not** park `PiTower`, and grant a written extension (`CLAUDE.md` §6.6) for **Round 8** ([`purposes_round8.md`](purposes_round8.md)) in `Discovery` mode.
+- **Limit set by the Round 8 extension:** originally **12 hours** wall-clock (`2026-11-30T14:53:53Z` to `2026-12-01T02:53:53Z`); extended in writing by the owner at `2026-11-30T22:02:55Z` to 24 hours; **extended in writing by the owner at `2026-12-01T04:33:50Z` for the next 7 days** (new wall-clock cap **`2026-12-08T04:33:50Z`**; no new discovery waves launched after **`2026-12-08T00:33:50Z`**, leaving 4 hours for final selective `Verified/` promotion, fresh-context `Case for stopping`, Round 8 report, and full CI sign-off).
+- **Model & Steering Governance (updated in writing by the owner at `2026-12-01T11:51Z`):**
+  - **Hybrid Mode (Approach 2 + Approach 3):** Do not stop early ("We definitely don't want to stop the progress... We want to go through a combination of the 2nd and the 3rd approach"); every wave combines genuinely hard, high-risk mathematical frontier attacks (Approach 2, banning horizontal boilerplate replications) with non-redundant standalone Lean 4 transcendence library pillars (Approach 3). Council-approved Approach 3 library pillars are explicitly authorized for selective promotion into `PiTower/Verified/` tagged `bearing: none` with zero goal-distance claim, overriding the 10% `none` compute cap in `CLAUDE.md` §6.5 for those pillars while leaving Part I §4 goal-distance and decoy-separation standards unchanged.
+  - **Post-Wave Strategy Council (`Claude Fable 5.2` + `Gemini 4 Carbon`):** After every wave completes, run two senior strategy agents — `claude-fable-5-2` (`claudeAgent`) and `gemini-4-carbon` (`antigravity`) — through **1 to 3 back-and-forth critique rounds** to audit the completed wave and design steering briefs for the smaller worker models (`gemini-pro-orchestrator-argon`, `gemini-pro-orchestrator-neon`, `gemini-4-hydrogen`) in the next wave.
+  - **Heavyweight Escalation Rule (owner addition, `2026-12-01T11:57Z`):** Sparingly, when the Fable + Carbon council agrees that a specific hard blocking problem is holding back forward progress, they may assign a single heavyweight execution worker on `claude-fable-5-2` or `gemini-4-carbon` in the next wave to solve that bottleneck — only with an explicit written rationale stating the blocker, vision, and unlock. (Before Carbon's quota resets on `2026-12-05T06:31:56Z`, heavyweight execution escalations prefer `claude-fable-5-2` so Carbon stays available for council rounds.)
+- **Balanced target scope:** 50% direct ${}^4\pi \notin \mathbb{Z}$, 50% size-free barrier cousins ($t_2 \notin \mathbb{Q}$, $\pi^\pi \notin \mathbb{Q}$, $2^{2^{\sqrt{2}}} \notin \mathbb{Q}$), using a three-bucket Quality-Diversity stepping-stone archive (Bucket 0 reject, Bucket 1 niche-capped `Staging/` + JSONL archive, Bucket 2 promote to `Verified/` on kernel-checked distance movement, Part I decoy-breaking separation, or council-approved Approach 3 library pillars tagged `bearing: none`).
+- **Admission questions:** unchanged — the primary target still fails questions 1, 2, and 5 below; Round 8 runs under this written owner override.
+- **SHA-256 of Part I of `purposes_round8.md`:** `a1cd993b85ea60d02cc39fb815fa7448a0dcb07b0f25ede9a9f60d9b75856163` (10958 bytes, `extract_generic_purposes_part1_bytes`).
+
+---
+
+## Round 7 Admission Record (Historical, 2026-11-29)
 
 **Date:** 2026-11-29. **Mode:** `Discovery`. **Target:** ${}^4\pi = \pi^{\pi^{\pi^\pi}} \notin \mathbb{Z}$, unchanged.
 

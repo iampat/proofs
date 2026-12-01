@@ -45,6 +45,8 @@ jobs:
     # A gate that does not finish has failed (normal duration: about 15 minutes). Before this
     # limit existed, three consecutive runs sat in Gate 5b for hours (see ROUND6_DISCOVERY_REPORT.md §2).
     timeout-minutes: 45
+    env:
+      LAKE_CACHE_DIR: /home/runner/.cache/lake-artifact-cache
     defaults:
       run:
         working-directory: pitower
@@ -58,9 +60,17 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - name: Set up Python 3.12 venv for Gate 6
         run: uv venv --python 3.12 .venv
+      - name: Cache Lake global artifact cache across CI runs
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/lake-artifact-cache
+          key: lake-artifact-cache-v2-${{ runner.os }}-${{ hashFiles('pitower/formal_lean/lean-toolchain', 'pitower/formal_lean/lake-manifest.json', 'pitower/formal_lean/lakefile.toml', 'pitower/formal_lean/PiTower/Verified/**/*.lean') }}
+          restore-keys: |
+            lake-artifact-cache-v2-${{ runner.os }}-${{ hashFiles('pitower/formal_lean/lean-toolchain', 'pitower/formal_lean/lake-manifest.json', 'pitower/formal_lean/lakefile.toml') }}-
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: pitower/formal_lean
+          use-github-cache: true
           test: false
           lint: false
       - name: Gate 4 — Hardened forbidden-token grep in Verified/
