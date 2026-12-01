@@ -133,3 +133,5 @@ import PiTower.Verified.Round8CijsouwSharpEMeasure
 import PiTower.Verified.Round8EffectivePiAndLogTwoMeasures
 import PiTower.Verified.Round8EffectiveTwoLogAndS2SuperLiouville
 import PiTower.Verified.Round8EffectiveTwoSqrt2MeasureAndTrdegThree
+import PiTower.Verified.Round8LindemannWeierstrass
+import PiTower.Verified.Round8AlternatingLiouvilleBarrier
