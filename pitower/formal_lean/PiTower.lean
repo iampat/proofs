@@ -153,3 +153,9 @@ import PiTower.Verified.Round8BakerGeneralCorollaries
 import PiTower.Verified.Round8RothLemmaBivariate
 import PiTower.Verified.Round8ThueEquationFiniteness
 import PiTower.Verified.Round8MahlerInvarianceAndLeveque
+import PiTower.Verified.Round8SiegelBesselLinearIndependence
+import PiTower.Verified.Round8BesselFunctionAlgIndep
+import PiTower.Verified.Round8SchneiderEllipticFoundation
+import PiTower.Verified.Round8DysonGelfondApproximation
+import PiTower.Verified.Round8GeneralizedWronskian
+import PiTower.Verified.Round8RothIndexTheoremMVar
