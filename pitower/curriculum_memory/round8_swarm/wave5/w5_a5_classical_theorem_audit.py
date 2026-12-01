@@ -13,7 +13,7 @@ Performs:
   1. Exact parameter-matrix & obstruction audit for 15 classical & modern theorems.
   2. Exact Diaz (1989) / Philippon-Diaz / Waldschmidt minimal (d, l) grid & sumset
      minimization |A + B \\ S_alg| across t = 1, 2, 3, 4 for all 4 targets.
-  3. Two new numerical tests (60 dps mpmath + exact SymPy rational/p-adic checks):
+  3. Two new numerical tests (60 dps mpmath + exact Fraction rational/p-adic checks):
      - Test 1: High-precision Diaz trdeg >= 3 optimal grid realizations, logarithmic
        heights, self-tower duality at t_2, and the 1/4 asymptotic trdeg-to-sumset ceiling.
      - Test 2: 2024-2026 wild-card audit (Calegari-Dimitrov-Tang arithmetic holonomy
@@ -28,11 +28,11 @@ import math
 import sys
 import time
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 import mpmath as mp
-import sympy as sp
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 if str(ROOT_DIR) not in sys.path:
@@ -416,11 +416,11 @@ def run_numerical_test_1_diaz_heights() -> dict[str, Any]:
         }
 
 
-def padic_val_rat(q: sp.Rational, p: int) -> int:
+def padic_val_rat(q: Fraction, p: int) -> int:
     if q == 0:
         return 10**9
-    num = abs(int(q.p))
-    den = abs(int(q.q))
+    num = abs(q.numerator)
+    den = abs(q.denominator)
     v = 0
     while num % p == 0:
         num //= p
@@ -431,11 +431,11 @@ def padic_val_rat(q: sp.Rational, p: int) -> int:
     return v
 
 
-def _poly_exp_exact(coeffs: list[sp.Rational], n_deg: int) -> list[sp.Rational]:
-    b = [sp.Rational(0)] * (n_deg + 1)
-    b[0] = sp.Rational(1)
+def _poly_exp_exact(coeffs: list[Fraction], n_deg: int) -> list[Fraction]:
+    b = [Fraction(0)] * (n_deg + 1)
+    b[0] = Fraction(1)
     for m in range(1, n_deg + 1):
-        acc = sp.Rational(0)
+        acc = Fraction(0)
         for k in range(1, m + 1):
             if k < len(coeffs) and coeffs[k] != 0:
                 acc += k * coeffs[k] * b[m - k]
@@ -443,13 +443,21 @@ def _poly_exp_exact(coeffs: list[sp.Rational], n_deg: int) -> list[sp.Rational]:
     return b
 
 
+def _primes_up_to(limit: int) -> list[int]:
+    return [
+        p
+        for p in range(2, limit + 1)
+        if all(p % d != 0 for d in range(2, math.isqrt(p) + 1))
+    ]
+
+
 def run_numerical_test_2_wildcard_and_decoys() -> dict[str, Any]:
     """Numerical Test 2: CDT 2024-2025 p-adic holonomy barrier, E/G-func growth, & decoy checks."""
     # A. Exact Taylor series of g(u) = (1+u)^(1+u) = exp((1+u)*log(1+u)) up to degree N_DEG
     n_deg = 16
     # (1+u)*log(1+u) = u + sum_{k>=2} (-1)^k / (k*(k-1)) * u^k
-    log_prod = [sp.Rational(0), sp.Rational(1)] + [
-        sp.Rational((-1) ** k, k * (k - 1)) for k in range(2, n_deg + 1)
+    log_prod = [Fraction(0), Fraction(1)] + [
+        Fraction((-1) ** k, k * (k - 1)) for k in range(2, n_deg + 1)
     ]
     g_coeffs = _poly_exp_exact(log_prod, n_deg)
 
@@ -460,12 +468,12 @@ def run_numerical_test_2_wildcard_and_decoys() -> dict[str, Any]:
         vp2 = padic_val_rat(an, 2)
         vp3 = padic_val_rat(an, 3)
         vp5 = padic_val_rat(an, 5)
-        nfact_an = sp.factorial(n) * an
+        nfact_an = math.factorial(n) * an
         padic_table.append(
             {
                 "n": n,
-                "an_den_digits": len(str(int(an.q))),
-                "nfact_an_is_int": nfact_an.q == 1,
+                "an_den_digits": len(str(an.denominator)),
+                "nfact_an_is_int": nfact_an.denominator == 1,
                 "vp2": vp2,
                 "vp3": vp3,
                 "vp5": vp5,
@@ -475,16 +483,16 @@ def run_numerical_test_2_wildcard_and_decoys() -> dict[str, Any]:
         )
 
     # Partial sum of sum_{p <= 97} log(R_p) = -sum_{p <= 97} log(p)/(p-1)
-    primes = list(sp.primerange(2, 100))
+    primes = _primes_up_to(99)
     sum_log_rp_97 = -sum(math.log(p) / (p - 1) for p in primes)
 
     # B. Exact Taylor growth of f_2(z) = exp(z * exp(z)) vs E-function / G-function bounds
-    z_exp_z = [sp.Rational(0)] + [sp.Rational(1, math.factorial(k - 1)) for k in range(1, n_deg + 1)]
+    z_exp_z = [Fraction(0)] + [Fraction(1, math.factorial(k - 1)) for k in range(1, n_deg + 1)]
     f2_coeffs = _poly_exp_exact(z_exp_z, n_deg)
     f2_growth = []
     for n in range(1, n_deg + 1):
         an = f2_coeffs[n]
-        bell_like = int(sp.factorial(n) * an)  # exact integer!
+        bell_like = int(math.factorial(n) * an)  # exact integer!
         log_bell = math.log(abs(bell_like)) if bell_like != 0 else 0.0
         f2_growth.append(
             {
