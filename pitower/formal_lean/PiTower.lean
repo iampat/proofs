@@ -147,3 +147,9 @@ import PiTower.Verified.Round8BesselRatioIrrationalityExponent
 import PiTower.Verified.Round8MahlerClassification
 import PiTower.Verified.Round8ThueApproximation
 import PiTower.Verified.Round8ThueMorseMahler
+import PiTower.Verified.Round8BrownawellWaldschmidtExpExp
+import PiTower.Verified.Round8SiegelBesselKernelAndOrder
+import PiTower.Verified.Round8BakerGeneralCorollaries
+import PiTower.Verified.Round8RothLemmaBivariate
+import PiTower.Verified.Round8ThueEquationFiniteness
+import PiTower.Verified.Round8MahlerInvarianceAndLeveque
