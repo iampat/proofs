@@ -141,3 +141,9 @@ import PiTower.Verified.Round8PopkenMahlerExpOne
 import PiTower.Verified.Round8ExpRatIrrationalityExponent
 import PiTower.Verified.Round8SuperLiouvilleIndependence
 import PiTower.Verified.Round8MahlerFredholm
+import PiTower.Verified.Round8BakerCorollariesAndComplexSuite
+import PiTower.Verified.Round8GelfondCubicBoundary
+import PiTower.Verified.Round8BesselRatioIrrationalityExponent
+import PiTower.Verified.Round8MahlerClassification
+import PiTower.Verified.Round8ThueApproximation
+import PiTower.Verified.Round8ThueMorseMahler
