@@ -146,26 +146,26 @@ theorem roth_subsimplex_card_le :
 
 /- Section 2: Multivariate Binomial Expansion for `rothShift` -/
 
-private def boxToFinsupp {m : ℕ} (r : Fin m → ℕ) (j : (h : Fin m) → Fin (r h + 1)) :
+def boxToFinsupp {m : ℕ} (r : Fin m → ℕ) (j : (h : Fin m) → Fin (r h + 1)) :
     Fin m →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm (fun h => (j h : ℕ))
 
-private lemma boxToFinsupp_apply {m : ℕ} (r : Fin m → ℕ)
+lemma boxToFinsupp_apply {m : ℕ} (r : Fin m → ℕ)
     (j : (h : Fin m) → Fin (r h + 1)) (h : Fin m) :
     boxToFinsupp r j h = (j h : ℕ) := rfl
 
-private lemma boxToFinsupp_injective {m : ℕ} (r : Fin m → ℕ) :
+lemma boxToFinsupp_injective {m : ℕ} (r : Fin m → ℕ) :
     Function.Injective (boxToFinsupp r) := by
   intro j₁ j₂ h
   ext k
   have hk := congr_arg (fun f : Fin m →₀ ℕ => f k) h
   simpa [boxToFinsupp_apply] using hk
 
-private def polyOfBox {m : ℕ} (r : Fin m → ℕ)
+def polyOfBox {m : ℕ} (r : Fin m → ℕ)
     (v : ((h : Fin m) → Fin (r h + 1)) → ℤ) : MvPolynomial (Fin m) ℤ :=
   ∑ j : (h : Fin m) → Fin (r h + 1), MvPolynomial.monomial (boxToFinsupp r j) (v j)
 
-private lemma coeff_polyOfBox {m : ℕ} (r : Fin m → ℕ)
+lemma coeff_polyOfBox {m : ℕ} (r : Fin m → ℕ)
     (v : ((h : Fin m) → Fin (r h + 1)) → ℤ) (a : Fin m →₀ ℕ) :
     (polyOfBox r v).coeff a =
       if h : ∀ k : Fin m, a k < r k + 1 then v (fun k => ⟨a k, h k⟩) else 0 := by
@@ -200,7 +200,7 @@ private lemma coeff_polyOfBox {m : ℕ} (r : Fin m → ℕ)
     rw [← hk]
     exact (j k).isLt
 
-private lemma coeff_rothShift_monomial {m : ℕ} (a : Fin m →₀ ℕ) (c : ℤ) (α : ℝ)
+lemma coeff_rothShift_monomial {m : ℕ} (a : Fin m →₀ ℕ) (c : ℤ) (α : ℝ)
     (i : Fin m →₀ ℕ) :
     (rothShift (MvPolynomial.monomial a c) (fun _ => α)).coeff i =
       (c : ℝ) * (∏ h : Fin m, ((a h).choose (i h) : ℝ)) * α ^ (∑ h : Fin m, (a h - i h)) := by
@@ -278,7 +278,7 @@ private lemma coeff_rothShift_monomial {m : ℕ} (a : Fin m →₀ ℕ) (c : ℤ
       Finset.prod_eq_zero (Finset.mem_univ h₀) hch0
     rw [hsum0, mul_zero, hprod0, mul_zero, zero_mul]
 
-private lemma coeff_rothShift_polyOfBox {m : ℕ} (r : Fin m → ℕ)
+lemma coeff_rothShift_polyOfBox {m : ℕ} (r : Fin m → ℕ)
     (v : ((h : Fin m) → Fin (r h + 1)) → ℤ) (α : ℝ) (i : Fin m →₀ ℕ) :
     (rothShift (polyOfBox r v) (fun _ => α)).coeff i =
       ∑ j : (h : Fin m) → Fin (r h + 1),
@@ -291,7 +291,7 @@ private lemma coeff_rothShift_polyOfBox {m : ℕ} (r : Fin m → ℕ)
 
 /- Section 3: Multivariate Roth Index Theorem -/
 
-private lemma succ_le_two_pow_of_pos (r : ℕ) (hr : 1 ≤ r) : r + 1 ≤ 2 ^ r := by
+lemma succ_le_two_pow_of_pos (r : ℕ) (hr : 1 ≤ r) : r + 1 ≤ 2 ^ r := by
   induction r, hr using Nat.le_induction with
   | base => decide
   | succ k hk ih =>

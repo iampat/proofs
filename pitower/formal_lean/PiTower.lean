@@ -159,3 +159,9 @@ import PiTower.Verified.Round8SchneiderEllipticFoundation
 import PiTower.Verified.Round8DysonGelfondApproximation
 import PiTower.Verified.Round8GeneralizedWronskian
 import PiTower.Verified.Round8RothIndexTheoremMVar
+import PiTower.Verified.Round8WeierstrassDifferentialRing
+import PiTower.Verified.Round8EllipticMultiplicitySchwarz
+import PiTower.Verified.Round8BrownawellWaldschmidtGeneralPair
+import PiTower.Verified.Round8RothWronskianStructure
+import PiTower.Verified.Round8RothLemmaMVar
+import PiTower.Verified.Round8RothTheorem
