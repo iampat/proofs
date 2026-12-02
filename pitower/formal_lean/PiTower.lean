@@ -208,3 +208,5 @@ import PiTower.Verified.Round8ChudnovskySummedMultiplicity
 import PiTower.Verified.Round8ChudnovskyRowJets
 import PiTower.Verified.Round8ChudnovskyRowExtrapolation
 import PiTower.Verified.Round8ChudnovskySiegelStep
+import PiTower.Verified.Round8ChudnovskyPiGammaQuarter
+import PiTower.Verified.Round8ChudnovskyPiGammaThird

@@ -361,3 +361,20 @@ theorem main :
   - Scope note: https://github.com/openai/math/blob/3344da5/lean/docs/017.md
 - Follow-ups and context: https://arxiv.org/abs/2610.10192, https://arxiv.org/abs/2610.28079, https://arxiv.org/abs/2611.30820, https://arxiv.org/abs/2610.31112, https://arxiv.org/abs/2609.11276, https://arxiv.org/abs/2610.17090
 - Cookson–Hills background: https://mathworld.wolfram.com/CooksonHillsSeries.html, https://arxiv.org/abs/1104.5100, https://arxiv.org/abs/1807.02955
+
+---
+
+## Addendum (2026-12-02T20:34Z, Promo 18 Prior-Art Follow-Up)
+
+Additional dated §6.9 search conducted by `Claude Opus 5.5` during the Promo 18 statement audit:
+
+1. **Chudnovsky (1976) algebraic independence (`Round8ChudnovskyPiGammaQuarter`, `Round8ChudnovskyPiGammaThird`):**
+   - `chudnovsky_pi_div_omega1_eta1_div_omega1_algIndep` (all algebraic `g₂, g₃`), `chudnovsky_pi_gamma_quarter_algIndep` / `transcendental_gamma_quarter`, `chudnovsky_pi_gamma_third_algIndep` / `transcendental_gamma_third`, and `chudnovsky_pi_gamma_sixth_algIndep` / `transcendental_gamma_one_sixth`: **first formalization** (provisional, `LLM-audited` `2026-12-02`).
+   - Verified that `Vilin97/lean-pool` (`LeanPool/Chudnovsky/`) and `ldct/lean-eval-chudnovsky` formalize Chudnovsky's fast `1 / π` series (`chudnovskySum_eq_pi_inv`, Milla's paper) and quasi-periodicity / Legendre only, not Chudnovsky's 1976 algebraic independence theorem.
+   - Verified `google-deepmind/formal-conjectures` lists `transcendental_gamma_one_div_{two,three,four,six}` as `research solved` with `sorry` bodies (no public Lean proof).
+   - Verified `TauCetiProject/TauCeti` (`main`) has no Gamma-value transcendence, no Nesterenko, and only definitions for `E`-functions (no Siegel 1929 algebraic independence of `J₀(α), J₀'(α)` or Siegel–Shidlovskii).
+   - Verified `arXiv:2610.26539` covers irrationality exponent `2` for the lemniscate period only, not transcendence.
+
+2. **Reclassification of Ridout and Thue–Mahler rows (`rwst/Subspace-Theorems`):**
+   - Found public repository `rwst/Subspace-Theorems` (Ralf Stephan, Apache-2.0, latest commit seen `2026-11-06`), which claims sorry-free, standard-axiom Lean 4 proofs of the `S`-adic Subspace Theorem, Ridout (`Rat.finite_setOf_ridout`), `p`-adic Roth, and Thue–Mahler over `ℚ`.
+   - We did not compile, replay, or audit the axioms of `rwst/Subspace-Theorems`. Under §6.9 conservative classification, our Ridout (`Round8RidoutPrimePower`, `Round8RidoutTwoSidedCore`, `Round8RidoutFiniteSet`, `Round8RidoutThreeTermCore`) and Thue–Mahler (`Round8ThueMahlerEquation`) rows are conservatively relabeled **`re-formalization (claimed prior: rwst/Subspace-Theorems, unreplayed)`** (with `TauCetiProject/TauCeti` `UnitEquation/Thue/Mahler.lean` remaining a conditional partial prior).
