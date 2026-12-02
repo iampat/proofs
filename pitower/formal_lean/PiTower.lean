@@ -210,3 +210,10 @@ import PiTower.Verified.Round8ChudnovskyRowExtrapolation
 import PiTower.Verified.Round8ChudnovskySiegelStep
 import PiTower.Verified.Round8ChudnovskyPiGammaQuarter
 import PiTower.Verified.Round8ChudnovskyPiGammaThird
+import PiTower.Verified.Round8ShidlovskiiLemma
+import PiTower.Verified.Round8EFunAlgebra
+import PiTower.Verified.Round8SiegelPadeForms
+import PiTower.Verified.Round8MonomialSystemAndCount
+import PiTower.Verified.Round8DopHeightsAndTails
+import PiTower.Verified.Round8RowwiseLiouvilleAndExchange
+import PiTower.Verified.Round8BesselEFunAndCorollaries
