@@ -204,3 +204,7 @@ import PiTower.Verified.Round8RothSlabIndexRootFree
 import PiTower.Verified.Round8ThueMahlerCore
 import PiTower.Verified.Round8ThueMahlerEquation
 import PiTower.Verified.Round8CMQuasiPeriodsAndChudnovskyReduction
+import PiTower.Verified.Round8ChudnovskySummedMultiplicity
+import PiTower.Verified.Round8ChudnovskyRowJets
+import PiTower.Verified.Round8ChudnovskyRowExtrapolation
+import PiTower.Verified.Round8ChudnovskySiegelStep
