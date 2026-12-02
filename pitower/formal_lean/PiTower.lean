@@ -171,3 +171,9 @@ import PiTower.Verified.Round8SchneiderLatticePeriods
 import PiTower.Verified.Round8RothSlabIndex
 import PiTower.Verified.Round8RidoutPrimePower
 import PiTower.Verified.Round8ChampernowneTranscendence
+import PiTower.Verified.Round8SchneiderTauExtrapolation
+import PiTower.Verified.Round8SchneiderTauJetArithmetic
+import PiTower.Verified.Round8EllipticValenceAndComplexMultiplication
+import PiTower.Verified.Round8RidoutTwoSidedCore
+import PiTower.Verified.Round8SparsePrimeBaseSeries
+import PiTower.Verified.Round8RothThueAndPrimePowerNorm

@@ -412,7 +412,7 @@ private theorem rothIndexGE_prime_power_of_diag
 
 /- Section 3: Coprime Prime-Power Chain and Ridout's Theorem -/
 
-private lemma irrational_of_deg_ge_two {α : ℝ} (hd : 2 ≤ (minpoly ℚ α).natDegree) : Irrational α := by
+lemma irrational_of_deg_ge_two {α : ℝ} (hd : 2 ≤ (minpoly ℚ α).natDegree) : Irrational α := by
   rintro ⟨q, rfl⟩
   let lin : ℚ[X] := Polynomial.X - Polynomial.C q
   have hlin_ne : lin ≠ 0 := Polynomial.X_sub_C_ne_zero q
@@ -423,7 +423,7 @@ private lemma irrational_of_deg_ge_two {α : ℝ} (hd : 2 ≤ (minpoly ℚ α).n
   have hlin_deg : lin.natDegree = 1 := Polynomial.natDegree_X_sub_C q
   omega
 
-private lemma reduce_prime_power_frac (ℓ : ℕ) (hℓ : ℓ.Prime) (p : ℤ) (k : ℕ) :
+lemma reduce_prime_power_frac (ℓ : ℕ) (hℓ : ℓ.Prime) (p : ℤ) (k : ℕ) :
     ∃ (p' : ℤ) (k' : ℕ), k' ≤ k ∧ IsCoprime p' ((ℓ ^ k' : ℕ) : ℤ) ∧
       (p : ℝ) / (ℓ : ℝ) ^ k = (p' : ℝ) / (ℓ : ℝ) ^ k' := by
   induction k generalizing p with
