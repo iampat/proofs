@@ -183,3 +183,9 @@ import PiTower.Verified.Round8PolynomialVectorFieldJets
 import PiTower.Verified.Round8RidoutFiniteSet
 import PiTower.Verified.Round8ChampernowneTwoAndMahlerPow
 import PiTower.Verified.Round8MahlerOrderOneAndPaperfolding
+import PiTower.Verified.Round8SchneiderLangJetArithmetic
+import PiTower.Verified.Round8MeromorphicExtrapolation
+import PiTower.Verified.Round8SchneiderLangCardBound
+import PiTower.Verified.Round8StammeringAndFibonacciWord
+import PiTower.Verified.Round8MahlerCompositePowAndRidoutThue
+import PiTower.Verified.Round8ThreeBaseRothShiftDivisibility
