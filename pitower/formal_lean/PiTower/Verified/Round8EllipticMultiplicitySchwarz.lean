@@ -40,7 +40,7 @@ lemma eventuallyEq_iteratedDeriv_eq {f g : ℂ → ℂ} {c : ℂ} :
 
 /-- For `H` analytic at `0` and `k < N`, the `k`-th derivative of `w ↦ w ^ N * H w` at `0`
 vanishes. -/
-private lemma iteratedDeriv_pow_mul_eq_zero_of_lt {H : ℂ → ℂ} (hH : AnalyticAt ℂ H 0)
+lemma iteratedDeriv_pow_mul_eq_zero_of_lt {H : ℂ → ℂ} (hH : AnalyticAt ℂ H 0)
     {N k : ℕ} (hk : k < N) :
     iteratedDeriv k (fun w : ℂ => w ^ N * H w) 0 = 0 := by
   have hpow_cd : ContDiffAt ℂ k (fun w : ℂ => w ^ N) 0 :=
@@ -56,7 +56,7 @@ private lemma iteratedDeriv_pow_mul_eq_zero_of_lt {H : ℂ → ℂ} (hH : Analyt
 
 /-- For `H` analytic at `0`, the `N`-th derivative of `w ↦ w ^ N * H w` at `0` equals
 `(N.factorial : ℂ) * H 0`. -/
-private lemma iteratedDeriv_pow_mul_self {H : ℂ → ℂ} (hH : AnalyticAt ℂ H 0) (N : ℕ) :
+lemma iteratedDeriv_pow_mul_self {H : ℂ → ℂ} (hH : AnalyticAt ℂ H 0) (N : ℕ) :
     iteratedDeriv N (fun w : ℂ => w ^ N * H w) 0 = (N.factorial : ℂ) * H 0 := by
   have hpow_cd : ContDiffAt ℂ N (fun w : ℂ => w ^ N) 0 :=
     ((analyticAt_id (𝕜 := ℂ)).pow N).contDiffAt.of_le le_top
@@ -76,7 +76,7 @@ private lemma iteratedDeriv_pow_mul_self {H : ℂ → ℂ} (hH : AnalyticAt ℂ 
 
 /-- Shifted to `c`, for `H` analytic at `c` and `k < N`, the `k`-th derivative of
 `z ↦ (z - c) ^ N * H z` at `c` vanishes. -/
-private lemma iteratedDeriv_sub_pow_mul_eq_zero_of_lt {H : ℂ → ℂ} {c : ℂ}
+lemma iteratedDeriv_sub_pow_mul_eq_zero_of_lt {H : ℂ → ℂ} {c : ℂ}
     (hH : AnalyticAt ℂ H c) {N k : ℕ} (hk : k < N) :
     iteratedDeriv k (fun z : ℂ => (z - c) ^ N * H z) c = 0 := by
   have hshift := congrFun (iteratedDeriv_comp_add_const k (fun z : ℂ => (z - c) ^ N * H z) c) 0
@@ -91,7 +91,7 @@ private lemma iteratedDeriv_sub_pow_mul_eq_zero_of_lt {H : ℂ → ℂ} {c : ℂ
 
 /-- Shifted to `c`, for `H` analytic at `c`, the `N`-th derivative of `z ↦ (z - c) ^ N * H z`
 at `c` equals `(N.factorial : ℂ) * H c`. -/
-private lemma iteratedDeriv_sub_pow_mul_self {H : ℂ → ℂ} {c : ℂ}
+lemma iteratedDeriv_sub_pow_mul_self {H : ℂ → ℂ} {c : ℂ}
     (hH : AnalyticAt ℂ H c) (N : ℕ) :
     iteratedDeriv N (fun z : ℂ => (z - c) ^ N * H z) c = (N.factorial : ℂ) * H c := by
   have hshift := congrFun (iteratedDeriv_comp_add_const N (fun z : ℂ => (z - c) ^ N * H z) c) 0
@@ -144,7 +144,7 @@ lemma analyticAt_eq_sub_pow_mul_of_vanish {F : ℂ → ℂ} {c : ℂ}
   exact ⟨H, hH_an, hF_eq, hF_deriv⟩
 
 /-- Single-point entire multiplicity factorization using `analyticAt_iterate_dslope`. -/
-private lemma exists_entire_factor_of_pow_zero {f : ℂ → ℂ} (hf : Differentiable ℂ f) (c : ℂ) :
+lemma exists_entire_factor_of_pow_zero {f : ℂ → ℂ} (hf : Differentiable ℂ f) (c : ℂ) :
     ∀ m : ℕ, (∀ t < m, iteratedDeriv t f c = 0) →
       ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ z : ℂ, f z = (z - c) ^ m * g z
   | 0, _ => ⟨f, hf, fun z => by simp⟩
@@ -339,11 +339,11 @@ end MultiplicityFactorization
 section EllipticExtrapolation
 
 /-- Half-period lattice shift point `L.ω₁ / 2 + k * L.ω₁`. -/
-private noncomputable def halfGridPt (L : PeriodPair) (k : ℕ) : ℂ :=
+noncomputable def halfGridPt (L : PeriodPair) (k : ℕ) : ℂ :=
   L.ω₁ / 2 + (k : ℂ) * L.ω₁
 
 /-- The half-grid points `halfGridPt L k` never lie in `L.lattice`. -/
-private lemma halfGridPt_notMem_lattice (L : PeriodPair) (k : ℕ) :
+lemma halfGridPt_notMem_lattice (L : PeriodPair) (k : ℕ) :
     halfGridPt L k ∉ L.lattice := by
   intro hmem
   have hk_mem : (k : ℂ) * L.ω₁ ∈ L.lattice := by
@@ -356,7 +356,7 @@ private lemma halfGridPt_notMem_lattice (L : PeriodPair) (k : ℕ) :
   exact L.ω₁_div_two_notMem_lattice hsub
 
 /-- `halfGridPt L` is injective on `ℕ`. -/
-private lemma halfGridPt_injective (L : PeriodPair) : Function.Injective (halfGridPt L) := by
+lemma halfGridPt_injective (L : PeriodPair) : Function.Injective (halfGridPt L) := by
   intro k₁ k₂ h
   dsimp [halfGridPt] at h
   have h1 : ((k₁ : ℂ) - (k₂ : ℂ)) * L.ω₁ = 0 := by

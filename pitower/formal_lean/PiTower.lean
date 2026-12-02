@@ -165,3 +165,9 @@ import PiTower.Verified.Round8BrownawellWaldschmidtGeneralPair
 import PiTower.Verified.Round8RothWronskianStructure
 import PiTower.Verified.Round8RothLemmaMVar
 import PiTower.Verified.Round8RothTheorem
+import PiTower.Verified.Round8SchneiderJetArithmetic
+import PiTower.Verified.Round8SchneiderPeriodTheorem
+import PiTower.Verified.Round8SchneiderLatticePeriods
+import PiTower.Verified.Round8RothSlabIndex
+import PiTower.Verified.Round8RidoutPrimePower
+import PiTower.Verified.Round8ChampernowneTranscendence

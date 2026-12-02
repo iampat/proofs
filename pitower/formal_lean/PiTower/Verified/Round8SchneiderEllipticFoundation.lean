@@ -123,7 +123,7 @@ end HalfPeriodAlgebraicity
 section AlgebraicIndependence
 
 /-- A complex polynomial vanishing at points of arbitrarily large norm is the zero polynomial. -/
-private lemma polynomial_eq_zero_of_unbounded_roots (p : Polynomial ℂ)
+lemma polynomial_eq_zero_of_unbounded_roots (p : Polynomial ℂ)
     (h : ∀ B : ℝ, ∃ w : ℂ, B < ‖w‖ ∧ Polynomial.eval w p = 0) : p = 0 := by
   by_contra hp
   let B : ℝ := ∑ w ∈ p.roots.toFinset, ‖w‖
@@ -133,7 +133,7 @@ private lemma polynomial_eq_zero_of_unbounded_roots (p : Polynomial ℂ)
   linarith
 
 /-- Near `0`, `‖PeriodPair.weierstrassP L z‖` grows without bound away from `L.lattice`. -/
-private lemma exists_notMem_lattice_norm_weierstrassP_gt (L : PeriodPair) (B : ℝ) :
+lemma exists_notMem_lattice_norm_weierstrassP_gt (L : PeriodPair) (B : ℝ) :
     ∃ z : ℂ, z ∉ L.lattice ∧ B < ‖PeriodPair.weierstrassP L z‖ := by
   have hord : meromorphicOrderAt (PeriodPair.weierstrassP L) 0 < 0 := by
     rw [L.order_weierstrassP 0 (zero_mem L.lattice)]

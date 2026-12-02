@@ -186,7 +186,7 @@ lemma weierDZ_X2 :
 lemma weierDZ_X3 : weierDZ (MvPolynomial.X 3) = 0 := by
   simp [weierDZ, MvPolynomial.pderiv_X]
 
-private lemma hasDerivAt_weierPt (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) (i : Fin 4) :
+lemma hasDerivAt_weierPt (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) (i : Fin 4) :
     HasDerivAt (fun w => weierPt L w i)
       (MvPolynomial.aeval (weierPt L z) (weierDZ (MvPolynomial.X i))) z := by
   fin_cases i
@@ -195,7 +195,7 @@ private lemma hasDerivAt_weierPt (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattic
   · simpa [weierPt, weierDZ_X2] using hasDerivAt_derivWeierstrassP L z hz
   · simpa [weierPt, weierDZ_X3] using hasDerivAt_const z (L.g₂ / 2)
 
-private lemma hasDerivAt_aeval_weierPt (L : PeriodPair) (P : MvPolynomial (Fin 4) ℤ)
+lemma hasDerivAt_aeval_weierPt (L : PeriodPair) (P : MvPolynomial (Fin 4) ℤ)
     {z : ℂ} (hz : z ∉ L.lattice) :
     HasDerivAt (fun w => MvPolynomial.aeval (weierPt L w) P)
       (MvPolynomial.aeval (weierPt L z) (weierDZ P)) z := by
