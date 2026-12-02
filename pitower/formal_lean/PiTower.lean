@@ -177,3 +177,9 @@ import PiTower.Verified.Round8EllipticValenceAndComplexMultiplication
 import PiTower.Verified.Round8RidoutTwoSidedCore
 import PiTower.Verified.Round8SparsePrimeBaseSeries
 import PiTower.Verified.Round8RothThueAndPrimePowerNorm
+import PiTower.Verified.Round8SchneiderTauAndJInvariant
+import PiTower.Verified.Round8WeierstrassAdditionAndDuplication
+import PiTower.Verified.Round8PolynomialVectorFieldJets
+import PiTower.Verified.Round8RidoutFiniteSet
+import PiTower.Verified.Round8ChampernowneTwoAndMahlerPow
+import PiTower.Verified.Round8MahlerOrderOneAndPaperfolding
