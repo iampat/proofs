@@ -189,3 +189,9 @@ import PiTower.Verified.Round8SchneiderLangCardBound
 import PiTower.Verified.Round8StammeringAndFibonacciWord
 import PiTower.Verified.Round8MahlerCompositePowAndRidoutThue
 import PiTower.Verified.Round8ThreeBaseRothShiftDivisibility
+import PiTower.Verified.Round8WeierstrassZetaAndLegendre
+import PiTower.Verified.Round8SchneiderQuasiPeriodsAndZeta
+import PiTower.Verified.Round8SchneiderEllipticExponential
+import PiTower.Verified.Round8RidoutThreeTermCore
+import PiTower.Verified.Round8MahlerPolyGrowthAndFermat
+import PiTower.Verified.Round8SturmianWordTranscendence
