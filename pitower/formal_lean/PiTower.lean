@@ -200,3 +200,7 @@ import PiTower.Verified.Round8LemniscatePeriodIntegral
 import PiTower.Verified.Round8SUnitPillaiAndGreatestPrimeFactor
 import PiTower.Verified.Round8PadicRootCentreDivisibility
 import PiTower.Verified.Round8HenselLocalisationAndPadicLiouville
+import PiTower.Verified.Round8RothSlabIndexRootFree
+import PiTower.Verified.Round8ThueMahlerCore
+import PiTower.Verified.Round8ThueMahlerEquation
+import PiTower.Verified.Round8CMQuasiPeriodsAndChudnovskyReduction
