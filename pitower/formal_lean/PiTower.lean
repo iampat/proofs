@@ -195,3 +195,8 @@ import PiTower.Verified.Round8SchneiderEllipticExponential
 import PiTower.Verified.Round8RidoutThreeTermCore
 import PiTower.Verified.Round8MahlerPolyGrowthAndFermat
 import PiTower.Verified.Round8SturmianWordTranscendence
+import PiTower.Verified.Round8BetaIntegralsAndGammaQuarter
+import PiTower.Verified.Round8LemniscatePeriodIntegral
+import PiTower.Verified.Round8SUnitPillaiAndGreatestPrimeFactor
+import PiTower.Verified.Round8PadicRootCentreDivisibility
+import PiTower.Verified.Round8HenselLocalisationAndPadicLiouville
