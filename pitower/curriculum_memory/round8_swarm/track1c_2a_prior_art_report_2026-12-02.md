@@ -378,3 +378,13 @@ Additional dated §6.9 search conducted by `Claude Opus 5.5` during the Promo 18
 2. **Reclassification of Ridout and Thue–Mahler rows (`rwst/Subspace-Theorems`):**
    - Found public repository `rwst/Subspace-Theorems` (Ralf Stephan, Apache-2.0, latest commit seen `2026-11-06`), which claims sorry-free, standard-axiom Lean 4 proofs of the `S`-adic Subspace Theorem, Ridout (`Rat.finite_setOf_ridout`), `p`-adic Roth, and Thue–Mahler over `ℚ`.
    - We did not compile, replay, or audit the axioms of `rwst/Subspace-Theorems`. Under §6.9 conservative classification, our Ridout (`Round8RidoutPrimePower`, `Round8RidoutTwoSidedCore`, `Round8RidoutFiniteSet`, `Round8RidoutThreeTermCore`) and Thue–Mahler (`Round8ThueMahlerEquation`) rows are conservatively relabeled **`re-formalization (claimed prior: rwst/Subspace-Theorems, unreplayed)`** (with `TauCetiProject/TauCeti` `UnitEquation/Thue/Mahler.lean` remaining a conditional partial prior).
+
+---
+
+## Addendum 2 (2026-12-02T22:47Z, Promo 20 Prior-Art Follow-Up)
+
+Additional dated §6.9 search conducted by `Claude Opus 5.5` during the Promo 20 statement audit:
+
+- **Siegel–Shidlovskii (1959, strict-sense, `ℚ`-coefficients)** (`Round8SiegelShidlovskiiAndBessel`: `siegel_shidlovskii_relation_count`, `siegel_shidlovskii_rank`, `siegel_shidlovskii_linear_indep_rat`, `siegel_shidlovskii_alg_indep`): **first formalization** (provisional, `LLM-audited` `2026-12-02`).
+- **Siegel (1929) full Bessel algebraic independence** (`siegel_1929_bessel_algIndep`, `transcendental_besselJ_zero_of_isAlgebraic_ne_zero`, `transcendental_besselJ_one_of_isAlgebraic_ne_zero`, `transcendental_besselJ_ratio_of_isAlgebraic_ne_zero`, `transcendental_besselJ_nat_of_isAlgebraic_ne_zero`, `siegel_1929_bessel_real_algIndep`): **first formalization** (provisional, `LLM-audited` `2026-12-02`).
+- Searched pinned Mathlib (`fc4f59e`), Isabelle AFP, Coq/Rocq, `TauCetiProject/TauCeti`, `rwst/Subspace-Theorems`, `Vilin97/lean-pool`, `google-deepmind/formal-conjectures`, `leanprover/lean-eval`, and arXiv: no prior formalization of `E`-function algebraic independence or Bessel transcendence found. (Note: `o3_siegel_shidlovskii_needs_ne_zero` is a joint witness at `α = 0, T = X`; separate isolated witnesses for `α ≠ 0` and `T(α) ≠ 0` are scheduled in Wave 29 `W29-E1`.)

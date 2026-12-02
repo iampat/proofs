@@ -217,3 +217,4 @@ import PiTower.Verified.Round8MonomialSystemAndCount
 import PiTower.Verified.Round8DopHeightsAndTails
 import PiTower.Verified.Round8RowwiseLiouvilleAndExchange
 import PiTower.Verified.Round8BesselEFunAndCorollaries
+import PiTower.Verified.Round8SiegelShidlovskiiAndBessel
