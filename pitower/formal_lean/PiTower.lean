@@ -228,3 +228,5 @@ import PiTower.Verified.Round8BallRivoalPartialFractionsAndSymmetry
 import PiTower.Verified.Round8BallRivoalTsumPartialFractions
 import PiTower.Verified.Round8BallRivoalKernelBounds
 import PiTower.Verified.Round8BallRivoalOddZeta
+import PiTower.Verified.Round8BallRivoalLogRank
+import PiTower.Verified.Round8KesselEFunAndOde
