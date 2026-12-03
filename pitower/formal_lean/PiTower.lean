@@ -247,3 +247,5 @@ import PiTower.Verified.Round8NfSiegelAndPade
 import PiTower.Verified.Round8NfDopHousesAndTails
 import PiTower.Verified.Round8NfMonomialAndBaseChange
 import PiTower.Verified.Round8ExpKesselAlgIndepFun
+import PiTower.Verified.Round8NfSiegelShidlovskiiRank
+import PiTower.Verified.Round8MixedExpKesselFunAndO3
