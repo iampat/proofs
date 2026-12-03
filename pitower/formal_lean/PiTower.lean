@@ -255,3 +255,8 @@ import PiTower.Verified.Round8FinrankSpanMonomials
 import PiTower.Verified.Round8IndependentSubmonomials
 import PiTower.Verified.Round8NfDependentValues
 import PiTower.Verified.Round8HomogeneousMonomialSystem
+import PiTower.Verified.Round8NfEFunAnalyticBridges
+import PiTower.Verified.Round8IrreducibleAndTensorDomain
+import PiTower.Verified.Round8RegularExtensionTensor
+import PiTower.Verified.Round8FormalLinearSystems
+import PiTower.Verified.Round8GrowthTrick
