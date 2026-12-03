@@ -402,3 +402,20 @@ Additional dated §6.9 search conducted by `Claude Opus 5.5` during the Promo 21
   - `Round8BallRivoalSandwichAndWrappers`: Nesterenko sandwich criterion (`sandwich_rank`, `sandwich_core`, `dirichlet_simultaneous`): **first formalization** (provisional, `LLM-audited` `2026-12-02`, `bearing: tool`); conditional wrappers (`infinite_irrational_at_odd_of_rankGrowth`, `infinite_irrational_zetaR_odd`, `finrank_riemannZeta_odd_unbounded`) are tagged **`restatement (conditional)`** until Wave 31 lands unconditional `RankGrowth`.
   - Foundation leaves (`Round8BallRivoalLcmBddAndLagrangeCoeffs`, `Round8BallRivoalLagrangeBrick`, `Round8BallRivoalPartialFractionsAndSymmetry`, `Round8BallRivoalTsumPartialFractions`, `Round8BallRivoalKernelBounds`): **`routine`** (`bearing: tool`).
   - Upstream `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/RiemannZetaValues.lean`, fetched `2026-12-02`) lists `infinite_irrational_at_odd` as `@[category research solved]` with body `sorry` and no `formal_proof` attribute; no prior formalization of Ball–Rivoal in Lean 4, Isabelle AFP, or Coq was found (Coq has Apéry `ζ(3)` by Mahboubi–Sibut-Pinote; AFP has `ζ(3)` by Eberl). (Note: upstream `irrational_five` cites an unrefereed Sept 2026 Zenodo preprint by A. Fauzan with fork links `mo271/formal-conjectures` / `mo271/Zeta5`, body still `sorry`; not endorsed or relied on here.)
+
+---
+
+## Addendum 4 (2026-12-03T00:32Z, Strike #5 Triage & Ball–Rivoal Promo 22 Prior-Art Correction)
+
+Dated `2026-12-03` follow-up search by `Claude Opus 5.5` (correcting the "no prior formalization of Ball–Rivoal" line in Addendum 3 above):
+
+1. **Ball–Rivoal (2000/2001) (`Round8BallRivoalOddZeta`, Promo 22):**
+   - Found public Lean 4 repository `CoolRmal/odd-zeta-irrationality` (Apache-2.0, self-reported sorry-free, unreplayed by us), whose Theorem 8.1 (`OddZeta.exists_zeta_ne_ratCast_of_odd`) states that for every odd `r ≥ 3`, some odd `ζ(s)` with `s ∈ [r + 2, 6r - 1]` is irrational, immediately implying infinitude of irrational odd zeta values.
+   - Under §6.9 O5 (one novelty tag per row), our Ball–Rivoal rows are classified as:
+     * `infinite_irrational_at_odd`, `infinite_irrational_zeta_odd_real`: **`re-formalization (claimed prior: CoolRmal/odd-zeta-irrationality, unreplayed; fetched 2026-12-03)`**, `bearing: none` (`Library`). (Note: upstream `google-deepmind/formal-conjectures` `infinite_irrational_at_odd` remains `sorry` with no `formal_proof` link.)
+     * `ball_rivoal_rank_growth`, `ball_rivoal_rank_at_explicit_s`, `ball_rivoal_finrank_riemannZeta_odd_unbounded`, and `br_linear_form`: **`first formalization` (provisional, `LLM-audited` `2026-12-03`, `bearing: none`)** — no Lean 4, Isabelle AFP, or Coq formalization of the Ball–Rivoal `ℚ`-dimension growth theorem was found (`CoolRmal/odd-zeta-irrationality` proves the infinitude/interval form only, not `finrank ℚ`).
+   - O3 status: `o3_even_a_gives_even_zeta` is a kernel parity sanity control at a degenerate instance `(a, r, n) = (2, 0, 0)`; hypothesis necessity of `Odd a` and `Even n` in `br_linear_form` is marked `necessity: open`.
+2. **Strike #5 candidate audit (`2026-12-03`):**
+   - **Siegel (1929) full rational-parameter Bessel `K_λ(α), K_λ'(α)` (`λ ∉ ℤ_{<0} ∪ (ℤ + 1/2)`):** no prior formalization found across Lean, Isabelle, or web search (selected as Strike #5).
+   - **Nishioka (1990) Mahler algebraic independence (via Adamczewski 2022 `arXiv:2210.14528`):** no prior formalization found (selected as Strike #6 candidate).
+   - **Zudilin (2001) `ζ(5), ζ(7), ζ(9), ζ(11)`:** dropped (dominated by third-party Lean repos `mo271/Zeta5` linked in `formal-conjectures` PR #6517 and `gmDevi/zeta-7-21-lean` / `janahesse580-star/odd-zeta-*`, unreplayed by us).
