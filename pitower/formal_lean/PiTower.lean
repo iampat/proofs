@@ -239,3 +239,5 @@ import PiTower.Verified.Round8MahlerOrbitIdealAndBaseChange
 import PiTower.Verified.Round8MahlerOrbitLiouville
 import PiTower.Verified.Round8MahlerGapSeriesNotRational
 import PiTower.Verified.Round8MahlerSysAlgDep
+import PiTower.Verified.Round8MahlerOrbitNonvanishing
+import PiTower.Verified.Round8MahlerUpperAndFamilies
