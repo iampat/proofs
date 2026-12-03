@@ -241,3 +241,4 @@ import PiTower.Verified.Round8MahlerGapSeriesNotRational
 import PiTower.Verified.Round8MahlerSysAlgDep
 import PiTower.Verified.Round8MahlerOrbitNonvanishing
 import PiTower.Verified.Round8MahlerUpperAndFamilies
+import PiTower.Verified.Round8MahlerPowerDiagonalAlgIndep

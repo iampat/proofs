@@ -448,3 +448,23 @@ Based on the dated `2026-12-03` Strike #5 prior-art check in Addendum 4 and the 
     * `¬ ∃ m : ℤ, 2 * lam = 2 * m + 1`: witnessed by `Round8KesselEFunAndOde.o3_kessel_half_algDependent` (and `o3_kessel_half_eq_sinc`, `o3_kessel_half_pythagorean`) at `λ = 1/2`.
     * `∀ n : ℕ, lam ≠ -((n : ℚ) + 1)` (`hlam_neg`): well-definedness guard avoiding poles of `((lam + 1)⋯(lam + n))⁻¹` in `kesselPS`.
     * `IsAlgebraic ℚ α` (`hα`): marked `necessity: open` (analytic existence of a transcendental `α` making `K_λ(α)` algebraic is open/not formalized here).
+
+---
+
+## Addendum 7 (2026-12-03T03:32Z, Promo 28 Strike #6 Power-Diagonal Mahler Algebraic Independence)
+
+Dated `2026-12-03` §6.9 prior-art search and primary-source attribution audit by `Claude Opus 5.5` (file trees of Mathlib HEAD, `TauCetiProject/TauCeti`, `Vilin97/lean-pool`, `google-deepmind/formal-conjectures`, `leanprover/lean-eval`, `rwst/Subspace-Theorems`, web/GitHub/arXiv, and TeX sources of `arXiv:2611.12396` and `arXiv:1005.1216`; Isabelle AFP / Coq via web snippets only):
+
+- **Power-diagonal affine Mahler functional criterion (`Round8MahlerSysAlgDep.mahlerSys_algDep_imp_rational`, Promo 26):**
+  - Attribution: Mahler, *Math. Z.* 32 (1930) Satz 1 / Kubota, *Math. Ann.* 227 (1977) Cor. 9 (one-weight-class constant-coefficient form proved here).
+  - Classification: **`first formalization` (provisional, `LLM-audited` `2026-12-03`, `bearing: none`)**.
+  - O3 status: `hc` (`2 ≤ c`) witnessed by `Round8MahlerUpperAndFamilies.o3_mahlerSys_algDep_needs_c_ge_two`; `hdep` witnessed by `o3_mahlerSys_algDep_needs_dep`; `hd` and `hsys` necessary (witness not compiled).
+- **Power-diagonal affine Mahler value algebraic independence & Fredholm families (`Round8MahlerPowerDiagonalAlgIndep`, Promo 28):**
+  - `mahler_power_diagonal_algIndep` (attribution: Kubota 1977 *Math. Ann.* 227; special case of Nishioka 1990 / LNM 1631 Thm 4.2.1 — explicitly not general matrix Nishioka 1990), `fredholm_euler_values_algIndep`, `fredholm_derivative_values_algIndep` (termwise differentiated series `f, f', …, f^{(m)}` via Stirling numbers of the second kind), `gap_family_values_algIndep`, `fredholm_odd_family_algIndep`, `fredholm_odd_family_half_algIndep` (attribution: Mahler 1930, *Math. Z.* 32; see also *Math. Ann.* 103; classical inputs, not overlapping the Nov 2026 new relations theorem of `arXiv:2611.12396`): **`first formalization` (provisional, `LLM-audited` `2026-12-03`, `bearing: none`)**.
+  - Supporting engine modules (`Round8MahlerDiscEval`, `Round8MahlerAuxAndDeg`, `Round8MahlerOrbitIdealAndBaseChange`, `Round8MahlerOrbitLiouville`, `Round8MahlerGapSeriesNotRational`, `Round8MahlerOrbitNonvanishing`, `Round8MahlerUpperAndFamilies`): **`routine`** (`bearing: none`).
+  - O3 hypothesis coverage on `mahler_power_diagonal_algIndep`:
+    * `0 < ‖α‖` (`h0`): witnessed by `o3_mahler_power_diagonal_needs_alpha_ne_zero` (with `o3_values_at_zero`).
+    * `AlgebraicIndependent (Polynomial ℚ) f` (`hfun`): witnessed by `o3_dependent_pair_mahlerSys` + `o3_mahler_power_diagonal_needs_fun_indep` (with `o3_dependent_pair_values`; orbit non-vanishing failure witnessed by `o3_dependent_pair_orbit` + `o3_dependent_pair_orbit_poly_ne_zero`).
+    * `2 ≤ d` (`hd`), `IsAlgebraic ℚ α` (`hα`), `‖α‖ < 1` (`h1`): mathematically necessary, witness not compiled.
+    * `2 ≤ c` (`hc`): not mathematically necessary (removable proof artifact: `c = 1` reduces to `c = 2, e = 0`).
+- **Strike #7 triage (`2026-12-03`):** Ranked **Number-field ($K$-coefficient) Siegel–Shidlovskii (1959)** #1 (no prior formalization found; `TauCeti` declares `EFunction` definitions with stated goal of Siegel–Shidlovskii / André / Beukers but no theorem yet; pinned Mathlib already provides `NumberField.house.exists_ne_zero_int_vec_house_le`), with **Beukers (2006) *Annals* lifting theorem** via `arXiv:2611.02907` as the top sleeper candidate. Ranked **Fischler–Sprang–Zudilin (2019) / Lai–Yu (2020)** #2 (Mathlib `WeakPNT.lean` already has `ψ ~ x, θ ~ x, π ~ x / log x`). General matrix Nishioka (1990) and Masser (1975) marked `NO-GO` within a single 48 h gate.
