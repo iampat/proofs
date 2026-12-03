@@ -250,3 +250,8 @@ import PiTower.Verified.Round8ExpKesselAlgIndepFun
 import PiTower.Verified.Round8NfSiegelShidlovskiiRank
 import PiTower.Verified.Round8MixedExpKesselFunAndO3
 import PiTower.Verified.Round8NfSiegelShidlovskiiAndMixed
+import PiTower.Verified.Round8NfDependentRank
+import PiTower.Verified.Round8FinrankSpanMonomials
+import PiTower.Verified.Round8IndependentSubmonomials
+import PiTower.Verified.Round8NfDependentValues
+import PiTower.Verified.Round8HomogeneousMonomialSystem
