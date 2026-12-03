@@ -249,3 +249,4 @@ import PiTower.Verified.Round8NfMonomialAndBaseChange
 import PiTower.Verified.Round8ExpKesselAlgIndepFun
 import PiTower.Verified.Round8NfSiegelShidlovskiiRank
 import PiTower.Verified.Round8MixedExpKesselFunAndO3
+import PiTower.Verified.Round8NfSiegelShidlovskiiAndMixed
