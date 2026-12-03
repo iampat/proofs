@@ -233,3 +233,9 @@ import PiTower.Verified.Round8KesselEFunAndOde
 import PiTower.Verified.Round8ExpEinSiCinAlgIndep
 import PiTower.Verified.Round8RiccatiInfinityTranscendence
 import PiTower.Verified.Round8SiegelKesselRationalParameter
+import PiTower.Verified.Round8MahlerDiscEval
+import PiTower.Verified.Round8MahlerAuxAndDeg
+import PiTower.Verified.Round8MahlerOrbitIdealAndBaseChange
+import PiTower.Verified.Round8MahlerOrbitLiouville
+import PiTower.Verified.Round8MahlerGapSeriesNotRational
+import PiTower.Verified.Round8MahlerSysAlgDep
