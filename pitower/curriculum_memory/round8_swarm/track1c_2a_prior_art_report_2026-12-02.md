@@ -419,3 +419,15 @@ Dated `2026-12-03` follow-up search by `Claude Opus 5.5` (correcting the "no pri
    - **Siegel (1929) full rational-parameter Bessel `K_λ(α), K_λ'(α)` (`λ ∉ ℤ_{<0} ∪ (ℤ + 1/2)`):** no prior formalization found across Lean, Isabelle, or web search (selected as Strike #5).
    - **Nishioka (1990) Mahler algebraic independence (via Adamczewski 2022 `arXiv:2210.14528`):** no prior formalization found (selected as Strike #6 candidate).
    - **Zudilin (2001) `ζ(5), ζ(7), ζ(9), ζ(11)`:** dropped (dominated by third-party Lean repos `mo271/Zeta5` linked in `formal-conjectures` PR #6517 and `gmDevi/zeta-7-21-lean` / `janahesse580-star/odd-zeta-*`, unreplayed by us).
+
+---
+
+## Addendum 5 (2026-12-03T01:32Z, Promo 24 `W29-E2` `Si`/`Cin` Audit & Targeted Prior-Art Check)
+
+Additional dated `2026-12-03` search by `Claude Opus 5.5`:
+
+- **Sine Integral `Si(x)`, Cosine Integral `Cin(x)`, and `(e^α, -Ein(-α), -Ein(α))` algebraic independence (`Round8ExpEinSiCinAlgIndep`, Promo 24):**
+  - `algIndep_exp_ein_pair`, `algIndep_cos_si_cin`, `algIndep_sin_si_cin`, `algIndep_si_cin`, `transcendental_siC`, `transcendental_cinC`, `algIndep_cos_si_cin_real`, `algIndep_sin_si_cin_real`, `algIndep_si_cin_real`, `transcendental_siR`, `transcendental_cinR`: **first formalization** (provisional, `LLM-audited` `2026-12-03`, `bearing: none`). Isabelle's `HOL-Probability/Sinc_Integral.thy` defines `Si` and proves analytic properties only, with no transcendence.
+  - Overlapping single-`einC` theorems (`algIndep_exp_ein`, `algIndep_exp_ein_real`, `transcendental_einC`, `transcendental_einR`, which coincide with `Round8IteratedExpIntegralAlgIndep.algIndep_iterEin` at `m = 1`): tagged **`routine`** (`bearing: none`).
+  - O3 status: `o3_ein_si_cin_zero_algebraic` witnesses `α ≠ 0` necessity; `hα` (`IsAlgebraic ℚ α`) necessity on `(siC, cinC)` is marked `necessity: open`.
+- **Additional `2026-12-03` check:** partial scan of `openai/math` (`README`, `lean/` listing, first ~45% of `lean/formalization.yaml`, first ~6% of `CONTENTS.md`) found no hits for Chudnovsky `{π, Γ(1/4)}`, Siegel–Shidlovskii / Bessel `K_λ`, `Si`/`Cin`, Mahler 1932, Ball–Rivoal `finrank`, or Nishioka 1990 (note: remainder of `openai/math` was not cloned/grepped; all provisional rows remain `LLM-audited`).
