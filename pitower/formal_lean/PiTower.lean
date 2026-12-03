@@ -242,3 +242,8 @@ import PiTower.Verified.Round8MahlerSysAlgDep
 import PiTower.Verified.Round8MahlerOrbitNonvanishing
 import PiTower.Verified.Round8MahlerUpperAndFamilies
 import PiTower.Verified.Round8MahlerPowerDiagonalAlgIndep
+import PiTower.Verified.Round8NfEFunAlgebra
+import PiTower.Verified.Round8NfSiegelAndPade
+import PiTower.Verified.Round8NfDopHousesAndTails
+import PiTower.Verified.Round8NfMonomialAndBaseChange
+import PiTower.Verified.Round8ExpKesselAlgIndepFun
