@@ -431,3 +431,20 @@ Additional dated `2026-12-03` search by `Claude Opus 5.5`:
   - Overlapping single-`einC` theorems (`algIndep_exp_ein`, `algIndep_exp_ein_real`, `transcendental_einC`, `transcendental_einR`, which coincide with `Round8IteratedExpIntegralAlgIndep.algIndep_iterEin` at `m = 1`): tagged **`routine`** (`bearing: none`).
   - O3 status: `o3_ein_si_cin_zero_algebraic` witnesses `α ≠ 0` necessity; `hα` (`IsAlgebraic ℚ α`) necessity on `(siC, cinC)` is marked `necessity: open`.
 - **Additional `2026-12-03` check:** partial scan of `openai/math` (`README`, `lean/` listing, first ~45% of `lean/formalization.yaml`, first ~6% of `CONTENTS.md`) found no hits for Chudnovsky `{π, Γ(1/4)}`, Siegel–Shidlovskii / Bessel `K_λ`, `Si`/`Cin`, Mahler 1932, Ball–Rivoal `finrank`, or Nishioka 1990 (note: remainder of `openai/math` was not cloned/grepped; all provisional rows remain `LLM-audited`).
+
+---
+
+## Addendum 6 (2026-12-03T01:55Z, Promo 25 Strike #5 Siegel 1929 Rational-Parameter `K_λ` Closure)
+
+Based on the dated `2026-12-03` Strike #5 prior-art check in Addendum 4 and the two Promo 25 statement audits by `Claude Opus 5.5` (`w32_k2` and `w32_k3`):
+
+- **Formal Hankel Riccati transcendence at infinity (`Round8RiccatiInfinityTranscendence`, Promo 25):**
+  - `riccati_infinity_transcendental`, `riccField_eigen_degree_eq_zero`, `riccField_wronskian_exponent_eq` (all complex `c ∉ 2ℤ`, proving Kolchin/Siegel Riccati non-algebraicity directly via `HahnSeries ℤ ℂ` at `w = 1/z`): **`first formalization` (provisional, `LLM-audited` `2026-12-03`, `bearing: none`)**.
+  - O3 status: `o3_riccati_infinity_rational_at_half` witnesses that `c ∉ 2ℤ` fails at `c = 2` (`λ = 1/2`), where `ε - 1/z` is a rational Riccati solution.
+- **Siegel (1929) full rational-parameter Bessel theorem (`Round8SiegelKesselRationalParameter`, Promo 25):**
+  - `bessel_pair_algIndep` (over `ℂ[z]` for any complex `c ∉ 2ℤ`), `kesselG_algIndep` (over `ℚ[X]`), `siegel_1929_kessel_algIndep`, `transcendental_kesselC_of_isAlgebraic_ne_zero`, `transcendental_kesselDerivC_of_isAlgebraic_ne_zero`, `siegel_1929_besselJ_ratio_transcendental` (transcendence of `J_{λ+1}(α)/J_λ(α)` for all rational `λ ∉ ℤ_{<0} ∪ (ℤ + 1/2)` and nonzero algebraic `α`), `siegel_1929_kessel_real_algIndep`, and `siegel_1929_kessel_quarter_algIndep`: **`first formalization` (provisional, `LLM-audited` `2026-12-03`, `bearing: none`)**.
+  - O3 hypothesis coverage:
+    * `α ≠ 0`: witnessed by `Round8SiegelKesselRationalParameter.o3_kessel_algIndep_needs_ne_zero`.
+    * `¬ ∃ m : ℤ, 2 * lam = 2 * m + 1`: witnessed by `Round8KesselEFunAndOde.o3_kessel_half_algDependent` (and `o3_kessel_half_eq_sinc`, `o3_kessel_half_pythagorean`) at `λ = 1/2`.
+    * `∀ n : ℕ, lam ≠ -((n : ℚ) + 1)` (`hlam_neg`): well-definedness guard avoiding poles of `((lam + 1)⋯(lam + n))⁻¹` in `kesselPS`.
+    * `IsAlgebraic ℚ α` (`hα`): marked `necessity: open` (analytic existence of a transcendental `α` making `K_λ(α)` algebraic is open/not formalized here).

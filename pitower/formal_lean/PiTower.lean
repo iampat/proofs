@@ -231,3 +231,5 @@ import PiTower.Verified.Round8BallRivoalOddZeta
 import PiTower.Verified.Round8BallRivoalLogRank
 import PiTower.Verified.Round8KesselEFunAndOde
 import PiTower.Verified.Round8ExpEinSiCinAlgIndep
+import PiTower.Verified.Round8RiccatiInfinityTranscendence
+import PiTower.Verified.Round8SiegelKesselRationalParameter
