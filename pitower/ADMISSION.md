@@ -1,4 +1,13 @@
-# PiTower: admission memo (Rounds 7 and 8)
+# PiTower: admission memo (Rounds 7 to 9)
+
+**Round 9 Extension (owner decision, 2026-12-04):**
+- **Decision (owner, 2026-12-04T11:09Z):** do **not** park `PiTower`. The Round 8 recommendation of `PARK` ([`curriculum_memory/ROUND8_PARK_MEMO.md`](curriculum_memory/ROUND8_PARK_MEMO.md)) is not confirmed. Work on the same target continues in **Round 9** ([`purposes_round9.md`](purposes_round9.md)), `Discovery` mode. This is the written extension of `CLAUDE.md` §6.6.
+- **Scope:** all compute on the crux (Line 1, crux cards; Line 2, weakening the pure step). No `Library` strikes. The 10% cap on `none` rows (`CLAUDE.md` §6.5) applies again.
+- **Limit (proposed, awaiting the owner's go):** from the go to `2026-12-08T04:33:50Z`, the end of the window granted in writing on 2026-12-01. No new generation in the last 4 hours.
+- **Crux and spec:** `CLAUDE.md` §6.2 needs the owner's approval of Part I; no delegate runs before it.
+- **Admission questions:** unchanged. The target still fails questions 1, 2 and 5 of the Round 7 record below; Round 9 runs under this written owner override.
+- **SHA-256 of Part I of `purposes_round9.md` (draft of 2026-12-04):** `6ec89b4cb3e698463f0b6426ef8b9660c7469c0505b07e3c1dd34c7bf2e289cc` (11607 bytes, `extract_generic_purposes_part1_bytes`). A change to Part I after the owner's approval needs the owner's written approval and a new hash here.
+
 
 **Round 8 Extension (owner decision, 2026-11-30):**
 - **Decision (owner, 2026-11-30):** merge PR #9 (Round 7), do **not** park `PiTower`, and grant a written extension (`CLAUDE.md` §6.6) for **Round 8** ([`purposes_round8.md`](purposes_round8.md)) in `Discovery` mode.
@@ -13,7 +22,7 @@
   - *(Historical `2026-12-01T11:51Z`–`2026-12-02T18:14Z` governance: Hybrid Mode Approach 2 + Approach 3 with two-round Fable + Carbon Councils governed Waves 13–23 and Promos 7–15; Approach 3 promotions remain explicitly authorized tagged `bearing: none` with zero distance claim, overriding the 10% `none` cap in `CLAUDE.md` §6.5 while leaving Part I §4 standards unchanged.)*
 - **Balanced target scope:** 50% direct ${}^4\pi \notin \mathbb{Z}$, 50% size-free barrier cousins ($t_2 \notin \mathbb{Q}$, $\pi^\pi \notin \mathbb{Q}$, $2^{2^{\sqrt{2}}} \notin \mathbb{Q}$), using a three-bucket Quality-Diversity stepping-stone archive (Bucket 0 reject, Bucket 1 niche-capped `Staging/` + JSONL archive, Bucket 2 promote to `Verified/` on kernel-checked distance movement, Part I decoy-breaking separation, or council-approved Approach 3 library pillars tagged `bearing: none`).
 - **Admission questions:** unchanged — the primary target still fails questions 1, 2, and 5 below; Round 8 runs under this written owner override.
-- **Round 8 closed early (owner decision, 2026-12-04 UTC):** after Strike 8, the owner chose to close Round 8 and merge PR #11. Distance unchanged. Recommended outcome `PARK`, pending the owner's confirmation ([`curriculum_memory/ROUND8_PARK_MEMO.md`](curriculum_memory/ROUND8_PARK_MEMO.md)); this line does not record `PARK` as decided.
+- **Round 8 closed early (owner decision, 2026-12-04 UTC):** after Strike 8, the owner chose to close Round 8 and merge PR #11. Distance unchanged. Recommended outcome `PARK` ([`curriculum_memory/ROUND8_PARK_MEMO.md`](curriculum_memory/ROUND8_PARK_MEMO.md)); the owner declined it the same day (Round 9 extension above).
 - **SHA-256 of Part I of `purposes_round8.md`:** `a1cd993b85ea60d02cc39fb815fa7448a0dcb07b0f25ede9a9f60d9b75856163` (10958 bytes, `extract_generic_purposes_part1_bytes`).
 
 ---

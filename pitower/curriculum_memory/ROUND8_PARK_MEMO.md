@@ -3,7 +3,8 @@
 - **Date:** 2026-12-04 (UTC).
 - **Branch / PR:** `pitower/round-8-part2`, [PR #11](https://github.com/iampat/proofs/pull/11); Part 1 merged in [PR #10](https://github.com/iampat/proofs/pull/10).
 - **Distance:** unchanged. The weakest named open statement with a kernel-checked implication to ${}^4\pi \notin \mathbb{Z}$ is still the Round 2 reduction: Schanuel's conjecture at $(i\pi, \log\pi, \pi\log\pi, \pi^\pi\log\pi, {}^3\pi\log\pi)$ together with the linear independence of $1, \pi, {}^2\pi, {}^3\pi$ over $\mathbb{Q}$ (`MinimalHypotheses.linIndep_tet3_and_step5_implies_not_int_tet4`).
-- **Recommended outcome:** `PARK`, pending the owner's confirmation under `CLAUDE.md` §4.2 item 5. This memo takes effect when the owner confirms it. The owner chose on 2026-12-04 (UTC) to close Round 8 early and merge PR #11.
+- **Owner decision (2026-12-04, 11:09Z):** `PARK` **not confirmed**. The owner declined to park `PiTower` and directed work on the same target to continue; this memo does not take effect. It is kept as the record of the recommendation, and its re-entry triggers serve as the success criteria of Round 9 ([`../purposes_round9.md`](../purposes_round9.md)).
+- **Recommended outcome (superseded):** `PARK`, pending the owner's confirmation under `CLAUDE.md` §4.2 item 5. The owner chose on 2026-12-04 (UTC) to close Round 8 early and merge PR #11.
 - **Report:** [`ROUND8_DISCOVERY_REPORT.md`](ROUND8_DISCOVERY_REPORT.md), with the ideas tried and both cases for stopping. Ledger: [`../README.md`](../README.md), rows R8.0 to R8.15.
 
 ## Why PiTower Returns to PARK After Round 8
