@@ -1,0 +1,17 @@
+{
+  "model_family": "claude",
+  "model_id": "claude-opus-5-5",
+  "audited_commit_sha": "9d6dcaac4b5f2a7fb9423e3ac3152361dc2ae34b",
+  "frozen_manifest_sha256": "f2b5690c56071e943ff8c15f84e4e37d4bf621e934032f3c5d375fade04754e9",
+  "verdict": "NO FLAW",
+  "checked_at": "2026-12-04T03:29:00Z",
+  "ci_run_url": "https://github.com/iampat/proofs/actions/runs/47256875381",
+  "artifact_checklist": [
+    "Round 8 closeout of PR #11 (pitower/round-8-part2): Waves 17 to 23, Strikes 1 to 8 (Promos 9 to 36), ROUND8_DISCOVERY_REPORT.md, ROUND8_PARK_MEMO.md, the Round 8 O5 ledger in pitower/README.md, prior-art Addendum 8, and both fresh-context cases for stopping.",
+    "Goal distance on the non-integrality of the fourth tower of pi is unchanged before and after Round 8 (MinimalHypotheses.linIndep_tet3_and_step5_implies_not_int_tet4, Round 2). The conditional chain H_min counts as no movement by the owner's ruling of 2026-12-02T18:14Z. Recommended outcome PARK, pending owner confirmation.",
+    "Local macOS run of make verify VERIFY_MODE=draft at 9d6dcaac4b5f2a7fb9423e3ac3152361dc2ae34b on a clean tree exited 0: Gate 1 pytest 565 passed; Gate 2 redteam_filter.self_test passed; Gate 3 lake build completed (9128 jobs); Gate 4 forbidden-token grep exited 1 (no match); Gate 5 audit_axioms.lean passed (25160 declarations, 265 Verified modules, zero forbidden axioms); Gate 6 draft passed. The sandboxed lake comparator (Gate 5b) was not run locally.",
+    "Linux GitHub Actions CI at 9d6dcaac4b5f2a7fb9423e3ac3152361dc2ae34b passed both jobs: Gates 1-2 (job 144786247244) and Gates 3-6 including Gate 5b lake comparator and Gate 6 draft mode (job 144786247681): https://github.com/iampat/proofs/actions/runs/47256875381.",
+    "No hash-pinned freeze file changed: FrozenRound3/4/5.lean, lean-toolchain, lake-manifest.json, contracts/frozen_round3/4/5.json and Part I of purposes_round3/4/5/8.md are untouched. The Gemini sign-off bound to 06a38c1 is deleted in the same commit as this file."
+  ],
+  "notes": "Claude-family sign-off by the Round 8 coordinator (Claude Opus 5.5). Scope: the automated gates listed, freeze-chain integrity, Part I hash pinning, and agreement between the closeout documents and what ran. It does not certify novelty: first formalization rows stay LLM-audited until an outside reader confirms them (CLAUDE.md 6.9). Gemini family not re-signed: Gemini 4 Carbon is out of quota (reset in about 99 hours) and Gemini 4 Neon returned capacity errors."
+}
