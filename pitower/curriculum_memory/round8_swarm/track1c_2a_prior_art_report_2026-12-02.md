@@ -468,3 +468,22 @@ Dated `2026-12-03` §6.9 prior-art search and primary-source attribution audit b
     * `2 ≤ d` (`hd`), `IsAlgebraic ℚ α` (`hα`), `‖α‖ < 1` (`h1`): mathematically necessary, witness not compiled.
     * `2 ≤ c` (`hc`): not mathematically necessary (removable proof artifact: `c = 1` reduces to `c = 2, e = 0`).
 - **Strike #7 triage (`2026-12-03`):** Ranked **Number-field ($K$-coefficient) Siegel–Shidlovskii (1959)** #1 (no prior formalization found; `TauCeti` declares `EFunction` definitions with stated goal of Siegel–Shidlovskii / André / Beukers but no theorem yet; pinned Mathlib already provides `NumberField.house.exists_ne_zero_int_vec_house_le`), with **Beukers (2006) *Annals* lifting theorem** via `arXiv:2611.02907` as the top sleeper candidate. Ranked **Fischler–Sprang–Zudilin (2019) / Lai–Yu (2020)** #2 (Mathlib `WeakPNT.lean` already has `ψ ~ x, θ ~ x, π ~ x / log x`). General matrix Nishioka (1990) and Masser (1975) marked `NO-GO` within a single 48 h gate.
+
+## Addendum 8 (2026-12-04T03:00Z, Strikes 7 and 8 prior-art check at round closeout)
+
+Dated search by a fresh `Claude Opus 5.5` subagent during the Round 8 closeout (the brief gave the date as 2026-12-03 local; the search ran around 2026-12-04T02:40Z UTC). It covers Promos 29 to 36 (ledger rows R8.12 and R8.13).
+
+| Item | Verdict |
+|---|---|
+| Siegel–Shidlovskii over a number field `K` (`Round8NfSiegelShidlovskiiAndMixed` and its engine) | **first formalization** (provisional, `LLM-audited`). No proved prior found. TauCeti Roadmap `TauCetiRoadmap/DiophantineApproximationAndTranscendence/Suggested.lean` (first commit 2026-10-14, last 2026-11-11) states `siegel_shidlovskii` over `ℚ̄` with a `sorry` body. |
+| Shidlovskii 1959 equality of transcendence degrees, dependent families (`Round8NfShidlovskiiTrdegAndLifting`, `Round8NfDependentRank`) | **first formalization** (provisional, `LLM-audited`). Same Roadmap `sorry` statement only. |
+| Beukers 2006 lifting and linear independence of values (`Round8NfSpecRelPrime`, `Round8NfLiftingK`) | **first formalization** (provisional, `LLM-audited`). The Roadmap states `beukers_refined_siegel_shidlovskii` (homogeneous lifting) with a `sorry` body; no statement of the linear-independence corollary was found. |
+| `e^{√2}, e^{√3}, J₀(√5), J₁(√5)` and mixed exp–Bessel families over `K` | **first formalization** (provisional, `LLM-audited`). No prior found. |
+
+**Partial prior that the 2026-12-02 searches missed (relevant also to Addendum 2).** `open-math-agents`, `proofs/Transcendental.transcendental_eulerMascheroniConstant_or_gompertzConstant.lean` (merged 2026-11-28, PR #20884) proves Rivoal 2012 (one of `γ`, Gompertz `δ` is transcendental) with standard axioms only. It runs the Siegel–Shidlovskii method, with its own Siegel lemma and Shidlovskii zero-order lemma, for the single system `(e^{-az} Ein(z)^b)` over `ℚ`. It is one instance, not the general theorem; our Strike 3 rows (general Siegel–Shidlovskii over `ℚ`) stay `first formalization` (provisional) for the general statement, with this file recorded as a partial prior for the method. Not replayed here.
+
+**Other near items.** TauCeti `EFunction/Basic.lean`, `EFunction/Series.lean`, `GFunction.lean` (merged 2026-11-21, PR #42713): definitions and closure properties only; open PR #42548 adds groundwork only. `facebookresearch/atlas-lean` issue #4415 names Siegel–Shidlovskii as planned. `clambro/erdos-270-transcendence` takes Siegel–Shidlovskii and Beukers results as explicit hypotheses (`formalization/FactorialRatio/ExternalTheorems.lean`), not proofs.
+
+**Searched.** Mathlib master (code and PR/issue search: Shidlovskii, Siegel-Shidlovskii, Beukers, IsEFunction, EFunction); TauCeti (file tree, EFunction commit history, PR search); TauCeti Roadmap; `Vilin97/lean-pool`, `leanprover/lean-eval`, `google-deepmind/formal-conjectures` (trees, code search, `Wikipedia/Transcendental.lean`); `facebookresearch/atlas-lean`; `open-math-agents`; GitHub-wide code and PR/issue search; Isabelle AFP number-theory and analysis topic pages (titles); five web searches covering Coq/Rocq and arXiv.
+
+**Not fully searched.** GitHub code search hit rate limits (HTTP 403/429) and missed text that was present in the open-math-agents file, so a zero from code search is weak evidence; atlas-lean and open-math-agents trees were truncated and only partly scanned; HOL Light/HOL4, the Lean Zulip and AFP full texts were not checked.

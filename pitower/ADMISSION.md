@@ -13,6 +13,7 @@
   - *(Historical `2026-12-01T11:51Z`–`2026-12-02T18:14Z` governance: Hybrid Mode Approach 2 + Approach 3 with two-round Fable + Carbon Councils governed Waves 13–23 and Promos 7–15; Approach 3 promotions remain explicitly authorized tagged `bearing: none` with zero distance claim, overriding the 10% `none` cap in `CLAUDE.md` §6.5 while leaving Part I §4 standards unchanged.)*
 - **Balanced target scope:** 50% direct ${}^4\pi \notin \mathbb{Z}$, 50% size-free barrier cousins ($t_2 \notin \mathbb{Q}$, $\pi^\pi \notin \mathbb{Q}$, $2^{2^{\sqrt{2}}} \notin \mathbb{Q}$), using a three-bucket Quality-Diversity stepping-stone archive (Bucket 0 reject, Bucket 1 niche-capped `Staging/` + JSONL archive, Bucket 2 promote to `Verified/` on kernel-checked distance movement, Part I decoy-breaking separation, or council-approved Approach 3 library pillars tagged `bearing: none`).
 - **Admission questions:** unchanged — the primary target still fails questions 1, 2, and 5 below; Round 8 runs under this written owner override.
+- **Round 8 closed early (owner decision, 2026-12-04 UTC):** after Strike 8, the owner chose to close Round 8 and merge PR #11. Distance unchanged. Recommended outcome `PARK`, pending the owner's confirmation ([`curriculum_memory/ROUND8_PARK_MEMO.md`](curriculum_memory/ROUND8_PARK_MEMO.md)); this line does not record `PARK` as decided.
 - **SHA-256 of Part I of `purposes_round8.md`:** `a1cd993b85ea60d02cc39fb815fa7448a0dcb07b0f25ede9a9f60d9b75856163` (10958 bytes, `extract_generic_purposes_part1_bytes`).
 
 ---
