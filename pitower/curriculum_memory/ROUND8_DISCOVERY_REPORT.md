@@ -6,6 +6,7 @@
 - **After Round 8.** Unchanged. Round 8 proved, in the kernel, a lattice of conditional hypotheses below the Round 2 reduction, each still sufficient for the target, with a meet `H_min` (`Round8Tet4WeakeningChain`). By the owner's ruling of 2026-12-02T18:14Z ([`../ADMISSION.md`](../ADMISSION.md), item 5) this is no movement: `H_min` restates the crux, and the same module proves Lock 1 countermodels in which each of its two branches holds alone while ${}^4\pi_K \in \mathbb{Z}$.
 - **Target.** ${}^4\pi = \pi^{\pi^{\pi^\pi}} \notin \mathbb{Z}$, open.
 - **Recommended outcome.** `PARK`, pending the owner's confirmation (`CLAUDE.md` §4.1 item 3, §4.2 item 5 and §6.6). Re-entry triggers are in [`ROUND8_PARK_MEMO.md`](ROUND8_PARK_MEMO.md).
+- **Owner decision (2026-12-04).** `PARK` declined; work on the same target continues in Round 9 ([`../purposes_round9.md`](../purposes_round9.md)).
 
 ## Round Record
 
@@ -230,6 +231,8 @@ These notes sit outside the two memos and change nothing in them.
 
 The re-entry triggers are in [`ROUND8_PARK_MEMO.md`](ROUND8_PARK_MEMO.md).
 
+**Decision (owner, 2026-12-04, 11:09Z):** `PARK` declined. Work on the same target continues in Round 9 ([`../purposes_round9.md`](../purposes_round9.md)), under a written extension recorded in [`../ADMISSION.md`](../ADMISSION.md). The two cases above are kept unedited.
+
 ## Owner Brief
 
 - **Distance before:** Schanuel at the tower tuple plus linear independence of $1, \pi, {}^2\pi, {}^3\pi$ (Round 2). **After:** unchanged.
@@ -240,7 +243,7 @@ The re-entry triggers are in [`ROUND8_PARK_MEMO.md`](ROUND8_PARK_MEMO.md).
 - **Novelty:** provisional; Strikes 7 and 8 searched at closeout (Addendum 8).
 - **Fooled ourselves:** volume as progress; local checks as gates; novelty before search.
 - **Case for stopping:** Opus and Carbon, in fresh contexts, both recommend `PARK`; Opus notes that the rule text alone could count `H_min` as movement, so that verdict rests on your ruling.
-- **Recommended outcome:** `PARK`, pending your confirmation; re-entry triggers in `ROUND8_PARK_MEMO.md`.
+- **Recommended outcome:** `PARK`, pending your confirmation; re-entry triggers in `ROUND8_PARK_MEMO.md`. Declined by the owner on 2026-12-04; Round 9 follows.
 - **Verification:** local Gates 1 to 6 and CI on the audited commit; the green CI URL is in the sign-off manifest.
 
 ## Verification Note
