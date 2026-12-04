@@ -42,7 +42,7 @@ The triggers of [`ROUND7_PARK_MEMO.md`](ROUND7_PARK_MEMO.md) stand unchanged, wi
 
 ### What Is Not a Re-entry Trigger
 
-- **More library strikes.** Further $E$-function, Mahler, Siegel or Diophantine theorems, including Nishioka's general matrix theorem, Beukers' lifting for wide-sense $E$-functions, or André's theory of $E$-operators. They have no bearing on the target (rows R8.5 to R8.13).
+- **More library strikes.** Further $E$-function, Mahler, Siegel or Diophantine theorems, including Nishioka's general matrix theorem, Beukers' lifting for wide-sense $E$-functions, or André's theory of $E$-operators. They have no bearing on the target (rows R8.5a to R8.13).
 - **Engines with more exponentials or another constant,** and anything on the Wave 12 banned list.
 - **A new rerun of horizontal waves with the same models.**
 - **Further reformulations of `H_min`** that keep one branch true in a Lock 1 model.
