@@ -1,0 +1,34 @@
+mpmath 1.3.0, gmpy2 2.3.2, MPFR MPFR 4.2.2, precision 600 bits
+base pi
+  theta (iv)   lo = 1534125992232322191.6033279307609824616160119703315
+  theta (iv)   hi = 1534125992232322191.6033279307609824616160119703315
+  theta (mpfr) lo = 1534125992232322191.6033279307609824616160119703315
+  theta (mpfr) hi = 1534125992232322191.6033279307609824616160119703315
+  enclosures overlap: True; widths iv 4.045e-160, mpfr 4.045e-160
+  N would have 666262452970848504 decimal digits; leading 25 digits in [9080222455390617769723931, 9080222455390617769723931]  (method B)
+  N would have 666262452970848504 decimal digits; leading 25 digits in [9080222455390617769723931, 9080222455390617769723931]  (method A)
+  digit step: methods A and B agree: True
+  m <= 1000 whose quotient enclosure contains an integer (m, iv, mpfr, quotient): []
+  over the other m: least distance from an integer >= 2.5727e-04 (at m = 789)
+base 2
+  theta (iv)   lo = 11.090354888959124950675713943330825089208002149764
+  theta (iv)   hi = 11.090354888959124950675713943330825089208002149764
+  theta (mpfr) lo = 11.090354888959124950675713943330825089208002149764
+  theta (mpfr) hi = 11.090354888959124950675713943330825089208002149764
+  enclosures overlap: True; widths iv 5.398e-179, mpfr 5.398e-179
+  N would have 5 decimal digits; leading 25 digits in [6553599999999999999999999, 6553600000000000000000000]  (method B)
+  N would have 5 decimal digits; leading 25 digits in [6553599999999999999999999, 6553600000000000000000000]  (method A)
+  digit step: methods A and B agree: True
+  m <= 1000 whose quotient enclosure contains an integer (m, iv, mpfr, quotient): [(2, True, True, '16.0'), (4, True, True, '8.0'), (16, True, True, '4.0'), (256, True, True, '2.0')]
+  over the other m: least distance from an integer >= 1.4051e-03 (at m = 257)
+base 3
+  theta (iv)   lo = 8377575105443.349302655022793646502965127763975134
+  theta (iv)   hi = 8377575105443.349302655022793646502965127763975134
+  theta (mpfr) lo = 8377575105443.349302655022793646502965127763975134
+  theta (mpfr) hi = 8377575105443.349302655022793646502965127763975134
+  enclosures overlap: True; widths iv 7.186e-166, mpfr 7.186e-166
+  N would have 3638334640025 decimal digits; leading 25 digits in [1258014290627491317860390, 1258014290627491317860390]  (method B)
+  N would have 3638334640025 decimal digits; leading 25 digits in [1258014290627491317860390, 1258014290627491317860390]  (method A)
+  digit step: methods A and B agree: True
+  m <= 1000 whose quotient enclosure contains an integer (m, iv, mpfr, quotient): [(3, True, True, '7.6256e+12'), (27, True, True, '2.54187e+12')]
+  over the other m: least distance from an integer >= 3.8273e-04 (at m = 264)
