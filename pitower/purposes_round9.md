@@ -149,9 +149,13 @@ Checked on 2026-12-04 against the project's reports for Rounds 2 to 8. Standard 
   - `antigravity` lists Gemini 4 Neon, but Neon returned capacity errors on 2026-12-03.
   - Gemini 4 Carbon hit its quota limit on 2026-12-04, with a reset in about 99 hours.
 
+**Owner direction at the go (2026-12-07):** Fable sets the strategy for each move; a group of Opus workers carries it out; Fable reads the results and sets the next move.
+
 | Step | First choice | Fallbacks |
 |---|---|---|
-| Lens nomination (blind, three seats) | Claude Fable 5.2 `xhigh`; Gemini 4 Neon `xhigh`; Claude Opus 5.5 `max` | A second blind Fable session; then Opus |
+| Move strategy (blind, three seats) | Claude Fable 5.2 `xhigh`; Gemini 4 Neon `xhigh`; Claude Opus 5.5 `max` | A second blind Fable session; then Opus |
+| Choosing the move and writing work orders | Claude Fable 5.2 `xhigh`, reading the three strategy memos | Opus `max`, marked |
+| Work orders (lemmas, computations, literature, written kills) | Claude Opus 5.5 workers, one order each | Sonnet 5.5 for routine orders only |
 | Card writing | Claude Fable 5.2 `xhigh` | Neon `xhigh`, then Opus `max` |
 | Breaking a card | A model of the other family from the author's | Another Claude model if no Gemini model is up, marked "same family" |
 | Line 2 model checks and Lean | Claude Opus 5.5 `high` | Fable for a hard lemma |
@@ -165,8 +169,8 @@ When a provider returns a quota error, the next model in the row takes the step 
 | Phase | Length | Work |
 |---|---|---|
 | 0 | 2 h | R9.1: crux brief updated with Round 8 (M1, M2, the meet, the graveyard of §5). Draft PR. |
-| 1 | 4 h | Three blind lens lists. The coordinator removes lenses that fail A8 and checks the rest against earlier round documents. |
-| 2 | 6 h per generation | Three blind cards on the surviving lenses, one page each; breaking by the other family; kills recorded in the obstruction log within the hour. |
+| 1 (a move) | about 2 h | Three blind strategy memos: diagnosis, the sub-problem to attack, its first lemma, work orders. Fable chooses the move and writes the final orders. |
+| 2 (a move) | about 4 to 6 h | Opus workers carry out the orders in parallel, including a breaker and a literature order; kills recorded in the obstruction log within the hour. Fable reads the results and sets the next move. |
 | 3 | as needed | First lemma of any card that survives breaking: kernel or certified computation. A survivor's dossier goes to the owner, and to the outside reader the owner names. |
 | Line 2 | at most 25% of compute, in parallel | Candidates $R'$ checked against M1 and M2 first; formal work only for a candidate that fails in both. |
 | End | last 4 h | Report with the distance first, ideas tried, case for stopping; gates, CI, sign-off. |

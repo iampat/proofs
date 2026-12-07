@@ -3,8 +3,8 @@
 **Round 9 Extension (owner decision, 2026-12-04):**
 - **Decision (owner, 2026-12-04T11:09Z):** do **not** park `PiTower`. The Round 8 recommendation of `PARK` ([`curriculum_memory/ROUND8_PARK_MEMO.md`](curriculum_memory/ROUND8_PARK_MEMO.md)) is not confirmed. Work on the same target continues in **Round 9** ([`purposes_round9.md`](purposes_round9.md)), `Discovery` mode. This is the written extension of `CLAUDE.md` §6.6.
 - **Scope:** all compute on the crux (Line 1, crux cards; Line 2, weakening the pure step). No `Library` strikes. The 10% cap on `none` rows (`CLAUDE.md` §6.5) applies again.
-- **Limit (proposed, awaiting the owner's go):** from the go to `2026-12-08T04:33:50Z`, the end of the window granted in writing on 2026-12-01. No new generation in the last 4 hours.
-- **Crux and spec:** `CLAUDE.md` §6.2 needs the owner's approval of Part I; no delegate runs before it.
+- **Go (owner, 2026-12-07T01:06Z, by message):** break the plateau with a change of exploration strategy. Claude Fable 5.2 sets the strategy for each move (what to attack next, and why it can work); a group of Claude Opus 5.5 workers carries out the tasks; Fable reads the results and sets the next move. Recorded as approval of the spec, with Part II §9 and §10 changed to this structure; Part I unchanged.
+- **Limit:** from the go to `2026-12-08T04:33:50Z`, the end of the window granted in writing on 2026-12-01, the limit proposed with the spec; the owner did not set another. No new work after `2026-12-08T00:33:50Z`.
 - **Admission questions:** unchanged. The target still fails questions 1, 2 and 5 of the Round 7 record below; Round 9 runs under this written owner override.
 - **SHA-256 of Part I of `purposes_round9.md` (draft of 2026-12-04):** `6ec89b4cb3e698463f0b6426ef8b9660c7469c0505b07e3c1dd34c7bf2e289cc` (11607 bytes, `extract_generic_purposes_part1_bytes`). A change to Part I after the owner's approval needs the owner's written approval and a new hash here.
 
