@@ -1,0 +1,28 @@
+DIGITS=600 PREC=2121 bits; mpmath 1.3.0, gmpy2 2.3.2, MPFR 4.2.2
+
+N=2: t_N ~ 1.446601432429864174597334
+  sign test (root inside [lo,hi]): iv True, mpfr True
+  t     : ~1.4466014324298641746  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-626.303
+  log t : ~0.36921696563707689375  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-625.87
+  t^t   : ~1.7059289334415133087  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-626.006
+  ^3 t  : ~1.8773437980130001721  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-625.832
+  PSLQ (35 monomials, maxcoeff 60000000000, tol 1e-560): result None; 120.5 s; last log lines: ['CANCELLING after step 31932/1000000.', 'Could not find an integer relation. Norm bound: 65928821118']
+  N=2 done in 120.5 s
+
+N=3: t_N ~ 1.563627903284840548836496
+  sign test (root inside [lo,hi]): iv True, mpfr True
+  t     : ~1.5636279032848405488  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-626.337
+  log t : ~0.4470087003164714227  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-625.987
+  t^t   : ~2.0116499919192101261  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-625.982
+  ^3 t  : ~2.4576977761066363577  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-625.729
+  PSLQ (35 monomials, maxcoeff 60000000000, tol 1e-560): result None; 121.7 s; last log lines: ['CANCELLING after step 31610/1000000.', 'Could not find an integer relation. Norm bound: 62506071276']
+  N=3 done in 121.7 s
+
+N=10: t_N ~ 1.734312486973398632520284
+  sign test (root inside [lo,hi]): iv True, mpfr True
+  t     : ~1.7343124869733986325  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-626.382
+  log t : ~0.55061107375620877795  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-626.122
+  t^t   : ~2.59849299761026005  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-625.952
+  ^3 t  : ~4.1818721103556108213  overlap=True  iv-contains-mpfr=True  log10(rel width of intersection)=-625.572
+  PSLQ (35 monomials, maxcoeff 60000000000, tol 1e-560): result None; 123.8 s; last log lines: ['CANCELLING after step 31719/1000000.', 'Could not find an integer relation. Norm bound: 61844685208']
+  N=10 done in 123.8 s
