@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "stage": "passed",
+  "elapsed_ms": 2182.0,
+  "forbidden_hits": [],
+  "raw_gate4_hits": [],
+  "theorems": [
+    "PiTower.Staging.Round9Line2.round2_implies_tet4_transcendental",
+    "PiTower.Staging.Round9Line2.tet4_transcendental_implies_not_int",
+    "PiTower.Staging.Round9Line2.not_transcendental_intCast",
+    "PiTower.Staging.Round9Line2.m1_kills_tet4_transcendental",
+    "PiTower.Staging.Round9Line2.m2_kills_tet4_transcendental"
+  ],
+  "axioms_by_theorem": {
+    "PiTower.Staging.Round9Line2.round2_implies_tet4_transcendental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PiTower.Staging.Round9Line2.tet4_transcendental_implies_not_int": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PiTower.Staging.Round9Line2.not_transcendental_intCast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PiTower.Staging.Round9Line2.m1_kills_tet4_transcendental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PiTower.Staging.Round9Line2.m2_kills_tet4_transcendental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "forbidden_axioms": [],
+  "missing_axioms": [],
+  "stdout": "'PiTower.Staging.Round9Line2.round2_implies_tet4_transcendental' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PiTower.Staging.Round9Line2.tet4_transcendental_implies_not_int' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PiTower.Staging.Round9Line2.not_transcendental_intCast' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PiTower.Staging.Round9Line2.m1_kills_tet4_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PiTower.Staging.Round9Line2.m2_kills_tet4_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "file": "/Users/ali/workspace/iampat/proofs/pitower/formal_lean/PiTower/Staging/Round9Line2.lean"
+}
